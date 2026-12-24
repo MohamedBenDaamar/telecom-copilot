@@ -95,6 +95,7 @@ async def run(output: Path, no_rerank: bool = False):
                     "timing_ms": {
                         "encode": round(encode_ms, 3),
                         "parallel_and_fusion": round(retrieval_ms, 3),
+                        "rerank": round(rerank_ms, 3),
                         "total": round(total_ms, 3),
                     },
                 }

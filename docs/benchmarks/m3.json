@@ -538,9 +538,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.477,
-        "parallel_and_fusion": 3.521,
-        "total": 1410.216
+        "encode": 3.127,
+        "parallel_and_fusion": 11.43,
+        "rerank": 1652.653,
+        "total": 1667.213
       }
     },
     {
@@ -1065,9 +1066,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.617,
-        "parallel_and_fusion": 3.974,
-        "total": 1493.162
+        "encode": 5.461,
+        "parallel_and_fusion": 2.618,
+        "rerank": 1176.851,
+        "total": 1184.941
       }
     },
     {
@@ -1593,9 +1595,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 5.665,
-        "parallel_and_fusion": 4.388,
-        "total": 1376.678
+        "encode": 5.92,
+        "parallel_and_fusion": 3.787,
+        "rerank": 1606.005,
+        "total": 1615.718
       }
     },
     {
@@ -2120,9 +2123,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.615,
-        "parallel_and_fusion": 3.884,
-        "total": 1601.678
+        "encode": 9.373,
+        "parallel_and_fusion": 4.703,
+        "rerank": 2037.539,
+        "total": 2051.621
       }
     },
     {
@@ -2605,9 +2609,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.55,
-        "parallel_and_fusion": 3.49,
-        "total": 1735.632
+        "encode": 8.616,
+        "parallel_and_fusion": 4.529,
+        "rerank": 1854.613,
+        "total": 1867.765
       }
     },
     {
@@ -3127,9 +3132,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.061,
-        "parallel_and_fusion": 3.67,
-        "total": 1820.93
+        "encode": 9.05,
+        "parallel_and_fusion": 4.568,
+        "rerank": 1899.522,
+        "total": 1913.146
       }
     },
     {
@@ -3533,9 +3539,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 8.005,
-        "parallel_and_fusion": 8.142,
-        "total": 1458.67
+        "encode": 7.149,
+        "parallel_and_fusion": 4.098,
+        "rerank": 1530.466,
+        "total": 1541.718
       }
     },
     {
@@ -4060,9 +4067,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.32,
-        "parallel_and_fusion": 3.587,
-        "total": 1507.296
+        "encode": 8.55,
+        "parallel_and_fusion": 4.657,
+        "rerank": 1585.102,
+        "total": 1598.316
       }
     },
     {
@@ -4587,9 +4595,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.266,
-        "parallel_and_fusion": 4.401,
-        "total": 1354.388
+        "encode": 6.609,
+        "parallel_and_fusion": 4.168,
+        "rerank": 1461.559,
+        "total": 1472.341
       }
     },
     {
@@ -5114,9 +5123,10 @@
         ]
       },
       "timing_ms": {
-        "encode": 6.521,
-        "parallel_and_fusion": 4.239,
-        "total": 1541.477
+        "encode": 8.02,
+        "parallel_and_fusion": 4.426,
+        "rerank": 1747.591,
+        "total": 1760.043
       }
     }
   ],
@@ -5129,20 +5139,20 @@
     "reranked_mrr_at_5": 1.0,
     "timing": {
       "encode": {
-        "median_ms": 6.499,
-        "p95_ms": 8.005
+        "median_ms": 7.585,
+        "p95_ms": 9.373
       },
       "parallel": {
-        "median_ms": 3.929,
-        "p95_ms": 8.142
+        "median_ms": 4.477,
+        "p95_ms": 11.43
       },
       "rerank": {
-        "median_ms": 1489.975,
-        "p95_ms": 1811.194
+        "median_ms": 1629.329,
+        "p95_ms": 2037.539
       },
       "total": {
-        "median_ms": 1500.229,
-        "p95_ms": 1820.93
+        "median_ms": 1641.466,
+        "p95_ms": 2051.621
       }
     }
   }
