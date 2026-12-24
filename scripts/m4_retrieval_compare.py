@@ -43,10 +43,31 @@ def compact(hits):
     ]
 
 
+async def timed_dense(http, vector):
+    started = time.perf_counter_ns()
+    hits = await search(http, vector, name=ALIAS, limit=CANDIDATE_LIMIT)
+    return hits, (time.perf_counter_ns() - started) / 1e6
+
+
+async def timed_bm25(bm25, question):
+    started = time.perf_counter_ns()
+    hits = await asyncio.to_thread(bm25.search, question, limit=CANDIDATE_LIMIT)
+    return hits, (time.perf_counter_ns() - started) / 1e6
+
+
+def mode_result(expected, hits):
+    codes = [hit["payload"]["code"] for hit in hits]
+    values = {"codes": codes}
+    values.update(
+        metrics(expected, codes) if expected else {"recall": None, "rank": None, "rr": None}
+    )
+    return values
+
+
 async def run(output: Path):
     cases = json.loads((DATA / "benchmark_candidates.json").read_text(encoding="utf-8"))
-    if len(cases) != 15 or any(not case.get("sources") for case in cases):
-        raise ValueError("M4 requires the 15 non-reviewed candidate questions")
+    if not 24 <= len(cases) <= 30:
+        raise ValueError("M4 requires between 24 and 30 candidate questions")
     model = Encoder()
     reranker = CrossEncoder()
     async with client() as http:
@@ -56,21 +77,24 @@ async def run(output: Path):
         ]
         bm25 = BM25(point_list)
         rows = []
-        timing_values = {key: [] for key in ("encode", "dense", "bm25", "rrf", "rerank", "total")}
+        timing_values = {
+            key: [] for key in ("encode", "dense", "bm25", "parallel", "rrf", "rerank", "total")
+        }
         for case in cases:
             total_start = time.perf_counter_ns()
             encode_start = time.perf_counter_ns()
             vector = await asyncio.to_thread(model.encode, [case["question"]], "query")
             encode_ms = (time.perf_counter_ns() - encode_start) / 1e6
 
-            dense_start = time.perf_counter_ns()
-            dense = await search(http, vector[0], name=ALIAS, limit=CANDIDATE_LIMIT)
-            dense_ms = (time.perf_counter_ns() - dense_start) / 1e6
-            bm25_start = time.perf_counter_ns()
-            lexical = await asyncio.to_thread(bm25.search, case["question"], limit=CANDIDATE_LIMIT)
-            bm25_ms = (time.perf_counter_ns() - bm25_start) / 1e6
+            parallel_start = time.perf_counter_ns()
+            dense, lexical = await asyncio.gather(
+                timed_dense(http, vector[0]), timed_bm25(bm25, case["question"])
+            )
+            parallel_ms = (time.perf_counter_ns() - parallel_start) / 1e6
+            dense_hits, dense_ms = dense
+            lexical_hits, bm25_ms = lexical
             rrf_start = time.perf_counter_ns()
-            fused = rrf(dense, lexical, limit=CANDIDATE_LIMIT)
+            fused = rrf(dense_hits, lexical_hits, limit=CANDIDATE_LIMIT)
             rrf_ms = (time.perf_counter_ns() - rrf_start) / 1e6
             rerank_start = time.perf_counter_ns()
             reranked = await asyncio.to_thread(rerank, case["question"], fused, reranker)
@@ -80,15 +104,16 @@ async def run(output: Path):
                 "encode": encode_ms,
                 "dense": dense_ms,
                 "bm25": bm25_ms,
+                "parallel": parallel_ms,
                 "rrf": rrf_ms,
                 "rerank": rerank_ms,
                 "total": total_ms,
             }
             for key, value in values.items():
                 timing_values[key].append(value)
-            expected = expected_codes(case)
+            expected = case.get("expected_codes", expected_codes(case))
             modes = {
-                "dense": dense[:5],
+                "dense": dense_hits[:5],
                 "rrf": fused[:5],
                 "reranked": reranked,
             }
@@ -99,14 +124,13 @@ async def run(output: Path):
                     "question": case["question"],
                     "modes": {
                         mode: {
-                            "codes": [hit["payload"]["code"] for hit in hits],
-                            **metrics(expected, [hit["payload"]["code"] for hit in hits]),
+                            **mode_result(expected, hits),
                         }
                         for mode, hits in modes.items()
                     },
                     "ranks": {
-                        "dense": compact(dense),
-                        "bm25": compact(lexical),
+                        "dense": compact(dense_hits),
+                        "bm25": compact(lexical_hits),
                         "rrf": compact(fused),
                         "reranked": compact(reranked),
                     },
@@ -125,6 +149,9 @@ async def run(output: Path):
         "documents": len({payload["doc_id"] for payload in points.values()}),
         "points": len(points),
         "questions": len(cases),
+        "answerable_questions": sum(
+            bool(case.get("expected_codes", case.get("sources"))) for case in cases
+        ),
         "passages_sha256": digest([payload for _, payload in sorted(points.items())]),
         "questions_sha256": digest(cases),
         "embedding_model": MODEL,
@@ -135,9 +162,12 @@ async def run(output: Path):
         "result_limit": 5,
         "cases": rows,
         "aggregate": {
-            f"{mode}_{metric}_at_5": statistics.mean(row["modes"][mode][metric] for row in rows)
+            f"{mode}_{metric}_at_5": statistics.mean(
+                row["modes"][mode][metric] for row in rows if row["modes"][mode][metric] is not None
+            )
             for mode in ("dense", "rrf", "reranked")
             for metric in ("recall", "rr")
+            if any(row["modes"][mode][metric] is not None for row in rows)
         },
         "timing": {key: timings(values) for key, values in timing_values.items()},
     }

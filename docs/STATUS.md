@@ -1,45 +1,46 @@
 # État de coordination
 
-Dernière mise à jour : 24 décembre 2026 — M4 implémenté partiellement et mesuré en Docker, branche `feat/m4-grounded-generation`
+Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécutées, M4 toujours non fusionné, branche `feat/m4-grounded-generation`
 
 ## M3 — publié et fusionné
 
-- `publication/m3-hybrid-retrieval` a été créé depuis `origin/main`, avec les commits M3 cherry-pickés sans réécriture.
-- La branche a été poussée puis fusionnée normalement dans `main` par le commit `58720316a4bf394fb77f296c0ccc10b67d66abec`.
-- GitHub Actions `51675726586` et le contrôle post-merge `51676363970` sont terminés avec les cinq jobs en succès : retrieval, integration, scope, storage et api.
-- La branche `backup/m3-before-review` conserve le receipt M3 original avant correction ; `backup/publication-m3` conserve la publication.
-- Le chapitre 3 ne duplique plus M3 ; le chapitre 4 documente les pertes de sources 30005 en Q03 et 30022 en Q06, les durées par question et les agrégats.
-- `docs/benchmarks/m3.json` reste inchangé par M4 et demeure la preuve M3. Les tests M3 recalculent les métriques, les rangs RRF et les scores à partir du receipt.
-- Le build Docker ingest sans cache et le benchmark M3 réel ont été exécutés sur les 34 documents et 239 passages existants. Aucun volume de développement n’a été supprimé.
+- `publication/m3-hybrid-retrieval` a été poussé puis fusionné normalement dans `main` par `58720316a4bf394fb77f296c0ccc10b67d66abec`.
+- GitHub Actions `51675726586` et `51676363970` sont terminés avec les cinq jobs en succès.
+- `backup/m3-before-review` et `backup/publication-m3` sont conservés.
+- `docs/benchmarks/m3.json` est inchangé par M4 et reste la preuve M3.
+- Le build Docker M3 et le benchmark réel ont utilisé les 34 documents et 239 passages existants sans supprimer de volume.
 
-## M4 — implémentation indépendante en cours
+## M4 — corrections exécutées, validation encore ouverte
 
-- Terminé : branche `feat/m4-grounded-generation` créée après synchronisation non destructive de `main`. Le commit local `c1a70d2` relie les deux histoires indépendantes et conserve `backup/main-before-m4-sync`.
-- Terminé : les 15 questions de `data/benchmark_candidates.json` sont le paquet de relecture préparatoire. Il contient 15 cas, dont 3 multi-sources ; `human_reviewed` reste `false` pour les 15 cas. Aucun fichier `data/benchmark_golden.json` n’a été fabriqué.
-- Terminé : `app/generation.py` fournit le contrat de génération fondée, les citations `[C#]`, les extraits de preuve, le rejet des citations inconnues, le rejet des codes absents du contexte et l’abstention explicite.
-- Terminé : `scripts/m4_grounded_eval.py` exécute la recherche hybride sur la collection réelle et enregistre les contextes, citations, réponses et durées.
-- Terminé : `scripts/m4_retrieval_compare.py` compare dense, RRF et reranking avec rangs complets et temps par question ; il produit `docs/benchmarks/m4_retrieval_draft.json` sans toucher à M3.
-- Terminé : `scripts/ragas_eval.py` et `requirements.m4.txt` sont présents. Le runner refuse de calculer Ragas tant que les 15 cas ne sont pas humainement relus et que les traces ne sont pas complètes.
-- Terminé : `docs/benchmarks/m4_grounded_draft.json` conserve la trace Docker de génération extractive fondée : 15/15 réponses ont été produites avec citations sur 239 passages. Ce résultat est un smoke test de garde-fous, pas une validation humaine ni un score de qualité.
-- Terminé : build Docker ingest propre après ajout explicite de `app/generation.py`, des scripts M4 et de `data/benchmark_candidates.json` au contexte autorisé. `docker compose ps` reste sain pour backend, frontend, PostgreSQL et Qdrant.
-- Terminé : 26 tests pytest, Ruff check/format et `scripts/check_scope.py` passent localement. Le scope rapporte 15 questions candidates et 0 relue.
+- M4 n’est ni publié ni fusionné.
+- Le défaut P0 est corrigé : `ExtractiveGenerator` reçoit maintenant `question` et `list[Evidence]` structurés et ne parse plus le prompt complet, ce qui supprimait le premier marqueur `[C1]` de l’instruction et capturait la question.
+- Le contrôle rejette désormais les échos de question, citations inconnues, codes absents, mauvais couples citation/code, affirmations sans support lexical, réponses multi-codes incomplètes et preuves absentes.
+- Les 33 tests précédents ont été étendus à 38 tests : génération structurée, écho, mapping de citation, multi-code incomplet, affirmation non étayée, hors périmètre avec retrieval non vide, et garde Ragas contre IDs/questions/receipt/citations invalides.
+- Le paquet préparatoire contient maintenant 30 questions : 27 answerable réparties dans les six catégories du corpus et 3 hors périmètre. `human_reviewed` vaut `false` partout ; aucune golden set n’a été créée.
+- `docs/review/M4-golden-review.md` contient les 30 lignes de relecture en français : question, réponse proposée, passage exact fourni, URL Twilio et décision `PENDING_HUMAN_REVIEW`.
+- `scripts/ragas_eval.py` vérifie maintenant le hash des questions, le nombre et l’unicité des traces, l’égalité exacte des questions, les codes attendus, les marqueurs de citation, les passages et le mapping code/URL. Il configure explicitement un LLM et des embeddings Hugging Face locaux et refuse l’inférence externe.
+- `scripts/m4_retrieval_compare.py` exécute dense et BM25 en parallèle avec `asyncio.gather` et enregistre dense, BM25, durée parallèle, fusion, reranking et total séparément.
+- `scripts/m4_grounded_eval.py` sépare retrieval, fusion, reranking, premier jeton, génération et réponse complète. Le premier jeton est `null` pour l’extractif et mesuré par `TextIteratorStreamer` pour le modèle local.
 
-### Mesures M4 Docker — brouillon non relu
+### Receipts conservés
 
-Receipt : `docs/benchmarks/m4_retrieval_draft.json`, collection `sms_current`, 34 documents, 239 passages, `BAAI/bge-reranker-base`, 15 questions candidates.
+- Échec original conservé : `docs/benchmarks/m4_grounded_draft.json` contient les réponses qui capturaient la question ; `docs/benchmarks/m4_retrieval_draft.json` conserve l’ancienne comparaison sur 15 candidats. Ils ne sont pas écrasés.
+- Nouveau smoke extractif : `docs/benchmarks/m4_grounded_corrected_extractive.json`, Docker, 239 passages, 26 réponses, 4 abstentions. Les 3 hors périmètre abstiennent ; les autres abstentions proviennent d’une preuve/couverture insuffisante.
+- Nouveau modèle local réel : `docs/benchmarks/m4_grounded_corrected_transformer.json`, `google/flan-t5-small`, 4 réponses acceptées par les garde-fous, 26 abstentions. Ce décompte décrit le comportement du modèle et du filtre, pas une qualité humaine ou Ragas.
+- Nouveau retrieval concurrent : `docs/benchmarks/m4_retrieval_corrected.json`, 30 candidats, 27 answerable. Dense recall@5 `0,778`, RRF `1,000`, reranked `0,981`; MRR dense `0,685`, RRF `0,781`, reranked `0,981`. Ces valeurs sont des mesures de candidats non relus.
 
-- Dense : recall@5 `1.000`, MRR@5 `0.933`.
-- RRF : recall@5 `1.000`, MRR@5 `0.933`.
-- Reranked : recall@5 `0.967`, MRR@5 `1.000`.
-- Latence médiane / p95 : encodage `3.229 / 8.956 ms`, dense `1.943 / 4.488 ms`, BM25 `0.281 / 0.485 ms`, fusion `0.025 / 0.031 ms`, reranking `902.865 / 1 085.802 ms`, total `909.750 / 1 090.818 ms`.
-- Le repère de 800 ms n’est pas atteint pour la réponse complète dans cette mesure ; le reranking domine. Ce relevé n’est pas comparable à une validation du jeu d’or, car les sources attendues sont encore candidates.
+### Latence Docker corrigée
 
-## Blocages et prochaines étapes
+- Retrieval concurrent : médiane `2,298 ms`, p95 `3,618 ms`; dense `2,256 / 3,579 ms`; BM25 `0,549 / 1,295 ms`.
+- Reranking : `833,585 / 1 005,785 ms`; total recherche+reranking `838,859 / 1 012,602 ms`.
+- Extractif : génération `0,014 ms` médiane, réponse complète `848,440 ms` médiane.
+- Transformers local : premier jeton `97,232 ms` médiane sur 27 sorties, génération `12 345,726 ms`, réponse complète `13 197,645 ms`. Le repère de 800 ms n’est pas atteint pour une réponse complète.
 
-- Bloqué pour `M4-01` et les scores Ragas : relecture humaine des 15 questions, des sources exactes et des réponses de référence manquante. Aucune validation humaine n’est revendiquée.
-- Ouvert pour `M4-02` : figer les versions de l’environnement Ragas, produire des traces avec le jeu relu, puis mesurer fidélité, pertinence, précision et rappel du contexte.
-- Ouvert pour `M4-03` : conserver les exemples de preuve manquante et le cas multi-sources après relecture ; tester le modèle Transformer local en plus du chemin extractif sûr.
-- Ouvert pour la latence : évaluer la réduction contrôlée des candidats, la mise en cache des requêtes et le choix du reranker sur le même jeu, avec répétitions et échecs conservés. Ne pas déclarer 800 ms atteint avant mesure.
-- Prochaine action : soumettre `data/benchmark_candidates.json` à la relecture humaine, puis seulement créer `data/benchmark_golden.json` et lancer Ragas.
+## Blocages
 
-M3-01 est `VALIDÉ` avec `docs/benchmarks/m3.json` et la CI comme preuves. M4-01, M4-02 et M4-03 restent `OUVERTS`.
+- `M4-01` reste ouvert : les 30 lignes attendent la relecture humaine et aucune réponse de référence n’est considérée validée.
+- `M4-02` reste ouvert : Ragas n’a pas été lancé et aucun score n’est publié. Il sera lancé seulement après `data/benchmark_golden.json` accepté et traces cohérentes.
+- `M4-03` reste ouvert : le modèle local réel est exécuté, mais ses réponses sont fortement rejetées par les garde-fous ; aucune validation de qualité n’est revendiquée.
+- Le 800 ms complet reste non atteint. Les prochaines optimisations doivent conserver les mesures séparées et les échecs.
+
+M3-01 est `VALIDÉ`. M4-01, M4-02 et M4-03 restent `OUVERTS`. Aucun merge ou push M4 n’est autorisé à ce stade.

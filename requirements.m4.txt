@@ -1,2 +1,4 @@
 # Optional M4 evaluation environment. Install only after human review is complete.
 ragas==0.2.15
+langchain-huggingface==0.1.2
+sentence-transformers==3.3.1

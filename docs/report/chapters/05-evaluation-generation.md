@@ -1,21 +1,27 @@
 # 5. Évaluation et génération fondée — état M4
 
-## Jeu de questions
+## Correction P0 de la génération
 
-Le paquet de relecture préparatoire est `data/benchmark_candidates.json`. Il contient 15 questions, dont des questions sans code explicite et trois questions multi-sources. Les champs `human_reviewed` valent `false` et aucune date de relecture n’est renseignée. Ce fichier est donc une liste de candidats, pas un jeu d’or : aucune validation humaine ni métrique de fidélité n’est revendiquée.
+Le premier receipt M4 a révélé un défaut réel : le fallback extractif cherchait `[C1]` dans le prompt complet. Le premier marqueur appartenait aux instructions, puis le texte capturé était la question. `app/generation.py` reçoit maintenant la question et les objets `Evidence` séparément ; le fallback choisit directement les passages structurés et ne lit plus le prompt.
 
-## Garde-fous de génération
+Le validateur rejette un écho de question, une citation inconnue, un code absent des preuves, un mauvais mapping citation/code, une phrase non citée, une affirmation sans terme de support et une réponse multi-code incomplète. Un retrieval non vide ne suffit donc pas à empêcher l’abstention hors périmètre.
 
-`app/generation.py` transforme les passages récupérés en preuves numérotées `[C1]`, `[C2]`, etc. Le prompt borne le modèle à ces passages. Après génération, le contrôle vérifie que les citations existent dans le contexte, que les codes mentionnés sont présents dans les preuves et que chaque phrase non vide porte une citation. Une citation inconnue, une affirmation non citée ou l’absence de preuve provoque une abstention explicite.
+Le receipt défectueux [m4_grounded_draft.json](../../benchmarks/m4_grounded_draft.json) est conservé comme preuve d’échec. Les receipts corrigés sont [m4_grounded_corrected_extractive.json](../../benchmarks/m4_grounded_corrected_extractive.json) et [m4_grounded_corrected_transformer.json](../../benchmarks/m4_grounded_corrected_transformer.json).
 
-Le chemin extractif a été exécuté avec Docker par `scripts/m4_grounded_eval.py` contre `sms_current`. Les 15 candidats ont produit une réponse citée et aucune abstention sur les 239 passages. C’est un test d’intégration des garde-fous et de la conservation des contextes, pas une mesure de qualité et pas une validation humaine. Le relevé est conservé dans [m4_grounded_draft.json](../../benchmarks/m4_grounded_draft.json).
+## Questions préparatoires et relecture
 
-## Comparaison des recherches
+`data/benchmark_candidates.json` contient maintenant 30 cas : 27 answerable couvrant destination, filtrage, expéditeur, capacité, compte et message, ainsi que 3 questions hors périmètre. Les décisions restent `PENDING_HUMAN_REVIEW`. La table française [M4-golden-review.md](../../review/M4-golden-review.md) présente la question, la réponse proposée, le passage exact fourni, l’URL Twilio et la décision attendue. Elle ne constitue pas une validation humaine.
 
-Le receipt [m4_retrieval_draft.json](../../benchmarks/m4_retrieval_draft.json) conserve les rangs complets et les durées par question pour dense, RRF et reranking. Sur les références encore candidates, les valeurs moyennes recall@5 / MRR@5 sont respectivement : dense `1,000 / 0,933`, RRF `1,000 / 0,933`, reranked `0,967 / 1,000`. Ces chiffres ne sont pas des scores du jeu d’or.
+## Génération locale
 
-Le temps total médian est de `909,750 ms` et son p95 de `1 090,818 ms`. Le reranking représente `902,865 ms` en médiane, contre `1,943 ms` pour la recherche dense, `0,281 ms` pour BM25 et `0,025 ms` pour la fusion. Le repère de 800 ms pour la réponse complète n’est pas atteint dans cette exécution. Les prochaines expériences doivent comparer la taille de la liste de candidats, le cache des requêtes et le reranker sur le même jeu avec au moins trois répétitions.
+Le chemin extractif corrigé a produit 26 réponses et 4 abstentions sur Docker et 239 passages ; les trois hors périmètre abstiennent. Le modèle réel `google/flan-t5-small` a été exécuté localement avec `TextIteratorStreamer` : 4 sorties ont passé les garde-fous et 26 ont été refusées. Ces nombres décrivent l’exécution du modèle et du filtre, pas la fidélité humaine, la pertinence ou un score Ragas.
+
+## Comparaison des recherches et latence
+
+Le receipt corrigé [m4_retrieval_corrected.json](../../benchmarks/m4_retrieval_corrected.json) exécute dense et BM25 en parallèle, puis conserve les durées séparées. Sur les 27 cas answerable encore non relus : dense recall@5 / MRR@5 `0,778 / 0,685`, RRF `1,000 / 0,781`, reranked `0,981 / 0,981`.
+
+La recherche parallèle a une médiane / p95 de `2,298 / 3,618 ms`. Le reranking coûte `833,585 / 1 005,785 ms` et le total recherche+reranking `838,859 / 1 012,602 ms`. Pour le générateur local, le premier jeton est `97,232 ms` médian sur 27 sorties, la génération `12 345,726 ms` et la réponse complète `13 197,645 ms`. Le repère de 800 ms pour la réponse complète n’est pas atteint. Les mesures précédentes qui excluaient la génération ne sont pas utilisées pour conclure sur ce repère.
 
 ## Ragas et limites
 
-`scripts/ragas_eval.py` prépare `faithfulness`, `answer_relevancy`, `context_precision` et `context_recall`, mais refuse de démarrer avec les candidats non relus. Les versions et les modèles devront être figés après la relecture. Aucun seuil de 0,85, aucune moyenne Ragas et aucune validation M4 ne sont annoncés à ce stade.
+`scripts/ragas_eval.py` refuse les candidats non relus et vérifie désormais le hash de questions, l’identité exacte des questions, l’unicité des IDs, les traces fraîches, les codes attendus et le mapping citation/URL/passage. Après relecture, il passera explicitement `google/flan-t5-small` et `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` à Ragas via des wrappers Hugging Face locaux ; l’inférence externe est refusée. Aucun score Ragas, seuil de 0,85 ou statut M4 validé n’est publié.

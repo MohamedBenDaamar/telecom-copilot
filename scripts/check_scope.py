@@ -19,13 +19,25 @@ def check_cases(path, release):
         if "" in values or len(values) != len(cases):
             raise ValueError(f"Empty or duplicate {key}")
     reviewed = 0
+    answerable = 0
+    categories = set()
     for case in cases:
         sources = case["sources"]
-        if not case["reference"].strip() or not sources:
-            raise ValueError(f"Missing reference or sources in {case['id']}")
+        categories.add(case.get("category"))
+        if case.get("scope") == "out_of_scope":
+            if case.get("answerable") is not False or sources:
+                raise ValueError(f"Out-of-scope case has evidence in {case['id']}")
+        else:
+            answerable += 1
+            if case.get("answerable") is not True or not case["reference"].strip() or not sources:
+                raise ValueError(f"Missing answerable reference or sources in {case['id']}")
         for source in sources:
             if not re.fullmatch(r"https://www\.twilio\.com/docs/api/errors/[0-9]+", source):
                 raise ValueError(f"Invalid source in {case['id']}")
+        expected = set(case.get("expected_codes", []))
+        observed = {source.rsplit("/", 1)[-1] for source in sources}
+        if expected != observed:
+            raise ValueError(f"Expected codes and sources differ in {case['id']}")
         if case["human_reviewed"] is True:
             reviewed += 1
             if date.fromisoformat(case["reviewed_on"]) > date.today():
@@ -34,9 +46,15 @@ def check_cases(path, release):
             raise ValueError("Inconsistent review status")
     if release and reviewed != len(cases):
         raise ValueError("Human review incomplete")
+    if answerable < 15:
+        raise ValueError("At least 15 answerable cases required")
+    required_categories = {"destination", "filtrage", "expediteur", "capacite", "compte", "message"}
+    if not required_categories <= categories:
+        raise ValueError("Candidate set does not cover all six corpus categories")
     print(
-        f"{len(cases)} questions, {reviewed} reviewed, "
-        f"{sum(len(c['sources']) > 1 for c in cases)} multi-source"
+        f"{len(cases)} questions, {answerable} answerable, {reviewed} reviewed, "
+        f"{sum(len(c['sources']) > 1 for c in cases)} multi-source, "
+        f"{len(cases) - answerable} out-of-scope"
     )
 
 

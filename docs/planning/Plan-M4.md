@@ -2,13 +2,13 @@
 
 ## État
 
-M4 est en cours d’implémentation indépendante. Les 15 candidats sont préparés, mais aucun triplet n’est déclaré relu, aucune mesure Ragas n’est déclarée et aucune réponse générée n’est présentée comme validée. Les critères M4-01 à M4-03 restent ouverts dans le registre principal.
+M4 est en cours d’implémentation indépendante. Les 30 candidats sont préparés, mais aucun triplet n’est déclaré relu, aucune mesure Ragas n’est déclarée et aucune réponse générée n’est présentée comme validée. Les critères M4-01 à M4-03 restent ouverts dans le registre principal.
 
-La première tranche implémentée fournit `app/generation.py`, les scripts `m4_grounded_eval.py`, `m4_retrieval_compare.py` et `ragas_eval.py`, ainsi que les receipts brouillons `docs/benchmarks/m4_grounded_draft.json` et `docs/benchmarks/m4_retrieval_draft.json`. Ces receipts proviennent d’un run Docker sur 34 documents et 239 passages, mais leurs sources attendues restent celles des candidats non relus.
+La tranche corrigée fournit `app/generation.py`, les scripts `m4_grounded_eval.py`, `m4_retrieval_compare.py`, `build_review_table.py` et `ragas_eval.py`. Les receipts brouillons `docs/benchmarks/m4_grounded_draft.json` et `docs/benchmarks/m4_retrieval_draft.json` sont conservés comme échecs ; les receipts corrigés portent le suffixe `_corrected`. Les runs Docker utilisent 34 documents et 239 passages, mais leurs sources attendues restent celles des candidats non relus.
 
 ## 1. Jeu d’or de 15 questions
 
-Créer `data/benchmark_golden.json` à partir de questions nouvelles, sans copier les réponses dans l’index. Le jeu doit contenir au moins 15 cas répartis entre les six catégories du corpus, avec au moins trois questions sans code explicite et au moins trois questions demandant deux incidents. Chaque cas doit séparer :
+Créer `data/benchmark_golden.json` à partir des 30 candidats, sans copier les réponses dans l’index. Le paquet préparatoire contient 27 cas answerable répartis entre les six catégories, trois cas hors périmètre, des questions symptomatiques et explicites, et trois cas multi-sources. Au moins 15 cas answerable doivent être acceptés par la relecture humaine. Chaque cas doit séparer :
 
 - `id`, question et catégorie de diagnostic ;
 - les sources Twilio attendues, avec URL, code, section et passage exact ;

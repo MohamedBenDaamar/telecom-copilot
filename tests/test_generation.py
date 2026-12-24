@@ -1,6 +1,11 @@
 import unittest
 
-from app.generation import GroundedAnswerGenerator, build_prompt, evidence_from_hits
+from app.generation import (
+    ExtractiveGenerator,
+    GroundedAnswerGenerator,
+    build_prompt,
+    evidence_from_hits,
+)
 
 
 def hit(identifier, code, content, score=0.8):
@@ -21,8 +26,8 @@ class GroundedGenerationTests(unittest.TestCase):
     def setUp(self):
         self.evidence = evidence_from_hits(
             [
-                hit("p1", "30003", "The destination handset is unreachable."),
-                hit("p2", "30007", "The message was filtered by Twilio or a carrier."),
+                hit("p1", "30003", "Le téléphone destinataire est injoignable."),
+                hit("p2", "30007", "Le message a été filtré par Twilio ou un opérateur."),
             ]
         )
 
@@ -38,6 +43,15 @@ class GroundedGenerationTests(unittest.TestCase):
         ).answer("Comparer les incidents", self.evidence)
         self.assertEqual(answer.status, "answered")
         self.assertEqual([citation["citation_id"] for citation in answer.citations], ["C1", "C2"])
+
+    def test_extractive_generator_receives_structured_evidence(self):
+        raw = ExtractiveGenerator().generate("Que signale le code 30003 ?", self.evidence)
+        self.assertNotIn("Que signale", raw)
+        self.assertIn("30003", raw)
+        answer = GroundedAnswerGenerator(ExtractiveGenerator()).answer(
+            "Que signale le code 30003 ?", self.evidence
+        )
+        self.assertEqual(answer.status, "answered")
 
     def test_citation_after_sentence_punctuation_is_valid(self):
         answer = GroundedAnswerGenerator(lambda prompt: "Le mobile est injoignable. [C1]").answer(
@@ -64,6 +78,36 @@ class GroundedGenerationTests(unittest.TestCase):
             lambda prompt: "Le code 30005 est une destination inconnue [C1]."
         ).answer("Question", self.evidence)
         self.assertEqual(answer.abstention_reason, "code_not_in_evidence")
+
+    def test_question_echo_abstains(self):
+        answer = GroundedAnswerGenerator(lambda prompt: "Que signale le code 30003 ? [C1]").answer(
+            "Que signale le code 30003 ?", self.evidence
+        )
+        self.assertEqual(answer.abstention_reason, "question_echo")
+
+    def test_wrong_citation_to_code_mapping_abstains(self):
+        answer = GroundedAnswerGenerator(lambda prompt: "Le code 30007 est filtré [C1].").answer(
+            "Que signifie le code 30007 ?", self.evidence
+        )
+        self.assertEqual(answer.abstention_reason, "wrong_citation_mapping")
+
+    def test_incomplete_multi_code_answer_abstains(self):
+        answer = GroundedAnswerGenerator(
+            lambda prompt: "Le code 30003 est injoignable [C1]."
+        ).answer("Comparer les codes 30003 et 30007.", self.evidence)
+        self.assertEqual(answer.abstention_reason, "incomplete_codes")
+
+    def test_unsupported_claim_abstains_with_nonempty_retrieval(self):
+        answer = GroundedAnswerGenerator(
+            lambda prompt: "La météo à Tunis sera ensoleillée [C1]."
+        ).answer("Quelle météo fera-t-il à Tunis ?", self.evidence)
+        self.assertEqual(answer.abstention_reason, "unsupported_claim")
+
+    def test_unsupported_claim_with_valid_citation_abstains(self):
+        answer = GroundedAnswerGenerator(lambda prompt: "Le compte est suspendu [C1].").answer(
+            "Pourquoi le SMS échoue ?", self.evidence
+        )
+        self.assertEqual(answer.abstention_reason, "unsupported_claim")
 
     def test_no_evidence_abstains_without_calling_model(self):
         called = []
