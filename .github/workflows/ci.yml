@@ -61,3 +61,17 @@ jobs:
         run: docker compose logs --tail 80
       - if: always()
         run: docker compose down --volumes
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.ingest.txt
+      - run: python -m app.retrieval.corpus
+      - if: success() || failure()
+        run: python -m app.retrieval.encoder
