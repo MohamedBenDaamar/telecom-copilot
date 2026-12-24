@@ -1,0 +1,46 @@
+[
+  {
+    "doc_id": "twilio-30003",
+    "code": "30003",
+    "source": "https://www.twilio.com/docs/api/errors/30003",
+    "section": "Description / Possible solutions",
+    "category": "destination",
+    "title": "Téléphone injoignable",
+    "content": "Le réseau n’arrive pas à joindre le terminal. Contrôler son alimentation, la couverture et le réseau utilisé en itinérance.",
+    "language": "fr",
+    "kind": "editorial_summary"
+  },
+  {
+    "doc_id": "twilio-30005",
+    "code": "30005",
+    "source": "https://www.twilio.com/docs/api/errors/30005",
+    "section": "Description / Possible solutions",
+    "category": "destination",
+    "title": "Destination inconnue",
+    "content": "L’opérateur ne reconnaît pas la destination. Vérifier l’indicatif du pays et le format E.164 avant de conclure que le numéro a disparu.",
+    "language": "fr",
+    "kind": "editorial_summary"
+  },
+  {
+    "doc_id": "twilio-30006",
+    "code": "30006",
+    "source": "https://www.twilio.com/docs/api/errors/30006",
+    "section": "Description / Possible solutions",
+    "category": "destination",
+    "title": "Ligne fixe ou opérateur inaccessible",
+    "content": "La ligne peut être fixe ou l’opérateur inaccessible depuis le numéro court. Vérifier le type de ligne avant de renouveler l’envoi.",
+    "language": "fr",
+    "kind": "editorial_summary"
+  },
+  {
+    "doc_id": "twilio-30007",
+    "code": "30007",
+    "source": "https://www.twilio.com/docs/api/errors/30007",
+    "section": "Description / Possible solutions",
+    "category": "filtrage",
+    "title": "Message filtré",
+    "content": "Twilio ou un opérateur a bloqué le message. Vérifier sa conformité aux règles de messagerie avant de demander un examen au support.",
+    "language": "fr",
+    "kind": "editorial_summary"
+  }
+]
