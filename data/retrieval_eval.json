@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Q01",
+    "question": "Que signale le code 30003 ?",
+    "expected": [
+      "30003"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "Le destinataire a une ligne fixe. Faut-il renvoyer le SMS au même numéro ?",
+    "expected": [
+      "30006"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "Quelle différence entre 30005 et 30006 pour la destination ?",
+    "expected": [
+      "30005",
+      "30006"
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "Pourquoi un message peut-il être filtré par l’opérateur ou par Twilio ?",
+    "expected": [
+      "30007"
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "Qu’indique l’erreur 30034 au sujet de l’enregistrement de l’expéditeur ?",
+    "expected": [
+      "30034"
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "Le débit est dépassé ou le plafond quotidien est atteint. Que distinguent 30022 et 30023 ?",
+    "expected": [
+      "30022",
+      "30023"
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "Le compte est suspendu et les envois échouent. Quel incident consulter ?",
+    "expected": [
+      "30002"
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "Mon SMS est resté en attente jusqu’à expiration de sa durée de validité.",
+    "expected": [
+      "30036"
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "Comment expliquer une file d’envoi saturée avec le code 30001 ?",
+    "expected": [
+      "30001"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "Pourquoi mon message de vérification OTP est-il bloqué avec le code 30038 ?",
+    "expected": [
+      "30038"
+    ]
+  }
+]
