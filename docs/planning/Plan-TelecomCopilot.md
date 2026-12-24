@@ -34,8 +34,8 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | ID | Séance | Contrôle | Preuve | Chapitre | État |
 |---|---|---|---|---|---|
 | M0-01 | S1 | Persona, données, risques, architecture, calendrier, priorités et critères explicités | docs/testing/M0.md | 01 | VALIDÉ |
-| M1-01 | S1 | Dépôt GitHub accessible, README avec architecture, exemples de configuration sans secrets, échantillon traçable dans data/raw/ | Inspection du dépôt distant | 02 | OUVERT |
-| M1-02 | S2 | Qdrant et PostgreSQL persistants et sains sous Compose, redémarrage vérifié | Sortie de docker compose ps et contrôle des données | 02 | BLOQUÉ |
+| M1-01 | S1 | Dépôt GitHub accessible, README avec architecture, exemples de configuration sans secrets, échantillon traçable dans data/raw/ | docs/testing/M1.md | 02 | VALIDÉ |
+| M1-02 | S2 | Qdrant et PostgreSQL persistants et sains sous Compose, redémarrage vérifié | docs/testing/M1.md | 02 | VALIDÉ |
 | M2-01 | S2 | Indexer le corpus complet par lots de 64 avec doc_id, source, page ou section, catégorie, contenu, identifiant stable et recherche filtrée Top 5 | Comptage avant et après réingestion, requête filtrée | 03 | OUVERT |
 | M2-02 | S2 | Comparer deux tailles sur les mêmes 10 questions. Fixer modèle, unité de découpage, chevauchement et méthode de calcul | Tableau des rangs, rappel et latence | 03 | OUVERT |
 | M3-01 | S3 | Exécuter en parallèle Qdrant cosinus HNSW et BM25, fusion RRF k=60 par identifiant, puis BAAI/bge-reranker-base sur les 20 premiers vers 5 | Test des rangs et trace comparative sur corpus réel | 04 | OUVERT |
