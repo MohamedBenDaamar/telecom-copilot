@@ -34,8 +34,10 @@ def check_cases(path, release):
             raise ValueError("Inconsistent review status")
     if release and reviewed != len(cases):
         raise ValueError("Human review incomplete")
-    print(f"{len(cases)} questions, {reviewed} reviewed, "
-          f"{sum(len(c['sources']) > 1 for c in cases)} multi-source")
+    print(
+        f"{len(cases)} questions, {reviewed} reviewed, "
+        f"{sum(len(c['sources']) > 1 for c in cases)} multi-source"
+    )
 
 
 def main():
@@ -47,8 +49,11 @@ def main():
         for link in links:
             if "://" not in link and not (doc.parent / link).is_file():
                 raise ValueError(f"Broken link in {doc.name}: {link}")
-    rows = [line.strip("|").split("|") for line in PLAN.read_text().splitlines()
-            if line.startswith("| M")]
+    rows = [
+        line.strip("|").split("|")
+        for line in PLAN.read_text().splitlines()
+        if line.startswith("| M")
+    ]
     ids, sessions, pending = set(), set(), []
     for row in rows:
         code, session, test, proof, chapter, state = [v.strip() for v in row]
