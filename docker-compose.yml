@@ -73,6 +73,20 @@ services:
       timeout: 6s
       retries: 15
 
+  ingest:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: Dockerfile.ingest
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - source_cache:/srv/data/cache
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
 volumes:
+  source_cache:
   postgres_data:
   qdrant_data:
