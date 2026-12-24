@@ -2,6 +2,8 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur BI-AI-3. Développement individuel.
 
+**M2 · Recherche vectorielle en console** — 34 fiches et 239 passages dans l’[essai de référence](docs/report/chapters/03-ingestion.md). Le découpage par défaut limite chaque extrait à 256 caractères.
+
 **M1 · Consultation locale** — Rechercher un code ou un symptôme parmi quatre fiches Twilio résumées en français. Ce filtre textuel sert à valider le parcours entre le navigateur et l’API. La recherche hybride et la génération de réponses seront évaluées séparément.
 
 - [Plan de réalisation et critères de recette](docs/planning/Plan-TelecomCopilot.md)
@@ -24,7 +26,7 @@ La première commande crée `.env` avec un mot de passe aléatoire et préserve 
 
 1. Ouvrir [Diagnostic SMS](http://127.0.0.1:3000). Saisir « filtre » pour retrouver 30007 puis ouvrir sa fiche Twilio.
 2. Effacer la recherche, sélectionner 30003 et comparer les vérifications proposées.
-3. Consulter [Swagger](http://127.0.0.1:8000/docs) et le [tableau de bord Qdrant](http://127.0.0.1:6333/dashboard). L’index de recherche sera alimenté en M2.
+3. Consulter [Swagger](http://127.0.0.1:8000/docs) et le [tableau de bord Qdrant](http://127.0.0.1:6333/dashboard). Pour alimenter Qdrant, suivre la procédure ci-dessous.
 
 | Service | Accès par défaut | Fonction |
 |---|---|---|
@@ -34,6 +36,25 @@ La première commande crée `.env` avec un mot de passe aléatoire et préserve 
 | Qdrant | 127.0.0.1:6333 | Stockage vectoriel persistant |
 
 Pour arrêter les services en conservant les données, exécuter `docker compose down`. Pour tester la persistance dans un projet temporaire indépendant, lancer `python3 scripts/check_storage.py`. Seuls les volumes de ce projet temporaire sont supprimés à la fin du contrôle.
+
+## M2 · Construire et interroger l’index
+
+Le service ponctuel `ingest` utilise le profil Compose `tools`. Le premier lancement télécharge les fiches publiques et le modèle multilingue. Il suffit de lancer ces deux commandes depuis la racine du dépôt après l’initialisation de `.env`.
+
+```bash
+docker compose run --rm --build ingest
+docker compose run --rm ingest python scripts/search_test.py --query "Que signifie 30003 ?" --category destination
+```
+
+La console affiche cinq passages avec score, catégorie, section et adresse d’origine. Retirer `--category destination` pour chercher dans les six catégories. L’alias `sms_current` désigne la collection validée. L’interface web conserve les quatre exemples de M1.
+
+Pour comparer les deux tailles sur les [dix questions](data/retrieval_eval.json) et publier le meilleur résultat, exécuter la commande suivante.
+
+```bash
+docker compose run --rm ingest python scripts/ingest.py --benchmark
+```
+
+Ajouter `--refresh` pour télécharger à nouveau les articles. Le volume `source_cache` contient l’instantané, les poids et, après comparaison, le fichier `/srv/data/cache/benchmark.json`. Le volume Qdrant conserve les anciennes collections lors d’un changement de version. Une nouvelle collecte peut modifier l’empreinte du corpus et donc les résultats. Les [contrôles de M2](docs/testing/M2.md) détaillent les garanties et les limites.
 
 ## Vérifications du socle
 
