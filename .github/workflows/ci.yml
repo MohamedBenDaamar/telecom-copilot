@@ -37,3 +37,27 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m pytest -v
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and start four local services
+        run: |
+          python3 scripts/init_env.py
+          docker compose up -d --wait --wait-timeout 150 --build
+          docker compose ps
+      - name: Exercise the interface before and during an outage
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          export CHROME_BIN="$(command -v google-chrome)"
+          bash scripts/check_stack.sh
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down --volumes
