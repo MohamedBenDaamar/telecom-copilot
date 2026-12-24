@@ -56,6 +56,16 @@ docker compose run --rm ingest python scripts/ingest.py --benchmark
 
 Ajouter `--refresh` pour télécharger à nouveau les articles. Le volume `source_cache` contient l’instantané, les poids et, après comparaison, le fichier `/srv/data/cache/benchmark.json`. Le volume Qdrant conserve les anciennes collections lors d’un changement de version. Une nouvelle collecte peut modifier l’empreinte du corpus et donc les résultats. Les [contrôles de M2](docs/testing/M2.md) détaillent les garanties et les limites.
 
+## M3 · Recherche hybride et réordonnancement
+
+La recherche M3 lance en parallèle la requête dense Qdrant et BM25 sur les mêmes passages, fusionne les rangs par identifiant avec RRF (`k=60`), puis réordonne les 20 candidats avec `BAAI/bge-reranker-base` pour retourner cinq passages. Le script conserve, pour chaque question, les rangs dense, BM25, RRF et réordonné ainsi que les temps séparés.
+
+```bash
+docker compose run --rm --build ingest python scripts/hybrid_test.py --output /srv/data/cache/m3.json
+```
+
+Le résultat imprimé sous `M3_RESULT=` est à reporter dans `docs/benchmarks/m3.json`. Le jeu de questions reste hors de l’index. La [recette M3](docs/testing/M3.md) précise le protocole et les limites de l’essai.
+
 ## Vérifications du socle
 
 ```bash

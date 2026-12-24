@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir -r requirements.ingest.txt \
     && mkdir -p data/cache && chown 10001:10001 data/cache
 COPY app/__init__.py app/
 COPY app/retrieval/ app/retrieval/
-COPY scripts/ingest.py scripts/search_test.py scripts/
+COPY scripts/hybrid_test.py scripts/ingest.py scripts/search_test.py scripts/
 COPY data/sources.csv data/retrieval_eval.json data/
 USER 10001:10001
 CMD ["python", "scripts/ingest.py"]
