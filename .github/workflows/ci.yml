@@ -15,3 +15,11 @@ jobs:
           python-version: '3.12'
       - run: python scripts/check_scope.py
       - run: python scripts/check_catalog.py
+  storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_storage.py
