@@ -14,13 +14,13 @@ Le receipt défectueux [m4_grounded_draft.json](../../benchmarks/m4_grounded_dra
 
 ## Génération locale
 
-Le chemin extractif corrigé a produit 26 réponses et 4 abstentions sur Docker et 239 passages ; les trois hors périmètre abstiennent. Le modèle réel `google/flan-t5-small` a été exécuté localement avec `TextIteratorStreamer` : 4 sorties ont passé les garde-fous et 26 ont été refusées. Ces nombres décrivent l’exécution du modèle et du filtre, pas la fidélité humaine, la pertinence ou un score Ragas.
+Le chemin extractif corrigé a produit 26 réponses et 4 abstentions sur Docker et 239 passages ; les trois hors périmètre abstiennent. Le modèle réel `google/flan-t5-small` a été exécuté localement avec `TextIteratorStreamer` : ses 30 sorties ont été refusées après rejet des sorties qui copiaient les métadonnées du contexte. Ces nombres décrivent l’exécution du modèle et du filtre, pas la fidélité humaine, la pertinence ou un score Ragas.
 
 ## Comparaison des recherches et latence
 
 Le receipt corrigé [m4_retrieval_corrected.json](../../benchmarks/m4_retrieval_corrected.json) exécute dense et BM25 en parallèle, puis conserve les durées séparées. Sur les 27 cas answerable encore non relus : dense recall@5 / MRR@5 `0,778 / 0,685`, RRF `1,000 / 0,781`, reranked `0,981 / 0,981`.
 
-La recherche parallèle a une médiane / p95 de `2,298 / 3,618 ms`. Le reranking coûte `833,585 / 1 005,785 ms` et le total recherche+reranking `838,859 / 1 012,602 ms`. Pour le générateur local, le premier jeton est `97,232 ms` médian sur 27 sorties, la génération `12 345,726 ms` et la réponse complète `13 197,645 ms`. Le repère de 800 ms pour la réponse complète n’est pas atteint. Les mesures précédentes qui excluaient la génération ne sont pas utilisées pour conclure sur ce repère.
+La recherche parallèle a une médiane / p95 de `2,298 / 3,618 ms`. Le reranking coûte `833,585 / 1 005,785 ms` et le total recherche+reranking `838,859 / 1 012,602 ms`. Pour le générateur local, le premier jeton est `94,510 ms` médian sur 27 sorties, la génération `12 188,390 ms` et la réponse complète `13 070,726 ms`. Le repère de 800 ms pour la réponse complète n’est pas atteint. Les mesures précédentes qui excluaient la génération ne sont pas utilisées pour conclure sur ce repère.
 
 ## Ragas et limites
 

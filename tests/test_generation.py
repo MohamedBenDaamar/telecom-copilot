@@ -85,6 +85,12 @@ class GroundedGenerationTests(unittest.TestCase):
         )
         self.assertEqual(answer.abstention_reason, "question_echo")
 
+    def test_context_metadata_echo_abstains(self):
+        answer = GroundedAnswerGenerator(
+            lambda prompt: "[C1] code=30003 titre=Erreur section=Causes"
+        ).answer("Quel est le diagnostic ?", self.evidence)
+        self.assertEqual(answer.abstention_reason, "context_echo")
+
     def test_wrong_citation_to_code_mapping_abstains(self):
         answer = GroundedAnswerGenerator(lambda prompt: "Le code 30007 est filtré [C1].").answer(
             "Que signifie le code 30007 ?", self.evidence

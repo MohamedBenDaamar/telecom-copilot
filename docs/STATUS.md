@@ -15,7 +15,7 @@ Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécuté
 - M4 n’est ni publié ni fusionné.
 - Le défaut P0 est corrigé : `ExtractiveGenerator` reçoit maintenant `question` et `list[Evidence]` structurés et ne parse plus le prompt complet, ce qui supprimait le premier marqueur `[C1]` de l’instruction et capturait la question.
 - Le contrôle rejette désormais les échos de question, citations inconnues, codes absents, mauvais couples citation/code, affirmations sans support lexical, réponses multi-codes incomplètes et preuves absentes.
-- Les 33 tests précédents ont été étendus à 38 tests : génération structurée, écho, mapping de citation, multi-code incomplet, affirmation non étayée, hors périmètre avec retrieval non vide, et garde Ragas contre IDs/questions/receipt/citations invalides.
+- Les 33 tests précédents ont été étendus à 39 tests : génération structurée, écho de question et de contexte, mapping de citation, multi-code incomplet, affirmation non étayée, hors périmètre avec retrieval non vide, et garde Ragas contre IDs/questions/receipt/citations invalides.
 - Le paquet préparatoire contient maintenant 30 questions : 27 answerable réparties dans les six catégories du corpus et 3 hors périmètre. `human_reviewed` vaut `false` partout ; aucune golden set n’a été créée.
 - `docs/review/M4-golden-review.md` contient les 30 lignes de relecture en français : question, réponse proposée, passage exact fourni, URL Twilio et décision `PENDING_HUMAN_REVIEW`.
 - `scripts/ragas_eval.py` vérifie maintenant le hash des questions, le nombre et l’unicité des traces, l’égalité exacte des questions, les codes attendus, les marqueurs de citation, les passages et le mapping code/URL. Il configure explicitement un LLM et des embeddings Hugging Face locaux et refuse l’inférence externe.
@@ -26,7 +26,7 @@ Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécuté
 
 - Échec original conservé : `docs/benchmarks/m4_grounded_draft.json` contient les réponses qui capturaient la question ; `docs/benchmarks/m4_retrieval_draft.json` conserve l’ancienne comparaison sur 15 candidats. Ils ne sont pas écrasés.
 - Nouveau smoke extractif : `docs/benchmarks/m4_grounded_corrected_extractive.json`, Docker, 239 passages, 26 réponses, 4 abstentions. Les 3 hors périmètre abstiennent ; les autres abstentions proviennent d’une preuve/couverture insuffisante.
-- Nouveau modèle local réel : `docs/benchmarks/m4_grounded_corrected_transformer.json`, `google/flan-t5-small`, 4 réponses acceptées par les garde-fous, 26 abstentions. Ce décompte décrit le comportement du modèle et du filtre, pas une qualité humaine ou Ragas.
+- Nouveau modèle local réel : `docs/benchmarks/m4_grounded_corrected_transformer.json`, `google/flan-t5-small`, 0 réponse acceptée par les garde-fous, 30 abstentions après rejet des sorties qui copiaient les métadonnées du contexte. Ce décompte décrit le comportement du modèle et du filtre, pas une qualité humaine ou Ragas.
 - Nouveau retrieval concurrent : `docs/benchmarks/m4_retrieval_corrected.json`, 30 candidats, 27 answerable. Dense recall@5 `0,778`, RRF `1,000`, reranked `0,981`; MRR dense `0,685`, RRF `0,781`, reranked `0,981`. Ces valeurs sont des mesures de candidats non relus.
 
 ### Latence Docker corrigée
@@ -34,7 +34,7 @@ Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécuté
 - Retrieval concurrent : médiane `2,298 ms`, p95 `3,618 ms`; dense `2,256 / 3,579 ms`; BM25 `0,549 / 1,295 ms`.
 - Reranking : `833,585 / 1 005,785 ms`; total recherche+reranking `838,859 / 1 012,602 ms`.
 - Extractif : génération `0,014 ms` médiane, réponse complète `848,440 ms` médiane.
-- Transformers local : premier jeton `97,232 ms` médiane sur 27 sorties, génération `12 345,726 ms`, réponse complète `13 197,645 ms`. Le repère de 800 ms n’est pas atteint pour une réponse complète.
+- Transformers local : premier jeton `94,510 ms` médiane sur 27 sorties, génération `12 188,390 ms`, réponse complète `13 070,726 ms`. Le repère de 800 ms n’est pas atteint pour une réponse complète.
 
 ## Blocages
 

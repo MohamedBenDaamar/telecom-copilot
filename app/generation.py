@@ -18,6 +18,7 @@ from .retrieval.corpus import CACHE
 
 CITATION = re.compile(r"\[C(?P<number>[1-9][0-9]*)\]")
 ERROR_CODE = re.compile(r"\b3[0-9]{4}\b")
+CONTEXT_FIELD = re.compile(r"\b(?:code|titre|section)\s*=")
 SENTENCE = re.compile(r"[^.!?]+[.!?](?:\s*\[C[1-9][0-9]*\])*|[^.!?]+$")
 STOPWORDS = {
     "avec",
@@ -232,6 +233,8 @@ class GroundedAnswerGenerator:
             return self._abstain("generator_abstained")
         if _normalise(question) in _normalise(raw):
             return self._abstain("question_echo")
+        if CONTEXT_FIELD.search(raw):
+            return self._abstain("context_echo")
 
         by_marker = {item.citation_id: item for item in evidence}
         markers = [f"C{match.group('number')}" for match in CITATION.finditer(raw)]

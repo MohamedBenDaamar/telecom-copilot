@@ -15,7 +15,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "ues, collect at least three recent Message SIDs that failed with 30003 and contact support for investigation.",
@@ -32,14 +32,14 @@
         "30003"
       ],
       "timing_ms": {
-        "dense": 1.933,
-        "bm25": 0.493,
-        "retrieval_parallel": 1.965,
+        "dense": 1.854,
+        "bm25": 0.539,
+        "retrieval_parallel": 1.888,
         "fusion": 0.026,
-        "reranking": 709.387,
-        "first_token": 100.711,
-        "generation": 13995.956,
-        "complete_response": 14711.765
+        "reranking": 706.483,
+        "first_token": 99.288,
+        "generation": 13941.785,
+        "complete_response": 14655.307
       }
     },
     {
@@ -48,21 +48,10 @@
       "expected_codes": [
         "30003"
       ],
-      "status": "answered",
-      "answer": "[C3] code=30008 titre=30008: Unknown error section=Possible solutions t messages to other mobile numbers on the same carrier.",
-      "abstention_reason": null,
-      "citations": [
-        {
-          "citation_id": "C3",
-          "passage_id": "f06a5ba9-36f7-5362-b2fa-ff8b694196ad",
-          "code": "30008",
-          "source": "https://www.twilio.com/docs/api/errors/30008",
-          "title": "30008: Unknown error",
-          "section": "Possible solutions",
-          "content": "t messages to other mobile numbers on the same carrier. If those messages succeed, restart the destination device or ask the recipient to contact their mobile carrier. Use Lookup to identify the carrier if you need to confirm the destination network.\nIf",
-          "score": 0.014084507042253521
-        }
-      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "abstention_reason": "context_echo",
+      "citations": [],
       "contexts": [
         "ivery to devices roaming off-network or internationally.\nAsk the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\nAsk the recipient to test messages from",
         "sable signal. If signal is weak, have the recipient reconnect to the network and try again.\nConfirm that the device is connected to its home carrier network. Twilio cannot guarantee delivery to devices roaming off-network or internationally.\nAsk the",
@@ -78,14 +67,14 @@
         "30008"
       ],
       "timing_ms": {
-        "dense": 3.426,
-        "bm25": 0.435,
-        "retrieval_parallel": 3.465,
-        "fusion": 0.016,
-        "reranking": 859.185,
-        "first_token": 95.553,
-        "generation": 2122.628,
-        "complete_response": 2991.265
+        "dense": 4.306,
+        "bm25": 0.418,
+        "retrieval_parallel": 4.353,
+        "fusion": 0.021,
+        "reranking": 851.423,
+        "first_token": 99.716,
+        "generation": 2224.949,
+        "complete_response": 3085.445
       }
     },
     {
@@ -96,7 +85,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "ages from other senders.\nAsk the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\nVerify that the destination number is SMS-capable before",
@@ -113,14 +102,14 @@
         "30003"
       ],
       "timing_ms": {
-        "dense": 3.917,
-        "bm25": 1.47,
-        "retrieval_parallel": 3.956,
-        "fusion": 0.03,
-        "reranking": 858.82,
-        "first_token": 97.232,
-        "generation": 12838.076,
-        "complete_response": 13708.041
+        "dense": 2.502,
+        "bm25": 0.713,
+        "retrieval_parallel": 2.555,
+        "fusion": 0.028,
+        "reranking": 870.037,
+        "first_token": 122.563,
+        "generation": 12414.719,
+        "complete_response": 13291.79
       }
     },
     {
@@ -148,14 +137,14 @@
         "30005"
       ],
       "timing_ms": {
-        "dense": 3.782,
-        "bm25": 0.575,
-        "retrieval_parallel": 3.829,
-        "fusion": 0.028,
-        "reranking": 909.185,
-        "first_token": 105.43,
-        "generation": 512.117,
-        "complete_response": 1429.857
+        "dense": 5.216,
+        "bm25": 0.891,
+        "retrieval_parallel": 5.326,
+        "fusion": 0.031,
+        "reranking": 879.894,
+        "first_token": 111.165,
+        "generation": 523.163,
+        "complete_response": 1414.06
       }
     },
     {
@@ -183,14 +172,14 @@
         "30005"
       ],
       "timing_ms": {
-        "dense": 2.411,
-        "bm25": 0.386,
-        "retrieval_parallel": 2.448,
-        "fusion": 0.02,
-        "reranking": 878.44,
-        "first_token": 217.176,
-        "generation": 14647.66,
-        "complete_response": 15532.108
+        "dense": 1.951,
+        "bm25": 0.486,
+        "retrieval_parallel": 1.988,
+        "fusion": 0.021,
+        "reranking": 817.241,
+        "first_token": 95.231,
+        "generation": 14150.857,
+        "complete_response": 14973.453
       }
     },
     {
@@ -218,14 +207,14 @@
         "30005"
       ],
       "timing_ms": {
-        "dense": 6.002,
-        "bm25": 1.189,
-        "retrieval_parallel": 6.091,
-        "fusion": 0.037,
-        "reranking": 753.882,
-        "first_token": 88.939,
-        "generation": 1352.933,
-        "complete_response": 2118.633
+        "dense": 3.779,
+        "bm25": 0.548,
+        "retrieval_parallel": 3.836,
+        "fusion": 0.044,
+        "reranking": 763.115,
+        "first_token": 97.519,
+        "generation": 1381.297,
+        "complete_response": 2153.996
       }
     },
     {
@@ -236,7 +225,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message",
@@ -253,14 +242,14 @@
         "30006"
       ],
       "timing_ms": {
-        "dense": 2.244,
-        "bm25": 0.697,
-        "retrieval_parallel": 2.278,
+        "dense": 2.079,
+        "bm25": 0.495,
+        "retrieval_parallel": 2.113,
         "fusion": 0.027,
-        "reranking": 997.097,
-        "first_token": 101.445,
-        "generation": 14126.1,
-        "complete_response": 15129.946
+        "reranking": 953.483,
+        "first_token": 93.816,
+        "generation": 14145.543,
+        "complete_response": 15106.214
       }
     },
     {
@@ -271,7 +260,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "Use Lookup Line Type Intelligence before sending. Make a GET /v2/PhoneNumbers/{PhoneNumber} request with Fields=line_type_intelligence and inspect line_type_intelligence.type.\nIf Lookup returns landline, do not retry the same SMS to that destination. Send",
@@ -288,14 +277,14 @@
         "30003"
       ],
       "timing_ms": {
-        "dense": 3.814,
-        "bm25": 0.473,
-        "retrieval_parallel": 3.864,
-        "fusion": 0.027,
-        "reranking": 944.414,
-        "first_token": 112.968,
-        "generation": 14295.532,
-        "complete_response": 15249.583
+        "dense": 3.449,
+        "bm25": 0.44,
+        "retrieval_parallel": 3.488,
+        "fusion": 0.033,
+        "reranking": 910.127,
+        "first_token": 104.321,
+        "generation": 14336.411,
+        "complete_response": 15255.975
       }
     },
     {
@@ -304,21 +293,10 @@
       "expected_codes": [
         "30006"
       ],
-      "status": "answered",
-      "answer": "[C1] code=30006 titre=30006: Landline ou unreachable carrier section=Possible solutions back to a long code when the short code cannot be used to reach the user.",
-      "abstention_reason": null,
-      "citations": [
-        {
-          "citation_id": "C1",
-          "passage_id": "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
-          "code": "30006",
-          "source": "https://www.twilio.com/docs/api/errors/30006",
-          "title": "30006: Landline or unreachable carrier",
-          "section": "Possible solutions",
-          "content": " back to a long code when the short code cannot be used to reach the user.\nReview the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends.",
-          "score": 0.03278688524590164
-        }
-      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "abstention_reason": "context_echo",
+      "citations": [],
       "contexts": [
         " back to a long code when the short code cannot be used to reach the user.\nReview the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends.",
         "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message",
@@ -334,14 +312,14 @@
         "30006"
       ],
       "timing_ms": {
-        "dense": 4.281,
-        "bm25": 0.557,
-        "retrieval_parallel": 4.352,
-        "fusion": 0.033,
-        "reranking": 888.629,
-        "first_token": 114.808,
-        "generation": 2706.682,
-        "complete_response": 3606.855
+        "dense": 3.3,
+        "bm25": 0.408,
+        "retrieval_parallel": 3.351,
+        "fusion": 0.027,
+        "reranking": 835.615,
+        "first_token": 94.403,
+        "generation": 2592.414,
+        "complete_response": 3436.46
       }
     },
     {
@@ -369,14 +347,14 @@
         "30007"
       ],
       "timing_ms": {
-        "dense": 2.152,
-        "bm25": 0.479,
-        "retrieval_parallel": 2.19,
+        "dense": 2.134,
+        "bm25": 0.49,
+        "retrieval_parallel": 2.17,
         "fusion": 0.027,
-        "reranking": 713.157,
-        "first_token": 88.552,
-        "generation": 2216.616,
-        "complete_response": 2936.779
+        "reranking": 729.245,
+        "first_token": 93.321,
+        "generation": 2025.417,
+        "complete_response": 2760.831
       }
     },
     {
@@ -387,7 +365,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
@@ -404,14 +382,14 @@
         "30004"
       ],
       "timing_ms": {
-        "dense": 2.472,
-        "bm25": 0.704,
-        "retrieval_parallel": 2.517,
+        "dense": 2.18,
+        "bm25": 0.567,
+        "retrieval_parallel": 2.217,
         "fusion": 0.028,
-        "reranking": 1034.071,
-        "first_token": 92.565,
-        "generation": 11492.216,
-        "complete_response": 12534.37
+        "reranking": 988.246,
+        "first_token": 160.294,
+        "generation": 11546.176,
+        "complete_response": 12541.325
       }
     },
     {
@@ -439,14 +417,14 @@
         "30007"
       ],
       "timing_ms": {
-        "dense": 3.415,
-        "bm25": 0.438,
-        "retrieval_parallel": 3.459,
-        "fusion": 0.029,
-        "reranking": 834.164,
-        "first_token": 90.58,
-        "generation": 434.075,
-        "complete_response": 1277.905
+        "dense": 3.518,
+        "bm25": 0.427,
+        "retrieval_parallel": 3.558,
+        "fusion": 0.025,
+        "reranking": 847.274,
+        "first_token": 108.69,
+        "generation": 454.407,
+        "complete_response": 1310.896
       }
     },
     {
@@ -458,7 +436,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "incomplete_codes",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "nd determine if an error was made, and put you in touch with our Compliance team if needed.",
@@ -475,14 +453,14 @@
         "30003"
       ],
       "timing_ms": {
-        "dense": 2.16,
-        "bm25": 0.542,
-        "retrieval_parallel": 2.198,
+        "dense": 2.075,
+        "bm25": 0.505,
+        "retrieval_parallel": 2.11,
         "fusion": 0.027,
-        "reranking": 810.18,
-        "first_token": 97.007,
-        "generation": 14314.349,
-        "complete_response": 15131.3
+        "reranking": 781.775,
+        "first_token": 95.66,
+        "generation": 14013.989,
+        "complete_response": 14801.855
       }
     },
     {
@@ -492,21 +470,10 @@
         "30005",
         "30006"
       ],
-      "status": "answered",
-      "answer": "[C3] code=30003 titre=30003: Unreachable destination handset section=Possible causes The destination number cannot receive SMS messages, such as when the number is a landline.",
-      "abstention_reason": null,
-      "citations": [
-        {
-          "citation_id": "C3",
-          "passage_id": "fdd0e8ff-1714-53f8-a7ff-23cb595a468f",
-          "code": "30003",
-          "source": "https://www.twilio.com/docs/api/errors/30003",
-          "title": "30003: Unreachable destination handset",
-          "section": "Possible causes",
-          "content": "The recipient device is powered off or otherwise unavailable.\nThe device has insufficient signal or is roaming off-network, so the carrier cannot reach it.\nThe destination number cannot receive SMS, such as a landline or another unsupported line type.\nA",
-          "score": 0.029827662395050816
-        }
-      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "abstention_reason": "context_echo",
+      "citations": [],
       "contexts": [
         "The destination number is a landline number, which generally cannot receive SMS messages.\nYou sent the message with a short code and the destination carrier could not be reached with that sender.\nThe destination number is valid, but its line type is not",
         "The destination number is unknown and may no longer exist.\nThe device is powered off or has insufficient signal.\nThe destination number cannot receive SMS messages, such as when the number is a landline.\nAn issue at the mobile carrier is preventing",
@@ -522,14 +489,14 @@
         "30004"
       ],
       "timing_ms": {
-        "dense": 4.334,
-        "bm25": 0.576,
-        "retrieval_parallel": 4.374,
-        "fusion": 0.029,
-        "reranking": 978.945,
-        "first_token": 98.258,
-        "generation": 2623.979,
-        "complete_response": 3614.261
+        "dense": 3.774,
+        "bm25": 0.541,
+        "retrieval_parallel": 3.81,
+        "fusion": 0.026,
+        "reranking": 896.328,
+        "first_token": 115.606,
+        "generation": 2649.737,
+        "complete_response": 3555.013
       }
     },
     {
@@ -541,7 +508,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "incomplete_codes",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "nd determine if an error was made, and put you in touch with our Compliance team if needed.",
@@ -558,14 +525,14 @@
         "30007"
       ],
       "timing_ms": {
-        "dense": 2.458,
-        "bm25": 0.676,
-        "retrieval_parallel": 2.494,
-        "fusion": 0.027,
-        "reranking": 944.834,
-        "first_token": 91.811,
-        "generation": 14271.928,
-        "complete_response": 15224.593
+        "dense": 2.167,
+        "bm25": 0.659,
+        "retrieval_parallel": 2.203,
+        "fusion": 0.03,
+        "reranking": 931.094,
+        "first_token": 93.543,
+        "generation": 14068.492,
+        "complete_response": 15006.66
       }
     },
     {
@@ -576,7 +543,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "This error means we received a generic delivery failure from a carrier or downstream provider and did not receive enough detail to classify the failure more specifically. You can see 30008 in Messaging logs, in the Message resource error_code, and in",
@@ -593,14 +560,14 @@
         "30008"
       ],
       "timing_ms": {
-        "dense": 3.088,
-        "bm25": 0.401,
-        "retrieval_parallel": 3.126,
-        "fusion": 0.028,
-        "reranking": 821.903,
-        "first_token": 90.629,
-        "generation": 14343.877,
-        "complete_response": 15174.259
+        "dense": 3.191,
+        "bm25": 0.426,
+        "retrieval_parallel": 3.233,
+        "fusion": 0.03,
+        "reranking": 776.621,
+        "first_token": 86.966,
+        "generation": 14412.269,
+        "complete_response": 15197.689
       }
     },
     {
@@ -628,14 +595,14 @@
         "30017"
       ],
       "timing_ms": {
-        "dense": 3.303,
-        "bm25": 0.369,
-        "retrieval_parallel": 3.338,
-        "fusion": 0.027,
-        "reranking": 754.964,
-        "first_token": 89.289,
-        "generation": 14525.109,
-        "complete_response": 15288.028
+        "dense": 3.758,
+        "bm25": 0.409,
+        "retrieval_parallel": 3.797,
+        "fusion": 0.029,
+        "reranking": 766.494,
+        "first_token": 87.703,
+        "generation": 13999.49,
+        "complete_response": 14774.905
       }
     },
     {
@@ -646,7 +613,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "Error 30004 indicates the destination number is blocked from receiving the message. You see an ErrorCode value of 30004 when a message transitions to a failed or undelivered state in the Programmable Messaging logs or status callbacks.",
@@ -663,14 +630,14 @@
         "30004"
       ],
       "timing_ms": {
-        "dense": 4.993,
-        "bm25": 0.807,
-        "retrieval_parallel": 5.096,
-        "fusion": 0.033,
-        "reranking": 858.24,
-        "first_token": 99.292,
-        "generation": 14242.564,
-        "complete_response": 15113.007
+        "dense": 2.989,
+        "bm25": 0.501,
+        "retrieval_parallel": 3.022,
+        "fusion": 0.043,
+        "reranking": 835.946,
+        "first_token": 89.472,
+        "generation": 14188.686,
+        "complete_response": 15033.103
       }
     },
     {
@@ -698,14 +665,14 @@
         "30035"
       ],
       "timing_ms": {
-        "dense": 5.691,
-        "bm25": 0.762,
-        "retrieval_parallel": 5.794,
-        "fusion": 0.051,
-        "reranking": 795.955,
-        "first_token": 93.762,
-        "generation": 810.067,
-        "complete_response": 1623.039
+        "dense": 3.588,
+        "bm25": 0.371,
+        "retrieval_parallel": 3.622,
+        "fusion": 0.028,
+        "reranking": 789.867,
+        "first_token": 87.675,
+        "generation": 816.275,
+        "complete_response": 1614.414
       }
     },
     {
@@ -716,7 +683,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "unsupported_claim",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "ay have previously received a WARNING 30018 \"Destination carrier requires Sender ID pre-registration\" code. This is the corresponding ERROR version of that code when a block is indeed happening.",
@@ -733,14 +700,14 @@
         "30018"
       ],
       "timing_ms": {
-        "dense": 2.12,
-        "bm25": 0.511,
-        "retrieval_parallel": 2.155,
+        "dense": 2.239,
+        "bm25": 0.508,
+        "retrieval_parallel": 2.273,
         "fusion": 0.026,
-        "reranking": 879.789,
-        "first_token": 98.103,
-        "generation": 14220.201,
-        "complete_response": 15106.455
+        "reranking": 884.622,
+        "first_token": 92.034,
+        "generation": 14245.783,
+        "complete_response": 15136.126
       }
     },
     {
@@ -751,7 +718,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "This error means the destination carrier requires a pre-registered numeric sender and the sender you used isn't provisioned on that carrier. You can also see this error while a newly registered sender is still being provisioned for production traffic.",
@@ -768,14 +735,14 @@
         "30024"
       ],
       "timing_ms": {
-        "dense": 3.934,
-        "bm25": 0.442,
-        "retrieval_parallel": 3.98,
-        "fusion": 0.024,
-        "reranking": 1041.306,
-        "first_token": 101.64,
-        "generation": 14463.533,
-        "complete_response": 15514.772
+        "dense": 3.156,
+        "bm25": 0.401,
+        "retrieval_parallel": 3.191,
+        "fusion": 0.026,
+        "reranking": 1017.514,
+        "first_token": 120.182,
+        "generation": 14799.19,
+        "complete_response": 15825.607
       }
     },
     {
@@ -786,7 +753,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "code_not_in_evidence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "aging Service settings or in your API requests to send messages.\nYou can monitor the length on your queue via the Queue Insights dashboard.\nFor more information please view this FAQ.",
@@ -803,14 +770,14 @@
         "30001"
       ],
       "timing_ms": {
-        "dense": 4.733,
-        "bm25": 0.593,
-        "retrieval_parallel": 4.81,
-        "fusion": 0.031,
-        "reranking": 823.307,
-        "first_token": 103.933,
-        "generation": 11853.376,
-        "complete_response": 12687.25
+        "dense": 7.233,
+        "bm25": 1.102,
+        "retrieval_parallel": 7.383,
+        "fusion": 0.05,
+        "reranking": 868.478,
+        "first_token": 96.736,
+        "generation": 11962.061,
+        "complete_response": 12849.661
       }
     },
     {
@@ -838,14 +805,14 @@
         "30022"
       ],
       "timing_ms": {
-        "dense": 3.524,
-        "bm25": 0.475,
-        "retrieval_parallel": 3.571,
-        "fusion": 0.027,
-        "reranking": 833.261,
-        "first_token": 91.436,
-        "generation": 813.921,
-        "complete_response": 1656.092
+        "dense": 4.618,
+        "bm25": 0.663,
+        "retrieval_parallel": 4.695,
+        "fusion": 0.04,
+        "reranking": 811.389,
+        "first_token": 94.51,
+        "generation": 702.624,
+        "complete_response": 1526.374
       }
     },
     {
@@ -856,7 +823,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "uncited_sentence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "This error means Twilio accepted the message for queueing, but your account was suspended before Twilio could send it. You can also see this error in Messaging status callbacks, the Message resource ErrorCode, and Twilio Console error logs.",
@@ -873,14 +840,14 @@
         "30002"
       ],
       "timing_ms": {
-        "dense": 2.631,
-        "bm25": 0.601,
-        "retrieval_parallel": 2.696,
-        "fusion": 0.035,
-        "reranking": 778.124,
-        "first_token": 99.211,
-        "generation": 14056.31,
-        "complete_response": 14841.649
+        "dense": 2.1,
+        "bm25": 0.496,
+        "retrieval_parallel": 2.132,
+        "fusion": 0.03,
+        "reranking": 781.357,
+        "first_token": 90.252,
+        "generation": 14146.473,
+        "complete_response": 14934.463
       }
     },
     {
@@ -889,21 +856,10 @@
       "expected_codes": [
         "30010"
       ],
-      "status": "answered",
-      "answer": "[C3] code=30010 titre=30010: Message price exceeds max price section=Description rice you specified.",
-      "abstention_reason": null,
-      "citations": [
-        {
-          "citation_id": "C3",
-          "passage_id": "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
-          "code": "30010",
-          "source": "https://www.twilio.com/docs/api/errors/30010",
-          "title": "30010: Message price exceeds max price",
-          "section": "Possible solutions",
-          "content": "s, or curly apostrophes or quotation marks which could cause the message to require additional segments.\nConsider using the Smart Encoding feature of Messaging Services to automatically replace certain Unicode-only characters with standard GSM equivalents.",
-          "score": 0.015625
-        }
-      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "abstention_reason": "context_echo",
+      "citations": [],
       "contexts": [
         "The error code is obsolete. Find more information in the changelog.\nYou provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified.\nPlease note that SMS pricing is per-segment.",
         "require multiple segments. For a detailed explanation of message segmentation and encoding, see What the Heck is a Segment?.",
@@ -919,14 +875,14 @@
         "30010"
       ],
       "timing_ms": {
-        "dense": 3.963,
-        "bm25": 0.952,
-        "retrieval_parallel": 4.044,
-        "fusion": 0.028,
-        "reranking": 932.177,
-        "first_token": 105.718,
-        "generation": 1636.323,
-        "complete_response": 2578.133
+        "dense": 3.858,
+        "bm25": 0.433,
+        "retrieval_parallel": 3.895,
+        "fusion": 0.03,
+        "reranking": 919.302,
+        "first_token": 91.124,
+        "generation": 1621.46,
+        "complete_response": 2549.959
       }
     },
     {
@@ -937,7 +893,7 @@
       ],
       "status": "abstained",
       "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
-      "abstention_reason": "code_not_in_evidence",
+      "abstention_reason": "context_echo",
       "citations": [],
       "contexts": [
         "Content size should be within carrier limits.\nMessage size should be within the carrier limits.",
@@ -954,14 +910,14 @@
         "30001"
       ],
       "timing_ms": {
-        "dense": 2.215,
-        "bm25": 0.619,
-        "retrieval_parallel": 2.249,
-        "fusion": 0.028,
-        "reranking": 785.128,
-        "first_token": 84.051,
-        "generation": 14331.792,
-        "complete_response": 15122.861
+        "dense": 3.477,
+        "bm25": 1.2,
+        "retrieval_parallel": 3.533,
+        "fusion": 0.036,
+        "reranking": 811.521,
+        "first_token": 81.352,
+        "generation": 14424.143,
+        "complete_response": 15244.012
       }
     },
     {
@@ -989,14 +945,14 @@
         "30003"
       ],
       "timing_ms": {
-        "dense": 3.229,
-        "bm25": 0.381,
-        "retrieval_parallel": 3.264,
-        "fusion": 0.029,
-        "reranking": 838.71,
-        "first_token": 80.45,
-        "generation": 14066.271,
-        "complete_response": 14912.964
+        "dense": 3.835,
+        "bm25": 0.481,
+        "retrieval_parallel": 3.88,
+        "fusion": 0.034,
+        "reranking": 842.197,
+        "first_token": 79.341,
+        "generation": 14225.389,
+        "complete_response": 15077.152
       }
     },
     {
@@ -1022,14 +978,14 @@
         "30027"
       ],
       "timing_ms": {
-        "dense": 5.85,
-        "bm25": 0.947,
-        "retrieval_parallel": 5.912,
-        "fusion": 0.02,
-        "reranking": 907.93,
+        "dense": 3.374,
+        "bm25": 0.383,
+        "retrieval_parallel": 3.411,
+        "fusion": 0.019,
+        "reranking": 912.278,
         "first_token": null,
         "generation": 0.0,
-        "complete_response": 918.131
+        "complete_response": 919.381
       }
     },
     {
@@ -1055,14 +1011,14 @@
         "30025"
       ],
       "timing_ms": {
-        "dense": 2.116,
-        "bm25": 0.51,
-        "retrieval_parallel": 2.148,
-        "fusion": 0.028,
-        "reranking": 928.278,
+        "dense": 2.216,
+        "bm25": 0.519,
+        "retrieval_parallel": 2.251,
+        "fusion": 0.03,
+        "reranking": 983.814,
         "first_token": null,
         "generation": 0.0,
-        "complete_response": 933.117
+        "complete_response": 988.946
       }
     },
     {
@@ -1088,14 +1044,14 @@
         "30018"
       ],
       "timing_ms": {
-        "dense": 2.028,
-        "bm25": 0.472,
-        "retrieval_parallel": 2.064,
-        "fusion": 0.019,
-        "reranking": 944.169,
+        "dense": 4.463,
+        "bm25": 1.104,
+        "retrieval_parallel": 4.544,
+        "fusion": 0.032,
+        "reranking": 864.0,
         "first_token": null,
         "generation": 0.0,
-        "complete_response": 948.75
+        "complete_response": 874.439
       }
     }
   ]
