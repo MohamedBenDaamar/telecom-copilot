@@ -34,3 +34,17 @@ Chaque configuration a reçu une requête de préchauffage puis trois répétiti
 Les quatre questions sans code retrouvent leur fiche dès le premier rang. En revanche, les deux configurations échouent sur Q05 et Q09. La question sur l’enregistrement de l’expéditeur cite 30034 mais la recherche classe 30035 en tête. La question sur la file saturée cite 30001 sans retrouver cette fiche parmi les cinq premières. Ces échecs motivent la comparaison avec une recherche lexicale sensible aux codes exacts.
 
 Cet essai porte sur dix questions de développement. Il ne suffit pas pour estimer la qualité générale des réponses ni leur fidélité aux sources. La validation finale exige un jeu relu humainement et une évaluation distincte de la génération.
+
+## 3.5 Recherche hybride et réordonnancement
+
+La recette M3 a rejoué les dix mêmes questions sur l’alias `sms_current`, qui contenait 34 documents et 239 passages. BM25 a été construit en mémoire à partir des titres, sections et contenus. La recherche Qdrant et BM25 ont été lancées en parallèle pour les 20 premiers candidats, puis fusionnées par identifiant de passage avec RRF (`k=60`). Le modèle `BAAI/bge-reranker-base` a ensuite ordonné ces 20 candidats et cinq passages ont été conservés. Les questions ne sont pas entrées dans l’index.
+
+| Mode | Rappel à 5 | MRR à 5 |
+|---|---:|---:|
+| Dense seul | 0,90 | 0,82 |
+| BM25 + RRF | 1,00 | 0,95 |
+| RRF + réordonnancement | 0,90 | 1,00 |
+
+La fusion améliore le rappel sur le jeu de développement : elle retrouve notamment le code 30001 de Q09 en première position et les deux codes de Q06 dans les cinq premiers. Le réordonnancement améliore le rang réciproque moyen mais réduit le rappel de Q03, où 30005 sort des cinq premiers malgré sa présence dans la fusion. Les scores cosinus, BM25 et du cross-encoder ne sont pas comparables directement ; seul leur ordre est interprété.
+
+Sur l’hôte local ARM64 avec modèle déjà chargé, les médianes et p95 mesurés sont respectivement 6,499 / 8,005 ms pour l’encodage, 3,929 / 8,142 ms pour la recherche parallèle et la fusion, 1 489,975 / 1 811,194 ms pour le réordonnement, et 1 500,229 / 1 820,930 ms au total. Le chargement du modèle et le téléchargement sont exclus. Le coût dominant est donc le cross-encoder ; le repère de 800 ms n’est pas atteint pour le parcours complet. Le relevé complet par question, les 20 rangs avant fusion et les cinq rangs finaux sont conservés dans [m3.json](../../benchmarks/m3.json). Cette mesure n’est pas une évaluation humaine et ne valide pas encore la fidélité des réponses.

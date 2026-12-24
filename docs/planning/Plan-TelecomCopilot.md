@@ -38,7 +38,7 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M1-02 | S2 | Qdrant et PostgreSQL persistants et sains sous Compose, redémarrage vérifié | docs/testing/M1.md | 02 | VALIDÉ |
 | M2-01 | S2 | Indexer le corpus complet par lots de 64 avec doc_id, source, page ou section, catégorie, contenu, identifiant stable et recherche filtrée Top 5 | docs/testing/M2.md | 03 | VALIDÉ |
 | M2-02 | S2 | Comparer deux tailles sur les mêmes 10 questions. Fixer modèle, unité de découpage, chevauchement et méthode de calcul | docs/testing/M2.md | 03 | VALIDÉ |
-| M3-01 | S3 | Exécuter en parallèle Qdrant cosinus HNSW et BM25, fusion RRF k=60 par identifiant, puis BAAI/bge-reranker-base sur les 20 premiers vers 5 | Test des rangs et trace comparative sur corpus réel | 04 | OUVERT |
+| M3-01 | S3 | Exécuter en parallèle Qdrant cosinus HNSW et BM25, fusion RRF k=60 par identifiant, puis BAAI/bge-reranker-base sur les 20 premiers vers 5 | docs/benchmarks/m3.json | 04 | VALIDÉ |
 | M4-01 | S3 | Conserver 15 triplets minimum relus humainement dans data/benchmark_golden.json, sans indexer les questions ni les réponses | Jeu relu avec sources et date | 05 | OUVERT |
 | M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | Fiche d'évaluation, versions et mesures par question | 05 | OUVERT |
 | M4-03 | S3 | Générer des réponses appuyées sur les extraits et s'abstenir si la réponse manque. Comparer recherche dense seule et hybride avec puis sans réordonnancement | Exemples avec et sans preuve, rangs et temps | 05 | OUVERT |
