@@ -21,3 +21,19 @@ L’hypothèse de travail est que la combinaison d’une recherche lexicale sur 
 Pour chaque question, le protocole mesure la présence des documents attendus parmi les cinq premiers passages, la fidélité de la réponse aux extraits, sa pertinence et le délai observé par l’utilisateur. Une réponse qui évoque deux incidents doit renvoyer aux deux fiches correspondantes. Lorsque les sources ne suffisent pas, l’assistant doit indiquer ce qui reste indéterminé.
 
 La première série de quinze questions en français sert à préparer la revue humaine. Son périmètre restreint et la répétition de certains codes limitent la portée des conclusions. Les essais devront distinguer les requêtes contenant un code des descriptions libres, notamment lorsque les documents sources sont rédigés en anglais.
+
+## 1.4 Sélection des sources et limites de l’évaluation
+
+À partir des quatre incidents pilotes, la sélection a été élargie à 34 fiches du [dictionnaire des erreurs Twilio](https://www.twilio.com/docs/api/errors). Le classement ci-dessous regroupe les incidents selon le premier axe de diagnostic à explorer.
+
+| Axe | Fiches sélectionnées |
+|---|---:|
+| Identification et enregistrement de l’expéditeur | 10 |
+| Capacité, débit et quotas | 6 |
+| Contenu, planification et validité du message | 6 |
+| Destination et réseau | 5 |
+| Filtrage et blocage | 4 |
+| Compte et limites d’envoi | 3 |
+| **Total** | **34** |
+
+Les quinze questions proposées citent seulement quatre fiches de deux familles. Par exemple, une réponse correcte sur le filtrage ne permet pas de conclure que le système sait expliquer un dépassement de quota. Avant de publier un score global, il faudra diversifier les questions et les faire relire. Le catalogue mesure le nombre de sources sélectionnées. Le volume de texte et le nombre de passages distincts seront mesurés à l’ingestion.

@@ -6,6 +6,7 @@ Aide au diagnostic des échecs de livraison de SMS à partir de la documentation
 
 - [Plan de réalisation et critères de recette](docs/planning/Plan-TelecomCopilot.md)
 - [Introduction du rapport](docs/report/chapters/01-cadrage.md)
+- [Catalogue de 34 sources et protocole de collecte](docs/data/corpus.md)
 - [Références proposées pour relecture humaine](data/benchmark_candidates.json)
 - [Contrôles du cadrage](docs/testing/M0.md)
 
