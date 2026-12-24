@@ -2,7 +2,9 @@
 
 ## État
 
-M4 est préparé mais non commencé. Aucun triplet n’est déclaré relu, aucune mesure Ragas n’est déclarée et aucune réponse générée n’est présentée comme validée. Les critères M4-01 à M4-03 restent ouverts dans le registre principal.
+M4 est en cours d’implémentation indépendante. Les 15 candidats sont préparés, mais aucun triplet n’est déclaré relu, aucune mesure Ragas n’est déclarée et aucune réponse générée n’est présentée comme validée. Les critères M4-01 à M4-03 restent ouverts dans le registre principal.
+
+La première tranche implémentée fournit `app/generation.py`, les scripts `m4_grounded_eval.py`, `m4_retrieval_compare.py` et `ragas_eval.py`, ainsi que les receipts brouillons `docs/benchmarks/m4_grounded_draft.json` et `docs/benchmarks/m4_retrieval_draft.json`. Ces receipts proviennent d’un run Docker sur 34 documents et 239 passages, mais leurs sources attendues restent celles des candidats non relus.
 
 ## 1. Jeu d’or de 15 questions
 

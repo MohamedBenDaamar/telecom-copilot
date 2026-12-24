@@ -1,0 +1,2 @@
+# Optional M4 evaluation environment. Install only after human review is complete.
+ragas==0.2.15

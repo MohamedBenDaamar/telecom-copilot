@@ -12,7 +12,11 @@
 !scripts/ingest.py
 !scripts/search_test.py
 !scripts/hybrid_test.py
+!scripts/m4_grounded_eval.py
+!scripts/m4_retrieval_compare.py
+!scripts/ragas_eval.py
 !data/sources.csv
+!data/benchmark_candidates.json
 !data/retrieval_eval.json
 !requirements.ingest.txt
 !Dockerfile.ingest
