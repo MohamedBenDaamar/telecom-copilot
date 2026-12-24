@@ -72,6 +72,7 @@ jobs:
         run: |
           python3 scripts/init_env.py
           docker compose run --rm --build ingest python scripts/ingest.py --benchmark --refresh
+          docker compose run --rm ingest
           docker compose run --rm ingest python scripts/search_test.py --query "Que signifie 30003 ?" --category destination --summary
       - if: always()
         run: docker compose --profile tools down --volumes
