@@ -6,3 +6,12 @@
 !data/raw/twilio_sample.json
 !requirements.txt
 !Dockerfile.backend
+!app/retrieval/
+!app/retrieval/*.py
+!scripts/
+!scripts/ingest.py
+!scripts/search_test.py
+!data/sources.csv
+!data/retrieval_eval.json
+!requirements.ingest.txt
+!Dockerfile.ingest
