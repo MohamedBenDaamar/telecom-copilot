@@ -13,8 +13,6 @@ except FileExistsError:
 else:
     with os.fdopen(fd, "w", encoding="utf-8") as stream:
         stream.write(
-            config.replace(
-                "POSTGRES_PASSWORD=\n", f"POSTGRES_PASSWORD={secrets.token_hex(24)}\n"
-            )
+            config.replace("POSTGRES_PASSWORD=\n", f"POSTGRES_PASSWORD={secrets.token_hex(24)}\n")
         )
     print("Created local .env")

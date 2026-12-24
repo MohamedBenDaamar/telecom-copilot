@@ -1,0 +1,8 @@
+**
+!app/
+!app/*.py
+!data/
+!data/raw/
+!data/raw/twilio_sample.json
+!requirements.txt
+!Dockerfile.backend

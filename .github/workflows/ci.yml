@@ -23,3 +23,17 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/check_storage.py
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt pytest==8.4.1 ruff==0.12.5
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest -v

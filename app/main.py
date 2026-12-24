@@ -1,0 +1,78 @@
+import asyncio
+from collections.abc import Awaitable, Callable
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, Response
+from pydantic import BaseModel, HttpUrl, TypeAdapter
+
+Check = Callable[[], Awaitable[bool]]
+SAMPLE = Path(__file__).resolve().parents[1] / "data/raw/twilio_sample.json"
+
+
+class Incident(BaseModel):
+    doc_id: str
+    code: str
+    title: str
+    category: str
+    source: HttpUrl
+    section: str
+    content: str
+    language: Literal["fr"]
+    kind: Literal["editorial_summary"]
+
+
+class Readiness(BaseModel):
+    status: Literal["ready", "degraded"]
+    postgres: bool
+    qdrant: bool
+
+
+async def probe(check: Check, timeout: float) -> bool:
+    try:
+        return await asyncio.wait_for(check(), timeout=timeout)
+    except Exception:  # noqa: BLE001 — isolate third-party failures at the probe boundary
+        # Driver errors may contain credentials. Never expose them via the probe.
+        return False
+
+
+def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) -> FastAPI:
+    examples = TypeAdapter(list[Incident]).validate_json(SAMPLE.read_bytes())
+
+    @asynccontextmanager
+    async def lifespan(api: FastAPI):
+        if checks is not None:
+            api.state.checks = checks
+            yield
+            return
+        from app.storage import connections
+
+        async with connections() as live_checks:
+            api.state.checks = live_checks
+            yield
+
+    api = FastAPI(title="TelecomCopilot", version="0.1.0", lifespan=lifespan)
+
+    @api.get("/health")
+    async def health() -> dict[str, str]:
+        return {"status": "ok"}
+
+    @api.get("/ready", responses={503: {"model": Readiness}})
+    async def ready(response: Response) -> Readiness:
+        postgres, qdrant = await asyncio.gather(
+            *(probe(check, timeout) for check in api.state.checks)
+        )
+        ok = postgres and qdrant
+        if not ok:
+            response.status_code = 503
+        return Readiness(status="ready" if ok else "degraded", postgres=postgres, qdrant=qdrant)
+
+    @api.get("/api/v1/examples")
+    async def get_examples() -> list[Incident]:
+        return examples
+
+    return api
+
+
+app = create_app()
