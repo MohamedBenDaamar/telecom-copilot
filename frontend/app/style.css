@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {color:#142f3e; background:#f4f7f8; font-family:Arial,Helvetica,sans-serif;}
+.wrap {width:min(1040px,91%); margin:auto}
+header {background:#102d3a; color:white; padding:18px 0}
+a,article button {color:#006957; font-weight:600; text-decoration:underline; text-underline-offset:4px}
+.docs {font-size:14px; color:#dafdf5; text-decoration:none}
+main {padding:clamp(32px,6vw,74px) 0}
+.eyebrow {font:600 12px/1.5 ui-monospace,monospace; letter-spacing:.09em; color:#13675d}
+h1 {font-size:clamp(36px,5vw,56px); font-weight:700; line-height:1.15; letter-spacing:-.05em; margin:10px 0}
+.intro,article p {color:#485d69; font-size:17px; line-height:1.65}
+.search,.panel {border:1px solid #d5e0e3; border-radius:16px; background:white; box-shadow:0 4px 14px #12334205}
+.search {margin:30px 0 18px; padding:17px 20px; color:#617980}
+.search:focus-within {outline:2px solid #128674}
+input {width:100%; min-width:0; color:#183347; outline:none}
+input::placeholder {color:#657880}
+.choices {padding:20px 14px; border-right:1px solid #dce6e9}
+.choices p {padding:2px 14px 14px; color:#5d727a}
+.choices button {display:flex; gap:14px; align-items:center; width:100%; text-align:left; border-radius:9px; padding:16px 12px; font-size:15px}
+.choices button span:last-child {margin-left:auto; font-size:21px; line-height:1}
+.choices button:hover {background:#f5f8fa}
+.choices button[aria-pressed=true] {background:#dbf6ef; color:#075e51; font-weight:600}
+code {font-weight:600; font-size:14px}
+article {padding:clamp(24px,4vw,46px)}
+h2 {font-weight:700; font-size:29px; line-height:1.16; letter-spacing:-.035em; margin:10px 0 16px}
+article p {margin-bottom:26px}
+small {display:block; color:#5d727a; margin-top:20px}
+footer {margin-top:28px; color:#465e6b; font-size:13px}
+footer span::before {content:""; display:inline-block; width:8px; height:8px; border-radius:100%; background:#ab5b17; margin-right:7px}
+footer span[data-ready=true]::before {background:#128571}
+@media(max-width:767px){.choices {border-right:none; border-bottom:1px solid #dce6e9}.choices button{padding:12px}.search input{font-size:16px}}
