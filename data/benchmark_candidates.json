@@ -1,0 +1,155 @@
+[
+  {
+    "id": "SMS-01",
+    "question": "Que signale le code 30003 ?",
+    "reference": "Le réseau ne parvient pas à joindre le téléphone destinataire. La cause exacte reste à vérifier.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-02",
+    "question": "Le téléphone du destinataire semble hors réseau. Quelles vérifications lui demander ?",
+    "reference": "Vérifier que le téléphone est allumé, capte le réseau et se trouve sur le réseau de son opérateur habituel.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-03",
+    "question": "Après une erreur 30003, comment vérifier si le mobile reçoit d’autres SMS ?",
+    "reference": "Demander au destinataire de vérifier la réception de messages provenant d’un autre service que Twilio.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-04",
+    "question": "Un 30005 signifie-t-il que le numéro a définitivement disparu ?",
+    "reference": "L’opérateur indique une destination inconnue. Le numéro peut avoir disparu, mais ce seul retour ne permet pas de l’affirmer.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-05",
+    "question": "Quel format de numéro vérifier après un échec 30005 ?",
+    "reference": "Contrôler le format E.164, notamment l’indicatif du pays et le numéro de l’abonné.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-06",
+    "question": "Pourquoi tester un SMS court après un 30005 ?",
+    "reference": "Un essai sur un seul segment ou depuis un autre numéro permet de comparer les conditions de livraison.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-07",
+    "question": "Le code 30006 prouve-t-il que le destinataire a une ligne fixe ?",
+    "reference": "Non. Il peut aussi signaler que le numéro court utilisé ne permet pas de joindre l’opérateur destinataire.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-08",
+    "question": "Le service de vérification du numéro indique une ligne fixe. Faut-il répéter le même envoi de SMS ?",
+    "reference": "Éviter de renvoyer le même SMS à cette ligne et demander un numéro mobile.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-09",
+    "question": "Où retrouver le code 30006 pour surveiller les incidents récurrents ?",
+    "reference": "Examiner le champ ErrorCode dans les journaux de messagerie ou les notifications StatusCallback.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-10",
+    "question": "Que signifie le code 30007 ?",
+    "reference": "Le message a été filtré par Twilio ou par un opérateur.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-11",
+    "question": "Le message a été filtré. Peut-on en déduire que le blocage vient de l’opérateur ?",
+    "reference": "Non. Twilio peut également filtrer le message. Le code seul ne permet pas d’attribuer le blocage.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-12",
+    "question": "Si le contenu est conforme, que préparer pour faire examiner un 30007 par le support ?",
+    "reference": "Rassembler au moins trois identifiants de messages au statut undelivered associés au code 30007, puis contacter le support.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-13",
+    "question": "Comment distinguer 30003 et 30007 et que vérifier en premier pour chaque incident ?",
+    "reference": "Pour 30003, vérifier la disponibilité du mobile et son réseau. Pour 30007, examiner le filtrage et la conformité du message aux règles de messagerie.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003",
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-14",
+    "question": "Quelle différence entre une destination inconnue et une ligne qui ne peut pas recevoir de SMS ?",
+    "reference": "30005 désigne une destination signalée comme inconnue. 30006 inclut le cas d’une ligne fixe ou d’un opérateur inaccessible depuis un numéro court.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005",
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  },
+  {
+    "id": "SMS-15",
+    "question": "Deux incidents touchent un numéro mal formaté et un message filtré. Quelles vérifications distinguent 30005 de 30007 ?",
+    "reference": "En cas de 30005, vérifier le numéro au format E.164. Pour 30007, examiner les règles de messagerie susceptibles d’expliquer le filtrage.",
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005",
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": false,
+    "reviewed_on": null
+  }
+]
