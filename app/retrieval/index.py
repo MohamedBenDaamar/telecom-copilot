@@ -99,14 +99,17 @@ async def ingest(http, model, docs, size):
                 "hnsw_config": {"m": 16, "ef_construct": 100},
             },
         )
+        needs_index = True
+    else:
+        info.raise_for_status()
+        needs_index = "category" not in info.json()["result"].get("payload_schema", {})
+    if needs_index:
         await api(
             http,
             "PUT",
             base + "/index?wait=true",
             {"field_name": "category", "field_schema": "keyword"},
         )
-    else:
-        info.raise_for_status()
     for start in range(0, len(items), BATCH):
         batch = items[start : start + BATCH]
         vectors = await asyncio.to_thread(model.encode, [input_text(p) for p in batch], "passage")

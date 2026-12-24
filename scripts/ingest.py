@@ -20,7 +20,7 @@ async def main():
     mode.add_argument(
         "--benchmark", action="store_true", help="Compare both sizes and publish the winner"
     )
-    mode.add_argument("--size", type=int, choices=SIZES, default=512)
+    mode.add_argument("--size", type=int, choices=SIZES, default=256)
     args = parser.parse_args()
     docs = await collect(args.refresh)
     model = Encoder()
