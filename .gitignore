@@ -1,0 +1,30 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+secrets/
+
+# Local runtimes and test output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+node_modules/
+.next/
+dist/
+.DS_Store
+
+# Generated indexes, model weights and local volumes
+data/cache/
+data/index/
+models/cache/
+*.safetensors
+volumes/
