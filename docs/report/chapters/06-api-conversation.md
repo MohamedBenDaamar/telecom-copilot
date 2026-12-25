@@ -29,3 +29,7 @@ Après émission du texte, une transaction asynchrone SQLAlchemy et asyncpg cons
 Après redémarrage de PostgreSQL et du backend, les trois tours et leurs six citations sont restés identiques. La session interrompue pendant le calcul est restée vide. [Contrôle de persistance](../../benchmarks/m5_restart.json)
 
 La session sert au regroupement des échanges. Le modèle reçoit seulement la question courante et ses preuves. La configuration locale exige encore le moteur natif sur le Mac. Le déploiement autonome et le bouton d’arrêt dans le navigateur devront être vérifiés aux jalons correspondants.
+
+## Audit de la formulation des questions
+
+Sur la révision publiée le 25 décembre, une description correcte a été fournie directement au filtre de pertinence pour chacun des 34 codes. « Que signifie le code … ? » autorise la génération 34 fois. « C’est quoi … ? » et « Explique … » ne l’autorisent jamais. Dans ces deux cas, le refus précède le chargement de Qwen. L’[audit du dialogue](../../testing/Audit-dialogue.md) détaille les sept formulations, les codes absents et la distinction entre quatre exemples visibles et 34 fiches disponibles. Ce contrôle isolé ne mesure pas l’exactitude des réponses du modèle.

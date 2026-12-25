@@ -1,0 +1,92 @@
+{
+  "scope": "M4 relevance gate only, supplied descriptions, no ranking or generation",
+  "examples": 4,
+  "documents": 34,
+  "cases": [
+    {
+      "prompt": "whats ur name ?",
+      "parsed": [],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "is there the code 444",
+      "parsed": [],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "L'erreur 30000 que ssignifie ?",
+      "parsed": [
+        "30000"
+      ],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "quelle sont les erreur et leur difnision?",
+      "parsed": [],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "Quelles sont les erreurs et leurs définitions ?",
+      "parsed": [],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "Comment interpréter 30001 ?",
+      "parsed": [
+        "30001"
+      ],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "What does 30008 mean?",
+      "parsed": [
+        "30008"
+      ],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    },
+    {
+      "prompt": "Que signifie le code 30008 ?",
+      "parsed": [
+        "30008"
+      ],
+      "gate_open": true,
+      "reason": null
+    },
+    {
+      "prompt": "Que signifie le code 30003 et le code 444 ?",
+      "parsed": [
+        "30003"
+      ],
+      "gate_open": true,
+      "reason": null
+    },
+    {
+      "prompt": "Mon SMS est bloqué avec le code 444",
+      "parsed": [],
+      "gate_open": true,
+      "reason": null
+    },
+    {
+      "prompt": "Et pour celui-là ?",
+      "parsed": [],
+      "gate_open": false,
+      "reason": "insufficient_relevance"
+    }
+  ],
+  "accepted_by_pattern": {
+    "{}": 34,
+    "Que signifie le code {} ?": 34,
+    "C'est quoi {} ?": 0,
+    "Explique {}": 0,
+    "Définition de {}": 0,
+    "What does {} mean?": 0,
+    "Comment interpréter {} ?": 0
+  }
+}
