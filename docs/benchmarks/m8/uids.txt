@@ -1,0 +1,5 @@
+postgres 10001
+qdrant 10001
+backend 10001
+frontend 10001
+ingest 10001

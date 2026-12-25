@@ -1,0 +1,222 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-8.4.1, pluggy-1.7.0 -- <projet>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <archive>
+configfile: pyproject.toml
+testpaths: tests
+plugins: socket-0.7.0, asyncio-1.1.0, cov-6.2.1, anyio-4.16.0
+asyncio: mode=Mode.STRICT, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 176 items
+
+tests/test_async_chat.py::test_lifespan_and_history_round_trip PASSED    [  0%]
+tests/test_async_chat.py::test_cancelling_sse_before_validation_closes_worker_without_saving PASSED [  1%]
+tests/test_async_chat.py::test_all_limits_through_asgi_and_worker_boundary PASSED [  1%]
+tests/test_async_retrieval.py::test_refresh_fallback_cache_integrity_and_failed_refresh PASSED [  2%]
+tests/test_async_retrieval.py::test_hybrid_runs_concurrently_and_reranks_after_fusion PASSED [  2%]
+tests/test_async_retrieval.py::test_segmentation_receipt_requires_repeatable_import_and_alias[None] PASSED [  3%]
+tests/test_async_retrieval.py::test_segmentation_receipt_requires_repeatable_import_and_alias[reimport] PASSED [  3%]
+tests/test_async_retrieval.py::test_segmentation_receipt_requires_repeatable_import_and_alias[alias] PASSED [  4%]
+tests/test_async_retrieval.py::test_probe_rejects_unstable_top_five PASSED [  5%]
+tests/test_benchmark_record.py::BenchmarkRecord::test_recompute_scores_from_rankings PASSED [  5%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes0] PASSED [  6%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes1] PASSED [  6%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes2] PASSED [  7%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes3] PASSED [  7%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes4] PASSED [  8%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes5] PASSED [  9%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes6] PASSED [  9%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes7] PASSED [ 10%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes8] PASSED [ 10%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes9] PASSED [ 11%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes10] PASSED [ 11%]
+tests/test_chat.py::test_invalid_request_never_starts_work[changes11] PASSED [ 12%]
+tests/test_chat.py::test_stream_is_bound_to_session_and_persisted_once[1] PASSED [ 13%]
+tests/test_chat.py::test_stream_is_bound_to_session_and_persisted_once[20] PASSED [ 13%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[missing] PASSED [ 14%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[code] PASSED [ 14%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[url] PASSED [ 15%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[extra] PASSED [ 15%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[abstention] PASSED [ 16%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[too_many] PASSED [ 17%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[scope] PASSED [ 17%]
+tests/test_chat.py::test_invalid_model_data_never_becomes_public[eof] PASSED [ 18%]
+tests/test_chat.py::test_pre_stream_failure_and_history_failure_are_sanitized PASSED [ 18%]
+tests/test_chat.py::test_write_failure_never_emits_done PASSED           [ 19%]
+tests/test_chat.py::test_abstention_has_no_citations_and_allocates_uuid PASSED [ 19%]
+tests/test_chat.py::test_filters_constrain_both_searches PASSED          [ 20%]
+tests/test_chat.py::test_disconnect_cancels_inflight_job_and_releases_slot PASSED [ 21%]
+tests/test_chat.py::test_comparison_balances_codes_and_prefers_section_openings PASSED [ 21%]
+tests/test_chat.py::test_disconnect_while_waiting_does_not_launch_another_job PASSED [ 22%]
+tests/test_chat.py::test_recorded_streams_match_restart_and_validation_boundaries PASSED [ 22%]
+tests/test_chat_generation.py::test_focus_uses_original_markers_and_preserves_full_text PASSED [ 23%]
+tests/test_chat_generation.py::test_conditional_steps_are_not_split_off PASSED [ 23%]
+tests/test_chat_generation.py::test_language_correction_precedes_the_unchanged_support_check[fonctionnez] PASSED [ 24%]
+tests/test_chat_generation.py::test_language_correction_precedes_the_unchanged_support_check[fonctionners] PASSED [ 25%]
+tests/test_chat_generation.py::test_joint_claims_cannot_evade_grounding[swap-wrong_citation_mapping] PASSED [ 25%]
+tests/test_chat_generation.py::test_joint_claims_cannot_evade_grounding[missing-incomplete_codes] PASSED [ 26%]
+tests/test_chat_generation.py::test_joint_claims_cannot_evade_grounding[untrusted-generator_abstained] PASSED [ 26%]
+tests/test_chat_generation.py::test_joint_claims_cannot_evade_grounding[truncated-generator_abstained] PASSED [ 27%]
+tests/test_chat_generation.py::test_joint_claims_cannot_evade_grounding[support-unsupported_claim] PASSED [ 27%]
+tests/test_chat_generation.py::test_joint_claims_cannot_evade_grounding[comparison-incomplete_comparison] PASSED [ 28%]
+tests/test_chat_generation.py::test_live_chat_inherits_both_native_judges PASSED [ 28%]
+tests/test_chat_origins.py::test_chat_origin_preflight_and_response[http://127.0.0.1:3001-True] PASSED [ 29%]
+tests/test_chat_origins.py::test_chat_origin_preflight_and_response[http://localhost:3001-True] PASSED [ 30%]
+tests/test_chat_origins.py::test_chat_origin_preflight_and_response[http://localhost:3000-False] PASSED [ 30%]
+tests/test_chat_origins.py::test_chat_origin_preflight_and_response[https://example.org-False] PASSED [ 31%]
+tests/test_chat_origins.py::test_chat_origin_preflight_and_response[null-False] PASSED [ 31%]
+tests/test_generation.py::GroundedGenerationTests::test_answer_returns_citations_for_multiple_sources PASSED [ 32%]
+tests/test_generation.py::GroundedGenerationTests::test_bare_code_can_be_answered PASSED [ 32%]
+tests/test_generation.py::GroundedGenerationTests::test_blind_unrelated_query_with_telecom_evidence PASSED [ 33%]
+tests/test_generation.py::GroundedGenerationTests::test_citation_after_sentence_punctuation_is_valid PASSED [ 34%]
+tests/test_generation.py::GroundedGenerationTests::test_code_not_in_evidence_abstains PASSED [ 34%]
+tests/test_generation.py::GroundedGenerationTests::test_context_metadata_echo_abstains PASSED [ 35%]
+tests/test_generation.py::GroundedGenerationTests::test_context_window_expands_only_against_matching_source PASSED [ 35%]
+tests/test_generation.py::GroundedGenerationTests::test_extractive_generator_receives_structured_evidence PASSED [ 36%]
+tests/test_generation.py::GroundedGenerationTests::test_full_source_header_must_match_the_retrieved_passage PASSED [ 36%]
+tests/test_generation.py::GroundedGenerationTests::test_incomplete_multi_code_answer_abstains PASSED [ 37%]
+tests/test_generation.py::GroundedGenerationTests::test_internal_period_and_partial_chunk PASSED [ 38%]
+tests/test_generation.py::GroundedGenerationTests::test_later_support_escalation_cannot_satisfy_a_requested_first_check PASSED [ 38%]
+tests/test_generation.py::GroundedGenerationTests::test_mentioning_both_codes_cannot_override_incomplete_comparison PASSED [ 39%]
+tests/test_generation.py::GroundedGenerationTests::test_native_claim_binding_uses_only_source_selected_by_model PASSED [ 39%]
+tests/test_generation.py::GroundedGenerationTests::test_native_unknown_quantity_rejected_before_judge PASSED [ 40%]
+tests/test_generation.py::GroundedGenerationTests::test_no_evidence_abstains_without_calling_model PASSED [ 40%]
+tests/test_generation.py::GroundedGenerationTests::test_overlapping_but_contradictory_claim PASSED [ 41%]
+tests/test_generation.py::GroundedGenerationTests::test_possible_cause_cannot_be_promoted_to_incident_fact PASSED [ 42%]
+tests/test_generation.py::GroundedGenerationTests::test_prompt_contains_only_numbered_context PASSED [ 42%]
+tests/test_generation.py::GroundedGenerationTests::test_question_echo_abstains PASSED [ 43%]
+tests/test_generation.py::GroundedGenerationTests::test_uncited_claim_abstains PASSED [ 43%]
+tests/test_generation.py::GroundedGenerationTests::test_unknown_citation_abstains PASSED [ 44%]
+tests/test_generation.py::GroundedGenerationTests::test_unsupported_claim_abstains_with_nonempty_retrieval PASSED [ 44%]
+tests/test_generation.py::GroundedGenerationTests::test_unsupported_claim_with_valid_citation_abstains PASSED [ 45%]
+tests/test_generation.py::GroundedGenerationTests::test_wrong_citation_to_code_mapping_abstains PASSED [ 46%]
+tests/test_hybrid.py::HybridTests::test_bm25_prefers_exact_code_and_supports_category_filter PASSED [ 46%]
+tests/test_hybrid.py::HybridTests::test_rerank_returns_only_five_and_preserves_trace PASSED [ 47%]
+tests/test_hybrid.py::HybridTests::test_rrf_fuses_by_passage_id_and_keeps_ranks PASSED [ 47%]
+tests/test_hybrid.py::HybridTests::test_tokens_keep_codes_and_accents PASSED [ 48%]
+tests/test_ingestion.py::SegmentationTests::test_article_identity_and_empty_body PASSED [ 48%]
+tests/test_ingestion.py::SegmentationTests::test_metrics_do_not_count_duplicates_or_sixth_place PASSED [ 49%]
+tests/test_ingestion.py::SegmentationTests::test_overlap_preserves_full_section PASSED [ 50%]
+tests/test_ingestion.py::SegmentationTests::test_ranking_rule PASSED     [ 50%]
+tests/test_ingestion.py::SegmentationTests::test_reject_incomplete_and_duplicate_documents PASSED [ 51%]
+tests/test_ingestion.py::SegmentationTests::test_strip_navigation_and_duplicate_lines PASSED [ 51%]
+tests/test_ingestion.py::RetrievalTests::test_alias_switch_and_search_filter PASSED [ 52%]
+tests/test_ingestion.py::RetrievalTests::test_batch_replay_and_lost_write PASSED [ 52%]
+tests/test_m3_record.py::M3BenchmarkRecord::test_record_recalculates_metrics_and_rrf_from_rankings PASSED [ 53%]
+tests/test_m4_blind_record.py::test_removing_all_targets_preserves_predictions PASSED [ 53%]
+tests/test_m4_blind_record.py::test_review_packet_uses_independent_reference_and_every_source PASSED [ 54%]
+tests/test_m4_blind_record.py::test_generation_from_alternate_dataset_never_exposes_annotations PASSED [ 55%]
+tests/test_m4_blind_record.py::test_extra_challenge_preserves_failure_and_retest PASSED [ 55%]
+tests/test_m4_blind_record.py::test_native_receipt_preserves_citations_and_comparison_failures PASSED [ 56%]
+tests/test_m4_campaign.py::test_frozen_receipt_rejects_wrong_inputs[mode] PASSED [ 56%]
+tests/test_m4_campaign.py::test_frozen_receipt_rejects_wrong_inputs[text] PASSED [ 57%]
+tests/test_m4_campaign.py::test_frozen_receipt_rejects_wrong_inputs[order] PASSED [ 57%]
+tests/test_m4_campaign.py::test_frozen_receipt_rejects_wrong_inputs[question] PASSED [ 58%]
+tests/test_m4_campaign.py::test_frozen_receipt_rejects_wrong_inputs[duplicate] PASSED [ 59%]
+tests/test_m4_campaign.py::test_frozen_receipt_rejects_wrong_inputs[score] PASSED [ 59%]
+tests/test_m4_campaign.py::test_hosted_comparison_uses_only_b_inputs_with_mocked_model PASSED [ 60%]
+tests/test_m4_campaign.py::test_hosted_credentials_alone_never_enable_clients PASSED [ 60%]
+tests/test_m4_campaign.py::test_hosted_stream_tracks_first_content_and_finish PASSED [ 61%]
+tests/test_m4_campaign.py::test_repair_cannot_bypass_grounding_or_relevance PASSED [ 61%]
+tests/test_m4_campaign.py::test_interrupted_hosted_stream_fails_the_run PASSED [ 62%]
+tests/test_m4_campaign.py::test_independent_ragas_uses_explicit_judge_and_local_embeddings PASSED [ 63%]
+tests/test_m4_campaign.py::test_requested_check_requires_an_action_in_answer_and_evidence[The network is congested.-Surveillez le trafic de l\u2019op\xe9rateur-abstained] PASSED [ 63%]
+tests/test_m4_campaign.py::test_requested_check_requires_an_action_in_answer_and_evidence[Check the sender type.-Le r\xe9seau est peut-\xeatre satur\xe9-abstained] PASSED [ 64%]
+tests/test_m4_campaign.py::test_requested_check_requires_an_action_in_answer_and_evidence[Check the sender type.-V\xe9rifiez le type d\u2019exp\xe9diteur-answered] PASSED [ 64%]
+tests/test_m4_campaign.py::test_optional_sdks_use_mock_http_transport SKIPPED [ 65%]
+tests/test_m4_campaign.py::test_quality_sheet_recalculates_denominators_and_rejects_unmatched_report PASSED [ 65%]
+tests/test_m4_campaign.py::test_ragas_rejects_tampered_evidence_on_an_abstention PASSED [ 66%]
+tests/test_m4_campaign.py::test_saved_local_configurations_reproduce_evaluation_sheet PASSED [ 67%]
+tests/test_m4_campaign.py::test_rejected_factual_claim_is_terminal_even_with_retry_enabled PASSED [ 67%]
+tests/test_m4_campaign.py::test_explicit_native_abstention_is_final[{"claims":[]}] PASSED [ 68%]
+tests/test_m4_campaign.py::test_explicit_native_abstention_is_final[[]] PASSED [ 68%]
+tests/test_m4_campaign.py::test_explicit_native_abstention_is_final[[ABSTAIN]] PASSED [ 69%]
+tests/test_m4_sections.py::test_section_ranking_keeps_fused_hits_and_balances_requested_codes PASSED [ 69%]
+tests/test_m4_sections.py::test_short_message_trial_cannot_establish_mechanism[Le test permet de diagnostiquer un probl\xe8me de segmentation] PASSED [ 70%]
+tests/test_m4_sections.py::test_short_message_trial_cannot_establish_mechanism[Le probl\xe8me est li\xe9 \xe0 la structure du message] PASSED [ 71%]
+tests/test_m4_sections.py::test_short_message_trial_cannot_establish_mechanism[Un SMS court est plus facilement livr\xe9] PASSED [ 71%]
+tests/test_m4_sections.py::test_short_message_trial_cannot_establish_mechanism[Le test \xe9limine l\u2019hypoth\xe8se d\u2019un probl\xe8me de format ou de traitement du message] PASSED [ 72%]
+tests/test_m4_sections.py::test_short_message_trial_cannot_establish_mechanism[Ce test permet d\u2019exclure une panne de r\xe9seau] PASSED [ 72%]
+tests/test_m4_sections.py::test_short_message_trial_cannot_establish_mechanism[Le probl\xe8me vient du traitement par le r\xe9seau] PASSED [ 73%]
+tests/test_m4_sections.py::test_additional_segments_explicit_in_cited_source_are_allowed PASSED [ 73%]
+tests/test_m4_sections.py::test_ragas_metric_batches_use_valid_real_schemas SKIPPED [ 74%]
+tests/test_m4_sections.py::test_candidate_comparison_replays_original_ranks_and_evidence PASSED [ 75%]
+tests/test_m4_sections.py::test_frozen_trial_claims_and_original_failure_are_checked_without_case_ids PASSED [ 75%]
+tests/test_m4_sections.py::test_encoding_limits_do_not_imply_a_segmentation_diagnosis PASSED [ 76%]
+tests/test_m4_sections.py::test_hybrid_search_exposes_original_fusion_and_section_priority PASSED [ 76%]
+tests/test_m4_sections.py::test_short_trial_allows_only_the_explicitly_documented_diagnostic_scope PASSED [ 77%]
+tests/test_model_boundaries.py::test_network_guard_blocks_inet_sockets PASSED [ 77%]
+tests/test_model_boundaries.py::test_native_chat_preserves_guidance_and_rejects_partial_claims[stop] PASSED [ 78%]
+tests/test_model_boundaries.py::test_native_chat_preserves_guidance_and_rejects_partial_claims[length] PASSED [ 78%]
+tests/test_model_boundaries.py::test_hosted_failure_is_never_a_success[response.refusal.delta-refusal] PASSED [ 79%]
+tests/test_model_boundaries.py::test_hosted_failure_is_never_a_success[response.incomplete-length] PASSED [ 80%]
+tests/test_model_boundaries.py::test_hosted_failure_is_never_a_success[response.failed-None] PASSED [ 80%]
+tests/test_model_boundaries.py::test_model_cache_only_publishes_complete_download PASSED [ 81%]
+tests/test_model_boundaries.py::test_cross_encoder_scores_match_input_order_and_cardinality PASSED [ 81%]
+tests/test_native_entailment.py::NativeEntailmentTests::test_french_translation_and_reversed_advice SKIPPED [ 82%]
+tests/test_ragas_guard.py::RagasGuardTests::test_answer_trace_cannot_swap_retrieved_code PASSED [ 82%]
+tests/test_ragas_guard.py::RagasGuardTests::test_claim_cannot_name_different_code_from_its_marker PASSED [ 83%]
+tests/test_ragas_guard.py::RagasGuardTests::test_duplicate_ids_are_rejected PASSED [ 84%]
+tests/test_ragas_guard.py::RagasGuardTests::test_external_evaluator_is_rejected_before_model_initialization PASSED [ 84%]
+tests/test_ragas_guard.py::RagasGuardTests::test_interleaved_misses_and_nonfinite_metric_keep_original_positions PASSED [ 85%]
+tests/test_ragas_guard.py::RagasGuardTests::test_invalid_citation_mapping_is_rejected PASSED [ 85%]
+tests/test_ragas_guard.py::RagasGuardTests::test_legacy_label_conditioned_receipt_rejected_even_with_matching_digest PASSED [ 86%]
+tests/test_ragas_guard.py::RagasGuardTests::test_quality_and_abstention_populations PASSED [ 86%]
+tests/test_ragas_guard.py::RagasGuardTests::test_review_guard_rejects_unreviewed_cases PASSED [ 87%]
+tests/test_ragas_guard.py::RagasGuardTests::test_stale_receipt_is_rejected PASSED [ 88%]
+tests/test_ragas_guard.py::RagasGuardTests::test_structured_context_reaches_quality_evaluator PASSED [ 88%]
+tests/test_ragas_guard.py::RagasGuardTests::test_trace_question_mismatch_is_rejected PASSED [ 89%]
+tests/test_ragas_guard.py::RagasGuardTests::test_zero_answer_coverage_still_evaluates_context PASSED [ 89%]
+tests/test_services.py::ServiceChecks::test_both_available PASSED        [ 90%]
+tests/test_services.py::ServiceChecks::test_catalog_matches_summaries PASSED [ 90%]
+tests/test_services.py::ServiceChecks::test_database_error_sanitized PASSED [ 91%]
+tests/test_services.py::ServiceChecks::test_liveness_independent PASSED  [ 92%]
+tests/test_services.py::ServiceChecks::test_openapi_exposes_unavailable PASSED [ 92%]
+tests/test_services.py::ServiceChecks::test_vector_timeout PASSED        [ 93%]
+tests/test_starter_receipts.py::test_browser_citations_match_independent_passage_ranks PASSED [ 93%]
+tests/test_starter_receipts.py::test_invalid_runs_are_rejected[reused] PASSED [ 94%]
+tests/test_starter_receipts.py::test_invalid_runs_are_rejected[unanswered] PASSED [ 94%]
+tests/test_starter_receipts.py::test_invalid_runs_are_rejected[wrong_question] PASSED [ 95%]
+tests/test_starter_receipts.py::test_invalid_runs_are_rejected[duplicate_post] PASSED [ 96%]
+tests/test_starter_receipts.py::test_invalid_runs_are_rejected[negative_time] PASSED [ 96%]
+tests/test_starter_retrieval.py::test_starters_retrieve_section_openings_before_lower_priority_chunks PASSED [ 97%]
+tests/test_starter_retrieval.py::test_incompatible_search_does_not_broaden_filters[options0] PASSED [ 97%]
+tests/test_starter_retrieval.py::test_incompatible_search_does_not_broaden_filters[options1] PASSED [ 98%]
+tests/test_starter_retrieval.py::test_incompatible_search_does_not_broaden_filters[options2] PASSED [ 98%]
+tests/test_starter_retrieval.py::test_missing_filtered_code_stays_empty PASSED [ 99%]
+tests/test_starter_retrieval.py::test_out_of_scope_prompt_keeps_filters_and_abstains PASSED [100%]
+
+=============================== warnings summary ===============================
+../../..<projet>/.venv/lib/python3.12/site-packages/starlette/testclient.py:37
+  <projet>/.venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+------- generated xml file: <archive>/tests.xml --------
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                         Stmts   Miss   Cover   Missing
+-----------------------------------------------------------
+app/__init__.py                  0      0 100.00%
+app/chat.py                     87      0 100.00%
+app/chat_generation.py          52      0 100.00%
+app/chat_models.py              60      3  95.00%   58, 68, 76
+app/generation.py              373     61  83.65%   69, 215, 222, 224, 247-257, 260-263, 266, 269-288, 354-359, 365, 420, 424, 433, 440-447, 465-473, 503, 513, 523-526, 549, 567, 572-573, 587, 598
+app/history.py                  20      0 100.00%
+app/hosted.py                   48      2  95.83%   19, 22
+app/main.py                     65      0 100.00%
+app/retrieval/__init__.py        0      0 100.00%
+app/retrieval/benchmark.py      72      3  95.83%   78, 105, 120
+app/retrieval/corpus.py        118      8  93.22%   23, 26, 46, 48, 73, 101, 157-158
+app/retrieval/encoder.py        56     26  53.57%   42-51, 56-74, 78
+app/retrieval/hybrid.py        149     12  91.95%   29, 48-49, 62, 64, 91, 93, 206, 208, 233, 235, 246
+app/retrieval/index.py         105      7  93.33%   56, 64, 75, 93-102, 119, 130
+app/storage.py                  18      0 100.00%
+-----------------------------------------------------------
+TOTAL                         1223    122  90.02%
+Required test coverage of 80.0% reached. Total coverage: 90.02%
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_m4_campaign.py:220: could not import 'openai': No module named 'openai'
+SKIPPED [1] tests/test_m4_sections.py:113: could not import 'ragas': No module named 'ragas'
+SKIPPED [1] tests/test_native_entailment.py:11: requires local MLX model
+================== 173 passed, 3 skipped, 1 warning in 1.71s ===================

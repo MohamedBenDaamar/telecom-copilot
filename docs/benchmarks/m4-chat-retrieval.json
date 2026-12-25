@@ -1,0 +1,973 @@
+{
+  "source": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "candidates": "9cd92d5f3f3fb804607ae2209105dc5c52102c68666c6a6a94f1e16d508b71ae",
+  "encoder": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "method": "exact cosine + BM25, CPU, no generation",
+  "rows": [
+    {
+      "id": "SMS-01",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+          "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+          "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+          "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+          "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b"
+        ],
+        "exact": 1,
+        "codes": [
+          "30003"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        ],
+        "exact": 0,
+        "codes": [
+          "30003"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-02",
+      "answerable": true,
+      "targets": 2,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "3167a863-7481-5af1-9f3c-fcfd397c345e",
+          "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+          "17734240-4175-5b73-8ad1-2a3c8cf08b94",
+          "67f8ed17-35ee-5446-a90d-25069fd1092a"
+        ],
+        "exact": 0,
+        "codes": [
+          "30003",
+          "30005",
+          "30008"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "3167a863-7481-5af1-9f3c-fcfd397c345e",
+          "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+          "17734240-4175-5b73-8ad1-2a3c8cf08b94",
+          "67f8ed17-35ee-5446-a90d-25069fd1092a"
+        ],
+        "exact": 0,
+        "codes": [
+          "30003",
+          "30005",
+          "30008"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-03",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+          "3167a863-7481-5af1-9f3c-fcfd397c345e",
+          "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+          "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+          "a36f9fcf-09e3-579d-90e5-be092cb3aae5"
+        ],
+        "exact": 1,
+        "codes": [
+          "30003"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+          "3167a863-7481-5af1-9f3c-fcfd397c345e",
+          "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+          "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+          "a36f9fcf-09e3-579d-90e5-be092cb3aae5"
+        ],
+        "exact": 1,
+        "codes": [
+          "30003"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-04",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+          "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "64b199b6-785c-5e65-beaa-b6f529d69337",
+          "67f8ed17-35ee-5446-a90d-25069fd1092a"
+        ],
+        "exact": 1,
+        "codes": [
+          "30005"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "dab36e1a-3733-59d6-9f5c-5c82d753f1bf"
+        ],
+        "exact": 1,
+        "codes": [
+          "30005"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-05",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+          "64b199b6-785c-5e65-beaa-b6f529d69337"
+        ],
+        "exact": 1,
+        "codes": [
+          "30005"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+          "64b199b6-785c-5e65-beaa-b6f529d69337"
+        ],
+        "exact": 1,
+        "codes": [
+          "30005"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-06",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "64b199b6-785c-5e65-beaa-b6f529d69337"
+        ],
+        "exact": 1,
+        "codes": [
+          "30005"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "64b199b6-785c-5e65-beaa-b6f529d69337"
+        ],
+        "exact": 1,
+        "codes": [
+          "30005"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-07",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+          "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+          "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+          "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+          "064a396c-ca5c-5bb8-b713-0984cbd0f871"
+        ],
+        "exact": 1,
+        "codes": [
+          "30006"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a"
+        ],
+        "exact": 0,
+        "codes": [
+          "30006"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-08",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+          "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+          "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+          "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        ],
+        "exact": 1,
+        "codes": [
+          "30003",
+          "30006"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+          "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+          "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+          "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        ],
+        "exact": 1,
+        "codes": [
+          "30003",
+          "30006"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-09",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+          "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+          "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+          "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+          "3a8377e0-6268-5190-973e-59fde48e356b"
+        ],
+        "exact": 1,
+        "codes": [
+          "30006"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "9be7a33e-256c-55f9-8469-650dd5e11fb2"
+        ],
+        "exact": 0,
+        "codes": [
+          "30006"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-10",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+          "09c974d6-30c9-5fa0-80b8-785f471df196",
+          "ab5a3f02-53cd-5289-8342-5893752cbcea",
+          "43091aca-2ef6-5fa2-8b2a-b0623edff06a"
+        ],
+        "exact": 1,
+        "codes": [
+          "30007"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "b3c3ba93-ce8a-5325-a93d-6b112af4da7f"
+        ],
+        "exact": 0,
+        "codes": [
+          "30007"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-11",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "9c2c70ed-4160-5fae-8914-f9f8c21f675b",
+          "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+          "709be256-0341-5ad0-8aef-666b0fce2f9d",
+          "276b4a53-0832-5790-960e-22fb4ca0c72f"
+        ],
+        "exact": 1,
+        "codes": [
+          "30004",
+          "30007",
+          "30026",
+          "30027"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "9c2c70ed-4160-5fae-8914-f9f8c21f675b",
+          "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+          "709be256-0341-5ad0-8aef-666b0fce2f9d",
+          "276b4a53-0832-5790-960e-22fb4ca0c72f"
+        ],
+        "exact": 1,
+        "codes": [
+          "30004",
+          "30007",
+          "30026",
+          "30027"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-12",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "09c974d6-30c9-5fa0-80b8-785f471df196",
+          "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+          "ab5a3f02-53cd-5289-8342-5893752cbcea",
+          "43091aca-2ef6-5fa2-8b2a-b0623edff06a"
+        ],
+        "exact": 1,
+        "codes": [
+          "30007"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "09c974d6-30c9-5fa0-80b8-785f471df196",
+          "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+          "ab5a3f02-53cd-5289-8342-5893752cbcea",
+          "43091aca-2ef6-5fa2-8b2a-b0623edff06a"
+        ],
+        "exact": 1,
+        "codes": [
+          "30007"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-13",
+      "answerable": true,
+      "targets": 4,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+          "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+          "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "3a66e558-fd8a-5036-b471-9a66d08ae6fe"
+        ],
+        "exact": 4,
+        "codes": [
+          "30003",
+          "30007"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+          "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+          "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+        ],
+        "exact": 2,
+        "codes": [
+          "30003",
+          "30007"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-14",
+      "answerable": true,
+      "targets": 2,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+          "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+          "fdd0e8ff-1714-53f8-a7ff-23cb595a468f",
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        ],
+        "exact": 0,
+        "codes": [
+          "30003",
+          "30005",
+          "30006"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+          "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+          "fdd0e8ff-1714-53f8-a7ff-23cb595a468f",
+          "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        ],
+        "exact": 0,
+        "codes": [
+          "30003",
+          "30005",
+          "30006"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-15",
+      "answerable": true,
+      "targets": 2,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+          "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068"
+        ],
+        "exact": 2,
+        "codes": [
+          "30005",
+          "30007"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+        ],
+        "exact": 2,
+        "codes": [
+          "30005",
+          "30007"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-16",
+      "answerable": true,
+      "targets": 2,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "a6996bd0-f48b-5caf-849a-fad54762d68e",
+          "9cefd6d2-f340-51fd-8c8f-0cef4c74c667",
+          "6c729ae1-3438-5e7d-a88e-1b410088d599",
+          "c6c8be7e-6b69-5747-97dd-9a1d17d744c5",
+          "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac"
+        ],
+        "exact": 2,
+        "codes": [
+          "30008"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "a6996bd0-f48b-5caf-849a-fad54762d68e",
+          "9cefd6d2-f340-51fd-8c8f-0cef4c74c667"
+        ],
+        "exact": 0,
+        "codes": [
+          "30008"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-17",
+      "answerable": true,
+      "targets": 3,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "918d5307-378b-5b53-b527-5db12a9a3f45",
+          "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+          "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+          "e2e8ff84-d015-5548-a67c-67fec18a1256",
+          "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6"
+        ],
+        "exact": 3,
+        "codes": [
+          "30017"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "918d5307-378b-5b53-b527-5db12a9a3f45",
+          "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+          "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+          "e2e8ff84-d015-5548-a67c-67fec18a1256",
+          "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6"
+        ],
+        "exact": 3,
+        "codes": [
+          "30017"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-18",
+      "answerable": true,
+      "targets": 2,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+          "276b4a53-0832-5790-960e-22fb4ca0c72f",
+          "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+          "326e9f9f-68b4-5829-a316-ea00faa013b2",
+          "d63eb495-690a-5d46-addd-640745293cce"
+        ],
+        "exact": 2,
+        "codes": [
+          "30004"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+          "276b4a53-0832-5790-960e-22fb4ca0c72f",
+          "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+          "326e9f9f-68b4-5829-a316-ea00faa013b2",
+          "d63eb495-690a-5d46-addd-640745293cce"
+        ],
+        "exact": 2,
+        "codes": [
+          "30004"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-19",
+      "answerable": true,
+      "targets": 3,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "0057871a-3ba0-510d-9a26-707b90671971",
+          "394c72cb-3d44-5cc1-8e34-fb923cf80581",
+          "1b685533-a288-52e4-b7d8-225e6a6f15c2"
+        ],
+        "exact": 3,
+        "codes": [
+          "30038"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "0057871a-3ba0-510d-9a26-707b90671971",
+          "394c72cb-3d44-5cc1-8e34-fb923cf80581"
+        ],
+        "exact": 3,
+        "codes": [
+          "30038"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-20",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "ee81dd97-2bd2-5b26-a327-187f801f2f73",
+          "066a4810-a452-5c1e-8f51-1a97a398ad92",
+          "fc04d0f1-b451-5b93-9ca0-ba43f19b2183",
+          "a5a829e3-4c4e-5176-b98a-31f653fa963a",
+          "be768489-e11a-52bc-8ff5-99bfaa6a16b5"
+        ],
+        "exact": 1,
+        "codes": [
+          "30018"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "ee81dd97-2bd2-5b26-a327-187f801f2f73"
+        ],
+        "exact": 1,
+        "codes": [
+          "30018"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-21",
+      "answerable": true,
+      "targets": 3,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "b89ffba0-fe57-5a98-9e33-97d6efbe22f0",
+          "5a158a21-3a73-59b5-a95e-f91e2ef8ab58",
+          "a5448f33-49f7-5b24-acb1-2bf1281c39b8",
+          "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+          "2bfd16ca-1466-527c-a00a-932615951b79"
+        ],
+        "exact": 2,
+        "codes": [
+          "30024"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "b89ffba0-fe57-5a98-9e33-97d6efbe22f0"
+        ],
+        "exact": 2,
+        "codes": [
+          "30024"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-22",
+      "answerable": true,
+      "targets": 3,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "2cd58c15-94e6-53b3-ac3d-392fd51fa0ba",
+          "5c02767c-4450-5ca4-9530-19523da51731",
+          "39da3b27-6776-571b-a659-558e38721e09",
+          "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+          "2e4b1234-f6df-54a1-976a-14200e0d1fbc"
+        ],
+        "exact": 3,
+        "codes": [
+          "30001"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "2cd58c15-94e6-53b3-ac3d-392fd51fa0ba",
+          "5c02767c-4450-5ca4-9530-19523da51731",
+          "39da3b27-6776-571b-a659-558e38721e09",
+          "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+          "2e4b1234-f6df-54a1-976a-14200e0d1fbc"
+        ],
+        "exact": 3,
+        "codes": [
+          "30001"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-23",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "0f5e0125-84ed-5180-9f87-4e960eaabcdb",
+          "2ea5e390-cbd0-5b7e-8c2f-5c6b843f7cf4",
+          "bf83eea5-d742-5ad3-8f23-392f24002858",
+          "c43cabf2-623a-5db5-b750-78bf4c8bd7c3",
+          "61099e7a-63bc-5622-8af3-2a01bd39d405"
+        ],
+        "exact": 1,
+        "codes": [
+          "30022"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "0f5e0125-84ed-5180-9f87-4e960eaabcdb"
+        ],
+        "exact": 1,
+        "codes": [
+          "30022"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-24",
+      "answerable": true,
+      "targets": 1,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "d4675a18-7a57-5a83-a5b9-ddede9268a17",
+          "48f5a9cc-3032-5983-9b68-596680fa016f",
+          "cf969976-8303-5129-9f48-fda1b141b86d",
+          "3723c7d5-009e-5e83-9d5d-2fc4ebc00c67",
+          "290efa8e-2a31-5e7f-84a6-232e2a44e7fe"
+        ],
+        "exact": 1,
+        "codes": [
+          "30002"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "d4675a18-7a57-5a83-a5b9-ddede9268a17"
+        ],
+        "exact": 1,
+        "codes": [
+          "30002"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-25",
+      "answerable": true,
+      "targets": 5,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "64333ecb-2c4e-515f-928d-64f4d210045b",
+          "31f5d8fa-494f-55b7-92a6-5968865d8452",
+          "21ab1a31-0a78-59de-9cfa-2efb2f02436d",
+          "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
+          "97b8b1e0-6049-5c91-930c-62b42dc10a71"
+        ],
+        "exact": 5,
+        "codes": [
+          "30010"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "64333ecb-2c4e-515f-928d-64f4d210045b",
+          "31f5d8fa-494f-55b7-92a6-5968865d8452"
+        ],
+        "exact": 3,
+        "codes": [
+          "30010"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-26",
+      "answerable": true,
+      "targets": 3,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+          "2810469c-9a20-5541-87c6-0a67571687dc",
+          "b407343b-0e3f-5d58-ac81-538592c5fe87"
+        ],
+        "exact": 3,
+        "codes": [
+          "30019"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+          "2810469c-9a20-5541-87c6-0a67571687dc",
+          "b407343b-0e3f-5d58-ac81-538592c5fe87"
+        ],
+        "exact": 3,
+        "codes": [
+          "30019"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-27",
+      "answerable": true,
+      "targets": 3,
+      "eligible": true,
+      "top5": {
+        "passages": [
+          "4f57e875-eccf-5d87-99a7-918a2320c242",
+          "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+          "f2b74133-957a-5b0a-9d4d-ab36d98a9165"
+        ],
+        "exact": 3,
+        "codes": [
+          "30020"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [
+          "4f57e875-eccf-5d87-99a7-918a2320c242",
+          "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+          "f2b74133-957a-5b0a-9d4d-ab36d98a9165"
+        ],
+        "exact": 3,
+        "codes": [
+          "30020"
+        ],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-28",
+      "answerable": false,
+      "targets": 0,
+      "eligible": false,
+      "top5": {
+        "passages": [
+          "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+          "8840d7b6-48d3-5909-8fc4-0fb7c9c62f8b",
+          "61099e7a-63bc-5622-8af3-2a01bd39d405",
+          "a941b22c-b904-5452-a223-4a7b4b6e2c3d",
+          "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac"
+        ],
+        "exact": 0,
+        "codes": [
+          "30003",
+          "30008",
+          "30022",
+          "30033"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [],
+        "exact": 0,
+        "codes": [],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-29",
+      "answerable": false,
+      "targets": 0,
+      "eligible": false,
+      "top5": {
+        "passages": [
+          "5a6294b5-edf0-5176-b0d2-148fe74d5527",
+          "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+          "ed871e8e-81b9-52ca-b15e-41a09237e333",
+          "d37b7e56-c79a-5609-b4d0-af30ce926579",
+          "f93062dd-b51a-576a-88d4-1733d2b443eb"
+        ],
+        "exact": 0,
+        "codes": [
+          "30023",
+          "30024",
+          "30027"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [],
+        "exact": 0,
+        "codes": [],
+        "missing_codes": []
+      }
+    },
+    {
+      "id": "SMS-30",
+      "answerable": false,
+      "targets": 0,
+      "eligible": false,
+      "top5": {
+        "passages": [
+          "066a4810-a452-5c1e-8f51-1a97a398ad92",
+          "f020409f-2858-568d-8339-38df49022f55",
+          "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+          "fc04d0f1-b451-5b93-9ca0-ba43f19b2183",
+          "d1717f94-02f1-5077-9a93-ddc65218447d"
+        ],
+        "exact": 0,
+        "codes": [
+          "30008",
+          "30018",
+          "30024",
+          "30033"
+        ],
+        "missing_codes": []
+      },
+      "prompt": {
+        "passages": [],
+        "exact": 0,
+        "codes": [],
+        "missing_codes": []
+      }
+    }
+  ]
+}

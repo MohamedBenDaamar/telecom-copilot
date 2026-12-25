@@ -1,0 +1,2488 @@
+{
+  "started": "2026-12-25T09:30:54.349211+00:00",
+  "points": 239,
+  "swagger": 200,
+  "invalid_top_k": 422,
+  "cancelled": {
+    "input": {
+      "prompt": "Que signifie le code 30003 ?",
+      "filters": {
+        "category": "destination",
+        "code": "30003"
+      }
+    },
+    "frames": [
+      {
+        "event": "status",
+        "ms": 28.839,
+        "data": {
+          "session_id": "924756b5-c10d-4a0a-9261-241f67ada447",
+          "request_id": "e1357a26-2145-4001-a9fc-028dadea9c48",
+          "phase": "retrieving"
+        }
+      },
+      {
+        "event": "status",
+        "ms": 1138.244,
+        "data": {
+          "session_id": "924756b5-c10d-4a0a-9261-241f67ada447",
+          "request_id": "e1357a26-2145-4001-a9fc-028dadea9c48",
+          "phase": "loading"
+        }
+      },
+      {
+        "event": "status",
+        "ms": 5081.078,
+        "data": {
+          "session_id": "924756b5-c10d-4a0a-9261-241f67ada447",
+          "request_id": "e1357a26-2145-4001-a9fc-028dadea9c48",
+          "phase": "generating"
+        }
+      }
+    ],
+    "disconnect_ms": 6085.851,
+    "worker": [
+      "e1357a26-2145-4001-a9fc-028dadea9c48 started pid=48145",
+      "e1357a26-2145-4001-a9fc-028dadea9c48 loading pid=48145",
+      "e1357a26-2145-4001-a9fc-028dadea9c48 generating pid=48145",
+      "e1357a26-2145-4001-a9fc-028dadea9c48 disconnect",
+      "e1357a26-2145-4001-a9fc-028dadea9c48 stopped pid=48145 exit=-9"
+    ],
+    "observed_stop_ms_after_curl_exit": 104.38,
+    "history": []
+  },
+  "health": {
+    "body": {
+      "status": "ok"
+    },
+    "duration_ms": 12.276,
+    "at_ms": 5745.179
+  },
+  "parallel": [
+    {
+      "input": {
+        "prompt": "Que signifie le code 30003 ?",
+        "filters": {
+          "category": "destination",
+          "code": "30003"
+        },
+        "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627"
+      },
+      "frames": [
+        {
+          "event": "status",
+          "ms": 52.083,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "6bcaebdb-35c6-4514-9aba-6405d12fb34d",
+            "phase": "retrieving"
+          }
+        },
+        {
+          "event": "status",
+          "ms": 1462.223,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "6bcaebdb-35c6-4514-9aba-6405d12fb34d",
+            "phase": "loading"
+          }
+        },
+        {
+          "event": "status",
+          "ms": 5732.592,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "6bcaebdb-35c6-4514-9aba-6405d12fb34d",
+            "phase": "generating"
+          }
+        },
+        {
+          "event": "sources",
+          "ms": 31209.86,
+          "data": {
+            "sources": [
+              {
+                "citation_id": "C3",
+                "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+                "code": "30003",
+                "source": "https://www.twilio.com/docs/api/errors/30003",
+                "title": "30003: Unreachable destination handset",
+                "section": "Possible causes",
+                "content": "The destination number cannot receive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking.",
+                "score": 0.9682539682539681
+              },
+              {
+                "citation_id": "C4",
+                "passage_id": "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+                "code": "30003",
+                "source": "https://www.twilio.com/docs/api/errors/30003",
+                "title": "30003: Unreachable destination handset",
+                "section": "Possible causes",
+                "content": "If you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking.",
+                "score": 0.9420289855072463
+              }
+            ]
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31209.98,
+          "data": {
+            "text": "Le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.032,
+          "data": {
+            "text": "code "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.092,
+          "data": {
+            "text": "30003 "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.101,
+          "data": {
+            "text": "signifie "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.114,
+          "data": {
+            "text": "qu'le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.266,
+          "data": {
+            "text": "destinataire "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.274,
+          "data": {
+            "text": "n'est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.281,
+          "data": {
+            "text": "pas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.351,
+          "data": {
+            "text": "accessible, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.404,
+          "data": {
+            "text": "ce "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.482,
+          "data": {
+            "text": "qui "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.668,
+          "data": {
+            "text": "peut "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.744,
+          "data": {
+            "text": "être "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.84,
+          "data": {
+            "text": "dû "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.852,
+          "data": {
+            "text": "à "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.901,
+          "data": {
+            "text": "un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31210.972,
+          "data": {
+            "text": "fait "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.026,
+          "data": {
+            "text": "que "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.068,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.17,
+          "data": {
+            "text": "numéro "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.402,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.413,
+          "data": {
+            "text": "destination "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.448,
+          "data": {
+            "text": "soit "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.502,
+          "data": {
+            "text": "une "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.914,
+          "data": {
+            "text": "ligne "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31211.963,
+          "data": {
+            "text": "fixe "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.025,
+          "data": {
+            "text": "(landline) "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.177,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.236,
+          "data": {
+            "text": "un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.301,
+          "data": {
+            "text": "type "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.35,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.424,
+          "data": {
+            "text": "ligne "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.451,
+          "data": {
+            "text": "non "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.531,
+          "data": {
+            "text": "pris "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.622,
+          "data": {
+            "text": "en "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.63,
+          "data": {
+            "text": "charge, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.792,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.815,
+          "data": {
+            "text": "à "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.864,
+          "data": {
+            "text": "un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31212.909,
+          "data": {
+            "text": "problème "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.241,
+          "data": {
+            "text": "côté "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.25,
+          "data": {
+            "text": "opérateur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.258,
+          "data": {
+            "text": "(carrier) "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.266,
+          "data": {
+            "text": "empêchant "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.331,
+          "data": {
+            "text": "la "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.34,
+          "data": {
+            "text": "livraison "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.415,
+          "data": {
+            "text": "au "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.469,
+          "data": {
+            "text": "téléphone "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31213.519,
+          "data": {
+            "text": "mobile "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31214.036,
+          "data": {
+            "text": "(handset) "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31214.044,
+          "data": {
+            "text": "[C3]. "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31214.459,
+          "data": {
+            "text": "Le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31214.955,
+          "data": {
+            "text": "code "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31214.982,
+          "data": {
+            "text": "30003 "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.015,
+          "data": {
+            "text": "indique "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.028,
+          "data": {
+            "text": "qu'le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.233,
+          "data": {
+            "text": "destinataire "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.243,
+          "data": {
+            "text": "n'est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.251,
+          "data": {
+            "text": "pas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.258,
+          "data": {
+            "text": "accessible, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.266,
+          "data": {
+            "text": "ce "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.295,
+          "data": {
+            "text": "qui "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.303,
+          "data": {
+            "text": "peut "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.311,
+          "data": {
+            "text": "être "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.319,
+          "data": {
+            "text": "causé "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.326,
+          "data": {
+            "text": "par "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.333,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.386,
+          "data": {
+            "text": "fait "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.394,
+          "data": {
+            "text": "que "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.511,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.586,
+          "data": {
+            "text": "plan "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31215.816,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.027,
+          "data": {
+            "text": "l'abonné "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.061,
+          "data": {
+            "text": "ne "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.07,
+          "data": {
+            "text": "supporte "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.144,
+          "data": {
+            "text": "pas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.47,
+          "data": {
+            "text": "les "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.488,
+          "data": {
+            "text": "messages "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.537,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.546,
+          "data": {
+            "text": "type "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.596,
+          "data": {
+            "text": "short "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.61,
+          "data": {
+            "text": "code, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.618,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.773,
+          "data": {
+            "text": "que "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.783,
+          "data": {
+            "text": "l'opérateur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.893,
+          "data": {
+            "text": "(carrier) "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31216.997,
+          "data": {
+            "text": "bloque "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.005,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.106,
+          "data": {
+            "text": "filtre "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.115,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.165,
+          "data": {
+            "text": "message, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.222,
+          "data": {
+            "text": "notamment "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.275,
+          "data": {
+            "text": "si "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.405,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31217.472,
+          "data": {
+            "text": "message "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.267,
+          "data": {
+            "text": "provient "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.287,
+          "data": {
+            "text": "d'un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.296,
+          "data": {
+            "text": "long "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.304,
+          "data": {
+            "text": "code "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.313,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.322,
+          "data": {
+            "text": "d'un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.333,
+          "data": {
+            "text": "numéro "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.342,
+          "data": {
+            "text": "sans "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.375,
+          "data": {
+            "text": "frais "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 31219.386,
+          "data": {
+            "text": "[C4]."
+          }
+        },
+        {
+          "event": "done",
+          "ms": 31237.715,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "6bcaebdb-35c6-4514-9aba-6405d12fb34d",
+            "status": "answered",
+            "abstention_reason": null,
+            "retrieved": 5,
+            "timing_ms": {
+              "retrieval": 1083.271,
+              "model_first_raw_token": 5992.592,
+              "generation": 21563.412,
+              "validation": 3525.973,
+              "validated": 31190.824,
+              "first_public_token": 31191.898,
+              "total": 31219.477
+            }
+          }
+        }
+      ]
+    },
+    {
+      "input": {
+        "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+        "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627"
+      },
+      "frames": [
+        {
+          "event": "status",
+          "ms": 61.571,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "a46edf87-6356-495e-9896-95d4ab731ea0",
+            "phase": "retrieving"
+          }
+        },
+        {
+          "event": "status",
+          "ms": 1464.093,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "a46edf87-6356-495e-9896-95d4ab731ea0",
+            "phase": "loading"
+          }
+        },
+        {
+          "event": "status",
+          "ms": 5732.486,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "a46edf87-6356-495e-9896-95d4ab731ea0",
+            "phase": "generating"
+          }
+        },
+        {
+          "event": "sources",
+          "ms": 42302.123,
+          "data": {
+            "sources": [
+              {
+                "citation_id": "C1",
+                "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+                "code": "30003",
+                "source": "https://www.twilio.com/docs/api/errors/30003",
+                "title": "30003: Unreachable destination handset",
+                "section": "Description",
+                "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+                "score": 0.9198412698412697
+              },
+              {
+                "citation_id": "C3",
+                "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+                "code": "30003",
+                "source": "https://www.twilio.com/docs/api/errors/30003",
+                "title": "30003: Unreachable destination handset",
+                "section": "Possible solutions",
+                "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again.",
+                "score": 0.8591549295774648
+              },
+              {
+                "citation_id": "C2",
+                "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+                "code": "30007",
+                "source": "https://www.twilio.com/docs/api/errors/30007",
+                "title": "30007: Message filtered",
+                "section": "Description",
+                "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that would be blocked by Twilio are spam, phishing, and fraud.",
+                "score": 0.9037532923617206
+              },
+              {
+                "citation_id": "C4",
+                "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+                "code": "30007",
+                "source": "https://www.twilio.com/docs/api/errors/30007",
+                "title": "30007: Message filtered",
+                "section": "Possible solutions",
+                "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered (blocked)?",
+                "score": 0.9313519813519814
+              }
+            ]
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.143,
+          "data": {
+            "text": "L'erreur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.15,
+          "data": {
+            "text": "30003 "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.313,
+          "data": {
+            "text": "signifie "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.446,
+          "data": {
+            "text": "que "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.46,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.564,
+          "data": {
+            "text": "téléphone "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.58,
+          "data": {
+            "text": "destinataire "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.689,
+          "data": {
+            "text": "n'est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.7,
+          "data": {
+            "text": "pas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.865,
+          "data": {
+            "text": "disponible "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.882,
+          "data": {
+            "text": "sur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.889,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.896,
+          "data": {
+            "text": "réseau "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.902,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.908,
+          "data": {
+            "text": "l'opérateur, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.939,
+          "data": {
+            "text": "ce "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.952,
+          "data": {
+            "text": "qui "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.96,
+          "data": {
+            "text": "se "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.967,
+          "data": {
+            "text": "produit "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.976,
+          "data": {
+            "text": "généralement "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.983,
+          "data": {
+            "text": "lorsque "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42302.989,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.172,
+          "data": {
+            "text": "dispositif "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.181,
+          "data": {
+            "text": "est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.188,
+          "data": {
+            "text": "éteint, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.394,
+          "data": {
+            "text": "n'a "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.45,
+          "data": {
+            "text": "pas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.565,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.592,
+          "data": {
+            "text": "service, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.625,
+          "data": {
+            "text": "ne "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.631,
+          "data": {
+            "text": "peut "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.636,
+          "data": {
+            "text": "pas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.653,
+          "data": {
+            "text": "recevoir "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.659,
+          "data": {
+            "text": "des "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.664,
+          "data": {
+            "text": "SMS "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.669,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.674,
+          "data": {
+            "text": "est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.68,
+          "data": {
+            "text": "temporairement "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.685,
+          "data": {
+            "text": "inreachable "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.804,
+          "data": {
+            "text": "[C1]. "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.812,
+          "data": {
+            "text": "Pour "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.819,
+          "data": {
+            "text": "résoudre "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.826,
+          "data": {
+            "text": "l'erreur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.832,
+          "data": {
+            "text": "30003, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.848,
+          "data": {
+            "text": "vérifie "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.855,
+          "data": {
+            "text": "que "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.862,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.873,
+          "data": {
+            "text": "dispositif "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.88,
+          "data": {
+            "text": "destinataire "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.886,
+          "data": {
+            "text": "est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.92,
+          "data": {
+            "text": "allumé "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.928,
+          "data": {
+            "text": "et "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.934,
+          "data": {
+            "text": "dispose "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.97,
+          "data": {
+            "text": "d'un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.979,
+          "data": {
+            "text": "signal "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42303.986,
+          "data": {
+            "text": "utile "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.089,
+          "data": {
+            "text": "; "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.098,
+          "data": {
+            "text": "si "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.122,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.194,
+          "data": {
+            "text": "signal "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.204,
+          "data": {
+            "text": "est "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.211,
+          "data": {
+            "text": "faible, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.216,
+          "data": {
+            "text": "demandez "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.223,
+          "data": {
+            "text": "à "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.228,
+          "data": {
+            "text": "l'interlocuteur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.234,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.239,
+          "data": {
+            "text": "se "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.244,
+          "data": {
+            "text": "reconnecter "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.249,
+          "data": {
+            "text": "au "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.267,
+          "data": {
+            "text": "réseau "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.273,
+          "data": {
+            "text": "et "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.278,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.371,
+          "data": {
+            "text": "réessayer "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.378,
+          "data": {
+            "text": "[C3]. "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.387,
+          "data": {
+            "text": "Pour "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.392,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.398,
+          "data": {
+            "text": "code "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.402,
+          "data": {
+            "text": "30007, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.408,
+          "data": {
+            "text": "votre "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.413,
+          "data": {
+            "text": "message "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.51,
+          "data": {
+            "text": "a "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.533,
+          "data": {
+            "text": "été "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.608,
+          "data": {
+            "text": "filtré "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.615,
+          "data": {
+            "text": "(bloqué) "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.62,
+          "data": {
+            "text": "par "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.626,
+          "data": {
+            "text": "Twilio "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.806,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.818,
+          "data": {
+            "text": "par "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.826,
+          "data": {
+            "text": "l'opérateur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.837,
+          "data": {
+            "text": "[C2]. "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.843,
+          "data": {
+            "text": "Cela "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.848,
+          "data": {
+            "text": "peut "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42304.976,
+          "data": {
+            "text": "être "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.013,
+          "data": {
+            "text": "fait "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.021,
+          "data": {
+            "text": "par "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.139,
+          "data": {
+            "text": "Twilio "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.144,
+          "data": {
+            "text": "en "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.149,
+          "data": {
+            "text": "cas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.155,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.16,
+          "data": {
+            "text": "violation "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.165,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.233,
+          "data": {
+            "text": "la "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.239,
+          "data": {
+            "text": "politique "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.245,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.25,
+          "data": {
+            "text": "Twilio "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.343,
+          "data": {
+            "text": "sur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.349,
+          "data": {
+            "text": "les "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.355,
+          "data": {
+            "text": "messages "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.36,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.461,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.467,
+          "data": {
+            "text": "la "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.472,
+          "data": {
+            "text": "politique "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.478,
+          "data": {
+            "text": "d'utilisation "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.484,
+          "data": {
+            "text": "acceptée, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.567,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.619,
+          "data": {
+            "text": "par "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.625,
+          "data": {
+            "text": "un "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.631,
+          "data": {
+            "text": "opérateur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.636,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.642,
+          "data": {
+            "text": "téléphonie "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.647,
+          "data": {
+            "text": "mobile "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.805,
+          "data": {
+            "text": "en "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.926,
+          "data": {
+            "text": "cas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42305.931,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.098,
+          "data": {
+            "text": "violation "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.106,
+          "data": {
+            "text": "des "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.112,
+          "data": {
+            "text": "règles "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.118,
+          "data": {
+            "text": "ou "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.134,
+          "data": {
+            "text": "réglementations "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.371,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.439,
+          "data": {
+            "text": "l'opérateur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.445,
+          "data": {
+            "text": "[C2]. "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.45,
+          "data": {
+            "text": "Pour "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.455,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.46,
+          "data": {
+            "text": "code "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.47,
+          "data": {
+            "text": "30007, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.475,
+          "data": {
+            "text": "vérifiez "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.481,
+          "data": {
+            "text": "que "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.488,
+          "data": {
+            "text": "votre "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.493,
+          "data": {
+            "text": "cas "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.498,
+          "data": {
+            "text": "d'utilisation "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.503,
+          "data": {
+            "text": "des "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.85,
+          "data": {
+            "text": "messages "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.857,
+          "data": {
+            "text": "respecte "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.862,
+          "data": {
+            "text": "la "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.867,
+          "data": {
+            "text": "politique "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.873,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.877,
+          "data": {
+            "text": "Twilio "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.882,
+          "data": {
+            "text": "sur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.887,
+          "data": {
+            "text": "les "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42306.892,
+          "data": {
+            "text": "messages "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.193,
+          "data": {
+            "text": "et "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.206,
+          "data": {
+            "text": "la "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.211,
+          "data": {
+            "text": "politique "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.217,
+          "data": {
+            "text": "d'utilisation "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.223,
+          "data": {
+            "text": "acceptée, "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.228,
+          "data": {
+            "text": "et "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.233,
+          "data": {
+            "text": "consultez "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.238,
+          "data": {
+            "text": "l'information "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.243,
+          "data": {
+            "text": "sur "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.249,
+          "data": {
+            "text": "« "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.254,
+          "data": {
+            "text": "Comment "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.258,
+          "data": {
+            "text": "le "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.263,
+          "data": {
+            "text": "filtrage "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.268,
+          "data": {
+            "text": "des "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.325,
+          "data": {
+            "text": "messages "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.331,
+          "data": {
+            "text": "fonctionne "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.336,
+          "data": {
+            "text": "» "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.341,
+          "data": {
+            "text": "pour "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.347,
+          "data": {
+            "text": "comprendre "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.352,
+          "data": {
+            "text": "les "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.357,
+          "data": {
+            "text": "causes "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.362,
+          "data": {
+            "text": "possibles "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.367,
+          "data": {
+            "text": "de "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.371,
+          "data": {
+            "text": "filtrage "
+          }
+        },
+        {
+          "event": "token",
+          "ms": 42307.376,
+          "data": {
+            "text": "[C4]."
+          }
+        },
+        {
+          "event": "done",
+          "ms": 42311.697,
+          "data": {
+            "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+            "request_id": "a46edf87-6356-495e-9896-95d4ab731ea0",
+            "status": "answered",
+            "abstention_reason": null,
+            "retrieved": 5,
+            "timing_ms": {
+              "retrieval": 1086.06,
+              "model_first_raw_token": 3572.793,
+              "generation": 29747.673,
+              "validation": 6530.84,
+              "validated": 42283.35,
+              "first_public_token": 42283.819,
+              "total": 42293.376
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "outside": {
+    "input": {
+      "prompt": "Quelle météo demain à Tunis ?",
+      "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627"
+    },
+    "frames": [
+      {
+        "event": "status",
+        "ms": 33.484,
+        "data": {
+          "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+          "request_id": "7010cbfe-87b8-4350-a351-b30a682a23b7",
+          "phase": "retrieving"
+        }
+      },
+      {
+        "event": "sources",
+        "ms": 1405.366,
+        "data": {
+          "sources": []
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.38,
+        "data": {
+          "text": "Je "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.403,
+        "data": {
+          "text": "ne "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.478,
+        "data": {
+          "text": "peux "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.489,
+        "data": {
+          "text": "pas "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.566,
+        "data": {
+          "text": "répondre "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.574,
+        "data": {
+          "text": "de "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.58,
+        "data": {
+          "text": "façon "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.595,
+        "data": {
+          "text": "fiable "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.632,
+        "data": {
+          "text": "avec "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.638,
+        "data": {
+          "text": "les "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.681,
+        "data": {
+          "text": "preuves "
+        }
+      },
+      {
+        "event": "token",
+        "ms": 1405.727,
+        "data": {
+          "text": "disponibles."
+        }
+      },
+      {
+        "event": "done",
+        "ms": 1409.374,
+        "data": {
+          "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+          "request_id": "7010cbfe-87b8-4350-a351-b30a682a23b7",
+          "status": "abstained",
+          "abstention_reason": "insufficient_relevance",
+          "retrieved": 5,
+          "timing_ms": {
+            "retrieval": 1006.827,
+            "model_first_raw_token": null,
+            "generation": 0.0,
+            "validation": 0.0,
+            "validated": 1380.588,
+            "first_public_token": 1380.858,
+            "total": 1384.288
+          }
+        }
+      }
+    ]
+  },
+  "history": [
+    {
+      "sequence": 4,
+      "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+      "request_id": "6bcaebdb-35c6-4514-9aba-6405d12fb34d",
+      "created_at": "2026-12-25T09:31:31.831397Z",
+      "prompt": "Que signifie le code 30003 ?",
+      "parameters": {
+        "top_k": 5,
+        "filters": {
+          "code": "30003",
+          "category": "destination"
+        }
+      },
+      "result": {
+        "status": "answered",
+        "answer": "Le code 30003 signifie qu'le destinataire n'est pas accessible, ce qui peut être dû à un fait que le numéro de destination soit une ligne fixe (landline) ou un type de ligne non pris en charge, ou à un problème côté opérateur (carrier) empêchant la livraison au téléphone mobile (handset) [C3]. Le code 30003 indique qu'le destinataire n'est pas accessible, ce qui peut être causé par le fait que le plan de l'abonné ne supporte pas les messages de type short code, ou que l'opérateur (carrier) bloque ou filtre le message, notamment si le message provient d'un long code ou d'un numéro sans frais [C4].",
+        "citations": [
+          {
+            "citation_id": "C3",
+            "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Possible causes",
+            "content": "The destination number cannot receive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking.",
+            "score": 0.9682539682539681
+          },
+          {
+            "citation_id": "C4",
+            "passage_id": "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Possible causes",
+            "content": "If you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking.",
+            "score": 0.9420289855072463
+          }
+        ],
+        "abstention_reason": null,
+        "retrieved": 5,
+        "retrieval_ms": 1083.271,
+        "raw_first_token_ms": 5992.592,
+        "generation_ms": 21563.412,
+        "validation_ms": 3525.973
+      }
+    },
+    {
+      "sequence": 5,
+      "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+      "request_id": "a46edf87-6356-495e-9896-95d4ab731ea0",
+      "created_at": "2026-12-25T09:31:42.913363Z",
+      "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+      "parameters": {
+        "top_k": 5,
+        "filters": {
+          "code": null,
+          "category": null
+        }
+      },
+      "result": {
+        "status": "answered",
+        "answer": "L'erreur 30003 signifie que le téléphone destinataire n'est pas disponible sur le réseau de l'opérateur, ce qui se produit généralement lorsque le dispositif est éteint, n'a pas de service, ne peut pas recevoir des SMS ou est temporairement inreachable [C1]. Pour résoudre l'erreur 30003, vérifie que le dispositif destinataire est allumé et dispose d'un signal utile ; si le signal est faible, demandez à l'interlocuteur de se reconnecter au réseau et de réessayer [C3]. Pour le code 30007, votre message a été filtré (bloqué) par Twilio ou par l'opérateur [C2]. Cela peut être fait par Twilio en cas de violation de la politique de Twilio sur les messages ou de la politique d'utilisation acceptée, ou par un opérateur de téléphonie mobile en cas de violation des règles ou réglementations de l'opérateur [C2]. Pour le code 30007, vérifiez que votre cas d'utilisation des messages respecte la politique de Twilio sur les messages et la politique d'utilisation acceptée, et consultez l'information sur « Comment le filtrage des messages fonctionne » pour comprendre les causes possibles de filtrage [C4].",
+        "citations": [
+          {
+            "citation_id": "C1",
+            "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Description",
+            "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+            "score": 0.9198412698412697
+          },
+          {
+            "citation_id": "C3",
+            "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Possible solutions",
+            "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again.",
+            "score": 0.8591549295774648
+          },
+          {
+            "citation_id": "C2",
+            "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+            "code": "30007",
+            "source": "https://www.twilio.com/docs/api/errors/30007",
+            "title": "30007: Message filtered",
+            "section": "Description",
+            "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that would be blocked by Twilio are spam, phishing, and fraud.",
+            "score": 0.9037532923617206
+          },
+          {
+            "citation_id": "C4",
+            "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+            "code": "30007",
+            "source": "https://www.twilio.com/docs/api/errors/30007",
+            "title": "30007: Message filtered",
+            "section": "Possible solutions",
+            "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered (blocked)?",
+            "score": 0.9313519813519814
+          }
+        ],
+        "abstention_reason": null,
+        "retrieved": 5,
+        "retrieval_ms": 1086.06,
+        "raw_first_token_ms": 3572.793,
+        "generation_ms": 29747.673,
+        "validation_ms": 6530.84
+      }
+    },
+    {
+      "sequence": 6,
+      "session_id": "aa193cbc-b53c-4159-b611-eb8aac402627",
+      "request_id": "7010cbfe-87b8-4350-a351-b30a682a23b7",
+      "created_at": "2026-12-25T09:31:44.325450Z",
+      "prompt": "Quelle météo demain à Tunis ?",
+      "parameters": {
+        "top_k": 5,
+        "filters": {
+          "code": null,
+          "category": null
+        }
+      },
+      "result": {
+        "status": "abstained",
+        "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+        "citations": [],
+        "abstention_reason": "insufficient_relevance",
+        "retrieved": 5,
+        "retrieval_ms": 1006.827,
+        "raw_first_token_ms": null,
+        "generation_ms": 0.0,
+        "validation_ms": 0.0
+      }
+    }
+  ],
+  "finished": "2026-12-25T09:31:44.344006+00:00"
+}

@@ -27,8 +27,22 @@ async def connections():
                     return (await conn.scalar(text("SELECT 1"))) == 1
 
             async def qdrant() -> bool:
-                return (await client.get("/readyz")).status_code == 200
+                if (await client.get("/readyz")).status_code != 200:
+                    return False
+                collection = os.getenv("CHAT_COLLECTION")
+                if not collection:
+                    return True
+                aliases = (await client.get("/aliases")).raise_for_status().json()
+                if not any(
+                    item["alias_name"] == "sms_current" and item["collection_name"] == collection
+                    for item in aliases["result"]["aliases"]
+                ):
+                    return False
+                count = await client.post(
+                    "/collections/sms_current/points/count", json={"exact": True}
+                )
+                return count.raise_for_status().json()["result"]["count"] == 239
 
-            yield postgres, qdrant
+            yield (postgres, qdrant), engine
     finally:
         await engine.dispose()

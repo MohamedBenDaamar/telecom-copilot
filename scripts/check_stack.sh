@@ -7,6 +7,8 @@ curl -fsS "$api/ready"
 curl -fsS "$api/docs" >/dev/null
 curl -fsS "$api/api/v1/examples" | python3 -c 'import json,sys; assert len(json.load(sys.stdin))==4'
 node tests/browser_smoke.cjs
+node tests/browser_chat_errors.cjs
+node tests/browser_sources.cjs
 docker compose stop qdrant
 test "$(curl -sS -o /dev/null -w '%{http_code}' "$api/ready")" = 503
 curl -fsS "$api/health"

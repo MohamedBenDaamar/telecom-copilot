@@ -19,7 +19,9 @@
       {
         "name": "next"
       }
-    ]
+    ],
+    "allowJs": false,
+    "incremental": false
   },
   "include": [
     "next-env.d.ts",

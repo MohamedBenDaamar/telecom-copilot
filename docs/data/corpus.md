@@ -19,3 +19,7 @@ Le fichier [sources.csv](../../data/sources.csv) répertorie les adresses des fi
 ## Instantané de référence
 
 L’[essai d’indexation](../testing/M2.md) a traité 34 articles et 102 sections. Les 239 passages du découpage retenu couvrent le volume visé. Le collecteur stocke les textes dans le cache local. Le dépôt contient le catalogue, les scripts et les [mesures avec empreinte](../benchmarks/m2.json). L’empreinte permet de détecter un changement de corpus. Pour rejouer exactement les mêmes textes après une modification du site, conserver le volume de cache de l’exécution d’origine.
+
+## Distribution de la démonstration M8
+
+Le profil de production fournit séparément l’[instantané normalisé des fiches Twilio](../../deployment/twilio.json) pour figer les sources de la démonstration. Chaque fiche conserve son code, ses sections et son URL. L’empreinte des documents correspond à M2. Les textes provenant du dictionnaire Twilio sont en anglais. Leur date de collecte figure dans le fichier. Cet instantané ne suit pas automatiquement les modifications du site. La collecte de développement et ses caches restent indépendants.

@@ -1,0 +1,5 @@
+backend running healthy
+frontend running healthy
+ingest exited
+postgres running healthy
+qdrant running healthy

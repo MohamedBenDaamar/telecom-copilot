@@ -34,7 +34,7 @@ class BM25:
         self.frequencies = [Counter(terms) for terms in self.terms]
         self.lengths = [len(terms) for terms in self.terms]
         self.average_length = sum(self.lengths) / len(self.lengths)
-        document_frequency = Counter()
+        document_frequency: Counter[str] = Counter()
         for terms in self.terms:
             document_frequency.update(set(terms))
         count = len(points)
@@ -50,7 +50,14 @@ class BM25:
             [{"id": identifier, "payload": payload} for identifier, payload in points.items()]
         )
 
-    def search(self, query: str, *, category: str | None = None, limit: int = CANDIDATE_LIMIT):
+    def search(
+        self,
+        query: str,
+        *,
+        category: str | None = None,
+        code: str | None = None,
+        limit: int = CANDIDATE_LIMIT,
+    ):
         if not query.strip():
             return []
         if not 1 <= limit <= CANDIDATE_LIMIT:
@@ -61,6 +68,8 @@ class BM25:
             self.points, self.frequencies, self.lengths, strict=True
         ):
             if category and point["payload"]["category"] != category:
+                continue
+            if code and point["payload"]["code"] != code:
                 continue
             score = 0.0
             for term in query_terms:
@@ -82,7 +91,7 @@ def rrf(dense: list[dict], lexical: list[dict], *, k: int = RRF_K, limit: int = 
         raise ValueError("RRF k must be positive")
     if not 1 <= limit <= CANDIDATE_LIMIT:
         raise ValueError(f"limit must be between 1 and {CANDIDATE_LIMIT}")
-    fused = {}
+    fused: dict[str, dict] = {}
     for source, hits in (("dense", dense), ("bm25", lexical)):
         for rank, hit in enumerate(hits[:limit], 1):
             row = fused.setdefault(
@@ -106,6 +115,59 @@ def rrf(dense: list[dict], lexical: list[dict], *, k: int = RRF_K, limit: int = 
     return rows[:limit]
 
 
+def preferred_sections(query: str) -> tuple[str, ...]:
+    definition = re.search(
+        r"signifi|veut dire|signal[eé]|défini|diagnostic|prouve|déduire|différence|distinguer"
+        r"|qu.est.ce que|^\s*(?:code |erreur )?3\d{4}\s*\??$",
+        query,
+        re.I,
+    )
+    troubleshooting = re.search(
+        r"vérifi|contrôl|test|prépar|résou|corrig|faire|répéter|surveill|retrouv|"
+        r"comment|réessai|réessay|noter|dépann|solution|procédure",
+        query,
+        re.I,
+    )
+    sections = []
+    if troubleshooting:
+        sections.append("Possible solutions")
+    if definition:
+        sections.append("Description")
+    return tuple(sections)
+
+
+def section_rank(query: str, fused: list[dict]) -> list[dict]:
+    """Promote intent matches within RRF candidates, retaining their original scores."""
+    preferred = preferred_sections(query)
+    if not preferred:
+        return fused
+    codes = list(dict.fromkeys(re.findall(r"\b3\d{4}\b", query)))
+    if not codes:
+        # Keep the code at each rank for symptom-only queries.
+        groups: dict[str, list[dict]] = {}
+        for hit in fused:
+            groups.setdefault(hit["payload"]["code"], []).append(hit)
+        ordered = {
+            code: iter(sorted(hits, key=lambda h: h["payload"]["section"] not in preferred))
+            for code, hits in groups.items()
+        }
+        return [next(ordered[hit["payload"]["code"]]) for hit in fused]
+
+    matches = [hit for hit in fused if hit["payload"]["code"] in codes]
+    # Give each requested code one slot per intent before filling from RRF.
+    promoted = []
+    for section in preferred:
+        for code in codes:
+            for hit in matches:
+                if hit["payload"]["code"] == code and hit["payload"]["section"] == section:
+                    promoted.append(hit)
+                    break
+    selected = {h["id"] for h in promoted}
+    remaining = [h for h in matches if h["id"] not in selected]
+    remaining.sort(key=lambda h: h["payload"]["section"] not in preferred)
+    return promoted + remaining + [h for h in fused if h["payload"]["code"] not in codes]
+
+
 class CrossEncoder:
     """Lazy CPU wrapper around the required BAAI cross-encoder."""
 
@@ -117,8 +179,12 @@ class CrossEncoder:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         self.torch = torch
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
+        # MLX may already have imported the Hub before HF_HOME was configured.
+        cache_dir = os.getenv("HF_HUB_CACHE", os.path.join(os.environ["HF_HOME"], "hub"))
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, cache_dir=cache_dir)
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            model_name, cache_dir=cache_dir
+        )
         self.model.eval()
         self.model.to("cpu")
         self.model_name = model_name
@@ -156,21 +222,26 @@ async def hybrid_search(
     *,
     name: str = ALIAS,
     category: str | None = None,
+    code: str | None = None,
     candidates: int = CANDIDATE_LIMIT,
     limit: int = RESULT_LIMIT,
     reranker=None,
+    section_aware=False,
 ):
     """Run dense and BM25 retrieval concurrently, then fuse and optionally rerank."""
     if not 1 <= limit <= RESULT_LIMIT or not limit <= candidates <= CANDIDATE_LIMIT:
         raise ValueError("limit must be 1..5 and candidates must be limit..20")
+    if section_aware and reranker:
+        raise ValueError("Select either section ranking or the cross-encoder")
     dense, lexical = await asyncio.gather(
-        search(http, vector, name=name, category=category, limit=candidates),
-        asyncio.to_thread(bm25.search, query, category=category, limit=candidates),
+        search(http, vector, name=name, category=category, code=code, limit=candidates),
+        asyncio.to_thread(bm25.search, query, category=category, code=code, limit=candidates),
     )
     fused = rrf(dense, lexical, limit=candidates)
-    final = (
-        await asyncio.to_thread(rerank, query, fused, reranker, limit=limit)
-        if reranker
-        else fused[:limit]
-    )
+    if section_aware:
+        final = section_rank(query, fused)[:limit]
+    elif reranker:
+        final = await asyncio.to_thread(rerank, query, fused, reranker, limit=limit)
+    else:
+        final = fused[:limit]
     return {"dense": dense, "bm25": lexical, "rrf": fused, "reranked": final}

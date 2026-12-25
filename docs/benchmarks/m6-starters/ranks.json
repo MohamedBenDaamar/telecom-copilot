@@ -1,0 +1,539 @@
+[
+  {
+    "request_id": "1a8b6d21-822c-42eb-b53a-d57deeab6603",
+    "passages": [
+      {
+        "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30003",
+        "score": 0.030158730158730156
+      },
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "citation_id": "C2",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.029631255487269532
+      },
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.028169014084507043
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.030536130536130537
+      },
+      {
+        "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.03278688524590164
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  },
+  {
+    "request_id": "b6d62a1d-406a-4067-bbeb-637fc05c9c7a",
+    "passages": [
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "citation_id": "C1",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.02817460317460317
+      },
+      {
+        "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "citation_id": "C2",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.032018442622950824
+      },
+      {
+        "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.03200204813108039
+      },
+      {
+        "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "citation_id": "C4",
+        "section": "Possible causes",
+        "code": "30003",
+        "score": 0.03177805800756621
+      },
+      {
+        "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.030834914611005692
+      }
+    ],
+    "proposal_markers": [
+      "C1"
+    ]
+  },
+  {
+    "request_id": "cbc7bfde-7134-4a7c-bfe0-2f1c89dcf203",
+    "passages": [
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.030536130536130537
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "citation_id": "C2",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.030090497737556562
+      },
+      {
+        "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "citation_id": "C3",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.032266458495966696
+      },
+      {
+        "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.03225806451612903
+      },
+      {
+        "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "citation_id": "C5",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.031544957774465976
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2"
+    ]
+  },
+  {
+    "request_id": "e5f537b0-1e47-4422-89f5-afaa7ff6b766",
+    "passages": [
+      {
+        "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30005",
+        "score": 0.03149801587301587
+      },
+      {
+        "passage_id": "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "citation_id": "C2",
+        "section": "Description",
+        "code": "30006",
+        "score": 0.03278688524590164
+      },
+      {
+        "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30005",
+        "score": 0.0315136476426799
+      },
+      {
+        "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30006",
+        "score": 0.03055037313432836
+      },
+      {
+        "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30005",
+        "score": 0.03252247488101534
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  },
+  {
+    "request_id": "356170a1-1061-4c4a-ac84-b8ae580332d2",
+    "passages": [
+      {
+        "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30003",
+        "score": 0.030158730158730156
+      },
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "citation_id": "C2",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.029631255487269532
+      },
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.028169014084507043
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.030536130536130537
+      },
+      {
+        "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.03278688524590164
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  },
+  {
+    "request_id": "aa76807b-24e3-4ef4-b88b-8ec6f43cdaf4",
+    "passages": [
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "citation_id": "C1",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.02817460317460317
+      },
+      {
+        "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "citation_id": "C2",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.032018442622950824
+      },
+      {
+        "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.03200204813108039
+      },
+      {
+        "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "citation_id": "C4",
+        "section": "Possible causes",
+        "code": "30003",
+        "score": 0.03177805800756621
+      },
+      {
+        "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.030834914611005692
+      }
+    ],
+    "proposal_markers": [
+      "C1"
+    ]
+  },
+  {
+    "request_id": "9e31f82e-54fd-4604-af1f-605d27071d66",
+    "passages": [
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.030536130536130537
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "citation_id": "C2",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.030090497737556562
+      },
+      {
+        "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "citation_id": "C3",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.032266458495966696
+      },
+      {
+        "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.03225806451612903
+      },
+      {
+        "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "citation_id": "C5",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.031544957774465976
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2"
+    ]
+  },
+  {
+    "request_id": "b8803aee-5634-490b-97a7-3de7cd6f2179",
+    "passages": [
+      {
+        "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30005",
+        "score": 0.03149801587301587
+      },
+      {
+        "passage_id": "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "citation_id": "C2",
+        "section": "Description",
+        "code": "30006",
+        "score": 0.03278688524590164
+      },
+      {
+        "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30005",
+        "score": 0.0315136476426799
+      },
+      {
+        "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30006",
+        "score": 0.03055037313432836
+      },
+      {
+        "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30005",
+        "score": 0.03252247488101534
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  },
+  {
+    "request_id": "4d727d30-75ad-42f7-a1d4-d6acc9181692",
+    "passages": [
+      {
+        "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30003",
+        "score": 0.030158730158730156
+      },
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "citation_id": "C2",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.029631255487269532
+      },
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.028169014084507043
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.030536130536130537
+      },
+      {
+        "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.03278688524590164
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  },
+  {
+    "request_id": "5721f521-e08c-4b4e-8be2-1f86c0fa46e7",
+    "passages": [
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "citation_id": "C1",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.02817460317460317
+      },
+      {
+        "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "citation_id": "C2",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.032018442622950824
+      },
+      {
+        "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.03200204813108039
+      },
+      {
+        "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "citation_id": "C4",
+        "section": "Possible causes",
+        "code": "30003",
+        "score": 0.03177805800756621
+      },
+      {
+        "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30003",
+        "score": 0.030834914611005692
+      }
+    ],
+    "proposal_markers": [
+      "C1"
+    ]
+  },
+  {
+    "request_id": "c6b094e9-57ef-4c63-afab-a0d20ae9c307",
+    "passages": [
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.030536130536130537
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "citation_id": "C2",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.030090497737556562
+      },
+      {
+        "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "citation_id": "C3",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.032266458495966696
+      },
+      {
+        "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30007",
+        "score": 0.03225806451612903
+      },
+      {
+        "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "citation_id": "C5",
+        "section": "Description",
+        "code": "30007",
+        "score": 0.031544957774465976
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2"
+    ]
+  },
+  {
+    "request_id": "3079a4be-9e95-4bda-9b20-2bf940f4bebd",
+    "passages": [
+      {
+        "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "citation_id": "C1",
+        "section": "Description",
+        "code": "30005",
+        "score": 0.03149801587301587
+      },
+      {
+        "passage_id": "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "citation_id": "C2",
+        "section": "Description",
+        "code": "30006",
+        "score": 0.03278688524590164
+      },
+      {
+        "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "citation_id": "C3",
+        "section": "Possible solutions",
+        "code": "30005",
+        "score": 0.0315136476426799
+      },
+      {
+        "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "citation_id": "C4",
+        "section": "Possible solutions",
+        "code": "30006",
+        "score": 0.03055037313432836
+      },
+      {
+        "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "citation_id": "C5",
+        "section": "Possible solutions",
+        "code": "30005",
+        "score": 0.03252247488101534
+      }
+    ],
+    "proposal_markers": [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ]
+  }
+]

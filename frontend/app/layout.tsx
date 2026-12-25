@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter/index.css';
 import './style.css';
 import type { ReactNode } from 'react';
 
@@ -6,6 +7,10 @@ export const metadata = {
   description: 'Consulter les causes possibles d’un échec de livraison de SMS.',
 };
 
-export default function Layout({children}: {children: ReactNode}) {
-  return <html lang="fr"><body>{children}</body></html>;
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="fr">
+      <body>{children}</body>
+    </html>
+  );
 }

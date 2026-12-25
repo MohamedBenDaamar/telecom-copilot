@@ -1,0 +1,49 @@
+@base = http://127.0.0.1:8000
+@session = a2fd055a-6202-4d50-8aa3-98afba29f9cd
+
+### Swagger
+GET {{base}}/docs
+
+### Comparaison dans une session explicite
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "session_id": "{{session}}",
+  "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+  "top_k": 5
+}
+
+### Diagnostic filtré dans la même session. Interrompre pendant generating pour tester l’arrêt.
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "session_id": "{{session}}",
+  "prompt": "Que signifie le code 30003 ?",
+  "filters": {"category": "destination", "code": "30003"}
+}
+
+### Historique des tours terminés
+GET {{base}}/api/v1/sessions/{{session}}/history
+
+### Hors périmètre. Le premier status contient le nouvel UUID.
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{"prompt": "Quelle météo demain à Tunis ?"}
+
+### HTTP 422 avant inférence
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "  ", "top_k": 21, "session_id": "invalide"}
+
+### HTTP 500 si le moteur natif est arrêté
+POST {{base}}/api/v1/chat/stream
+Content-Type: application/json
+
+{"prompt": "Que signifie le code 30003 ?"}

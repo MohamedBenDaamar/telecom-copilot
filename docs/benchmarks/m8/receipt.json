@@ -1,0 +1,164 @@
+{
+  "started": "2026-12-25T12:53:41.135Z",
+  "desktop": {
+    "width": 1440,
+    "height": 900
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "posts": [
+    {
+      "session_id": "e6b4f690-462c-4f78-917d-4b489ccaf6f8",
+      "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+      "top_k": 5,
+      "filters": {
+        "category": null,
+        "code": null
+      }
+    },
+    {
+      "session_id": "e6b4f690-462c-4f78-917d-4b489ccaf6f8",
+      "prompt": "Que signifie le code 30003 ?",
+      "top_k": 4,
+      "filters": {
+        "category": "destination",
+        "code": "30003"
+      }
+    },
+    {
+      "session_id": "b607db8b-31b3-49eb-9a14-c3373f7a8f68",
+      "prompt": "Quelle météo demain à Tunis ?",
+      "top_k": 5,
+      "filters": {
+        "category": null,
+        "code": null
+      }
+    }
+  ],
+  "phases": [
+    {
+      "value": "retrieving",
+      "id": "1d600920-5455-4d37-b494-964ecb49ee09",
+      "at": "2026-12-25T12:53:42.814Z"
+    },
+    {
+      "value": "loading",
+      "id": "1d600920-5455-4d37-b494-964ecb49ee09",
+      "at": "2026-12-25T12:53:44.098Z"
+    },
+    {
+      "value": "generating",
+      "id": "1d600920-5455-4d37-b494-964ecb49ee09",
+      "at": "2026-12-25T12:53:46.292Z"
+    },
+    {
+      "value": "generating",
+      "id": "c362da9c-b3ff-4918-befb-9981e947d169",
+      "at": "2026-12-25T12:54:02.608Z"
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "comparison": {
+    "done": {
+      "session_id": "e6b4f690-462c-4f78-917d-4b489ccaf6f8",
+      "request_id": "1d600920-5455-4d37-b494-964ecb49ee09",
+      "status": "answered",
+      "abstention_reason": null,
+      "retrieved": 5,
+      "timing_ms": {
+        "retrieval": 702.386,
+        "model_first_raw_token": 1425.177,
+        "generation": 9219.036,
+        "validation": 3113.87,
+        "validated": 15774.855,
+        "first_public_token": 15775.22,
+        "total": 15788.63
+      }
+    },
+    "times": {
+      "first": 15786.699999988079,
+      "total": 15800
+    },
+    "result": {
+      "status": "answered",
+      "answer": "L'erreur 30003 signifie que le téléphone de destination n'est pas disponible sur le réseau de l'opérateur [C1]. Pour résoudre l'erreur 30003, vérifie que le téléphone de destination est allumé et possède un signal suffisant ; si le signal est faible, demande à l'interlocuteur de se reconnecter au réseau et de réessayer [C3]. Pour le code 30007, votre message a été filtré (bloqué) par Twilio ou par l'opérateur [C2]. Pour le code 30007, vérifiez que votre cas d'utilisation de messagerie respecte la politique de messagerie et la politique d'utilisation acceptables de Twilio [C4].",
+      "citations": [
+        {
+          "citation_id": "C1",
+          "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+          "code": "30003",
+          "source": "https://www.twilio.com/docs/api/errors/30003",
+          "title": "30003: Unreachable destination handset",
+          "section": "Description",
+          "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+          "score": 0.9198412698412697
+        },
+        {
+          "citation_id": "C3",
+          "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+          "code": "30003",
+          "source": "https://www.twilio.com/docs/api/errors/30003",
+          "title": "30003: Unreachable destination handset",
+          "section": "Possible solutions",
+          "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again.",
+          "score": 0.8591549295774648
+        },
+        {
+          "citation_id": "C2",
+          "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "code": "30007",
+          "source": "https://www.twilio.com/docs/api/errors/30007",
+          "title": "30007: Message filtered",
+          "section": "Description",
+          "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that would be blocked by Twilio are spam, phishing, and fraud.",
+          "score": 0.9037532923617206
+        },
+        {
+          "citation_id": "C4",
+          "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "code": "30007",
+          "source": "https://www.twilio.com/docs/api/errors/30007",
+          "title": "30007: Message filtered",
+          "section": "Possible solutions",
+          "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered (blocked)?",
+          "score": 0.9313519813519814
+        }
+      ],
+      "abstention_reason": null,
+      "retrieved": 5,
+      "retrieval_ms": 702.386,
+      "raw_first_token_ms": 1425.177,
+      "generation_ms": 9219.036,
+      "validation_ms": 3113.87
+    },
+    "metrics": "Premier jeton\n15,79 s\nTotal\n15,80 s\nScore moyen\n90,35 %",
+    "average": 0.903525368283109
+  },
+  "restored": true,
+  "cancelled": {
+    "id": "c362da9c-b3ff-4918-befb-9981e947d169",
+    "worker": [
+      "c362da9c-b3ff-4918-befb-9981e947d169 started pid=69893",
+      "c362da9c-b3ff-4918-befb-9981e947d169 loading pid=69893",
+      "c362da9c-b3ff-4918-befb-9981e947d169 generating pid=69893",
+      "c362da9c-b3ff-4918-befb-9981e947d169 disconnect",
+      "c362da9c-b3ff-4918-befb-9981e947d169 stopped pid=69893 exit=-9"
+    ],
+    "observedMsAfterClickStart": 172
+  },
+  "outside": {
+    "status": "abstained",
+    "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+    "citations": [],
+    "abstention_reason": "insufficient_relevance",
+    "retrieved": 5,
+    "retrieval_ms": 506.837,
+    "raw_first_token_ms": null,
+    "generation_ms": 0,
+    "validation_ms": 0
+  },
+  "finished": "2026-12-25T12:54:04.655Z"
+}

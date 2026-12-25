@@ -1,0 +1,40 @@
+{
+  "purpose": "Synthetic denominator check only",
+  "inputs": [
+    {
+      "user_input": "Où est le colis ?",
+      "reference": "Le colis est à Paris.",
+      "retrieved_contexts": [
+        "The parcel is located in Paris."
+      ],
+      "response": "Le colis est à Paris [C1]."
+    },
+    {
+      "user_input": "Où est le livre ?",
+      "reference": "Le livre est à Lyon.",
+      "retrieved_contexts": [
+        "The book is located in Lyon."
+      ]
+    }
+  ],
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "embedding": "Xenova/multilingual-e5-small",
+  "counts": {
+    "context_precision": {
+      "eligible": 2,
+      "scored": 2
+    },
+    "context_recall": {
+      "eligible": 2,
+      "scored": 2
+    },
+    "faithfulness": {
+      "eligible": 1,
+      "scored": 1
+    },
+    "answer_relevancy": {
+      "eligible": 1,
+      "scored": 1
+    }
+  }
+}

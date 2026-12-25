@@ -1,0 +1,212 @@
+{
+  "scope": "model-assisted technical review, no human validation or Ragas",
+  "cases": "9cd92d5f3f3fb804607ae2209105dc5c52102c68666c6a6a94f1e16d508b71ae",
+  "corpus": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "historical": {
+    "A": {
+      "digest": "79d71d5ddd76beeaa48158102a8da803617155edf9604e21bc112d60a4ea6c20",
+      "counts": {
+        "abstention": 11,
+        "partiel": 8,
+        "corriger": 3,
+        "complet": 5,
+        "hors_perimetre_refuse": 3
+      },
+      "citations": 27,
+      "verdicts": {
+        "SMS-01": "abstention",
+        "SMS-02": "partiel",
+        "SMS-03": "partiel",
+        "SMS-04": "corriger",
+        "SMS-05": "complet",
+        "SMS-06": "abstention",
+        "SMS-07": "complet",
+        "SMS-08": "abstention",
+        "SMS-09": "corriger",
+        "SMS-10": "partiel",
+        "SMS-11": "abstention",
+        "SMS-12": "complet",
+        "SMS-13": "abstention",
+        "SMS-14": "partiel",
+        "SMS-15": "abstention",
+        "SMS-16": "complet",
+        "SMS-17": "abstention",
+        "SMS-18": "abstention",
+        "SMS-19": "abstention",
+        "SMS-20": "complet",
+        "SMS-21": "corriger",
+        "SMS-22": "abstention",
+        "SMS-23": "partiel",
+        "SMS-24": "partiel",
+        "SMS-25": "partiel",
+        "SMS-26": "abstention",
+        "SMS-27": "partiel",
+        "SMS-28": "hors_perimetre_refuse",
+        "SMS-29": "hors_perimetre_refuse",
+        "SMS-30": "hors_perimetre_refuse"
+      }
+    },
+    "B": {
+      "digest": "aaf39f9d8a068f338fedaf5316981f0282996e21ca0a77868e812f5c419995a3",
+      "counts": {
+        "abstention": 9,
+        "partiel": 8,
+        "complet": 8,
+        "corriger": 2,
+        "hors_perimetre_refuse": 3
+      },
+      "citations": 31,
+      "verdicts": {
+        "SMS-01": "abstention",
+        "SMS-02": "partiel",
+        "SMS-03": "partiel",
+        "SMS-04": "complet",
+        "SMS-05": "complet",
+        "SMS-06": "abstention",
+        "SMS-07": "complet",
+        "SMS-08": "complet",
+        "SMS-09": "complet",
+        "SMS-10": "abstention",
+        "SMS-11": "abstention",
+        "SMS-12": "complet",
+        "SMS-13": "abstention",
+        "SMS-14": "partiel",
+        "SMS-15": "abstention",
+        "SMS-16": "complet",
+        "SMS-17": "corriger",
+        "SMS-18": "corriger",
+        "SMS-19": "partiel",
+        "SMS-20": "complet",
+        "SMS-21": "abstention",
+        "SMS-22": "abstention",
+        "SMS-23": "partiel",
+        "SMS-24": "partiel",
+        "SMS-25": "partiel",
+        "SMS-26": "abstention",
+        "SMS-27": "partiel",
+        "SMS-28": "hors_perimetre_refuse",
+        "SMS-29": "hors_perimetre_refuse",
+        "SMS-30": "hors_perimetre_refuse"
+      }
+    },
+    "C": {
+      "digest": "87749fd3fb8861987706a495186e0245eeced9b5557f8952ad49d159f497bfa7",
+      "counts": {
+        "corriger": 4,
+        "complet": 8,
+        "abstention": 12,
+        "partiel": 3,
+        "hors_perimetre_refuse": 3
+      },
+      "citations": 27,
+      "verdicts": {
+        "SMS-01": "corriger",
+        "SMS-02": "complet",
+        "SMS-03": "abstention",
+        "SMS-04": "complet",
+        "SMS-05": "complet",
+        "SMS-06": "complet",
+        "SMS-07": "corriger",
+        "SMS-08": "complet",
+        "SMS-09": "complet",
+        "SMS-10": "corriger",
+        "SMS-11": "abstention",
+        "SMS-12": "abstention",
+        "SMS-13": "abstention",
+        "SMS-14": "partiel",
+        "SMS-15": "abstention",
+        "SMS-16": "complet",
+        "SMS-17": "partiel",
+        "SMS-18": "abstention",
+        "SMS-19": "abstention",
+        "SMS-20": "corriger",
+        "SMS-21": "abstention",
+        "SMS-22": "abstention",
+        "SMS-23": "abstention",
+        "SMS-24": "complet",
+        "SMS-25": "partiel",
+        "SMS-26": "abstention",
+        "SMS-27": "abstention",
+        "SMS-28": "hors_perimetre_refuse",
+        "SMS-29": "hors_perimetre_refuse",
+        "SMS-30": "hors_perimetre_refuse"
+      }
+    },
+    "S": {
+      "digest": "3c62e9a75ab4efa215cb8780bb214a59bdb14286cf21a055cefb94311e856f69",
+      "counts": {
+        "complet": 11,
+        "partiel": 5,
+        "abstention": 9,
+        "corriger": 2,
+        "hors_perimetre_refuse": 3
+      },
+      "citations": 32,
+      "verdicts": {
+        "SMS-01": "complet",
+        "SMS-02": "partiel",
+        "SMS-03": "partiel",
+        "SMS-04": "complet",
+        "SMS-05": "complet",
+        "SMS-06": "abstention",
+        "SMS-07": "abstention",
+        "SMS-08": "complet",
+        "SMS-09": "complet",
+        "SMS-10": "corriger",
+        "SMS-11": "abstention",
+        "SMS-12": "complet",
+        "SMS-13": "abstention",
+        "SMS-14": "partiel",
+        "SMS-15": "abstention",
+        "SMS-16": "complet",
+        "SMS-17": "abstention",
+        "SMS-18": "abstention",
+        "SMS-19": "complet",
+        "SMS-20": "corriger",
+        "SMS-21": "complet",
+        "SMS-22": "complet",
+        "SMS-23": "partiel",
+        "SMS-24": "abstention",
+        "SMS-25": "partiel",
+        "SMS-26": "abstention",
+        "SMS-27": "complet",
+        "SMS-28": "hors_perimetre_refuse",
+        "SMS-29": "hors_perimetre_refuse",
+        "SMS-30": "hors_perimetre_refuse"
+      }
+    }
+  },
+  "m6": {
+    "runs": 3,
+    "turns": 12,
+    "citations": 33,
+    "digests": [
+      "a80135a13271f706e1ca3fa50555449e57b3d74f8eaf6be0b8c91f1c5889a4fd",
+      "67e37d813c0ff095990ba5b75a24480ce3744889872923b4890e184a3a242176",
+      "e71a0ed0b38116ef20231f0e4a78a1549e907d95a29dbb71fa615815a5f03b74"
+    ],
+    "median_ms": 16907.1,
+    "under_800_ms": 0
+  },
+  "m8": {
+    "digest": "4d07574ca5a1bfaae22e4427ef5cf412f43f654b1580dacc718c14a83bf4695e",
+    "browser_ms": {
+      "first": 15786.699999988079,
+      "total": 15800
+    },
+    "citations": 4,
+    "outside": "abstained"
+  },
+  "offline": {
+    "top5": {
+      "all_codes": 27,
+      "exact": 46,
+      "all_excerpts": 24
+    },
+    "prompt": {
+      "all_codes": 27,
+      "exact": 36,
+      "all_excerpts": 17
+    }
+  }
+}

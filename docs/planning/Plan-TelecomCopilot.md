@@ -25,7 +25,7 @@ Fenêtre annoncée inférieure à 24 h. Les durées ci-dessous sont des plafonds
 - **Must** — Tous les critères obligatoires du tableau. Les contrôles de qualité et les chapitres du rapport font partie de chaque tâche.
 - **Should** — Précharger les modèles, préparer une question de secours et conserver des captures du dernier essai réussi.
 - **Could** — Manifests Kubernetes après validation du parcours local. Le syllabus cite Kubernetes, la séance 7 et la grille le classent en option d'excellence.
-- **Won't** — Authentification, espace administrateur, intégration aux comptes réels, eSIM, agents autonomes et second fournisseur sur cette version.
+- **Won't** — Authentification, espace administrateur, intégration aux comptes réels, eSIM, agents autonomes et second fournisseur en production. La comparaison M4 autorise un fournisseur hébergé sur preuves figées et un juge indépendant après accord explicite.
 
 ## Registre de recette
 
@@ -39,21 +39,21 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M2-01 | S2 | Indexer le corpus complet par lots de 64 avec doc_id, source, page ou section, catégorie, contenu, identifiant stable et recherche filtrée Top 5 | docs/testing/M2.md | 03 | VALIDÉ |
 | M2-02 | S2 | Comparer deux tailles sur les mêmes 10 questions. Fixer modèle, unité de découpage, chevauchement et méthode de calcul | docs/testing/M2.md | 03 | VALIDÉ |
 | M3-01 | S3 | Exécuter en parallèle Qdrant cosinus HNSW et BM25, fusion RRF k=60 par identifiant, puis BAAI/bge-reranker-base sur les 20 premiers vers 5 | docs/benchmarks/m3.json | 04 | VALIDÉ |
-| M4-01 | S3 | Conserver 15 triplets minimum relus humainement dans data/benchmark_golden.json, sans indexer les questions ni les réponses | Jeu relu avec sources et date | 05 | OUVERT |
-| M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | Fiche d'évaluation, versions et mesures par question | 05 | OUVERT |
-| M4-03 | S3 | Générer des réponses appuyées sur les extraits et s'abstenir si la réponse manque. Comparer recherche dense seule et hybride avec puis sans réordonnancement | Exemples avec et sans preuve, rangs et temps | 05 | OUVERT |
-| M5-01 | S4 | Python 3.11+, FastAPI async, Pydantic v2, UUID, filtres, bornes du prompt et de top_k, erreurs 422 et 500 gérées | Tests de schéma, Swagger et requests.http | 06 | OUVERT |
-| M5-02 | S4 | POST /api/v1/chat/stream via sse-starlette, status → sources → token → done, annulation et absence de blocage de la boucle | Traces curl -N, test concurrent et déconnexion | 06 | OUVERT |
-| M5-03 | S4 | SQLAlchemy 2 async et asyncpg enregistrent session, question, réponse et identifiants cités dans PostgreSQL | Relire après redémarrage | 06 | OUVERT |
-| M6-01 | S5 | Next.js 14, React, Tailwind et fetch-event-source. Historique, progression, citations ouvrant nom, section, extrait exact et score normalisé | Captures annotées du README | 07 | OUVERT |
-| M6-02 | S5 | Stop via AbortController coupe aussi le traitement serveur. Afficher délai du premier jeton, temps total et score moyen | Test navigateur et trace serveur corrélée | 07 | OUVERT |
-| M7-01 | S6 | Pytest async isolé avec mocks, 422, top_k de 1 à 20, RRF et événements SSE. Tous les tests passent en moins de 3 s, couverture minimale de 80 %, aucun appel payant | Sorties pytest -v et pytest --cov=app | 08 | OUVERT |
-| M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | Liens et révisions des exécutions | 08 | OUVERT |
-| M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | Inspection des images, tailles et utilisateur | 09 | OUVERT |
-| M8-02 | S7 | docker compose -f docker-compose.prod.yml up --build -d depuis un état vierge, contrôles de santé, interface 3000, API 8000 et parcours complet | Journal de reconstruction et essai réel | 09 | BLOQUÉ |
+| M4-01 | S3 | Conserver 15 triplets minimum relus humainement dans data/benchmark_golden.json, sans indexer les questions ni les réponses | [30 propositions en attente](../review/M4-golden-review.md), 0 relue, jeu daté attendu | 05 | OUVERT |
+| M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence de la réponse, précision et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | [Médianes complètes de 7 610 à 8 779 ms](../testing/M4.md), Ragas en attente du jeu relu | 05 | OUVERT |
+| M4-03 | S3 | Générer des réponses appuyées sur les extraits et s'abstenir si la réponse manque. Comparer recherche dense seule et hybride avec puis sans réordonnancement | [Revue des 120 essais et sélection de preuves M8](../testing/M4-evaluation.md), évaluation finale en attente | 05 | OUVERT |
+| M5-01 | S4 | Python 3.11+, FastAPI async, Pydantic v2, UUID, filtres, bornes du prompt et de top_k, erreurs 422 et 500 gérées | docs/testing/M5.md | 06 | VALIDÉ |
+| M5-02 | S4 | POST /api/v1/chat/stream via sse-starlette, status → sources → token → done, annulation et absence de blocage de la boucle | docs/testing/M5.md | 06 | VALIDÉ |
+| M5-03 | S4 | SQLAlchemy 2 async et asyncpg enregistrent session, question, réponse et identifiants cités dans PostgreSQL | docs/testing/M5.md | 06 | VALIDÉ |
+| M6-01 | S5 | Next.js 14, React, Tailwind et fetch-event-source. Historique, progression, citations ouvrant nom, section, extrait exact et score normalisé | docs/testing/M6.md | 07 | VALIDÉ |
+| M6-02 | S5 | Stop via AbortController coupe aussi le traitement serveur. Afficher délai du premier jeton, temps total et score moyen | docs/testing/M6.md | 07 | VALIDÉ |
+| M7-01 | S6 | Pytest async isolé avec mocks, 422, top_k de 1 à 20, RRF et événements SSE. Tous les tests passent en moins de 3 s, couverture minimale de 80 %, aucun appel payant | docs/testing/M7.md | 08 | VALIDÉ |
+| M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | [Configuration et essais locaux](../testing/M7.md), exécutions PR et main attendues | 08 | OUVERT |
+| M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | docs/testing/M8.md | 09 | VALIDÉ |
+| M8-02 | S7 | docker compose -f docker-compose.prod.yml up --build -d depuis un état vierge, contrôles de santé, interface 3000, API 8000 et parcours complet | docs/testing/M8.md | 09 | VALIDÉ |
 | M8-03 | S7 | Deployment, Services, Ingress et HPA Kubernetes si le temps le permet | Manifests et contrôle du cluster | 09 | OPTION |
-| M9-01 | S7 | Soutenance chronométrée, deux erreurs comparées, citation, arrêt, tests en direct, CI, limites et compromis | Répétition et support PDF | 10 | OUVERT |
-| M9-02 | S7 | Vérifier que le dépôt partagé, le rapport PDF et les diapositives sont lisibles et prêts pour le portail | Contrôle des fichiers finaux et des accès | 10 | OUVERT |
+| M9-01 | S7 | Soutenance chronométrée, deux erreurs comparées, citation, arrêt, tests en direct, CI, limites et compromis | [Support et scénario](../defense/Guide.md), répétition chronométrée attendue | 10 | OUVERT |
+| M9-02 | S7 | Vérifier que le dépôt partagé, le rapport PDF et les diapositives sont lisibles et prêts pour le portail | [Contrôles locaux des deux PDF](../testing/M9.md), accès du jury et remise à vérifier | 10 | OUVERT |
 
 ## Mesures et évaluation
 
@@ -66,6 +66,6 @@ La note se répartit entre les audits S1–S6 (30 %), la soutenance (40 %) et le
 - **Exposé de 10 min** — incident, corpus, architecture, compromis précision et latence, mesures et limites.
 - **Démonstration de 10 min** — comparer 30003 et 30007, ouvrir les deux citations, interrompre une seconde question, montrer les tests et la CI.
 - **Questions de 10 min** — justifier la fusion des rangs, le coût du réordonnancement, le comportement en panne et la concurrence.
-- **Avant minuit le jour de S7** — déposer le lien GitHub accessible, le rapport Rapport_Projet_AI_BD_BI_Equipe_XX.pdf avec le numéro attribué et le PDF de présentation. Aucun envoi automatique.
+- **Avant minuit le jour de S7** — déposer le lien GitHub accessible, le rapport individuel Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf et le PDF de présentation. Aucun envoi automatique.
 
 Références pédagogiques — Guide étudiant, syllabus du projet, grille du jury et consignes de la séance 7.

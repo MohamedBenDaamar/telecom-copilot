@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-25T09:52:28.633Z",
+  "receipts": [
+    {
+      "name": "invalid",
+      "posts": 1,
+      "alert": "Paramètres invalides. Vérifiez la question et les filtres (422)."
+    },
+    {
+      "name": "network",
+      "posts": 1,
+      "alert": "Connexion interrompue. Vérifiez le service et consultez l’historique avant de réessayer."
+    },
+    {
+      "name": "eof",
+      "posts": 1,
+      "alert": "Flux incomplet. Consultez l’historique avant de renvoyer la question."
+    },
+    {
+      "name": "error",
+      "posts": 1,
+      "alert": "Le traitement a échoué. Vérifiez les services et consultez l’historique."
+    },
+    {
+      "name": "offline",
+      "posts": 1,
+      "alert": "Service de conversation indisponible (500). Vérifiez le moteur local et les services."
+    }
+  ]
+}

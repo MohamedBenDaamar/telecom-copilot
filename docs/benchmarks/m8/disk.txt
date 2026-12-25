@@ -1,0 +1,5 @@
+telecom-m8-bmhqrb-frontend 258MB
+telecom-m8-bmhqrb-ingest 514MB
+telecom-m8-bmhqrb-backend 278MB
+telecom-m8-bmhqrb-postgres 411MB
+telecom-m8-bmhqrb-qdrant 267MB

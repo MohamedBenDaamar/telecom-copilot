@@ -1,0 +1,16 @@
+{
+  "history_sha256": "8744abeb3fd41fd766720ec5a13bf804908aa2a82fb17526b95c0ac5eb91b618",
+  "inventory_sha256": "7bbc44f1034a903372b3b32da2a9f4faf358c7d166e6c6de5d332aec8612658a",
+  "points": 239,
+  "request_ids": [
+    "1d600920-5455-4d37-b494-964ecb49ee09",
+    "e7b16133-c76d-43bd-b558-e4dac220be49"
+  ],
+  "citations": [
+    "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+    "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+    "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+    "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+  ],
+  "cancelled_absent": "c362da9c-b3ff-4918-befb-9981e947d169"
+}

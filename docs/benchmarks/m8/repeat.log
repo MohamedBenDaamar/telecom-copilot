@@ -1,0 +1,7 @@
+time="2026-12-25T13:55:25+01:00" level=warning msg="No services to build"
+time="2026-12-25T13:55:25+01:00" level=warning msg="No services to build"
+ Container telecom-m8-bmhqrb-ingest-run-ce453c32655d Creating
+ Container telecom-m8-bmhqrb-ingest-run-ce453c32655d Created
+tokenizer.json 17082730 bytes
+model_quantized.onnx 118308185 bytes
+7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec 34 documents, 239 passages, sms_current -> sms_256_e15495ddb49b9df98d44

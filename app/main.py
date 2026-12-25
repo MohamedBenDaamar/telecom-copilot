@@ -1,10 +1,14 @@
 import asyncio
+import os
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Response
+from fastapi.middleware.cors import CORSMiddleware
+from app.chat import router, worker_ready
+from app.history import History
 from pydantic import BaseModel, HttpUrl, TypeAdapter
 
 Check = Callable[[], Awaitable[bool]]
@@ -27,6 +31,7 @@ class Readiness(BaseModel):
     status: Literal["ready", "degraded"]
     postgres: bool
     qdrant: bool
+    worker: bool | None = None
 
 
 async def probe(check: Check, timeout: float) -> bool:
@@ -48,25 +53,42 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             return
         from app.storage import connections
 
-        async with connections() as live_checks:
+        async with connections() as (live_checks, engine):
             api.state.checks = live_checks
+            api.state.history = History(engine)
+            await api.state.history.initialize()
             yield
 
     api = FastAPI(title="TelecomCopilot", version="0.1.0", lifespan=lifespan)
+
+    web_port = int(os.getenv("WEB_PORT", "3000"))
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origins=[f"http://{host}:{web_port}" for host in ("127.0.0.1", "localhost")],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
+    api.include_router(router)
 
     @api.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @api.get("/ready", responses={503: {"model": Readiness}})
+    @api.get("/ready", responses={503: {"model": Readiness}}, response_model_exclude_none=True)
     async def ready(response: Response) -> Readiness:
-        postgres, qdrant = await asyncio.gather(
-            *(probe(check, timeout) for check in api.state.checks)
-        )
-        ok = postgres and qdrant
+        probes = list(api.state.checks)
+        if os.getenv("CHAT_COLLECTION"):
+            probes.append(worker_ready)
+        states = await asyncio.gather(*(probe(check, timeout) for check in probes))
+        ok = all(states)
         if not ok:
             response.status_code = 503
-        return Readiness(status="ready" if ok else "degraded", postgres=postgres, qdrant=qdrant)
+        return Readiness(
+            status="ready" if ok else "degraded",
+            postgres=states[0],
+            qdrant=states[1],
+            worker=states[2] if len(states) > 2 else None,
+        )
 
     @api.get("/api/v1/examples")
     async def get_examples() -> list[Incident]:

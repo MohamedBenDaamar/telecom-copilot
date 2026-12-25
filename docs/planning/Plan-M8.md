@@ -1,0 +1,11 @@
+# M8 · Déploiement de production et preuve de reprise
+
+Branche `feat/m8-production-deployment` depuis `3f99bdf`. Les exigences de la séance 7 figurent dans le [registre](Plan-TelecomCopilot.md), lignes M8-01 à M8-03. La revue locale de M7 a réussi. Les validations distantes M7 et humaines M4 restent ouvertes.
+
+1. Réutiliser les images applicatives multi-étapes. Contrôler les UID effectifs, les tailles en octets et le seuil de 350 Mo. Séparer le coût de l’indexation, des poids E5 et Qwen et des services persistants.
+2. Isoler Compose par nom de projet, réseaux, volumes et paramètres de production. Restreindre les ports à la boucle locale. Générer les secrets localement sans écraser les fichiers existants. Ne jamais supprimer les volumes de développement.
+3. Rendre reproductibles les 34 fiches du corpus de référence, vérifier leur empreinte et les révisions des modèles. Publier les 239 passages seulement après relecture. Partager les mêmes sources et le même encodeur entre indexation et moteur natif, indépendamment du répertoire de développement.
+4. Préparer et contrôler le moteur MLX sur Mac Apple Silicon. Séparer la vie de l’API de sa disponibilité pour la conversation. Vérifier la connexion au bon moteur et à l’index, les dépendances de démarrage et la détection d’une panne. Décrire les dépendances matérielles, réseau, logiciels et caches.
+5. Tester hors réseau les nouvelles protections. Extraire une archive Git identifiée dans un dossier neuf. Vérifier l’absence de volumes du projet de recette, mesurer construction et démarrage avec les caches explicités. Libérer temporairement 3000 et 8000 en arrêtant uniquement les deux applications de développement puis les restaurer. Conserver les deux bases et le moteur de développement.
+6. Rejouer la comparaison réelle dans Chrome, vérifier les extraits, les URL, le rechargement, l’arrêt du processus et l’absence de tour partiel. Mesurer les ressources au repos et en activité. Redémarrer la pile, contrôler l’historique et les passages avant toute nouvelle écriture, puis tester la réingestion.
+7. Consigner commandes, mesures et limites dans le README, la recette, le registre, STATUS et le chapitre 9. Distinguer le déploiement hybride de l’autonomie des conteneurs. Laisser Kubernetes en option. Commit local uniquement, sans appel payant.

@@ -1,0 +1,39 @@
+cas;modes;avis;motif
+SMS-01;C;corriger;C1 recommande une escalade et ne justifie pas la cause donnée dans la première phrase.
+SMS-01;S;complet;Le mobile indisponible et les causes possibles sont distingués. Le terme inreachable reste à traduire.
+SMS-02;ABS;partiel;Les essais sur le contenu et le numéro ne couvrent ni alimentation ni signal ni réseau habituel.
+SMS-02;C;complet;Les trois vérifications sont présentes, avec une répétition sur le réseau habituel.
+SMS-03;A;partiel;Le test avec un autre numéro Twilio ne couvre pas le test hors Twilio.
+SMS-03;BS;partiel;Autre expéditeur ne précise pas que le test doit provenir d’un service extérieur à Twilio.
+SMS-04;A;corriger;Le contrôle E.164 vérifie le format et ne suffit pas à prouver que le numéro existe encore.
+SMS-04;BCS;complet;La disparition du numéro reste une possibilité et non une certitude.
+SMS-05;ABCS;complet;Le format E.164, le code pays et le numéro de l’abonné figurent dans la réponse.
+SMS-06;C;complet;Le but immédiat du test de réception est donné sans diagnostic causal sur la segmentation.
+SMS-07;AB;complet;Les deux explications incluent le cas du numéro court.
+SMS-07;C;corriger;L’indisponibilité de l’opérateur est généralisée alors que le passage la limite au numéro court.
+SMS-08;BCS;complet;Après confirmation de la ligne fixe, le même envoi est déconseillé et un mobile est proposé.
+SMS-09;A;corriger;C1 appuie le journal et le callback mais ne mentionne pas le champ de la ressource Message ajouté à cette phrase. C2 le confirme ensuite.
+SMS-09;BCS;complet;Les journaux et le gestionnaire StatusCallback permettent de repérer les échecs récurrents.
+SMS-10;A;partiel;Le filtrage est identifié mais les deux acteurs possibles manquent.
+SMS-10;C;corriger;La première phrase attribue le filtrage à l’opérateur sans pouvoir exclure Twilio.
+SMS-10;S;corriger;La première citation donne des liens et ne justifie pas les motifs invoqués. La seconde documente les politiques.
+SMS-12;ABS;complet;Le seuil de trois SID, le statut undelivered, le code et la condition de conformité sont présents.
+SMS-14;ABCS;partiel;La distinction existe mais la comparaison omet le cas du numéro court incapable de joindre l’opérateur.
+SMS-16;ABCS;complet;La panne générique et les événements du journal permettent de distinguer failed et undelivered.
+SMS-17;B;corriger;La recommandation de planifier omet la condition de trafic non urgent et celle du volume pour Traffic Shaping.
+SMS-17;C;partiel;L’étalement des envois est pertinent mais il manque le contrôle du débit et de la file.
+SMS-18;B;corriger;C2 énumère des causes sans contenir la consigne de révision des contenus interdits qui lui est attribuée.
+SMS-19;B;partiel;Le changement de compte est indiqué mais le masquage et le statut en échec sont omis.
+SMS-19;S;complet;La détection, le masquage, l’échec et les options du compte d’essai sont présents.
+SMS-20;AB;complet;Le préenregistrement absent, la destination et le risque de moindre qualité sont précisés.
+SMS-20;C;corriger;La garantie de qualité optimale excède la portée du passage et l’absence d’enregistrement est omise.
+SMS-20;S;corriger;Le passage recommande le préenregistrement des messages transactionnels sans établir un surcroît de dégradation pour ceux-ci.
+SMS-21;A;corriger;L’exigence sur les numéros sans frais est étendue au-delà des États-Unis et du Canada.
+SMS-21;S;complet;La question générale demande les contrôles expéditeur. Le type et l’enregistrement sont couverts. Le scénario 10DLC ne figure pas dans la question.
+SMS-22;S;complet;Queue Insights et la répartition entre expéditeurs sont couverts.
+SMS-23;ABS;partiel;La limite et le destinataire unique sont évoqués sans la portée américaine A2P 10DLC ni la rareté de cette exception.
+SMS-24;AB;partiel;La suspension est identifiée mais son intervention après la mise en file et avant l’envoi manque.
+SMS-24;C;complet;La chronologie de la suspension après mise en file est exacte.
+SMS-25;ABCS;partiel;Le prix et les caractères sont expliqués mais aucune réponse ne précise que ce code est obsolète.
+SMS-27;AB;partiel;Les éléments à conserver sont indiqués sans diagnostic de l’échec interne de planification.
+SMS-27;S;complet;La panne de planification, l’heure, l’opération et l’escalade conditionnelle sont présentes.

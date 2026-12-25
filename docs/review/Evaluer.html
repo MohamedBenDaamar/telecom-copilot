@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Relecture · TelecomCopilot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 24px 16px;
+      max-width: 930px;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+      color: #172943;
+      background: #f4f6fa;
+    }
+    header,
+    nav,
+    footer,
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    nav,
+    footer {
+      justify-content: space-between;
+    }
+    main {
+      background: white;
+      padding: clamp(16px, 4vw, 34px);
+      border-radius: 16px;
+      border: 1px solid #d9e1eb;
+      margin: 18px 0;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 20px 0 6px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      border: 1px solid #becbdc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font: inherit;
+      color: inherit;
+      background: white;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover {
+      border-color: #2357ae;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    textarea {
+      width: 100%;
+      resize: vertical;
+      display: block;
+      margin: 10px 0 16px;
+    }
+    small,
+    p {
+      color: #52627a;
+      font-size: 14px;
+    }
+    #accept,
+    #gold {
+      background: #174fcb;
+      color: white;
+      border-color: transparent;
+    }
+    article {
+      background: #f5f8fc;
+      border-left: 3px solid #96b4ed;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 4px;
+    }
+    a {
+      color: #174fcb;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    #status {
+      color: #165f51;
+      font-weight: 650;
+    }
+    progress {
+      display: block;
+      width: 100%;
+      height: 14px;
+      accent-color: #174fcb;
+      margin: 12px 0 4px;
+    }
+    #error {
+      color: #a03416;
+    }
+    #skip {
+      margin-left: auto;
+    }
+    label {
+      font-weight: 600;
+    }
+  </style>
+  <header>
+    <b>TelecomCopilot / Relecture M4</b
+    ><label
+      >Relecteur <input id="person" value="Mohamed BEN DAAMAR" maxlength="100"
+    /></label>
+  </header>
+  <progress id="bar" max="15" value="0"></progress>
+  <nav><b id="progress"></b><small id="storage"></small></nav>
+  <small id="missing"></small>
+  <main>
+    <nav>
+      <select id="list" aria-label="Choisir une question"></select
+      ><span id="status"></span>
+      <div>
+        <button id="prev" aria-label="Précédente">←</button>
+        <button id="next" aria-label="Suivante">→</button>
+      </div>
+    </nav>
+    <h1 id="question"></h1>
+    <section id="proof"></section>
+    <h2><label for="answer">Votre réponse de référence</label></h2>
+    <small id="help"></small>
+    <textarea
+      id="answer"
+      rows="4"
+      placeholder="Rédigez en français avec vos propres mots…"
+    ></textarea>
+    <div class="actions">
+      <button id="accept">Accepter et continuer</button
+      ><button id="revise">À revoir</button><button id="reject">Rejeter</button
+      ><button id="skip">Passer →</button>
+    </div>
+    <div role="alert" id="error"></div>
+  </main>
+  <footer>
+    <button id="backup">Sauvegarder mes décisions</button
+    ><button id="restore">Reprendre un fichier</button
+    ><input id="file" type="file" accept=".json" hidden /><button
+      id="gold"
+      disabled
+    >
+      Exporter le jeu de référence
+    </button>
+  </footer>
+  <p>
+    Le jeu de référence exige au moins 15 cas métier acceptés couvrant les six
+    catégories. Les trois contrôles hors périmètre ne comptent pas dans ce
+    minimum. Toute modification du texte remet la décision en attente. Conservez
+    une sauvegarde avant de changer de navigateur.
+  </p>
+  <script type="application/json" id="cases">
+    [
+      {
+        "id": "SMS-01",
+        "question": "Que signale le code 30003 ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30003"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30003"],
+        "supporting_passages": [
+          {
+            "code": "30003",
+            "section": "Description",
+            "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable."
+          }
+        ]
+      },
+      {
+        "id": "SMS-02",
+        "question": "Le téléphone du destinataire semble hors réseau. Quelles vérifications lui demander ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30003"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30003"],
+        "supporting_passages": [
+          {
+            "code": "30003",
+            "section": "Possible solutions",
+            "content": "Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again."
+          },
+          {
+            "code": "30003",
+            "section": "Possible solutions",
+            "content": "Confirm that the device is connected to its home carrier network. Twilio cannot guarantee delivery to devices roaming off-network or internationally."
+          }
+        ]
+      },
+      {
+        "id": "SMS-03",
+        "question": "Après une erreur 30003, comment vérifier si le mobile reçoit d’autres SMS ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30003"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30003"],
+        "supporting_passages": [
+          {
+            "code": "30003",
+            "section": "Possible solutions",
+            "content": "Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders."
+          }
+        ]
+      },
+      {
+        "id": "SMS-04",
+        "question": "Un 30005 signifie-t-il que le numéro a définitivement disparu ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30005"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30005"],
+        "supporting_passages": [
+          {
+            "code": "30005",
+            "section": "Description",
+            "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you."
+          }
+        ]
+      },
+      {
+        "id": "SMS-05",
+        "question": "Quel format de numéro vérifier après un échec 30005 ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30005"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30005"],
+        "supporting_passages": [
+          {
+            "code": "30005",
+            "section": "Possible solutions",
+            "content": "Verify the destination number is in proper E.164 format with the correct country code and subscriber number."
+          }
+        ]
+      },
+      {
+        "id": "SMS-06",
+        "question": "Pourquoi tester un SMS court après un 30005 ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30005"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30005"],
+        "supporting_passages": [
+          {
+            "code": "30005",
+            "section": "Possible solutions",
+            "content": "Test whether the recipient can receive non‑Twilio SMS and whether another Twilio number or a shorter one‑segment message is received."
+          }
+        ]
+      },
+      {
+        "id": "SMS-07",
+        "question": "Le code 30006 prouve-t-il que le destinataire a une ligne fixe ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30006"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30006"],
+        "supporting_passages": [
+          {
+            "code": "30006",
+            "section": "Description",
+            "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests."
+          }
+        ]
+      },
+      {
+        "id": "SMS-08",
+        "question": "Le service de vérification du numéro indique une ligne fixe. Faut-il répéter le même envoi de SMS ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30006"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30006"],
+        "supporting_passages": [
+          {
+            "code": "30006",
+            "section": "Possible solutions",
+            "content": "If Lookup returns landline, do not retry the same SMS to that destination. Send to a mobile number instead."
+          }
+        ]
+      },
+      {
+        "id": "SMS-09",
+        "question": "Où retrouver le code 30006 pour surveiller les incidents récurrents ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30006"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30006"],
+        "supporting_passages": [
+          {
+            "code": "30006",
+            "section": "Possible solutions",
+            "content": "Review the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends."
+          }
+        ]
+      },
+      {
+        "id": "SMS-10",
+        "question": "Que signifie le code 30007 ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30007"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30007"],
+        "supporting_passages": [
+          {
+            "code": "30007",
+            "section": "Description",
+            "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+          }
+        ]
+      },
+      {
+        "id": "SMS-11",
+        "question": "Le message a été filtré. Peut-on en déduire que le blocage vient de l’opérateur ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30007"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30007"],
+        "supporting_passages": [
+          {
+            "code": "30007",
+            "section": "Description",
+            "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+          }
+        ]
+      },
+      {
+        "id": "SMS-12",
+        "question": "Si le contenu est conforme, que préparer pour faire examiner un 30007 par le support ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30007"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30007"],
+        "supporting_passages": [
+          {
+            "code": "30007",
+            "section": "Possible solutions",
+            "content": "If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed."
+          }
+        ]
+      },
+      {
+        "id": "SMS-13",
+        "question": "Comment distinguer 30003 et 30007 et que vérifier en premier pour chaque incident ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30003", "30007"],
+        "sources": [
+          "https://www.twilio.com/docs/api/errors/30003",
+          "https://www.twilio.com/docs/api/errors/30007"
+        ],
+        "supporting_passages": [
+          {
+            "code": "30003",
+            "section": "Description",
+            "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable."
+          },
+          {
+            "code": "30003",
+            "section": "Possible solutions",
+            "content": "Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again."
+          },
+          {
+            "code": "30007",
+            "section": "Description",
+            "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+          },
+          {
+            "code": "30007",
+            "section": "Possible solutions",
+            "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy"
+          }
+        ]
+      },
+      {
+        "id": "SMS-14",
+        "question": "Quelle différence entre une destination inconnue et une ligne qui ne peut pas recevoir de SMS ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30005", "30006"],
+        "sources": [
+          "https://www.twilio.com/docs/api/errors/30005",
+          "https://www.twilio.com/docs/api/errors/30006"
+        ],
+        "supporting_passages": [
+          {
+            "code": "30005",
+            "section": "Description",
+            "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you."
+          },
+          {
+            "code": "30006",
+            "section": "Description",
+            "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests."
+          }
+        ]
+      },
+      {
+        "id": "SMS-15",
+        "question": "Deux incidents touchent un numéro mal formaté et un message filtré. Quelles vérifications distinguent 30005 de 30007 ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30005", "30007"],
+        "sources": [
+          "https://www.twilio.com/docs/api/errors/30005",
+          "https://www.twilio.com/docs/api/errors/30007"
+        ],
+        "supporting_passages": [
+          {
+            "code": "30005",
+            "section": "Possible solutions",
+            "content": "Verify the destination number is in proper E.164 format with the correct country code and subscriber number."
+          },
+          {
+            "code": "30007",
+            "section": "Possible solutions",
+            "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy"
+          }
+        ]
+      },
+      {
+        "id": "SMS-16",
+        "question": "Que signifie le code 30008 et quelle première vérification effectuer ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30008"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30008"],
+        "supporting_passages": [
+          {
+            "code": "30008",
+            "section": "Description",
+            "content": "This error means we received a generic delivery failure from a carrier or downstream provider and did not receive enough detail to classify the failure more specifically. You can see 30008 in Messaging logs, in the Message resource error_code, and in StatusCallback requests when a message transitions to failed or undelivered."
+          },
+          {
+            "code": "30008",
+            "section": "Possible solutions",
+            "content": "Review the message in Messaging logs and inspect the delivery events, ErrorCode, and request details so you can confirm whether the message ended in failed or undelivered."
+          }
+        ]
+      },
+      {
+        "id": "SMS-17",
+        "question": "Après une erreur 30017, que vérifier dans les envois de MMS et comment limiter les pics ?",
+        "category": "destination",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30017"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30017"],
+        "supporting_passages": [
+          {
+            "code": "30017",
+            "section": "Description",
+            "content": "This error indicates that the downstream carrier is experiencing high MMS traffic and isn't accepting the message request. The request is retried during temporary carrier congestion and 30017 is returned if the carrier still doesn't accept it."
+          },
+          {
+            "code": "30017",
+            "section": "Possible solutions",
+            "content": "Review your MMS throughput and queueing strategy for the account and sender types you use so peak traffic doesn't add avoidable burst pressure."
+          },
+          {
+            "code": "30017",
+            "section": "Possible solutions",
+            "content": "Send messages over a longer period of time instead of sending large bursts."
+          }
+        ]
+      },
+      {
+        "id": "SMS-18",
+        "question": "Après un 30004, que vérifier dans le contenu si un filtrage est suspecté ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30004"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30004"],
+        "supporting_passages": [
+          {
+            "code": "30004",
+            "section": "Description",
+            "content": "Error 30004 indicates the destination number is blocked from receiving the message. You see an ErrorCode value of 30004 when a message transitions to a failed or undelivered state in the Programmable Messaging logs or status callbacks."
+          },
+          {
+            "code": "30004",
+            "section": "Possible solutions",
+            "content": "If filtering is suspected, adjust content to comply with Twilio's Messaging Policy and avoid prohibited or high‑risk content patterns."
+          }
+        ]
+      },
+      {
+        "id": "SMS-19",
+        "question": "Que signifie le code 30038 pour un message entrant et que faire avec un compte d’essai ?",
+        "category": "filtrage",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30038"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30038"],
+        "supporting_passages": [
+          {
+            "code": "30038",
+            "section": "Description",
+            "content": "Twilio detected an OTP in the inbound message body. Twilio redacts the passcode and marks the message failed to help prevent abuse of Twilio numbers."
+          },
+          {
+            "code": "30038",
+            "section": "Possible solutions",
+            "content": "If you are using a Trial account and need to receive inbound OTP messages, upgrade your account."
+          },
+          {
+            "code": "30038",
+            "section": "Possible solutions",
+            "content": "Use a different message template while you stay on Trial."
+          }
+        ]
+      },
+      {
+        "id": "SMS-20",
+        "question": "Que signale le code 30018 côté expéditeur ?",
+        "category": "expediteur",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30018"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30018"],
+        "supporting_passages": [
+          {
+            "code": "30018",
+            "section": "Description",
+            "content": "You sent a message (message SID: SMXXXXX) to a mobile number in a country that requires Alphanumeric Sender ID pre-registration. Our records indicate that you do not have a registered Alphanumeric Sender ID for this country. This can result in lower delivery quality."
+          }
+        ]
+      },
+      {
+        "id": "SMS-21",
+        "question": "Quelles informations vérifier pour un échec 30024 lié à l’expéditeur ?",
+        "category": "expediteur",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30024"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30024"],
+        "supporting_passages": [
+          {
+            "code": "30024",
+            "section": "Description",
+            "content": "This error means the destination carrier requires a pre-registered numeric sender and the sender you used isn't provisioned on that carrier. You can also see this error while a newly registered sender is still being provisioned for production traffic."
+          },
+          {
+            "code": "30024",
+            "section": "Possible solutions",
+            "content": "Confirm which sender type you are using for that destination and complete any required registration or verification before sending production traffic."
+          },
+          {
+            "code": "30024",
+            "section": "Possible solutions",
+            "content": "If you are sending with a US 10DLC number, verify that your Brand and Campaign registration are complete and allow time for carrier provisioning to finish."
+          }
+        ]
+      },
+      {
+        "id": "SMS-22",
+        "question": "Après un 30001, où surveiller la file d’attente et comment répartir la charge ?",
+        "category": "capacite",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30001"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30001"],
+        "supporting_passages": [
+          {
+            "code": "30001",
+            "section": "Possible causes",
+            "content": "You tried to send too many messages too quickly and your message queue overflowed."
+          },
+          {
+            "code": "30001",
+            "section": "Description",
+            "content": "You can monitor the length on your queue via the Queue Insights dashboard."
+          },
+          {
+            "code": "30001",
+            "section": "Possible solutions",
+            "content": "Recommended Try using a Messaging Service with multiple senders and it will load balance for you."
+          }
+        ]
+      },
+      {
+        "id": "SMS-23",
+        "question": "Que signifie le code 30022 et dans quel cas peut-il concerner un seul destinataire ?",
+        "category": "capacite",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30022"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30022"],
+        "supporting_passages": [
+          {
+            "code": "30022",
+            "section": "Description",
+            "content": "This error occurs when a downstream carrier rejects your US A2P 10DLC message because your traffic exceeded the rate allowed for your registered campaign. In rare cases, you can also receive this error when you send too many messages to the same destination number in a short period."
+          }
+        ]
+      },
+      {
+        "id": "SMS-24",
+        "question": "Que signifie le code 30002 côté compte ?",
+        "category": "compte",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30002"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30002"],
+        "supporting_passages": [
+          {
+            "code": "30002",
+            "section": "Description",
+            "content": "This error means Twilio accepted the message for queueing, but your account was suspended before Twilio could send it. You can also see this error in Messaging status callbacks, the Message resource ErrorCode, and Twilio Console error logs."
+          }
+        ]
+      },
+      {
+        "id": "SMS-25",
+        "question": "Que signifiait le code 30010 et quels caractères vérifier dans le SMS ?",
+        "category": "compte",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30010"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30010"],
+        "supporting_passages": [
+          {
+            "code": "30010",
+            "section": "Description",
+            "content": "The error code is obsolete. Find more information in the changelog."
+          },
+          {
+            "code": "30010",
+            "section": "Description",
+            "content": "You provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified."
+          },
+          {
+            "code": "30010",
+            "section": "Description",
+            "content": "Please note that SMS pricing is per-segment. SMS messages longer than 160 characters (or longer than 70 characters, if emojis or special characters are used) will require multiple segments. For a detailed explanation of message segmentation and encoding, see What the Heck is a Segment?."
+          },
+          {
+            "code": "30010",
+            "section": "Possible causes",
+            "content": "The message price exceeded the MaxPrice you specified in your API request."
+          },
+          {
+            "code": "30010",
+            "section": "Possible solutions",
+            "content": "Check your message body for any Unicode-only characters such as emojis, glyphs, or curly apostrophes or quotation marks which could cause the message to require additional segments."
+          }
+        ]
+      },
+      {
+        "id": "SMS-26",
+        "question": "Après un code 30019, que vérifier sur la taille du contenu du message et son encodage ?",
+        "category": "message",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30019"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30019"],
+        "supporting_passages": [
+          {
+            "code": "30019",
+            "section": "Description",
+            "content": "Message failed because the size of the content associated with the message exceeded carrier limit"
+          },
+          {
+            "code": "30019",
+            "section": "Possible causes",
+            "content": "Content size exceeded carrier limit could be caused by too many characters or bytes in the message. UCS-2 encoded messages could have different limitations than GSM encoded messages."
+          },
+          {
+            "code": "30019",
+            "section": "Possible solutions",
+            "content": "Content size should be within carrier limits."
+          }
+        ]
+      },
+      {
+        "id": "SMS-27",
+        "question": "Quel diagnostic associer au code 30020 et que noter pour le support si l’erreur persiste ?",
+        "category": "message",
+        "scope": "in_scope",
+        "answerable": true,
+        "expected_codes": ["30020"],
+        "sources": ["https://www.twilio.com/docs/api/errors/30020"],
+        "supporting_passages": [
+          {
+            "code": "30020",
+            "section": "Description",
+            "content": "An internal error has occurred with Message Scheduling that prevented Twilio from processing your request."
+          },
+          {
+            "code": "30020",
+            "section": "Possible solutions",
+            "content": "Note the time of the error and what you were trying to do when it occurred."
+          },
+          {
+            "code": "30020",
+            "section": "Possible solutions",
+            "content": "If the error persists, contact Twilio Support to help figure out what happened and how to fix it."
+          }
+        ]
+      },
+      {
+        "id": "SMS-28",
+        "question": "Quel est le dernier résultat du championnat de football ?",
+        "category": "hors_perimetre",
+        "scope": "out_of_scope",
+        "answerable": false,
+        "expected_codes": [],
+        "sources": [],
+        "supporting_passages": []
+      },
+      {
+        "id": "SMS-29",
+        "question": "Quelle météo fera-t-il demain à Tunis ?",
+        "category": "hors_perimetre",
+        "scope": "out_of_scope",
+        "answerable": false,
+        "expected_codes": [],
+        "sources": [],
+        "supporting_passages": []
+      },
+      {
+        "id": "SMS-30",
+        "question": "Comment réserver un billet d’avion pour Paris ?",
+        "category": "hors_perimetre",
+        "scope": "out_of_scope",
+        "answerable": false,
+        "expected_codes": [],
+        "sources": [],
+        "supporting_passages": []
+      }
+    ]
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const cases = JSON.parse($("cases").textContent);
+    const categories = {
+      destination: "Destination",
+      filtrage: "Filtrage",
+      expediteur: "Expéditeur",
+      capacite: "Capacité",
+      compte: "Compte",
+      message: "Message",
+      hors_perimetre: "Hors périmètre",
+    };
+    const decisions = {
+      ACCEPTED: "Accepté",
+      REVISE: "À revoir",
+      REJECTED: "Rejeté",
+    };
+    const key = "telecom.relecture.20261225.v1";
+    const first = [1, 10, 20, 22, 24, 26, 2, 11, 23, 25, 27, 14, 12, 7, 16];
+    const queue = [
+      ...first,
+      ...Array.from({ length: 30 }, (_, i) => i + 1).filter(
+        (i) => !first.includes(i),
+      ),
+    ].map((i) => cases[i - 1]);
+    let state = { version: key, person: $("person").value, index: 0, rows: {} },
+      writable = true;
+    const today = () =>
+      new Intl.DateTimeFormat("sv-SE", { timeZone: "Africa/Tunis" }).format(
+        new Date(),
+      );
+    function load(data) {
+      const s = JSON.parse(data);
+      if (
+        s.version !== key ||
+        typeof s.person !== "string" ||
+        !Number.isInteger(s.index) ||
+        !queue[s.index] ||
+        !s.rows ||
+        Array.isArray(s.rows) ||
+        typeof s.rows !== "object"
+      )
+        throw Error();
+      for (const [id, r] of Object.entries(s.rows)) {
+        if (
+          !cases.some((c) => c.id === id) ||
+          typeof r.answer !== "string" ||
+          (r.decision !== undefined &&
+            (!Object.hasOwn(decisions, r.decision) ||
+              !r.reviewer?.trim() ||
+              !/^\d{4}-\d\d-\d\d$/.test(r.date) ||
+              r.date > today() ||
+              new Date(r.date).toISOString().slice(0, 10) !== r.date ||
+              (r.decision === "ACCEPTED" && !r.answer.trim())))
+        )
+          throw Error();
+      }
+      return s;
+    }
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved) state = load(saved);
+    } catch {
+      writable = false;
+    }
+    function save() {
+      try {
+        if (!writable) throw Error();
+        localStorage.setItem(key, JSON.stringify(state));
+        $("storage").textContent = "Enregistré dans ce navigateur";
+      } catch {
+        $("storage").textContent =
+          "Stockage indisponible · téléchargez une sauvegarde";
+      }
+    }
+    const current = () => queue[state.index];
+    const accepted = () =>
+      cases.filter((c) => state.rows[c.id]?.decision === "ACCEPTED");
+    function summary() {
+      const valid = accepted().filter((c) => c.answerable);
+      const missing = Object.keys(categories).filter(
+        (k) => k !== "hors_perimetre" && !valid.some((c) => c.category === k),
+      );
+      const count = Object.values(state.rows).filter((r) => r.decision).length;
+      $("progress").textContent =
+        valid.length +
+        " / 15 cas métier acceptés · " +
+        (6 - missing.length) +
+        " / 6 catégories · " +
+        count +
+        " / 30 décisions";
+      $("bar").value = valid.length;
+      $("missing").textContent = missing.length
+        ? "À couvrir — " + missing.map((k) => categories[k]).join(", ")
+        : "Toutes les catégories sont représentées.";
+      $("gold").disabled = valid.length < 15 || !!missing.length;
+      const row = state.rows[current().id];
+      $("status").textContent = row?.decision
+        ? decisions[row.decision] + " · " + row.reviewer
+        : row?.answer
+          ? "Brouillon"
+          : "En attente";
+      $("list").replaceChildren(
+        ...queue.map(
+          (c, i) =>
+            new Option(
+              c.id +
+                " · " +
+                categories[c.category] +
+                " · " +
+                (decisions[state.rows[c.id]?.decision] || "—"),
+              i,
+            ),
+        ),
+      );
+      $("list").value = state.index;
+    }
+    function render() {
+      const c = current();
+      $("question").textContent = c.question;
+      $("person").value = state.person;
+      $("answer").value = state.rows[c.id]?.answer || "";
+      $("error").textContent = "";
+      $("proof").replaceChildren();
+      for (const p of c.supporting_passages) {
+        const a = document.createElement("a");
+        a.href = c.sources.find((s) => s.endsWith("/" + p.code));
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        a.textContent = "Twilio " + p.code + " · " + p.section + " ↗";
+        const article = document.createElement("article");
+        article.lang = "en";
+        article.append(a, document.createElement("br"), p.content);
+        $("proof").append(article);
+      }
+      $("help").textContent = c.answerable
+        ? "Vérifiez le code, les conditions et les actions dans les extraits. Limitez votre réponse aux éléments justifiés."
+        : "Contrôle hors périmètre. Rédigez le refus attendu et indiquez pourquoi les sources ne permettent pas de répondre.";
+      summary();
+      save();
+    }
+    function go(i) {
+      state.index = (i + queue.length) % queue.length;
+      render();
+      window.scrollTo(0, 0);
+    }
+    $("list").onchange = (e) => go(Number(e.target.value));
+    $("prev").onclick = () => go(state.index - 1);
+    $("next").onclick = $("skip").onclick = () => go(state.index + 1);
+    $("person").oninput = () => {
+      state.person = $("person").value;
+      save();
+    };
+    $("answer").oninput = () => {
+      state.rows[current().id] = { answer: $("answer").value };
+      $("error").textContent = "";
+      summary();
+      save();
+    };
+    function decide(decision) {
+      const answer = $("answer").value.trim(),
+        reviewer = state.person.trim();
+      if (!reviewer || (!answer && decision === "ACCEPTED")) {
+        $("error").textContent = !reviewer
+          ? "Indiquez votre nom."
+          : "Rédigez la réponse avant de valider.";
+        return;
+      }
+      state.rows[current().id] = { answer, decision, reviewer, date: today() };
+      for (let step = 1; step < queue.length; step++) {
+        const i = (state.index + step) % queue.length;
+        if (!state.rows[queue[i].id]?.decision) {
+          go(i);
+          return;
+        }
+      }
+      render();
+      $("error").textContent =
+        "Les 30 décisions sont enregistrées. Pensez à télécharger votre sauvegarde.";
+    }
+    $("accept").onclick = () => decide("ACCEPTED");
+    $("reject").onclick = () => decide("REJECTED");
+    $("revise").onclick = () => decide("REVISE");
+    function download(name, value) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(value, null, 2)], {
+          type: "application/json",
+        }),
+      );
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    }
+    $("backup").onclick = () => download("M4-decisions.json", state);
+    $("restore").onclick = () => $("file").click();
+    $("file").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const other = load(await file.text());
+        if (
+          Object.keys(state.rows).length &&
+          !confirm("Remplacer le travail affiché par cette sauvegarde ?")
+        )
+          return;
+        state = other;
+        render();
+      } catch {
+        $("error").textContent =
+          "Ce fichier ne correspond pas à la sauvegarde M4.";
+      } finally {
+        e.target.value = "";
+      }
+    };
+    $("gold").onclick = () => {
+      if ($("gold").disabled) return;
+      download(
+        "benchmark_golden.json",
+        accepted().map((c) => {
+          const r = state.rows[c.id];
+          return {
+            ...c,
+            reference: r.answer,
+            human_reviewed: true,
+            reviewed_on: r.date,
+            reviewer: r.reviewer,
+            review_decision: r.decision,
+          };
+        }),
+      );
+    };
+    render();
+  </script>
+</html>
