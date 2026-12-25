@@ -105,6 +105,25 @@ def load_traces(path: Path, cases: list[dict]):
         if "expected_codes" in trace and trace["expected_codes"] != case.get("expected_codes", []):
             raise ValueError(f"Trace expected codes mismatch for {case['id']}")
         contexts = trace.get("contexts")
+        if trace.get("status") == "guidance":
+            if (
+                document.get("configuration") != "V2"
+                or not case["answerable"]
+                or (trace.get("route") or {}).get("tool") != "clarify"
+                or trace.get("retrieved") != 0
+                or any(
+                    trace.get(k) != []
+                    for k in ("ranking", "contexts", "retrieved_codes", "evidence", "citations")
+                )
+                or trace.get("abstention_reason") is not None
+                or not trace.get("answer", "").strip()
+                or CITATION.search(trace["answer"])
+            ):
+                raise ValueError(f"Invalid clarification for {case['id']}")
+            outcomes["missed"].append(case["id"])
+            outcomes.setdefault("no_retrieval", []).append(case["id"])
+            rows.append({"user_input": case["question"], "retrieved_contexts": []})
+            continue
         if (
             not isinstance(contexts, list)
             or not contexts
@@ -243,7 +262,10 @@ def build_judge(*, openai_model=None, allow_openai=False):
             api_key=key,
             max_retries=0,
             http_client=httpx.Client(trust_env=False),
-            http_async_client=httpx.AsyncClient(trust_env=False),
+            # Ragas 0.2.15 runs each batch on a fresh event loop.
+            http_async_client=httpx.AsyncClient(
+                trust_env=False, limits=httpx.Limits(max_keepalive_connections=0)
+            ),
         )
     )
     return llm, LangchainEmbeddingsWrapper(LocalEmbeddings()), llm_name, MODEL
@@ -258,7 +280,8 @@ def evaluate_populations(rows, score_batch):
     answered = [i for i, row in enumerate(rows) if "response" in row]
     scores = [{} for _ in rows]
     summaries = {}
-    for names, indices in ((CONTEXT_METRICS, range(len(rows))), (ANSWER_METRICS, answered)):
+    retrieved = [i for i, row in enumerate(rows) if row.get("retrieved_contexts") != []]
+    for names, indices in ((CONTEXT_METRICS, retrieved), (ANSWER_METRICS, answered)):
         batch = [rows[i] for i in indices]
         if names == CONTEXT_METRICS:
             batch = [{k: v for k, v in row.items() if k != "response"} for row in batch]

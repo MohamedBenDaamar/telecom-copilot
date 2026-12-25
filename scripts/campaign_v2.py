@@ -139,7 +139,13 @@ def trace(case, done, citations):
                 **{k: item[k] for k in ("code", "source", "title", "section", "content")},
             )
         )
-    if not proof:
+    if not proof and (
+        done.get("status") != "guidance"
+        or (done.get("route") or {}).get("tool") != "clarify"
+        or done["ranking"] != []
+        or done.get("retrieved") != 0
+        or citations != []
+    ):
         raise ValueError(
             f"No measured retrieval contexts for {case['id']}. Inspect the route before scoring."
         )
@@ -153,6 +159,9 @@ def trace(case, done, citations):
         retrieved_codes=[p["code"] for p in proof],
         contexts=[p["content"] for p in proof],
         citations=[{k: c[k] for k in proof[0]} for c in citations],
+        route=done.get("route"),
+        retrieved=done.get("retrieved"),
+        **({"ranking": []} if not proof else {}),
     )
 
 

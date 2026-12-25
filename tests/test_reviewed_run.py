@@ -79,3 +79,91 @@ def test_unmeasured_contexts_cannot_be_scored(tmp_path, monkeypatch):
         run.collect_cases(None, [dict(id="1", question="Question")], tmp_path)
     assert json.loads((tmp_path / "turn-01.json").read_text())["done"] == turn
     assert not (tmp_path / "blind.json").exists()
+
+
+def test_clarification_is_a_miss_but_has_no_metric_inputs(tmp_path, monkeypatch):
+    from scripts.ragas_eval import evaluate_populations
+
+    pid, payload = next(iter(verified_passages().items()))
+    cases = [
+        dict(id=str(i), question=str(i), reference="secret", answerable=True) for i in range(3)
+    ]
+    for i in range(3):
+        done = dict(
+            prompt=str(i),
+            timing_ms={"total": 10},
+            session_id=str(i),
+            request_id=str(i),
+            retrieved=1,
+            ranking=[dict(passage_id=pid, selected=1)],
+            route={"tool": "diagnose"},
+            status="answered",
+            answer="Essai [C1].",
+            abstention_reason=None,
+        )
+        citations = [dict(payload, passage_id=pid, citation_id="C1")]
+        if i == 1:
+            done.update(
+                status="guidance",
+                route={"tool": "clarify"},
+                retrieved=0,
+                ranking=[],
+                answer="Pouvez-vous préciser ?",
+            )
+            citations = []
+        if i == 2:
+            done.update(
+                status="abstained", answer="Aucune preuve.", abstention_reason="unsupported_claim"
+            )
+            citations = []
+        run.save(
+            tmp_path / f"turn-{i + 1:02}.json", dict(id=str(i), done=done, citations=citations)
+        )
+
+    monkeypatch.setattr(run, "live_turn", Mock(side_effect=AssertionError))
+    path = run.collect_cases(None, cases, tmp_path, saved_only=True)
+    rows, outcomes = load_traces(path, cases)
+    assert outcomes["answered"] == ["0"]
+    assert outcomes["missed"] == ["1", "2"]
+    assert outcomes["no_retrieval"] == ["1"]
+
+    def batch(inputs, names):
+        assert [item["user_input"] for item in inputs] == (
+            ["0", "2"] if names == CONTEXT_METRICS else ["0"]
+        )
+        return [dict.fromkeys(names, 0.25) for _ in inputs]
+
+    values, summary = evaluate_populations(rows, batch)
+    assert values[1] == {}
+    assert summary["context_precision"]["eligible"] == 2
+    assert summary["faithfulness"]["eligible"] == 1
+    original = json.loads(path.read_text())
+    for change in (
+        {"route": {"tool": "diagnose"}},
+        {"retrieved": 1},
+        {"answer": "Essai [C1]."},
+        {"ranking": [{}]},
+        {"citations": [{}]},
+        {"evidence": [{}]},
+        {"contexts": ["x"]},
+    ):
+        doc = json.loads(path.read_text())
+        doc["traces"][1].update(change)
+        (tmp_path / "bad").write_text(json.dumps(doc))
+        with pytest.raises(ValueError, match="Invalid clarification"):
+            load_traces(tmp_path / "bad", cases)
+    assert json.loads(path.read_text()) == original
+    (tmp_path / "turn-02.json").unlink()
+    with pytest.raises(FileNotFoundError):
+        run.collect_cases(None, cases, tmp_path, saved_only=True)
+
+
+def test_diagnostic_missing_context_still_fails():
+    from scripts.campaign_v2 import trace
+
+    with pytest.raises(ValueError, match="No measured retrieval"):
+        trace(
+            {"id": "test"},
+            {"status": "answered", "route": {"tool": "diagnose"}, "retrieved": 0, "ranking": []},
+            [],
+        )
