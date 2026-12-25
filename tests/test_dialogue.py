@@ -254,3 +254,33 @@ def test_requested_action_is_required_even_after_an_unfamiliar_reformulation():
         "Le téléphone est injoignable pour le code 30003 [C1].",
     )
     assert result.abstention_reason == "missing_supported_check"
+
+
+def test_trial_requires_completed_event_and_matching_saved_citations():
+    import httpx
+    from scripts.check_dialogue import collect, CONVERSATIONS
+
+    assert len(CONVERSATIONS) == 12
+    row = ask("30003").model_dump(mode="json")
+    stored = {"session_id": "sample", "request_id": "turn", "result": row}
+    frames = [
+        ("sources", {"sources": row["citations"]}),
+        ("token", {"text": row["answer"]}),
+        ("done", {"request_id": "turn"}),
+    ]
+
+    def transport(request):
+        if request.method == "POST":
+            return httpx.Response(
+                200,
+                text="".join(
+                    f"event: {name}\ndata: {json.dumps(data)}\n\n" for name, data in frames
+                ),
+            )
+        return httpx.Response(200, json=[stored])
+
+    with httpx.Client(base_url="http://test", transport=httpx.MockTransport(transport)) as client:
+        assert collect(client, "sample", "30003")["restored"]
+        assert not collect(client, "other", "30003")["restored"]
+        frames.pop()
+        assert not collect(client, "sample", "30003")["restored"]

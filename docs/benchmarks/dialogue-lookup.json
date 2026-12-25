@@ -1,0 +1,11 @@
+{
+  "method": "Local --loop subprocess, exact code lookup and 'vs' syntax only. No Qwen, retrieval ranking, network or quality scoring.",
+  "corpus": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "passages": 239,
+  "single": 34,
+  "pairs": 561,
+  "absent": 3,
+  "mixed": 34,
+  "checked": 632,
+  "ordered_bindings_digest": "7827c8451c7fddac583648799c0817ffd5160d43d2c67d81a07701cb78fc21f4"
+}
