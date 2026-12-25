@@ -17,7 +17,13 @@ async def retrieve(chat, http, vector, lexical):
     from app.retrieval.hybrid import hybrid_search, preferred_sections
 
     codes = list(dict.fromkeys(ERROR_CODE.findall(chat.prompt)))
-    if chat.filters.code or not 2 <= len(codes) <= chat.top_k:
+    # A single explicit code needs the same section coverage as a comparison.
+    # Never broaden a contradictory filter, even when the prompt names a code.
+    if chat.filters.code and codes and codes != [chat.filters.code]:
+        return []
+    if len(codes) > chat.top_k:
+        return []
+    if not codes:
         ranked = await hybrid_search(
             http, vector, chat.prompt, lexical, **chat.filters.model_dump()
         )
@@ -125,6 +131,11 @@ async def run_job(request_id, payload, writer):
                 await writer.drain()
                 continue
             answer = Answer.model_validate_json(line)
+            print(
+                f"{request_id} result={answer.status} reason={answer.abstention_reason or '-'} "
+                f"retrieved={answer.retrieved}",
+                flush=True,
+            )
             if await process.wait() != 0:
                 raise RuntimeError("Inference failed")
             writer.write(answer.model_dump_json().encode() + b"\n")

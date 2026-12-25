@@ -1,0 +1,298 @@
+{
+  "scope": "Offline E5 cosine over 239 cached passages + BM25 and RRF. No Qdrant, MLX or generation.",
+  "snapshot": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "base": "1fbee62",
+  "top_k": 5,
+  "before": [
+    {
+      "question": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30003",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        },
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa"
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 1284,
+          "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe"
+        }
+      ]
+    },
+    {
+      "question": "Mon SMS échoue avec le code 30003. Que vérifier sur le téléphone du destinataire ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 683,
+          "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 911,
+          "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 505,
+          "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e"
+        },
+        {
+          "code": "30003",
+          "section": "Possible causes",
+          "offset": 156,
+          "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5"
+        },
+        {
+          "code": "30006",
+          "section": "Possible solutions",
+          "offset": 176,
+          "passage_id": "48f0de71-fcc6-5208-b5f5-c8876fec0f57"
+        }
+      ]
+    },
+    {
+      "question": "Que signifie le code 30007 et comment vérifier si mon SMS a été filtré ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 676,
+          "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea"
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "offset": 313,
+          "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88"
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "offset": 528,
+          "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196"
+        },
+        {
+          "code": "30007",
+          "section": "Possible causes",
+          "offset": 0,
+          "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a"
+        },
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 499,
+          "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7"
+        }
+      ]
+    },
+    {
+      "question": "Comment distinguer un numéro inconnu d’une ligne qui ne peut pas recevoir de SMS ?",
+      "relevant": false,
+      "passages": [
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 911,
+          "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54"
+        },
+        {
+          "code": "30006",
+          "section": "Possible causes",
+          "offset": 90,
+          "passage_id": "064a396c-ca5c-5bb8-b713-0984cbd0f871"
+        },
+        {
+          "code": "30006",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2"
+        },
+        {
+          "code": "30003",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        },
+        {
+          "code": "30004",
+          "section": "Possible causes",
+          "offset": 98,
+          "passage_id": "326e9f9f-68b4-5829-a316-ea00faa013b2"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "question": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30003",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+        },
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa"
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 1284,
+          "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe"
+        }
+      ]
+    },
+    {
+      "question": "Mon SMS échoue avec le code 30003. Que vérifier sur le téléphone du destinataire ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 683,
+          "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b"
+        },
+        {
+          "code": "30003",
+          "section": "Possible causes",
+          "offset": 156,
+          "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 911,
+          "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54"
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "offset": 505,
+          "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e"
+        }
+      ]
+    },
+    {
+      "question": "Que signifie le code 30007 et comment vérifier si mon SMS a été filtré ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f"
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+        },
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 676,
+          "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea"
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "offset": 313,
+          "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88"
+        },
+        {
+          "code": "30007",
+          "section": "Description",
+          "offset": 499,
+          "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7"
+        }
+      ]
+    },
+    {
+      "question": "Comment distinguer les codes 30005 et 30006 pour un numéro de destination ?",
+      "relevant": true,
+      "passages": [
+        {
+          "code": "30005",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf"
+        },
+        {
+          "code": "30006",
+          "section": "Description",
+          "offset": 0,
+          "passage_id": "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a"
+        },
+        {
+          "code": "30005",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a"
+        },
+        {
+          "code": "30006",
+          "section": "Possible solutions",
+          "offset": 0,
+          "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2"
+        },
+        {
+          "code": "30005",
+          "section": "Possible solutions",
+          "offset": 344,
+          "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b"
+        }
+      ]
+    }
+  ]
+}

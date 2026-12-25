@@ -34,7 +34,7 @@ const starters = [
   [
     MessageSquareWarning,
     'Numéro de destination',
-    'Comment distinguer un numéro inconnu d’une ligne qui ne peut pas recevoir de SMS ?',
+    'Comment distinguer les codes 30005 et 30006 pour un numéro de destination ?',
   ],
 ] as const;
 
