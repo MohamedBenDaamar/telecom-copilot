@@ -1229,3 +1229,20 @@ dialog article blockquote { padding:12px; border-left:2px solid var(--violet); m
   dialog .choices { max-height:24dvh; padding:6px }
   .catalog-tools select { width:100% }
 }
+
+.catalog-caption {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 16px 0 6px;
+  color: #5734c7;
+}
+.dictionary {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 6px;
+  color: #5734c7;
+}
+.dictionary:hover { text-decoration: underline; }
+.sidebar .forget:hover:not(:disabled) { color: #ffc8bd; }
+.result-foot button:disabled { opacity: .55; }

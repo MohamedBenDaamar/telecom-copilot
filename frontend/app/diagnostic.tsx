@@ -93,7 +93,7 @@ export function Elapsed({ started }: { started: number }) {
 
 export function Metrics({ turn }: { turn: Turn }) {
   const sources = turn.result.citations;
-  const score = sources.reduce((total, s) => total + s.score, 0) / sources.length;
+  const scores = sources.flatMap((s) => (s.score == null ? [] : [s.score]));
   return (
     <div className="metrics flex flex-wrap gap-x-5 gap-y-2">
       {turn.times && (
@@ -106,9 +106,10 @@ export function Metrics({ turn }: { turn: Turn }) {
           </span>
         </>
       )}
-      {sources.length > 0 && (
-        <span title="Moyenne des scores de recherche normalisés des passages cités">
-          <Gauge /> Score moyen <b>{percent(score)}</b>
+      {scores.length > 0 && (
+        <span title="Rang moyen normalisé des passages cités. Ce score ne mesure pas la justesse de la réponse.">
+          <Gauge /> Score de recherche{' '}
+          <b>{percent(scores.reduce((a, b) => a + b, 0) / scores.length)}</b>
         </span>
       )}
     </div>
@@ -185,7 +186,7 @@ export function Evidence({
               <button className="source-head" onClick={() => show(c)} aria-expanded={selected === c}>
                 <span className="flex gap-2 items-center">
                   <b className="citation">{c.citation_id}</b> Erreur {c.code}
-                  <span className="ml-auto">{percent(c.score)}</span>
+                  <span className="ml-auto">{c.score == null ? 'Fiche' : percent(c.score)}</span>
                 </span>
                 <strong>{c.title}</strong>
                 <span>{c.section}</span>
@@ -193,8 +194,14 @@ export function Evidence({
               {selected === c && (
                 <div className="source-body">
                   <div className="flex justify-between gap-2">
-                    <span>Score de recherche</span>
-                    <b>{percent(c.score)}</b>
+                    {c.score == null ? (
+                      <span>Définition issue du catalogue · extrait original</span>
+                    ) : (
+                      <>
+                        <span>Score de recherche</span>
+                        <b>{percent(c.score)}</b>
+                      </>
+                    )}
                   </div>
                   <blockquote lang="en">{c.content}</blockquote>
                   <a href={c.source} target="_blank" rel="noreferrer">
@@ -205,10 +212,12 @@ export function Evidence({
               )}
             </section>
           ))}
-          <p>
-            Le score mesure le classement du passage dans la recherche hybride. Il ne garantit pas
-            l’exactitude de la réponse.
-          </p>
+          {sources.some((c) => c.score != null) && (
+            <p>
+              Le score mesure le classement du passage dans la recherche hybride. Il ne garantit pas
+              l’exactitude de la réponse.
+            </p>
+          )}
         </div>
       )}
     </aside>

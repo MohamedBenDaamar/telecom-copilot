@@ -6,7 +6,10 @@ const fs = require('node:fs');
 const app = createRequire(require.resolve('../frontend/package.json'));
 const ts = app('typescript');
 const { comparison, posts, outside } = require('../docs/benchmarks/m6-final/receipt.json');
-const dom = new JSDOM('<div id="root"></div>', { url: 'http://127.0.0.1:3000', pretendToBeVisual: true });
+const dom = new JSDOM('<div id="root"></div>', {
+  url: 'http://127.0.0.1:3000',
+  pretendToBeVisual: true,
+});
 const { window } = dom;
 global.window = window;
 global.document = window.document;
@@ -54,6 +57,44 @@ async function change(el, value) {
   await tick();
 }
 const requests = [];
+const { execFileSync } = require('node:child_process');
+const { cards, replies } = JSON.parse(
+  execFileSync(
+    process.env.PYTHON || 'python3',
+    [
+      '-c',
+      `
+import json
+from app.catalogue import catalogue
+from app.chat_models import ChatRequest, tool_result
+from app.dialogue import Plan, resolve, Memory
+page=resolve(ChatRequest(prompt="Fiches"),Plan(tool="catalogue"),[])
+next_page=resolve(ChatRequest(prompt="Suite"),Plan(tool="next"),[Memory(prompt="Fiches",codes=page.codes,cursor=page.cursor)])
+routes=[resolve(ChatRequest(prompt="444"),Plan(tool="lookup"),[]),resolve(ChatRequest(prompt="30003 vs 444"),Plan(tool="lookup"),[]),page,next_page]
+print(json.dumps(dict(cards=list(catalogue().values()),replies=[tool_result(r,0).model_dump(mode="json") for r in routes])))
+`,
+    ],
+    { encoding: 'utf8' },
+  ),
+);
+let deleted = '';
+global.fetch = async (url, init) => {
+  if (url.endsWith('/services')) return Response.json({ postgres: true, qdrant: true, worker: false });
+  if (init.method === 'DELETE') {
+    deleted = url;
+    return new Response(null, { status: 204 });
+  }
+  if (url.endsWith('/history'))
+    return Response.json([
+      {
+        request_id: 'archive',
+        prompt: 'Fiches',
+        result: replies[2],
+        parameters: { top_k: 7, filters: { category: 'destination', code: '30003' } },
+      },
+    ]);
+  throw Error('unexpected request');
+};
 let aborted = false;
 window.fetch = async (url, init) => {
   const body = JSON.parse(init.body);
@@ -65,14 +106,25 @@ window.fetch = async (url, init) => {
         reject(Error('abort'));
       }),
     );
-  const result = requests.length === 1 ? comparison.result : outside;
+  const result =
+    requests.length === 1
+      ? comparison.result
+      : requests.length === 2
+        ? outside
+        : replies[requests.length - 4];
   const ids = { session_id: body.session_id, request_id: crypto.randomUUID() };
   const frame = (type, value) => 'event: ' + type + '\ndata: ' + JSON.stringify(value) + '\n\n';
   return new Response(
-    frame('status', { ...ids, phase: 'retrieving' }) +
+    frame('status', { ...ids, phase: requests.length > 3 ? 'planning' : 'retrieving' }) +
       frame('sources', { sources: result.citations }) +
       frame('token', { text: result.answer }) +
-      frame('done', { ...ids, status: result.status }),
+      frame('done', {
+        ...ids,
+        status: result.status,
+        route: result.route,
+        notice: result.notice,
+        prompt: requests.length > 3 ? '⟨masqué⟩' : body.prompt,
+      }),
     { headers: { 'content-type': 'text/event-stream' } },
   );
 };
@@ -105,11 +157,20 @@ async function test() {
     React.createElement(Workspace, {
       api: 'http://127.0.0.1:8000',
       health: { postgres: true, qdrant: true, worker: true },
-      incidents: require('../data/raw/twilio_sample.json'),
+      incidents: cards,
     }),
   );
   await waitFor(() => $('.history-search input'));
   assert.equal(all('.starters button').length, 4);
+  assert.equal(all('.choices button').length, 34);
+  assert.equal($('[data-service="MLX"]').dataset.ready, 'false');
+  await change($('.catalog-tools input'), 'filtre');
+  assert.equal(all('.choices button').length, 1);
+  assert.ok($('.choices button').textContent.includes('30007'));
+  await change($('.catalog-tools input'), '99999');
+  assert.equal(all('.choices button').length, 0);
+  await click('.panel article button');
+  assert.equal(all('.choices button').length, 34);
   snapshot();
   await change($('.history-search input'), '30007');
   assert.equal(all('.recents button').length, 1);
@@ -151,10 +212,43 @@ async function test() {
   await waitFor(() => $('.feedback'));
   assert.ok(aborted);
   assert.equal(requests.length, 3);
+  await click('.new');
+  await waitFor(() => $('.starters'));
+  for (const prompt of ['444 private@example.com', '30003 vs 444', 'Fiches']) {
+    const before = all('[data-turn]').length;
+    await change($('textarea'), prompt);
+    await click('.send');
+    await waitFor(() => all('[data-turn]').length === before + 1);
+  }
+  assert.equal(all('.notice').length, 1);
+  assert.ok($('.notice').textContent.includes('444'));
+  assert.equal(all('.dictionary').length, 2);
+  assert.equal(all('.metrics svg.lucide-gauge').length, 0);
+  assert.ok(!localStorage.getItem('telecom.sessions.v1').includes('private'));
+  await click('.next-page');
+  await waitFor(() => all('[data-turn]').length === 4);
+  assert.equal(all('button.citation').length, 11);
+  await click('button.citation');
+  assert.ok($('.source-body').textContent.includes('extrait original'));
+  assert.ok(!$('.shell').textContent.includes('NaN'));
+  const current = requests.at(-1).session_id;
+  window.confirm = () => false;
+  await click('.forget');
+  assert.equal(deleted, '');
+  window.confirm = () => true;
+  await click('.forget');
+  await waitFor(() => $('.starters'));
+  assert.ok(deleted.endsWith(current));
+  assert.ok(!localStorage.getItem('telecom.sessions.v1').includes(current));
+  await click('.recents button');
+  await waitFor(() => $('.catalog-caption'));
+  await click('.filter-toggle');
+  assert.equal($('.fields input').value, '30003');
+  assert.deepEqual(all('.fields select').map((el) => el.value), ['7', 'destination']);
   root.unmount();
   if (views.length) require('../scripts/preview_workspace.cjs')(views);
   console.log(
-    'History search, all four starters, filters, streaming, sources, abstention and cancellation passed',
+    'History search, all four starters, filters, streaming, sources, abstention and cancellation passed. Verified 34 cards, guidance, partial answers, pagination, deletion, privacy and restored filters.',
   );
 }
 test()

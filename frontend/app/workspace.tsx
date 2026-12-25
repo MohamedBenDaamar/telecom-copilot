@@ -20,6 +20,7 @@ import {
   RadioTower,
   SlidersHorizontal,
   Square,
+  Trash2,
   X,
 } from 'lucide-react';
 import Explorer, { type Incident } from './explorer';
@@ -41,7 +42,50 @@ const categories = {
   message: 'Message',
 };
 
-export default function Workspace({ api, health, incidents }: Props) {
+function reasonFor(turn: Turn) {
+  switch (turn.result.abstention_reason) {
+    case 'outside_scope':
+      return 'Hors périmètre · Je peux vous aider à diagnostiquer la livraison de SMS.';
+    case 'missing_supported_check':
+    case 'missing_initial_check':
+      return 'Aucune vérification suffisamment documentée pour cette demande.';
+    case 'unsupported_claim':
+    case 'unsupported_segment_diagnosis':
+      return 'Les sources ne confirment pas cette explication.';
+    case 'incomplete_codes':
+    case 'incomplete_comparison':
+      return 'Comparaison incomplète. Essayez de traiter les codes séparément.';
+    default:
+      return 'Preuves insuffisantes';
+  }
+}
+
+export default function Workspace({ api, health: initialHealth, incidents }: Props) {
+  const [health, setHealth] = useState(initialHealth);
+  useEffect(() => {
+    let closed = false;
+    async function refresh() {
+      if (document.hidden) return;
+      try {
+        const response = await fetch(api + '/api/v1/services', {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(3500),
+        });
+        const next = response.ok ? await response.json() : null;
+        if (!closed) setHealth(next);
+      } catch {
+        if (!closed) setHealth(null);
+      }
+    }
+    const timer = window.setInterval(refresh, 30000);
+    document.addEventListener('visibilitychange', refresh);
+    void refresh();
+    return () => {
+      closed = true;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [api]);
   const {
     sessions,
     active,
@@ -50,6 +94,7 @@ export default function Workspace({ api, health, incidents }: Props) {
     pending,
     restoring,
     send,
+    forget,
     message,
     attempt,
     stop,
@@ -72,6 +117,24 @@ export default function Workspace({ api, health, incidents }: Props) {
   const invalid = settings.code !== '' && !/^3\d{4}$/.test(settings.code);
   const busy = !!pending || restoring;
   const last = turns[turns.length - 1];
+  useEffect(() => {
+    const params = last?.parameters;
+    if (params)
+      setSettings({
+        top_k: params.top_k,
+        code: params.filters.code ?? '',
+        category: params.filters.category ?? '',
+      });
+  }, [last]);
+  const route = last?.result.route;
+  const remaining =
+    route?.tool === 'catalogue' && route.cursor != null
+      ? incidents.filter(
+          (d) =>
+            (!route.category || route.category === d.category) &&
+            (!last.parameters?.filters.code || d.code === last.parameters.filters.code),
+        ).length - route.cursor
+      : 0;
   // Only an explicit citation click pins a historical turn.
   const welcome = !restoring && !last && !pending && !message;
   const sources = panel?.turn?.result.citations ?? pending?.citations ?? last?.result.citations ?? [];
@@ -272,7 +335,14 @@ export default function Workspace({ api, health, incidents }: Props) {
       />
       <aside className="sidebar" aria-label="Conversations">
         <div className="brand flex items-center">
-          <svg className="mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <svg
+            className="mark"
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
             <g strokeWidth="4.6" strokeLinecap="round">
               <path d="M4 21 L7 13" stroke="#ffb49a" />
               <path d="M10 27 L17 7" stroke="#ddd6ff" />
@@ -338,6 +408,24 @@ export default function Workspace({ api, health, incidents }: Props) {
           )}
         </div>
         <div className="resources">
+          {active && (
+            <button
+              className="forget"
+              disabled={busy}
+              onClick={async () => {
+                if (await forget()) {
+                  setDraft('');
+                  setPanel(null);
+                  setSettings(defaults);
+                  setFilters(false);
+                  setQuery('');
+                  setDrawer(false);
+                }
+              }}
+            >
+              <Trash2 size={17} /> Supprimer la conversation
+            </button>
+          )}
           <button
             onClick={() => {
               setDrawer(false);
@@ -421,7 +509,19 @@ export default function Workspace({ api, health, incidents }: Props) {
                     <RadioTower size={18} />
                     TelecomCopilot
                   </div>
-                  {turn.result.status === 'abstained' && <p className="notice">Preuves insuffisantes</p>}
+                  {turn.result.status === 'abstained' && <p className="notice">{reasonFor(turn)}</p>}
+                  {turn.result.status === 'partial' && (
+                    <p className="notice">Réponse partielle · {turn.result.notice}</p>
+                  )}
+                  {turn.result.route?.tool === 'catalogue' && (
+                    <p className="catalog-caption">
+                      {turn.result.route.category
+                        ? categories[turn.result.route.category as keyof typeof categories]
+                        : 'Catalogue SMS'}
+                      {' · '}
+                      {turn.result.citations.length} définitions sourcées
+                    </p>
+                  )}
                   <CitedText
                     text={turn.result.answer}
                     sources={turn.result.citations}
@@ -433,6 +533,55 @@ export default function Workspace({ api, health, incidents }: Props) {
                         <BookOpen size={15} />
                         {turn.result.citations.length} source
                         {turn.result.citations.length > 1 ? 's' : ''}
+                      </button>
+                    )}
+                    {!!turn.result.route?.missing?.length && (
+                      <a
+                        className="dictionary"
+                        href="https://www.twilio.com/docs/api/errors"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Dictionnaire Twilio <ExternalLink size={14} />
+                      </a>
+                    )}
+                    {turn === last && route?.reason === 'filter' && (
+                      <button
+                        disabled={busy}
+                        onClick={() => {
+                          setSettings(defaults);
+                          choose(turn.prompt);
+                        }}
+                      >
+                        Retirer les filtres et reprendre
+                      </button>
+                    )}
+                    {turn === last && route?.reason === 'budget' && (
+                      <button
+                        disabled={busy}
+                        onClick={() => {
+                          setFilters(true);
+                          choose(turn.prompt);
+                        }}
+                      >
+                        Ajuster le nombre de passages
+                      </button>
+                    )}
+                    {turn === last && remaining > 0 && (
+                      <button
+                        disabled={busy || invalid}
+                        className="next-page"
+                        onClick={() => {
+                          setPanel(null);
+                          void send('Afficher la page suivante du catalogue.', settings);
+                        }}
+                      >
+                        Suite du catalogue · {remaining} restantes
+                      </button>
+                    )}
+                    {['help', 'catalogue'].includes(turn.result.route?.tool ?? '') && (
+                      <button onClick={() => explorer.current?.showModal()}>
+                        <BookOpenText size={16} /> Parcourir les {incidents.length} fiches
                       </button>
                     )}
                     <Metrics turn={turn} />

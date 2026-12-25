@@ -11,13 +11,28 @@ export type Citation = {
   section: string;
   source: string;
   content: string;
-  score: number;
+  score: number | null;
 };
 type Times = { first: number; total: number };
 export type Turn = {
   request_id: string;
   prompt: string;
-  result: { answer: string; citations: Citation[]; status: 'answered' | 'abstained' };
+  parameters?: { top_k: number; filters: { category?: string | null; code?: string | null } };
+  result: {
+    answer: string;
+    citations: Citation[];
+    status: 'answered' | 'abstained' | 'guidance' | 'partial';
+    route?: {
+      tool: string;
+      codes: string[];
+      missing: string[];
+      category?: string | null;
+      cursor?: number | null;
+      reason?: string | null;
+    } | null;
+    notice?: string | null;
+    abstention_reason?: string | null;
+  };
   times?: Times;
 };
 type Session = { id: string; title: string };
@@ -25,7 +40,8 @@ export type Options = { top_k: number; category: string; code: string };
 export const phases = {
   connecting: 'Connexion au service',
   retrieving: 'Recherche des passages',
-  loading: 'Chargement du modèle',
+  loading: 'Préparation du modèle',
+  planning: 'Interprétation de la demande',
   generating: 'Génération et vérification',
   receiving: 'Réception de la réponse',
 };
@@ -122,6 +138,39 @@ export function useChat(api: string) {
     };
   }, [api]);
 
+  async function forget() {
+    if (!active || restoring || inFlight.current) return;
+    if (!window.confirm('Supprimer cette conversation et ses sources de l’historique ?')) return;
+    setRestoring(true);
+    const controller = new AbortController();
+    inFlight.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch(api + '/api/v1/sessions/' + encodeURIComponent(active), {
+        method: 'DELETE',
+        signal: controller.signal,
+      });
+      if (response.status !== 204) throw new Error();
+      const kept = read<Session[]>(indexKey, sessions).filter((item) => item.id !== active);
+      setSessions(kept);
+      if (!write(indexKey, kept)) setStorageUnavailable(true);
+      try {
+        for (const turn of turns) localStorage.removeItem(timingKey(turn.request_id));
+      } catch {
+        setStorageUnavailable(true);
+      }
+      inFlight.current = null;
+      await select('');
+      return true;
+    } catch {
+      setMessage('Suppression impossible. Vérifiez le service ou attendez la fin du traitement.');
+    } finally {
+      clearTimeout(timeout);
+      setRestoring(false);
+      inFlight.current = null;
+    }
+  }
+
   async function send(prompt: string, options: Options) {
     if (inFlight.current || restoring || !prompt.trim()) return;
     const controller = new AbortController();
@@ -157,6 +206,8 @@ export function useChat(api: string) {
         signal: controller.signal,
         openWhenHidden: true,
         async onopen(response) {
+          if (response.status === 409)
+            throw new StreamError('Une autre opération est en cours dans cette conversation.');
           if (response.status === 422)
             throw new StreamError('Paramètres invalides. Vérifiez la question et les filtres (422).');
           if (!response.ok)
@@ -180,7 +231,7 @@ export function useChat(api: string) {
               !frame.request_id ||
               (request && frame.request_id !== request) ||
               sources ||
-              !['retrieving', 'loading', 'generating'].includes(frame.phase)
+              !['retrieving', 'loading', 'planning', 'generating'].includes(frame.phase)
             )
               throw invalid();
             request = frame.request_id;
@@ -202,17 +253,27 @@ export function useChat(api: string) {
             frame.session_id === id
           ) {
             const times = { first, total: elapsed() };
-            if (frame.status !== (sources.length ? 'answered' : 'abstained')) throw invalid();
+            const allowed = sources.length ? ['answered', 'partial'] : ['guidance', 'abstained'];
+            if (!allowed.includes(frame.status) || (frame.status === 'partial' && !frame.notice))
+              throw invalid();
             finished = true;
             const turn: Turn = {
               request_id: request,
-              prompt,
-              result: { answer, citations: sources, status: frame.status },
+              prompt: frame.prompt ?? prompt,
+              parameters: frame.parameters,
+              result: {
+                answer,
+                citations: sources,
+                status: frame.status,
+                route: frame.route,
+                notice: frame.notice,
+                abstention_reason: frame.abstention_reason,
+              },
               times,
             };
             setTurns((prev) => [...prev, turn]);
             setPending(null);
-            const item = sessions.find((s) => s.id === id) ?? { id, title: prompt.slice(0, 90) };
+            const item = sessions.find((s) => s.id === id) ?? { id, title: turn.prompt.slice(0, 90) };
             const others = read<Session[]>(indexKey, sessions);
             const updated = [item, ...others.filter((s) => s.id !== id)];
             setSessions(updated);
@@ -253,6 +314,7 @@ export function useChat(api: string) {
     pending,
     restoring,
     send,
+    forget,
     message,
     attempt,
     storageUnavailable,
