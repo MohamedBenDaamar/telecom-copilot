@@ -10,9 +10,9 @@ RECEIPTS = ROOT / "docs/benchmarks"
 
 def test_removing_all_targets_preserves_predictions():
     cases = json.loads((ROOT / "data/benchmark_candidates.json").read_text())
-    candidate_path = RECEIPTS / "m4_checked_extractive.json"
+    candidate_path = RECEIPTS / "m4_extractive_verified.json"
     full = json.loads(candidate_path.read_text())
-    blind = json.loads((RECEIPTS / "m4_checked_questions_only.json").read_text())
+    blind = json.loads((RECEIPTS / "m4_questions_only_verified.json").read_text())
     assert full["points"] == blind["points"] == 239
     assert full["reranker"] is blind["reranker"] is None
     questions_only = [{k: row[k] for k in ("id", "question")} for row in blind["traces"]]
@@ -23,8 +23,8 @@ def test_removing_all_targets_preserves_predictions():
             k: v for k, v in right.items() if k != "timing_ms"
         }
     rows, outcomes = load_traces(candidate_path, cases)
-    assert len(rows) == 24
-    assert set(outcomes["missed"]) == {"SMS-11", "SMS-14", "SMS-26"}
+    assert len(rows) == 23
+    assert set(outcomes["missed"]) == {"SMS-11", "SMS-13", "SMS-14", "SMS-26"}
     assert len(outcomes["correct_abstention"]) == 3
     assert not outcomes["false_answer"]
     for row in blind["traces"]:
@@ -68,3 +68,38 @@ def test_generation_from_alternate_dataset_never_exposes_annotations(tmp_path):
         assert predict.await_args.args[0] == [("case", "Que signifie 30003 ?")]
         assert not any("sentinel" in str(arg) for arg in predict.await_args.args)
     assert receipt["questions_sha256"] == fingerprint(cases)
+
+
+def test_extra_challenge_preserves_failure_and_retest():
+    before = json.loads((RECEIPTS / "m4_extra_blind_docker.json").read_text())
+    after = json.loads((RECEIPTS / "m4_extra_docker_retest.json").read_text())
+    assert before["questions_sha256"] == after["questions_sha256"]
+    for left, right in zip(before["traces"], after["traces"], strict=True):
+        assert left["question"] == right["question"]
+        assert left["evidence"] == right["evidence"]
+        assert len(right["evidence"]) == 5
+        if right["id"] == "X05":
+            assert (left["status"], right["status"]) == ("abstained", "answered")
+        else:
+            assert left["status"] == right["status"]
+
+
+def test_native_receipt_preserves_citations_and_comparison_failures():
+    doc = json.loads((RECEIPTS / "m4_blind_verified.json").read_text())
+    traces = {row["id"]: row for row in doc["traces"]}
+    queries = [{k: t[k] for k in ("id", "question")} for t in doc["traces"]]
+    assert doc["questions_sha256"] == fingerprint(queries)
+    assert doc["points"] == 239 and doc["reranker"] is None
+    assert len(traces) == 31
+    assert sum(t["status"] == "answered" for t in traces.values()) == 15
+    for row in traces.values():
+        assert len(row["evidence"]) == 5
+        for citation in row["citations"]:
+            assert row["evidence"][int(citation["citation_id"][1:]) - 1] == citation
+    assert traces["SMS-13"]["abstention_reason"] == "missing_initial_check"
+    assert traces["SMS-11"]["abstention_reason"] == "unsupported_claim"
+    assert {item["code"] for item in traces["SMS-14"]["citations"]} == {"30005", "30006"}
+    assert all(
+        traces[key]["abstention_reason"] == "insufficient_relevance"
+        for key in ("SMS-28", "SMS-29", "SMS-30", "probe-sms")
+    )

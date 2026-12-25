@@ -9,13 +9,20 @@ from app.generation import Evidence, GroundedAnswerGenerator, NativeInstruct
 @unittest.skipUnless(os.getenv("M4_NATIVE_TEST") == "1", "requires local MLX model")
 class NativeEntailmentTests(unittest.TestCase):
     def test_french_translation_and_reversed_advice(self):
-        judge = GroundedAnswerGenerator(NativeInstruct())
+        model = os.getenv("M4_NATIVE_MODEL", NativeInstruct.qwen_3b)
+        judge = GroundedAnswerGenerator(NativeInstruct(model))
         self.assertTrue(judge.generator.french_claim("Le message a été filtré."))
         self.assertFalse(
             judge.generator.french_claim("The destination number may no longer exist.")
         )
         self.assertFalse(
             judge.generator.french_claim("Le code indique une erreur. The message was filtered.")
+        )
+        self.assertFalse(
+            judge.generator.complete_comparison(
+                "Quelle différence entre 30003 et 30007, et que vérifier en premier pour chacun ?",
+                "Pour 30003, contactez le support si le problème persiste [C1]. Pour 30007, contactez le support [C2].",
+            )
         )
         evidence = [
             Evidence(

@@ -1,6 +1,7 @@
 import unittest
+from dataclasses import replace
 
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from app.generation import (
     ExtractiveGenerator,
@@ -189,6 +190,14 @@ class GroundedGenerationTests(unittest.TestCase):
             model.cite_phrase("Injoignable [C2].", self.evidence[0], "30003"), "[ABSTAIN]"
         )
 
+    @patch.object(NativeInstruct, "french_claim", return_value=True)
+    def test_full_source_header_must_match_the_retrieved_passage(self, _language_check):
+        item = self.evidence[0]
+        choices = {item.citation_id: item}
+        raw = '[{"source":"C1 | Error 30003 | Causes","phrase":"Le mobile est injoignable."}]'
+        self.assertTrue(NativeInstruct.parse_claims(raw, choices, None))
+        self.assertFalse(NativeInstruct.parse_claims(raw.replace("30003", "30007"), choices, None))
+
     def test_bare_code_can_be_answered(self):
         answer = GroundedAnswerGenerator(ExtractiveGenerator()).answer("30003", self.evidence)
         self.assertEqual(answer.status, "answered")
@@ -197,4 +206,44 @@ class GroundedGenerationTests(unittest.TestCase):
         model = NativeInstruct.__new__(NativeInstruct)
         self.assertFalse(
             model.supports("Quelle durée ?", "Le délai est de 72 heures.", self.evidence)
+        )
+
+    def test_possible_cause_cannot_be_promoted_to_incident_fact(self):
+        model = NativeInstruct.__new__(NativeInstruct)
+        evidence = [replace(self.evidence[0], section="Possible causes")]
+        self.assertFalse(
+            model.supports(
+                "Qui l’a bloqué ?",
+                "Votre message a été identifié comme spam ou courrier indésirable.",
+                evidence,
+            )
+        )
+        self.assertFalse(
+            model.supports(
+                "Qui l’a bloqué ?", "Votre message a été bloqué par l’opérateur.", self.evidence
+            )
+        )
+
+    def test_mentioning_both_codes_cannot_override_incomplete_comparison(self):
+        model = Mock()
+        model.supports.return_value = True
+        model.complete_comparison.return_value = False
+        question = "Comment distinguer 30003 et 30007 et que vérifier dans chaque cas ?"
+        raw = "Pour 30003, contactez le support [C1]. Pour 30007, contactez le support [C2]."
+        answer = GroundedAnswerGenerator(model).validate(question, self.evidence, raw)
+        self.assertEqual(answer.abstention_reason, "incomplete_comparison")
+        model.complete_comparison.assert_called_once_with(question, raw)
+
+    def test_later_support_escalation_cannot_satisfy_a_requested_first_check(self):
+        model = Mock()
+        model.supports.return_value = True
+        model.complete_comparison.return_value = True
+        raw = (
+            "Pour 30003, contactez le support si le problème persiste [C1]. "
+            "Pour 30007, vérifiez si le message a été filtré [C2]."
+        )
+        question = "Que vérifier en premier pour les codes 30003 et 30007 ?"
+        self.assertEqual(
+            GroundedAnswerGenerator(model).validate(question, self.evidence, raw).abstention_reason,
+            "missing_initial_check",
         )

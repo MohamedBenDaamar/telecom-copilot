@@ -1,10 +1,18 @@
 import json
+import os
 import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.ragas_eval import evaluate_file, fingerprint, load_reviewed_golden, load_traces
+from scripts.ragas_eval import (
+    build_local_models,
+    evaluate_file,
+    fingerprint,
+    load_reviewed_golden,
+    load_traces,
+)
 
 
 def golden_cases():
@@ -178,3 +186,8 @@ class RagasGuardTests(unittest.TestCase):
         self.assertEqual(result["scores"], {})
         self.assertEqual(len(result["outcomes"]["missed"]), 15)
         self.assertTrue(all(metric["mean"] is None for metric in result["metrics"].values()))
+
+    def test_external_evaluator_is_rejected_before_model_initialization(self):
+        with patch.dict(os.environ, {"RAGAS_EXTERNAL_INFERENCE": "1"}):
+            with self.assertRaisesRegex(ValueError, "External Ragas inference is disabled"):
+                build_local_models()

@@ -66,6 +66,12 @@ docker compose run --rm --build ingest python scripts/hybrid_test.py --output /s
 
 Le résultat imprimé sous `M3_RESULT=` est à reporter dans `docs/benchmarks/m3.json`. Le jeu de questions reste hors de l’index. La [recette M3](docs/testing/M3.md) précise le protocole et les limites de l’essai.
 
+## M4 · Génération et évaluation aveugle
+
+Le banc M4 prend les cinq premiers passages RRF par défaut. L’option `--rerank` active le réordonnancement. L’inférence reçoit uniquement la question et les passages. La table de relecture propose 30 questions avec références françaises et sources complètes. Les décisions humaines sont en attente. [Table de relecture](docs/review/M4-golden-review.md)
+
+Le chapitre 5 donne les commandes de rejeu Docker, de génération native sur Mac et d’évaluation locale avec Ragas, ainsi que les mesures et les refus enregistrés. [Chapitre 5](docs/report/chapters/05-evaluation-generation.md) · [État de coordination](docs/STATUS.md)
+
 ## Vérifications du socle
 
 ```bash
@@ -93,7 +99,8 @@ flowchart TD
     F --> D
     C --> G[Fusion RRF]
     D --> G
-    G --> H[Réordonnancement de 20 à 5 extraits]
+    G -->|RRF, cinq extraits| I
+    G -->|Option| H[Réordonnancement de 20 à 5 extraits]
     H --> I[Génération avec citations]
     I -->|SSE| E
     I --> J[Historique PostgreSQL]

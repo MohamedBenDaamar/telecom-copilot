@@ -296,6 +296,8 @@ def evaluate_file(golden: Path, traces: Path, output: Path):
 def smoke(output):
     """Exercise the actual Ragas statement and entailment Pydantic prompts."""
     import asyncio
+
+    os.environ["RAGAS_DO_NOT_TRACK"] = "true"
     from ragas.metrics import Faithfulness
     from ragas.metrics._faithfulness import StatementGeneratorInput, NLIStatementInput
 

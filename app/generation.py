@@ -21,6 +21,11 @@ CITATION = re.compile(r"\[C(?P<number>[1-9][0-9]*)\]")
 ERROR_CODE = re.compile(r"\b3[0-9]{4}\b")
 CONTEXT_FIELD = re.compile(r"\b(?:code|titre|section)\s*=")
 COMPARISON = re.compile(r"\b(différence entre|distinguer|comparer)\b", re.I)
+QUALIFIED = re.compile(
+    r"\b(peu[vt](ent)?|pourrai[te]?(nt)?|possible[s]?|susceptible[s]?|si|"
+    r"hypothèse[s]?|éventuel\w*|aurait|auraient)\b",
+    re.I,
+)
 # Symptom vocabulary for French questions over English source passages.
 # Generic channel words (e.g. "SMS") alone do not establish diagnostic intent.
 SYMPTOMS = (
@@ -38,7 +43,7 @@ def relevant(question, evidence):
     codes = set(ERROR_CODE.findall(question))
     if codes:
         diagnostic = re.search(
-            r"signifi|signal|vérifi|diagnosti|disting|compar|tester|examin|résou|"
+            r"signifi|veut dire|signal|vérifi|diagnosti|disting|compar|tester|examin|résou|"
             r"corrig|surveill|retrouv|document|prouv|prépar|échec|échou|rejet|filtr|livraison|que faire|retourn|traiter",
             question,
             re.I,
@@ -231,7 +236,7 @@ class NativeInstruct:
         qwen_4b: "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
     }
 
-    def __init__(self, model_name=qwen_3b):
+    def __init__(self, model_name=qwen_4b):
         from mlx_lm import load
         from langdetect import DetectorFactory
 
@@ -275,7 +280,10 @@ class NativeInstruct:
                 "Réponds en français naturel à la question précise. Conserve les réserves, "
                 "conditions et négations. Handset = téléphone du destinataire, carrier = opérateur, "
                 "short code = numéro court, landline = ligne fixe. Donne la vérification si elle "
-                "est demandée. Retourne seulement un objet JSON avec une liste claims. Chaque "
+                "est demandée. Une cause possible reste une hypothèse. Si plusieurs acteurs "
+                "peuvent bloquer un message, conserve cette incertitude. Pour comparer des codes, "
+                "précise le diagnostic et le contrôle demandé pour chacun. "
+                "Retourne seulement un objet JSON avec une liste claims. Chaque "
                 "élément contient source (identifiant de l’extrait) et phrase (une phrase complète "
                 "soutenue par cet extrait). Utilise au plus deux éléments, sans répétition. "
                 "Si les preuves sont insuffisantes, retourne une liste claims vide."
@@ -314,7 +322,14 @@ class NativeInstruct:
                 return []
             source = claim.get("source")
             phrase = claim.get("phrase")
-            if not isinstance(source, str) or source not in choices or not isinstance(phrase, str):
+            if not isinstance(source, str) or not isinstance(phrase, str):
+                return []
+            if source not in choices:
+                headers = {
+                    f"{key} | {item.title} | {item.section}": key for key, item in choices.items()
+                }
+                source = headers.get(source)
+            if source not in choices:
                 return []
             if not cls.french_claim(phrase):
                 return []
@@ -347,8 +362,26 @@ class NativeInstruct:
     def generate(self, question, evidence):
         return self.generate_with_timings(question, evidence)[0]
 
+    def complete_comparison(self, question, answer):
+        verdict, _, _ = self.complete(
+            f"Question: {question}\nProposed answer: {answer}",
+            8,
+            "Check completeness, not style. For each side of the comparison, does the "
+            "answer give its distinct diagnostic meaning and every check the user asked for? "
+            "If a first check is requested, escalation after persistence is insufficient. "
+            "A code number alone explains nothing. Reply only YES or NO.",
+        )
+        return self.last_finish_reason == "stop" and verdict.rstrip(".!").upper() == "YES"
+
     def supports(self, question, claim, cited):
-        sources = "\n".join(f"{item.title}: {item.content}" for item in cited)
+        sources = "\n".join(f"{item.title} | {item.section}: {item.content}" for item in cited)
+        if not QUALIFIED.search(claim):
+            if all(item.section.casefold() == "possible causes" for item in cited):
+                return False
+            attribution = re.search(r"(?:filtré|bloqué|rejeté)\w*\s+par\s+(.+)", claim, re.I)
+            if attribution and not re.search(r"\bou\b", attribution.group(1), re.I):
+                # Generic incident documentation cannot identify who blocked this individual SMS.
+                return False
         # Reject invented numbers before asking the semantic verifier.
         if set(re.findall(r"\b\d+\b", claim)) - set(re.findall(r"\b\d+\b", sources)):
             return False
@@ -444,6 +477,10 @@ class GroundedAnswerGenerator:
         allowed_codes = {item.code for item in evidence}
         if not mentioned_codes <= allowed_codes:
             return self._abstain("code_not_in_evidence")
+        needs_initial_checks = len(required_codes) > 1 and re.search(
+            r"\ben premier\b|\bpremi[èe]r|\bd[’']abord\b", question, re.I
+        )
+        initial_checks = set()
         for sentence in sentences(raw):
             if not sentence.strip():
                 continue
@@ -458,6 +495,16 @@ class GroundedAnswerGenerator:
                 return self._abstain("wrong_citation_mapping")
             if len(sentence_codes) > 1 and len(cited_codes) > 1:
                 return self._abstain("ambiguous_code_mapping")
+            if (
+                needs_initial_checks
+                and re.search(
+                    r"vérifi|contrôl|test|essay|inspect|consult|demand|examin|confirm|assur|compar|verify|check|ensure|review|ask",
+                    sentence,
+                    re.I,
+                )
+                and not re.search(r"persist|contact.{0,35}support", sentence, re.I)
+            ):
+                initial_checks.update(cited_codes)
             claim = re.sub(r"^Le code \d{5}\s*:\s*", "", CITATION.sub("", sentence)).strip()
             cited = [by_marker[m] for m in sentence_markers]
             if hasattr(self.generator, "supports"):
@@ -471,6 +518,13 @@ class GroundedAnswerGenerator:
             if not supported:
                 return self._abstain("unsupported_claim")
 
+        if needs_initial_checks and not required_codes <= initial_checks:
+            return self._abstain("missing_initial_check")
+        if (len(required_codes) > 1 or COMPARISON.search(question)) and hasattr(
+            self.generator, "complete_comparison"
+        ):
+            if not self.generator.complete_comparison(question, raw):
+                return self._abstain("incomplete_comparison")
         citations = tuple(asdict(by_marker[marker]) for marker in dict.fromkeys(markers))
         return GroundedAnswer("answered", raw, citations)
 

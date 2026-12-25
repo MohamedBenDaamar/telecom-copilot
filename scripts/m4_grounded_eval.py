@@ -42,7 +42,7 @@ async def run(
     use_reranker=False,
     dataset=DATA / "benchmark_candidates.json",
     native=False,
-    native_model=NativeInstruct.qwen_3b,
+    native_model=NativeInstruct.qwen_4b,
 ):
     if output.exists():
         raise FileExistsError(output)
@@ -173,7 +173,7 @@ if __name__ == "__main__":
     parser.add_argument("--rerank", action="store_true")
     models.add_argument("--native", action="store_true")
     parser.add_argument(
-        "--native-model", choices=NativeInstruct.revisions, default=NativeInstruct.qwen_3b
+        "--native-model", choices=NativeInstruct.revisions, default=NativeInstruct.qwen_4b
     )
     parser.add_argument("--dataset", type=Path, default=DATA / "benchmark_candidates.json")
     arguments = parser.parse_args()
