@@ -110,7 +110,7 @@ def collect(client, session, prompt):
         and rows[-1]["session_id"] == session
         and rows[-1]["request_id"] == done["request_id"]
         and rows[-1]["result"]["answer"]
-        == "".join(f["data"]["text"] for f in frames if f["event"] == "token")
+        == done.get("answer", "".join(f["data"]["text"] for f in frames if f["event"] == "token"))
         and rows[-1]["result"]["citations"]
         == next((f["data"]["sources"] for f in frames if f["event"] == "sources"), None)
     )

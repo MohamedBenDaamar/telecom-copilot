@@ -1,10 +1,9 @@
-"""Async chat transport. Only a fully validated answer can cross the token boundary."""
+"""Stream provisional tokens and commit only validated turns."""
 
 import asyncio
 import json
 import logging
 import os
-import re
 import time
 from datetime import datetime
 from uuid import UUID, uuid4
@@ -15,6 +14,7 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 from starlette.background import BackgroundTask
 
 from app.schemas.chat import Answer, StoredAnswer, ChatRequest, WorkerRequest
+from app.services.streaming import PREFIX, Delta
 from app.core.config import worker_address
 from app.dialogue import redact
 from app.catalogue import catalogue
@@ -100,12 +100,8 @@ def event(name, **payload):
     },
 )
 async def chat_stream(chat: ChatRequest, request: Request):
-    """status (session_id, request_id et phase), sources (passages cités),
-    token (fragments de texte vérifié), done (état et durées en ms).
-
-    Le modèle termine ses contrôles avant le premier fragment public.
-    Une erreur pendant le flux émet error et ferme la connexion.
-    Couper la connexion interrompt le calcul. Utiliser curl -N pour suivre les événements.
+    """Le flux token provisoire précède les sources. Une correction remplace tout le brouillon.
+    Seul done confirme la sauvegarde. Une erreur ou une annulation invalide le brouillon.
     """
     started = time.perf_counter()
     request_id = uuid4()
@@ -149,8 +145,19 @@ async def chat_stream(chat: ChatRequest, request: Request):
             payload = {"request_id": str(request_id), "chat": internal.model_dump(mode="json")}
             writer.write(json.dumps(payload).encode() + b"\n")
             await writer.drain()
+            first_public_ms = None
+            draft = ""
             while True:
                 line = await asyncio.wait_for(reader.readline(), timeout=185)
+                if line.startswith(PREFIX):
+                    delta = Delta.model_validate_json(line[len(PREFIX) :])
+                    draft += delta.text
+                    if len(draft) > 24000:
+                        raise ValueError("Draft too long")
+                    if first_public_ms is None:
+                        first_public_ms = elapsed()
+                    yield event("token", text=delta.text, provisional=True)
+                    continue
                 if line.strip() not in (
                     b"loading",
                     b"planning",
@@ -172,18 +179,20 @@ async def chat_stream(chat: ChatRequest, request: Request):
                 raise ValueError("Evidence outside requested scope")
             validated_ms = elapsed()
             yield event("sources", sources=[c.model_dump(mode="json") for c in result.citations])
-            first_public_ms = None
-            for fragment in re.findall(r"\S+\s*|\s+", result.answer):
-                await asyncio.sleep(0)
-                if first_public_ms is None:
-                    first_public_ms = elapsed()
-                yield event("token", text=fragment)
+            if not draft:
+                # Structured catalogue data or a terminal refusal has no model token stream.
+                first_public_ms = elapsed()
+                yield event("token", text=result.answer, provisional=False)
+            elif draft != result.answer:
+                yield event("correction", text=result.answer)
             await asyncio.sleep(0)
             await store.save(request_id, chat, result)
             yield event(
                 "done",
                 **ids,
                 status=result.status,
+                answer=result.answer,
+                ranking=[r.model_dump(mode="json") for r in result.ranking],
                 abstention_reason=result.abstention_reason,
                 retrieved=result.retrieved,
                 route=result.route.model_dump() if result.route else None,

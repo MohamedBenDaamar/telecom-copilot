@@ -599,11 +599,10 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
                     TelecomCopilot
                   </div>
                   {pending.answer ? (
-                    <CitedText
-                      text={pending.answer}
-                      sources={pending.citations}
-                      open={(source) => setPanel({ source })}
-                    />
+                    <div className="draft" aria-live="off">
+                      <div role="status"><LoaderCircle className="animate-spin" size={15} />Brouillon · vérification en cours</div>
+                      <p>{pending.answer}</p>
+                    </div>
                   ) : (
                     <>
                       <div
@@ -616,7 +615,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
                         {phases[pending.phase]}
                         <Elapsed started={pending.started} />
                       </div>
-                      <p className="note">La réponse sera affichée après vérification des sources.</p>
+                      <p className="note">Les citations seront disponibles après vérification.</p>
                     </>
                   )}
                 </section>

@@ -1246,3 +1246,7 @@ dialog article blockquote { padding:12px; border-left:2px solid var(--violet); m
 .dictionary:hover { text-decoration: underline; }
 .sidebar .forget:hover:not(:disabled) { color: #ffc8bd; }
 .result-foot button:disabled { opacity: .55; }
+
+.draft { white-space: pre-wrap; line-height: 1.75; }
+.draft div { display:flex; gap:8px; align-items:center; color:#8c571b; font-weight:600; font-size:13px; margin:12px 0; }
+.draft p { opacity:.77; }

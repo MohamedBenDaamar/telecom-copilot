@@ -148,3 +148,42 @@ async def test_all_limits_through_asgi_and_worker_boundary():
                 assert api.state.history.save.await_args.args[2] == abstention(limit)
             assert check.await_count == 21
             assert connect.await_count == api.state.history.save.await_count == 20
+
+
+async def test_incremental_tokens_precede_result_and_rejected_draft_is_retracted():
+    reader = Mock(readline=AsyncMock())
+    writer = Mock(drain=AsyncMock())
+    api = create_app()
+    api.state.history = AsyncMock()
+    api.state.checks = (AsyncMock(return_value=True), AsyncMock())
+    result = Answer(
+        status="abstained",
+        answer=ABSTENTION,
+        citations=[],
+        retrieved=0,
+        abstention_reason="unsupported",
+        retrieval_ms=2,
+        generation_ms=3,
+        raw_first_token_ms=1,
+        validation_ms=1,
+    )
+    with patch("asyncio.open_connection", AsyncMock(return_value=(reader, writer))):
+        response = await chat.chat_stream(ChatRequest(prompt="test"), SimpleNamespace(app=api))
+        stream = response.body_iterator
+        assert (await anext(stream)).event == "status"
+        for piece in ["pro", "visional"]:
+            reader.readline.return_value = b"delta " + json.dumps({"text": piece}).encode()
+            frame = await anext(stream)
+            assert frame.event == "token" and json.loads(frame.data) == dict(
+                text=piece, provisional=True
+            )
+            api.state.history.save.assert_not_awaited()
+        reader.readline.return_value = result.model_dump_json().encode()
+        assert (await anext(stream)).event == "sources"
+        correction = await anext(stream)
+        assert (
+            correction.event == "correction" and json.loads(correction.data)["text"] == ABSTENTION
+        )
+        assert (await anext(stream)).event == "done"
+        assert api.state.history.save.await_args.args[-1] == result
+        await stream.aclose()

@@ -10,6 +10,7 @@ from uuid import UUID
 from app.services.rag_engine import retrieve, cross_encoder, rank, generate
 
 from functools import lru_cache
+from app.services.streaming import PREFIX, Delta, publish
 from app.schemas.chat import Answer, WorkerRequest, tool_result
 
 
@@ -54,6 +55,7 @@ async def infer(chat: WorkerRequest) -> Answer:
     chat = chat.model_copy(update={"prompt": redact(chat.prompt)})
     print("loading", flush=True)
     model = instruct()
+    model.emit = publish
     print("planning", flush=True)
     plan, route = select_tool(chat, model)
     planning_ms = round((time.perf_counter() - started) * 1000, 3)
@@ -164,6 +166,11 @@ async def run_job(request_id, payload, writer):
         if not warm:
             process.stdin.close()
         async for line in process.stdout:
+            if line.startswith(PREFIX):
+                Delta.model_validate_json(line[len(PREFIX) :])
+                writer.write(line)
+                await writer.drain()
+                continue
             if line.strip() in (
                 b"loading",
                 b"planning",

@@ -241,12 +241,15 @@ export function useChat(api: string) {
           } else if (event === 'sources' && request && !sources && Array.isArray(frame.sources)) {
             sources = frame.sources;
             setPending((prev) => prev && { ...prev, citations: frame.sources });
-          } else if (event === 'token' && sources && typeof frame.text === 'string' && frame.text) {
+          } else if (event === 'token' && request && (sources || frame.provisional === true) && typeof frame.text === 'string' && frame.text) {
             first ??= elapsed();
             answer += frame.text;
             setPending(
               (prev) => prev && { ...prev, phase: 'receiving', answer: prev.answer + frame.text },
             );
+          } else if (event === 'correction' && sources && first !== undefined && typeof frame.text === 'string' && frame.text) {
+            answer = frame.text;
+            setPending((prev) => prev && { ...prev, answer });
           } else if (
             event === 'done' &&
             sources &&
@@ -254,6 +257,7 @@ export function useChat(api: string) {
             frame.request_id === request &&
             frame.session_id === id
           ) {
+            if (frame.answer !== undefined && frame.answer !== answer) throw invalid();
             const times = { first, total: elapsed() };
             const allowed = sources.length ? ['answered', 'partial'] : ['guidance', 'abstained'];
             if (!allowed.includes(frame.status) || (frame.status === 'partial' && !frame.notice))
