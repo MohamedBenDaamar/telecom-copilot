@@ -9,7 +9,9 @@ import {
   ChevronDown,
   CircleAlert,
   ExternalLink,
-  History,
+  Search,
+  ShieldCheck,
+  Layers,
   LoaderCircle,
   MessageSquare,
   MessagesSquare,
@@ -53,6 +55,10 @@ export default function Workspace({ api, health, incidents }: Props) {
     stop,
     storageUnavailable,
   } = useChat(api);
+  const [query, setQuery] = useState('');
+  const visibleSessions = sessions.filter((s) =>
+    s.title.toLocaleLowerCase('fr').includes(query.trim().toLocaleLowerCase('fr')),
+  );
   const [draft, setDraft] = useState('');
   const [settings, setSettings] = useState(defaults);
   const [filters, setFilters] = useState(false);
@@ -67,6 +73,7 @@ export default function Workspace({ api, health, incidents }: Props) {
   const busy = !!pending || restoring;
   const last = turns[turns.length - 1];
   // Only an explicit citation click pins a historical turn.
+  const welcome = !restoring && !last && !pending && !message;
   const sources = panel?.turn?.result.citations ?? pending?.citations ?? last?.result.citations ?? [];
   useEffect(() => {
     setPanel((current) => (current ? { source: last?.result.citations[0] } : null));
@@ -80,6 +87,7 @@ export default function Workspace({ api, health, incidents }: Props) {
   const ready = states.every(([, ok]) => ok);
   function openSession(id: string) {
     setDraft('');
+    setQuery('');
     setDrawer(false);
     setPanel(null);
     setFilters(false);
@@ -90,6 +98,7 @@ export default function Workspace({ api, health, incidents }: Props) {
   function choose(value: string) {
     setDraft(value);
     input.current?.focus();
+    input.current?.scrollIntoView({ block: 'nearest' });
   }
   function show(turn: Turn, source?: Citation) {
     setPanel({ turn, source: source ?? turn.result.citations[0] });
@@ -98,15 +107,15 @@ export default function Workspace({ api, health, incidents }: Props) {
   }
   useEffect(() => {
     const el = scroll.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [turns, pending?.phase, message]);
+    if (el) el.scrollTop = welcome ? 0 : el.scrollHeight;
+  }, [turns, pending?.phase, message, welcome]);
   useEffect(() => {
     const el = input.current;
     if (el) {
       el.style.height = 'auto';
       el.style.height = Math.min(el.scrollHeight, 126) + 'px';
     }
-  }, [draft]);
+  }, [draft, welcome]);
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -114,6 +123,7 @@ export default function Workspace({ api, health, incidents }: Props) {
         setFilters(false);
         setDrawer(false);
         setServices(false);
+        setQuery('');
       }
     };
     window.addEventListener('keydown', escape);
@@ -124,6 +134,128 @@ export default function Workspace({ api, health, incidents }: Props) {
       document.querySelector('.source-list .selected')?.scrollIntoView({ block: 'nearest' });
   }, [panel]);
 
+  useEffect(() => {
+    if (filters && welcome) input.current?.closest('form')?.scrollIntoView({ block: 'nearest' });
+  }, [filters, welcome]);
+  const composer = (
+    <div className="compose-wrap">
+      <form
+        className="composer"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!draft.trim() || busy || invalid) return;
+          void send(draft.trim(), settings);
+          setDraft('');
+          setFilters(false);
+          setPanel(null);
+        }}
+      >
+        {filters && (
+          <div className="filters">
+            <div className="flex items-center justify-between">
+              <strong>Paramètres de recherche</strong>
+              <button type="button" onClick={() => setSettings(defaults)}>
+                Réinitialiser
+              </button>
+            </div>
+            <div className="fields">
+              <label>
+                Passages (top_k)
+                <select
+                  value={settings.top_k}
+                  onChange={(e) => setSettings({ ...settings, top_k: Number(e.target.value) })}
+                >
+                  {Array.from({ length: 20 }, (_, i) => (
+                    <option key={i}>{i + 1}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Catégorie
+                <select
+                  value={settings.category}
+                  onChange={(e) => setSettings({ ...settings, category: e.target.value })}
+                >
+                  <option value="">Toutes</option>
+                  {Object.entries(categories).map(([key, label]) => (
+                    <option value={key} key={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Code Twilio
+                <input
+                  value={settings.code}
+                  placeholder="Ex. 30003"
+                  maxLength={5}
+                  inputMode="numeric"
+                  aria-invalid={invalid}
+                  onChange={(e) => setSettings({ ...settings, code: e.target.value })}
+                />
+              </label>
+            </div>
+            {invalid && <p role="alert">Saisissez cinq chiffres commençant par 3.</p>}
+          </div>
+        )}
+        <textarea
+          ref={input}
+          rows={1}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              e.currentTarget.form?.requestSubmit();
+            }
+          }}
+          maxLength={2000}
+          aria-label="Votre question"
+          placeholder="Décrivez l’incident ou indiquez un code Twilio…"
+        />
+        <div className="tools flex items-center">
+          <button
+            type="button"
+            className="filter-toggle"
+            aria-expanded={filters}
+            disabled={busy}
+            onClick={() => setFilters(!filters)}
+          >
+            <SlidersHorizontal size={15} />
+            Filtres{(settings.code || settings.category) && ' •'}
+            <ChevronDown size={14} />
+          </button>
+          <span className="top truncate" title="Nombre maximal de passages recherchés">
+            {settings.top_k} passage{settings.top_k > 1 ? 's' : ''}
+            {settings.category ? ' · ' + categories[settings.category as keyof typeof categories] : ''}
+            {settings.code ? ' · ' + settings.code : ''}
+          </span>
+          {pending ? (
+            <button type="button" className="stop ml-auto" onClick={stop}>
+              <Square size={13} fill="currentColor" />
+              Arrêter
+            </button>
+          ) : (
+            <button
+              className="send ml-auto"
+              type="submit"
+              aria-label="Envoyer"
+              disabled={!draft.trim() || busy || invalid}
+            >
+              <ArrowUp size={22} />
+            </button>
+          )}
+        </div>
+      </form>
+      <p className="hint">
+        <ShieldCheck size={14} aria-hidden="true" />
+        {storageUnavailable
+          ? 'Stockage local indisponible. L’historique ne pourra pas être restauré sur cet appareil.'
+          : 'Évitez de partager des numéros de téléphone ou des données personnelles.'}
+      </p>
+    </div>
+  );
   return (
     <div
       className={
@@ -140,14 +272,13 @@ export default function Workspace({ api, health, incidents }: Props) {
       />
       <aside className="sidebar" aria-label="Conversations">
         <div className="brand flex items-center">
-          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-            <rect width="34" height="34" rx="10" fill="#3177fa" />
-            <path
-              d="M7.5 19v-4m5 9V10m5 17V7m5 15V12m5 7v-4"
-              stroke="white"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-            />
+          <svg className="mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <g strokeWidth="4.6" strokeLinecap="round">
+              <path d="M4 21 L7 13" stroke="#ffb49a" />
+              <path d="M10 27 L17 7" stroke="#ddd6ff" />
+              <path d="M18 29 L25 9" stroke="#b4a1ff" />
+              <path d="M28 23 L31 15" stroke="#8f73fa" />
+            </g>
           </svg>
           <span>
             Telecom<span>Copilot</span>
@@ -165,7 +296,7 @@ export default function Workspace({ api, health, incidents }: Props) {
           disabled={busy}
           onClick={() => {
             openSession('');
-            input.current?.focus();
+            requestAnimationFrame(() => input.current?.focus());
           }}
         >
           <Plus size={19} />
@@ -173,13 +304,26 @@ export default function Workspace({ api, health, incidents }: Props) {
         </button>
         <div className="recents">
           <h2>
-            <History size={15} />
-            Historique
+            Historique <span>{sessions.length}</span>
           </h2>
+          {sessions.length > 0 && (
+            <label className="history-search">
+              <Search size={15} />
+              <input
+                type="search"
+                aria-label="Rechercher une conversation"
+                placeholder="Rechercher…"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+          )}
           {sessions.length === 0 ? (
             <p>Vos conversations apparaîtront ici.</p>
+          ) : !visibleSessions.length ? (
+            <p>Aucune conversation trouvée.</p>
           ) : (
-            sessions.map((s) => (
+            visibleSessions.map((s) => (
               <button
                 key={s.id}
                 disabled={busy}
@@ -204,8 +348,8 @@ export default function Workspace({ api, health, incidents }: Props) {
             Fiches Twilio
           </button>
           <a className="docs" href={api + '/docs'} target="_blank" rel="noreferrer">
-            <ExternalLink size={17} />
-            Documentation API
+            <Layers size={18} />
+            Documentation API <ExternalLink className="ml-auto" size={14} />
           </a>
         </div>
         <div className="services">
@@ -227,7 +371,11 @@ export default function Workspace({ api, health, incidents }: Props) {
           </div>
           <button aria-expanded={services} onClick={() => setServices(!services)}>
             <i className={ready ? 'ok' : ''} />
-            {ready ? (health?.worker ? 'Services en ligne' : 'API et bases en ligne') : 'Services dégradés'}
+            {ready
+              ? health?.worker
+                ? 'Services en ligne'
+                : 'API et bases en ligne'
+              : 'Services dégradés'}
             <ChevronDown className="ml-auto" size={16} />
           </button>
         </div>
@@ -247,7 +395,7 @@ export default function Workspace({ api, health, incidents }: Props) {
             <PanelLeft size={19} />
           </button>
           <span className="divider" />
-          <MessagesSquare size={19} className="text-blue-600 hidden sm:block" />
+          <MessagesSquare size={19} className="hidden sm:block" />
           Diagnostic SMS
           <button
             className="sources-btn ml-auto"
@@ -259,11 +407,11 @@ export default function Workspace({ api, health, incidents }: Props) {
             <span className="count">{sources.length}</span>
           </button>
         </header>
-        <div className="feed" ref={scroll}>
+        <div className={welcome ? 'feed home' : 'feed'} ref={scroll}>
           {restoring ? (
             <p className="m-auto text-slate-500">Chargement…</p>
-          ) : !last && !pending && !message ? (
-            <Welcome choose={choose} />
+          ) : welcome ? (
+            <Welcome choose={choose}>{composer}</Welcome>
           ) : (
             <div className="thread">
               {turns.map((turn) => (
@@ -331,124 +479,7 @@ export default function Workspace({ api, health, incidents }: Props) {
             </div>
           )}
         </div>
-        <div className="compose-wrap">
-          <form
-            className="composer"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!draft.trim() || busy || invalid) return;
-              void send(draft.trim(), settings);
-              setDraft('');
-              setFilters(false);
-              setPanel(null);
-            }}
-          >
-            {filters && (
-              <div className="filters">
-                <div className="flex items-center justify-between">
-                  <strong>Paramètres de recherche</strong>
-                  <button type="button" onClick={() => setSettings(defaults)}>
-                    Réinitialiser
-                  </button>
-                </div>
-                <div className="fields">
-                  <label>
-                    Passages (top_k)
-                    <select
-                      value={settings.top_k}
-                      onChange={(e) => setSettings({ ...settings, top_k: Number(e.target.value) })}
-                    >
-                      {Array.from({ length: 20 }, (_, i) => (
-                        <option key={i}>{i + 1}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    Catégorie
-                    <select
-                      value={settings.category}
-                      onChange={(e) => setSettings({ ...settings, category: e.target.value })}
-                    >
-                      <option value="">Toutes</option>
-                      {Object.entries(categories).map(([key, label]) => (
-                        <option value={key} key={key}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    Code Twilio
-                    <input
-                      value={settings.code}
-                      placeholder="Ex. 30003"
-                      maxLength={5}
-                      inputMode="numeric"
-                      aria-invalid={invalid}
-                      onChange={(e) => setSettings({ ...settings, code: e.target.value })}
-                    />
-                  </label>
-                </div>
-                {invalid && <p role="alert">Saisissez cinq chiffres commençant par 3.</p>}
-              </div>
-            )}
-            <textarea
-              ref={input}
-              rows={1}
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault();
-                  e.currentTarget.form?.requestSubmit();
-                }
-              }}
-              maxLength={2000}
-              aria-label="Votre question"
-              placeholder="Décrivez votre incident SMS…"
-            />
-            <div className="tools flex items-center">
-              <button
-                type="button"
-                className="filter-toggle"
-                aria-expanded={filters}
-                disabled={busy}
-                onClick={() => setFilters(!filters)}
-              >
-                <SlidersHorizontal size={15} />
-                Filtres{(settings.code || settings.category) && ' •'}
-                <ChevronDown size={14} />
-              </button>
-              <span className="top truncate">
-                Top {settings.top_k}
-                {settings.category
-                  ? ' · ' + categories[settings.category as keyof typeof categories]
-                  : ''}
-                {settings.code ? ' · ' + settings.code : ''}
-              </span>
-              {pending ? (
-                <button type="button" className="stop ml-auto" onClick={stop}>
-                  <Square size={13} fill="currentColor" />
-                  Arrêter
-                </button>
-              ) : (
-                <button
-                  className="send ml-auto"
-                  type="submit"
-                  aria-label="Envoyer"
-                  disabled={!draft.trim() || busy || invalid}
-                >
-                  <ArrowUp size={22} />
-                </button>
-              )}
-            </div>
-          </form>
-          <p className="hint">
-            {storageUnavailable
-              ? 'Stockage local indisponible. L’historique ne pourra pas être restauré sur cet appareil.'
-              : 'Évitez de partager des numéros de téléphone ou des données personnelles.'}
-          </p>
-        </div>
+        {!welcome && composer}
       </main>
       {panel && (
         <Evidence

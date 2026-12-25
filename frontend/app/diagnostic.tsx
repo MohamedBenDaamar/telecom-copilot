@@ -4,7 +4,7 @@ import {
   ShieldCheck,
   Smartphone,
   MessageSquareWarning,
-  RadioTower,
+  Radio,
   Timer,
   Gauge,
   Clock3,
@@ -38,60 +38,41 @@ const starters = [
   ],
 ] as const;
 
-export function Welcome({ choose }: { choose: (value: string) => void }) {
+export function Welcome({
+  choose,
+  children,
+}: {
+  choose: (value: string) => void;
+  children: React.ReactNode;
+}) {
   return (
     <div className="welcome">
-      <div className="signal" aria-hidden="true">
-        <svg viewBox="0 0 560 104" fill="none">
-          <defs>
-            <linearGradient id="fade">
-              <stop stopColor="#478aff" stopOpacity="0" />
-              <stop offset=".3" stopColor="#478aff" />
-              <stop offset=".7" stopColor="#478aff" />
-              <stop offset="1" stopColor="#478aff" stopOpacity="0" />
-            </linearGradient>
-            <pattern width="12" height="12" patternUnits="userSpaceOnUse" id="dots">
-              <circle cx="6" cy="6" r="1" fill="#699eee" />
-            </pattern>
-          </defs>
-          <rect width="560" height="104" fill="url(#dots)" opacity=".28" />
-          {Array.from({ length: 12 }, (_, i) => (
-            <path
-              key={i}
-              d={
-                'M0 54 Q54 ' +
-                (44 + i * 2) +
-                ' 89 54 T157 54 Q193 ' +
-                (6 + i * 5) +
-                ' 226 54 T307 54 Q355 ' +
-                (109 - i * 6) +
-                ' 395 54 T472 54 Q512 ' +
-                (40 + i * 2) +
-                ' 560 54'
-              }
-              stroke="url(#fade)"
-              strokeWidth=".9"
-              opacity=".41"
-            />
-          ))}
-        </svg>
-        <div>
-          <RadioTower size={36} strokeWidth={1.65} />
+      <div className="hero">
+        <div className="hero-art" aria-hidden="true" />
+        <div className="hero-copy">
+          <div className="kicker">
+            <Radio size={16} /> Livraison SMS
+          </div>
+          <h1>
+            Quel incident
+            <br />
+            <em>analyser&nbsp;?</em>
+          </h1>
         </div>
       </div>
-      <h1>Quel incident souhaitez‑vous analyser&nbsp;?</h1>
-      <p>Décrivez un problème de livraison SMS ou indiquez un code d’erreur Twilio.</p>
+      {children}
+      <h2 className="examples-label">Exemples de diagnostic</h2>
       <div className="starters grid sm:grid-cols-2">
         {starters.map(([Icon, label, prompt]) => (
-          <button key={label} onClick={() => choose(prompt)}>
-            <span className="flex gap-3 items-center">
-              <i>
-                <Icon size={18} />
-              </i>
+          <button key={label} onClick={() => choose(prompt)} title={prompt}>
+            <i>
+              <Icon size={19} strokeWidth={1.8} />
+            </i>
+            <span>
               <strong>{label}</strong>
-              <ArrowUpRight className="ml-auto" size={17} />
+              <span className="example-text">{prompt}</span>
             </span>
-            <span>{prompt}</span>
+            <ArrowUpRight size={17} />
           </button>
         ))}
       </div>
