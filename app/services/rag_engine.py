@@ -97,8 +97,9 @@ def focus(evidence, trace, codes, topic):
         "meaning": ("Description",),
         "both": ("Description", "Possible solutions"),
         "check": ("Description", "Possible solutions"),
-        "cause": ("Possible causes",),
     }.get(topic, ())
+    # A possible cause may need a check or qualification from another section.
+    # Keep the bounded ranked set for that topic, as for other specific requests.
     keep = set()
     if not codes or not sections or (topic == "check" and len(evidence) <= 3):
         return evidence, trace

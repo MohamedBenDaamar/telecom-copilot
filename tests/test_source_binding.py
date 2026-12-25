@@ -124,3 +124,56 @@ def test_private_structured_format_is_not_streamed_even_on_truncation():
     model.complete = Mock(return_value=('{"claims":[', 1, 2))
     assert model.generate("Un incident ?", [sample()]) == "[ABSTAIN]"
     model.emit.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_preserve_actions_when_planner_favours_causes():
+    from pathlib import Path
+    from app.services.rag_engine import rank
+
+    root = Path(__file__).resolve().parents[1] / "docs/benchmarks"
+    frozen = json.loads((root / "claims-cause-ranks.json").read_text())
+    turns = {t["id"]: t for t in json.loads((root / "claims-blind.json").read_text())["traces"]}
+    registry = verified_passages()
+    from scripts.audit_grounding import stats
+
+    cases = {
+        row["id"]: row
+        for row in json.loads((root.parents[1] / "data/benchmark_golden.json").read_text())
+    }
+    totals = [0, 0]
+    assert len(frozen) == 5
+    for case in frozen:
+        turn = turns[case["id"]]
+        ranking = case["ranking"]
+        pool = [
+            dict(
+                id=r["passage_id"],
+                payload=registry[r["passage_id"]],
+                dense_score=r["dense"],
+                bm25_score=r["bm25"],
+                rrf_score=r["rrf"],
+            )
+            for r in ranking
+        ]
+        evidence, trace = await rank(
+            turn["question"],
+            pool,
+            case["codes"],
+            ["Possible causes"],
+            case["limit"],
+            Mock(score=lambda q, h: [r["logit"] for r in ranking]),
+        )
+        # Reproduce the earlier section-only selection before testing the correction.
+        original = [e.passage_id for e in evidence if e.section == "Possible causes"]
+        assert original == [item["passage_id"] for item in turn["evidence"]]
+        kept, revised = focus(evidence, trace, case["codes"], "cause")
+        assert any(e.section == "Possible solutions" for e in kept)
+        assert set(original) <= {e.passage_id for e in kept}
+        assert [e.passage_id for e in kept] == [r["passage_id"] for r in revised if r["selected"]]
+        assert len(kept) <= case["limit"]
+        totals[0] += stats(cases[case["id"]], [e for e in evidence if e.passage_id in original])[
+            "exact"
+        ]
+        totals[1] += stats(cases[case["id"]], kept)["exact"]
+    assert totals == [0, 5]
