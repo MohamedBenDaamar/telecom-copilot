@@ -23,7 +23,7 @@ def ask(prompt, tool="lookup", history=(), filters=None, top_k=5, **options):
 
 def test_lookup_uses_verified_openings_and_never_fabricates_a_score():
     for code, entry in catalogue().items():
-        result = asyncio.run(worker.infer(WorkerRequest(prompt=code)))
+        result = ask(code)
         assert result.status == "answered"
         assert result.citations[0].content == entry["excerpt"]
         assert result.citations[0].score is None
@@ -130,7 +130,7 @@ def test_untrusted_planner_requires_valid_schema_and_cannot_set_codes():
     model.complete.return_value = ('{"tool":"help"}', 1, 2)
     assert plan_turn("?", [], model).tool == "clarify"
     assert model.complete.call_count == 2
-    assert plan_turn("30003 / 30007", [], None).tool == "lookup"
+    assert plan_turn("30003 / 30007", [], model).tool == "lookup"
 
 
 def test_blind_diagnostic_keeps_routing_separate_from_generation(monkeypatch):

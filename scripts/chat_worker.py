@@ -96,20 +96,15 @@ async def index_for_turn(http):
 
 
 async def infer(chat: WorkerRequest) -> Answer:
-    from app.dialogue import SIMPLE, numbers, plan_turn, resolve, redact
-    from app.navigation import navigation
+    from app.dialogue import numbers, redact
+    from app.services.orchestrator import select_tool
 
     started = time.perf_counter()
     chat = chat.model_copy(update={"prompt": redact(chat.prompt)})
-    model = None
-    if not SIMPLE.fullmatch(chat.prompt):
-        print("planning", flush=True)
-    plan = navigation(chat.prompt, chat.history, encoder)
-    if plan is None:
-        print("loading", flush=True)
-        model = instruct()
-        plan = plan_turn(chat.prompt, chat.history, model)
-    route = resolve(chat, plan, chat.history)
+    print("loading", flush=True)
+    model = instruct()
+    print("planning", flush=True)
+    plan, route = select_tool(chat, model)
     planning_ms = round((time.perf_counter() - started) * 1000, 3)
     if route.tool != "diagnose":
         return tool_result(route, planning_ms)
@@ -121,9 +116,6 @@ async def infer(chat: WorkerRequest) -> Answer:
     from app.retrieval.index import client, passages
     from scripts.m4_grounded_eval import answer_trace
 
-    if model is None:
-        print("loading", flush=True)
-        model = instruct()
     print("retrieving", flush=True)
     started = time.perf_counter()
     source = Path(os.environ.get("CHAT_SNAPSHOT", "deployment/twilio.json"))

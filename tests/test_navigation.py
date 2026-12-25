@@ -6,7 +6,7 @@ import pytest
 
 from app.schemas.chat import ChatRequest
 from app.dialogue import Memory, Plan, numbers, plan_turn, resolve
-from app.navigation import DESCRIPTIONS, navigation, operation_vectors
+from scripts.navigation_baseline import DESCRIPTIONS, navigation, operation_vectors
 from app.catalogue import catalogue
 
 

@@ -75,6 +75,7 @@ Champs facultatifs, à omettre si inutiles :
 "reference" parmi "one", "first", "second", "last", "all" uniquement pour un renvoi aux sujets précédents ;
 "category" pour catalogue ciblé parmi "destination", "filtrage", "expediteur", "capacite", "compte", "message" ;
 "query" reformulation du besoin sans réponse ni donnée personnelle pour la recherche.
+Une comparaison avec des vérifications demande diagnose et both. Un nombre isolé désigne une fiche à consulter. Des codes au pluriel sans numéro ni symptôme demandent le catalogue, même dans un message abrégé ou une correction. Ne redemande pas le code pour une liste.
 Le serveur extrait tous les nombres. N'écris aucun nombre. Aucun commentaire hors JSON."""
 
 
@@ -104,8 +105,6 @@ def numbers(text: str) -> tuple[list[str], str, bool]:
 
 
 def plan_turn(prompt: str, history: list[Memory], model) -> Plan:
-    if SIMPLE.fullmatch(prompt):
-        return Plan(tool="lookup", topic="meaning")
     data = json.dumps(
         {"history": [h.model_dump() for h in history[-3:]], "request": prompt}, ensure_ascii=False
     )
@@ -125,6 +124,8 @@ def plan_turn(prompt: str, history: list[Memory], model) -> Plan:
         if re.search(r"\d", plan.query) or redact(plan.query) != plan.query:
             plan.query = ""
         return plan
+    if SIMPLE.fullmatch(prompt):
+        return Plan(tool="lookup", topic="meaning")
     return Plan(tool="clarify")
 
 
@@ -218,6 +219,8 @@ def resolve(chat, plan: Plan, history: list[Memory]) -> Route:
         return Route(tool="clarify", reason="filter", codes=found)
     if missing and not found:
         return Route(tool="clarify", reason="unknown", missing=missing)
+    if tool == "clarify" and found and SIMPLE.fullmatch(chat.prompt):
+        tool = "lookup"
     if (tool == "clarify" and not missing) or (not found and tool != "diagnose"):
         return Route(tool="clarify", reason="unclear", codes=found)
     # A mixed comparison must expose the gap even when a model omits one side.
