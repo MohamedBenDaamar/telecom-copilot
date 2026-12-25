@@ -94,3 +94,13 @@ def test_generation_only_uses_passages_and_protects_verifier_tokens():
     m.last_finish_reason = "length"
     assert m.generate_with_timings("reformulate", [], repair_reason="incomplete")[0] == "[ABSTAIN]"
     assert m.complete.call_args.kwargs["emit"] is None
+
+
+def test_scenario_manifest_is_distinct_from_human_references():
+    from scripts.campaign_v2 import robustness
+
+    cases = list(robustness())
+    assert len(cases) == len(set(c["id"] for c in cases)) == 140
+    assert len(set(tuple(c["turns"]) for c in cases)) == 140
+    assert all(set(c) == {"id", "group", "turns"} for c in cases)
+    assert sum(len(c["turns"]) for c in cases) == 180
