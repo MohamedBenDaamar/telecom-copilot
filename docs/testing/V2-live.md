@@ -37,3 +37,13 @@ Le bouton de suggestion construit une question pour chaque fiche. La question su
 1. Reproduire le défaut de sélection sur une question qui demande le sens et les vérifications pour un seul code.
 2. Appliquer les mêmes garanties de couverture que pour plusieurs codes. Conserver les filtres, le budget, la provenance et le contrôle des affirmations.
 3. Contrôler les 34 suggestions sur les passages indexés, puis vérifier la réponse à 30024 dans le navigateur. Distinguer les essais avec modèles simulés et réels.
+
+### Résultats du 25 décembre 2026
+
+Trois tests ont échoué avant correction. Le routage et la génération séparée des deux sections s’appliquaient ensemble aux comparaisons, mais pas aux demandes portant sur une seule fiche. Pour une demande de sens et de contrôle, le système réserve désormais les deux ouvertures de section dans les candidats disponibles. Un budget d’un seul passage entraîne une demande d’ajustement. La génération utilise le texte de la fiche et les contrôles de justification restent obligatoires.
+
+Le premier rejeu sur 30024 a rendu deux citations mais a confondu le type d’expéditeur et celui du destinataire. Il est compté comme un échec. Le second rejeu sur le moteur local a donné deux extraits de la [fiche 30024](https://www.twilio.com/docs/api/errors/30024). C4 explique l’absence d’activation de l’expéditeur numérique. C2 demande de vérifier le type d’expéditeur et de terminer les formalités avant l’envoi. Le navigateur a affiché 31,00 s au total. La correction de la traduction de « numeric sender » après ce rejeu a été testée hors ligne. Les anciens tours restent inchangés.
+
+Les 34 formulations générées par le catalogue ont été vérifiées sur les passages de l’instantané, avec un plan simulé incomplet et un classement simulé favorisant les fins de section. Le test contrôle le routage et les deux passages sélectionnés. Seul le code 30024 a fait l’objet de ce nouvel essai en conversation réelle. Il ne permet pas de conclure sur la qualité des 33 autres réponses ni sur l’exhaustivité des contrôles particuliers. Les tests de rejet couvrent les inversions de rôles et les affirmations non justifiées.
+
+Bilan local sur la dernière révision applicative, 271 réussites, trois tests facultatifs ignorés, couverture de 92,64 % et durée de 2,38 s. Le précédent passage sous charge a pris 4,22 s. Ruff, formatage, mypy, intégrité du catalogue et périmètre vérifiés.

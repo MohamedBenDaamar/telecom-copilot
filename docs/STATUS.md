@@ -1,5 +1,7 @@
 # État de coordination
 
+[Correction des demandes sur un seul code](testing/V2-live.md) · Sens et contrôle vérifiés dans le navigateur sur 30024. Sélection testée sur les 34 suggestions avec classement simulé. Suite locale de 271 réussites, trois tests ignorés, couverture de 92,64 %. Les bilans suivants sont antérieurs.
+
 [Recette du dialogue en direct](testing/V2-live.md) · Catalogue, deux comparaisons et renvoi ordinal vérifiés en cours de correction. 248 tests réussis, trois ignorés. Le bilan ci-dessous décrit la révision antérieure.
 
 ## Relecture et recherche externe du 25 décembre 2026
