@@ -18,7 +18,9 @@ from scripts import chat_worker as worker
 def ask(prompt, tool="lookup", history=(), filters=None, top_k=5, **options):
     chat = ChatRequest(prompt=prompt, filters=filters or {}, top_k=top_k)
     route = resolve(chat, Plan(tool=tool, **options), list(history))
-    return tool_result(route, 0)
+    # Controlled service text for transport/route contracts. Generation is tested separately.
+    text = "TelecomCopilot sans accès " + " ".join(route.missing)
+    return tool_result(route, 0, text.strip() if tool != "outside" else None)
 
 
 def test_lookup_uses_verified_openings_and_never_fabricates_a_score():
@@ -48,7 +50,7 @@ def test_partial_unknown_and_capabilities():
         row = ask(f"is there code {code}?")
         assert row.status == "guidance" and code in row.answer
         assert "n’existe" not in row.answer and not row.citations
-        assert ("cinq chiffres" in row.answer) == (code != "30000")
+        assert row.route.missing == [code]
     row = ask("Compare 30003 et 444")
     assert row.status == "partial" and "444" in row.notice and "30003" in row.answer
     with pytest.raises(ValidationError):
@@ -56,7 +58,7 @@ def test_partial_unknown_and_capabilities():
     with pytest.raises(ValidationError):
         Answer.model_validate({**row.model_dump(), "status": "answered"})
     intro = ask("whats ur name?", "help")
-    assert "TelecomCopilot" in intro.answer and "34" in intro.answer
+    assert "TelecomCopilot" in intro.answer and intro.route.tool == "help"
     assert "sans accès" in ask("Envoie ce SMS", "unavailable").answer
     assert ask("fais un café", "outside").status == "abstained"
     with pytest.raises(ValidationError):

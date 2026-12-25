@@ -40,7 +40,7 @@ class OpenAIProposer(NativeInstruct):
             http_client=httpx.Client(trust_env=False, timeout=120),
         )
 
-    def complete(self, prompt, limit, instruction=None):
+    def complete(self, prompt, limit, instruction=None, *, emit=None):
         start = time.perf_counter()
         pieces = []
         refused = False
@@ -58,6 +58,8 @@ class OpenAIProposer(NativeInstruct):
                 if event.type == "response.output_text.delta" and event.delta:
                     if first is None:
                         first = (time.perf_counter() - start) * 1000
+                    if emit:
+                        emit(event.delta)
                     pieces.append(event.delta)
                 elif event.type.startswith("response.refusal."):
                     refused = True

@@ -71,7 +71,7 @@ from app.dialogue import Plan, resolve, Memory
 page=resolve(ChatRequest(prompt="Fiches"),Plan(tool="catalogue"),[])
 next_page=resolve(ChatRequest(prompt="Suite"),Plan(tool="next"),[Memory(prompt="Fiches",codes=page.codes,cursor=page.cursor)])
 routes=[resolve(ChatRequest(prompt="444"),Plan(tool="lookup"),[]),resolve(ChatRequest(prompt="30003 vs 444"),Plan(tool="lookup"),[]),page,next_page]
-print(json.dumps(dict(cards=list(catalogue().values()),replies=[tool_result(r,0).model_dump(mode="json") for r in routes])))
+print(json.dumps(dict(cards=list(catalogue().values()),replies=[tool_result(r,0,"444 absent du catalogue" if r.missing else None).model_dump(mode="json") for r in routes])))
 `,
     ],
     { encoding: 'utf8' },
@@ -164,7 +164,7 @@ async function test() {
   assert.equal(all('.starters button').length, 4);
   assert.equal(all('.choices button').length, 34);
   assert.equal($('[data-service="Moteur local"]').dataset.ready, 'false');
-  await change($('.catalog-tools input'), 'filtre');
+  await change($('.catalog-tools input'), 'filtered');
   assert.equal(all('.choices button').length, 1);
   assert.ok($('.choices button').textContent.includes('30007'));
   await change($('.catalog-tools input'), '99999');

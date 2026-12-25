@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.catalogue import catalogue, verified_passages
-from app.dialogue import Memory, Route, listing, guidance, page_entries
+from app.dialogue import Memory, Route, listing, valid_guidance, page_entries
 from app.generation import CITATION, ERROR_CODE, sentences
 
 
@@ -104,12 +104,12 @@ class Answer(StoredAnswer):
         if self.status == "guidance":
             if (
                 not route
-                or route.tool not in ("help", "clarify", "unavailable")
+                or route.tool not in ("help", "clarify", "unavailable", "outside")
                 or self.citations
                 or self.abstention_reason
                 or self.notice
                 or self.retrieved
-                or self.answer != guidance(route)
+                or not valid_guidance(route, self.answer)
             ):
                 raise ValueError("Invalid service guidance")
             return self
@@ -118,10 +118,11 @@ class Answer(StoredAnswer):
                 not route
                 or route.tool != "lookup"
                 or not route.missing
-                or self.notice != guidance(route)
+                or not self.notice
+                or not valid_guidance(route, self.notice)
             ):
                 raise ValueError("Missing scope notice")
-        elif self.notice is not None or (route and route.missing):
+        elif self.notice is not None or (route and route.missing and self.status != "abstained"):
             raise ValueError("Unexpected scope notice")
         if self.status == "abstained":
             if cited or not self.abstention_reason or self.answer != ABSTENTION:
@@ -176,14 +177,14 @@ class Answer(StoredAnswer):
         return self
 
 
-def tool_result(route: Route, planning_ms: float) -> Answer:
-    if route.tool == "outside":
+def tool_result(route: Route, planning_ms: float, text: str | None = None) -> Answer:
+    if not text and (route.tool not in ("catalogue", "lookup") or route.missing):
         return Answer(
             status="abstained",
             route=route,
             answer=ABSTENTION,
             citations=[],
-            abstention_reason="outside_scope",
+            abstention_reason="service_validation",
             retrieved=0,
             planning_ms=planning_ms,
             retrieval_ms=0,
@@ -212,8 +213,8 @@ def tool_result(route: Route, planning_ms: float) -> Answer:
     return Answer(
         status=("partial" if route.missing else "answered") if direct else "guidance",
         route=route,
-        answer=listing(route) if direct else guidance(route),
-        notice=guidance(route) if direct and route.missing else None,
+        answer=listing(route) if direct else text or "",
+        notice=text if direct and route.missing else None,
         citations=citations,
         abstention_reason=None,
         retrieved=len(citations),

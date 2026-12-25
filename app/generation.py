@@ -306,7 +306,7 @@ class NativeInstruct:
         self.revision = self.revisions[model_name]
         self.model, self.tokenizer = load(model_name, revision=self.revision)
 
-    def complete(self, prompt, limit, instruction=None):
+    def complete(self, prompt, limit, instruction=None, *, emit=None):
         from mlx_lm import stream_generate
 
         start = time.perf_counter()
@@ -319,6 +319,8 @@ class NativeInstruct:
         for response in stream_generate(self.model, self.tokenizer, tokens, max_tokens=limit):
             if first is None and response.text:
                 first = (time.perf_counter() - start) * 1000
+            if emit and response.text:
+                emit(response.text)
             pieces.append(response.text)
             self.last_finish_reason = response.finish_reason
         return "".join(pieces).strip(), first, (time.perf_counter() - start) * 1000
@@ -486,7 +488,7 @@ class NativeInstruct:
             return False
         verdict, _, _ = self.complete(
             f"Question: {question}\nSources: {sources}\nClaim: {claim}\n"
-            "Is this a complete French answer sentence whose every assertion follows directly "
+            "Is this a complete answer sentence in the requested language whose every assertion follows directly "
             "from the cited sources and addresses the question? Reject unsupported causes, "
             "missing qualifiers, changed negations, advice or quantities. "
             "Reply only YES or NO.",

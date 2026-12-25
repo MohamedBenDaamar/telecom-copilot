@@ -60,3 +60,37 @@ def test_ordinals_and_topic_boundaries():
     assert follow(history, "all").codes == ["30003", "30007"]
     assert follow(history + [turn("30001")], "other").reason == "ambiguous"
     assert follow(history + [turn()], "second").reason == "ambiguous"
+
+
+def test_service_generation_checks_scope_and_never_uses_a_canned_reply():
+    from app.services.guidance import service_reply
+    from app.dialogue import Route
+    from app.schemas.chat import WorkerRequest
+    from unittest.mock import Mock
+
+    model = Mock(last_finish_reason="stop")
+    route = Route(tool="clarify", missing=["444"], reason="unknown")
+    chat = WorkerRequest(prompt="444?")
+    model.complete.side_effect = [
+        ("999", 1, 1),
+        ("444 absent de cette sélection.", 2, 2),
+        ("YES", 1, 1),
+    ]
+    assert service_reply(chat, route, model) == "444 absent de cette sélection."
+    model.complete.side_effect = [("444 causes blocking", 1, 1), ("NO", 1, 1)] * 2
+    assert service_reply(chat, route, model) is None
+
+
+def test_generation_only_uses_passages_and_protects_verifier_tokens():
+    from app.inference.conversation import ConversationalModel
+    from unittest.mock import Mock
+
+    m = object.__new__(ConversationalModel)
+    m.emit = Mock()
+    m.complete = Mock(return_value=("text", 0, 1))
+    m.last_finish_reason = "stop"
+    assert m.generate_with_timings("my question", [])[0] == "text"
+    assert m.complete.call_args.kwargs["emit"] is m.emit
+    m.last_finish_reason = "length"
+    assert m.generate_with_timings("reformulate", [], repair_reason="incomplete")[0] == "[ABSTAIN]"
+    assert m.complete.call_args.kwargs["emit"] is None

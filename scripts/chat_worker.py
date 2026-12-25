@@ -15,9 +15,9 @@ from app.schemas.chat import Answer, WorkerRequest, tool_result
 
 @lru_cache(maxsize=1)
 def instruct():
-    from app.chat_generation import ChatInstruct
+    from app.inference.conversation import ConversationalModel
 
-    return ChatInstruct()
+    return ConversationalModel()
 
 
 @lru_cache(maxsize=1)
@@ -58,7 +58,16 @@ async def infer(chat: WorkerRequest) -> Answer:
     plan, route = select_tool(chat, model)
     planning_ms = round((time.perf_counter() - started) * 1000, 3)
     if route.tool != "diagnose":
-        return tool_result(route, planning_ms)
+        from app.services.guidance import service_reply
+
+        if route.tool == "catalogue":
+            return tool_result(route, planning_ms)
+        print("generating", flush=True)
+        start = time.perf_counter()
+        reply = service_reply(chat, route, model)
+        result = tool_result(route, planning_ms, reply)
+        result.generation_ms = (time.perf_counter() - start) * 1000
+        return result
 
     from app.retrieval.index import client
 
@@ -97,11 +106,13 @@ async def infer(chat: WorkerRequest) -> Answer:
     eligible = bool(evidence) and set(route.codes) <= {e.code for e in evidence}
     if eligible:
         print("generating", flush=True)
-    model.full_context = True
+    model.history = (
+        tuple(h.model_dump() for h in chat.history[-2:]) if plan.reference != "none" else ()
+    )
     result, first, generation, validation = generate(
         question, evidence, model, plan.topic in ("both", "check"), eligible
     )
-    model.raw_output = []
+    model.history = ()
     return Answer(
         status=result.status,
         route=route,

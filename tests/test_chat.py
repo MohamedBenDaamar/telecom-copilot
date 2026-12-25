@@ -48,7 +48,9 @@ def service():
     writer.drain = AsyncMock()
     with (
         patch(
-            "app.api.routes.chat.connect_worker", new_callable=AsyncMock, return_value=(reader, writer)
+            "app.api.routes.chat.connect_worker",
+            new_callable=AsyncMock,
+            return_value=(reader, writer),
         ) as connect,
         TestClient(api) as client,
     ):
@@ -377,7 +379,7 @@ def test_scoped_history_masking_and_concurrent_guard(service):
     store.recent.return_value = [Memory(prompt="30003", codes=["30003"])]
     reader.readline.side_effect = [
         b"planning\n",
-        tool_result(Route(tool="help"), 4).model_dump_json().encode(),
+        tool_result(Route(tool="help"), 4, "TelecomCopilot").model_dump_json().encode(),
     ]
     frames = parse(client.post(PATH, json=body))
     assert frames[-1][1]["status"] == "guidance"

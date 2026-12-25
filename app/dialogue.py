@@ -246,46 +246,17 @@ def resolve(chat, plan: Plan, history: list[Memory]) -> Route:
     return Route(tool=tool, codes=found, missing=missing, category=category)
 
 
-def guidance(route: Route) -> str:
-    """Render only server-owned facts. No free model prose can bypass claim validation."""
-    cards = catalogue()
-    family_count = len({v["category"] for v in cards.values()})
-    selection = f"{len(cards)} fiches Twilio réparties en {family_count} catégories"
-    if route.missing:
-        values = ", ".join(route.missing)
-        limits = (
-            " Cette sélection contient des codes à cinq chiffres commençant par 3."
-            if all(re.fullmatch("3[0-9]{4}", c) for c in cards)
-            and any(not re.fullmatch("3[0-9]{4}", c) for c in route.missing)
-            else ""
-        )
-        scope = "Seules les définitions disponibles sont présentées. " if route.codes else ""
-        return f"{scope}Je ne dispose pas de définition pour {values} dans mes {len(cards)} fiches.{limits} Vérifiez le code complet dans le journal de livraison ou dans le dictionnaire Twilio."
-    if route.tool == "help":
-        tools = [
-            "expliquer un code",
-            "comparer des erreurs",
-            "proposer des vérifications à partir des sources",
-        ]
-        return (
-            f"Je suis TelecomCopilot, votre assistant de diagnostic SMS. Je peux {', '.join(tools[:-1])} et {tools[-1]}. "
-            f"Je consulte {selection} sans accéder à votre compte. Indiquez un code ou décrivez le problème sans numéro personnel."
-        )
-    if route.tool == "unavailable":
-        return f"Je peux consulter {selection}, sans accès à votre compte ni possibilité d’envoyer un SMS. Quel code ou statut voyez-vous dans le journal de livraison ?"
-    if route.reason == "filter":
-        return "Les filtres actifs excluent une partie de la demande. Voulez-vous les réinitialiser ou préciser le code ?"
-    if route.reason == "budget":
-        return "Le nombre de codes dépasse le budget de passages. Augmentez ce nombre dans Filtres ou scindez la comparaison."
-    if route.reason == "quantity":
-        return "Vous indiquez une quantité. Cherchez-vous à vérifier le débit, la file d’attente ou un échec de livraison précis ?"
-    if route.reason == "end":
-        return "Vous avez atteint la fin de cette sélection. Quelle catégorie souhaitez-vous explorer ?"
-    if route.reason == "ambiguous" and route.codes:
-        return f"De quel code parlez-vous parmi {', '.join(route.codes)} ?"
-    if route.codes:
-        return f"Quel point voulez-vous approfondir pour {', '.join(route.codes)} ? Précisez le code et le contrôle souhaité."
-    return "Quel code, symptôme ou statut de livraison souhaitez-vous examiner ?"
+def valid_guidance(route: Route, text: str) -> bool:
+    allowed = set(route.missing + route.codes)
+    mentioned = set(NUMBER.findall(text))
+    return bool(
+        text.strip()
+        and len(text) <= 1000
+        and text == redact(text)
+        and not re.search(r"(?i)https?://|\[C[0-9]+\]|\[ABSTAIN\]", text)
+        and set(route.missing) <= mentioned <= allowed
+        and (route.tool != "help" or "TelecomCopilot" in text)
+    )
 
 
 def page_entries(route: Route):
