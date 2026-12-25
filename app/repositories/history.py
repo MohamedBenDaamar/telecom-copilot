@@ -35,7 +35,7 @@ class History:
             select(turns.c.prompt, turns.c.result)
             .where(turns.c.session_id == session_id)
             .order_by(turns.c.sequence.desc())
-            .limit(3)
+            .limit(6)
         )
         async with self.engine.connect() as conn:
             rows = list((await conn.execute(query)).mappings())
@@ -56,6 +56,7 @@ class History:
                 Memory(
                     prompt=redact(row["prompt"])[:400],
                     codes=codes,
+                    reply=redact(result.answer)[:480],
                     category=route.category if route else None,
                     cursor=route.cursor if route else None,
                 )

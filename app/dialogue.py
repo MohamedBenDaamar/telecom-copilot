@@ -8,13 +8,14 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.catalogue import catalogue
+from app.services.memory import subjects
 
 Code = Annotated[str, Field(pattern=r"^[0-9]{3,6}$")]
 Category = Literal["destination", "filtrage", "expediteur", "capacite", "compte", "message"]
 Tool = Literal[
     "help", "catalogue", "lookup", "diagnose", "clarify", "unavailable", "outside", "next"
 ]
-Reference = Literal["none", "one", "first", "second", "last", "all"]
+Reference = Literal["none", "one", "first", "second", "last", "all", "ordinal", "other"]
 Topic = Literal["meaning", "cause", "check", "both", "specific"]
 NUMBER = re.compile(r"(?<!\w)[0-9]{3,6}(?!\w)")
 VOLUME = re.compile(
@@ -45,6 +46,7 @@ def redact(text: str) -> str:
 class Memory(BaseModel):
     model_config = ConfigDict(extra="forbid")
     prompt: str = Field(max_length=400)
+    reply: str = Field(default="", max_length=480)
     codes: list[Code] = Field(max_length=20)
     category: Category | None = None
     cursor: int | None = Field(default=None, ge=0)
@@ -54,6 +56,7 @@ class Plan(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tool: Tool
     reference: Reference = "none"
+    position: int | None = Field(default=None, ge=1, le=20, strict=True)
     topic: Topic = "specific"
     category: Category | None = None
     # Kept for older planner outputs. Only the server can classify numeric mentions.
@@ -72,11 +75,11 @@ Réponds par un seul objet JSON. Champ obligatoire "tool" parmi :
 "outside" autre domaine ; "clarify" besoin vraiment indéterminé.
 Champs facultatifs, à omettre si inutiles :
 "topic" parmi "meaning", "cause", "check", "both" (sens et contrôles), "specific" ;
-"reference" parmi "one", "first", "second", "last", "all" uniquement pour un renvoi aux sujets précédents ;
+"reference" parmi "one", "first", "second", "last", "all", "other" (l’autre), "ordinal" (avec "position" entière à partir de 1) uniquement pour un renvoi aux sujets précédents ;
 "category" pour catalogue ciblé parmi "destination", "filtrage", "expediteur", "capacite", "compte", "message" ;
 "query" reformulation du besoin sans réponse ni donnée personnelle pour la recherche.
 Une comparaison avec des vérifications demande diagnose et both. Un nombre isolé désigne une fiche à consulter. Des codes au pluriel sans numéro ni symptôme demandent le catalogue, même dans un message abrégé ou une correction. Ne redemande pas le code pour une liste.
-Le serveur extrait tous les nombres. N'écris aucun nombre. Aucun commentaire hors JSON."""
+Le serveur extrait tous les nombres. N’invente aucun code. N’écris aucun numéro dans query. Aucun commentaire hors JSON."""
 
 
 AMOUNT = re.compile(
@@ -106,7 +109,7 @@ def numbers(text: str) -> tuple[list[str], str, bool]:
 
 def plan_turn(prompt: str, history: list[Memory], model) -> Plan:
     data = json.dumps(
-        {"history": [h.model_dump() for h in history[-3:]], "request": prompt}, ensure_ascii=False
+        {"history": [h.model_dump() for h in history[-6:]], "request": prompt}, ensure_ascii=False
     )
     for attempt in range(2):
         raw, _, _ = model.complete(
@@ -193,17 +196,25 @@ def resolve(chat, plan: Plan, history: list[Memory]) -> Route:
             return Route(tool="clarify", reason="end")
         return Route(tool="catalogue", codes=page, cursor=cursor + len(page), category=category)
     if plan.reference != "none" and (not codes or (plan.reference == "all" and len(codes) == 1)):
-        prior = previous.codes if previous else []
+        prior = subjects(history, plan.reference)
         if (
             not prior
-            or (plan.reference == "one" and len(prior) != 1)
+            or (plan.reference in ("one", "other") and len(prior) != 1)
+            or (plan.reference == "ordinal" and (not plan.position or plan.position > len(prior)))
             or (plan.reference == "second" and len(prior) < 2)
         ):
             return Route(tool="clarify", reason="ambiguous", codes=prior)
         if plan.reference == "all":
             codes = list(dict.fromkeys(prior + codes))
         else:
-            idx = {"first": 0, "one": 0, "last": -1, "second": 1}[plan.reference]
+            idx = {
+                "first": 0,
+                "one": 0,
+                "other": 0,
+                "ordinal": (plan.position or 1) - 1,
+                "last": -1,
+                "second": 1,
+            }[plan.reference]
             codes = [prior[idx]]
     if not codes and chat.filters.code and tool in ("lookup", "diagnose"):
         codes = [chat.filters.code]

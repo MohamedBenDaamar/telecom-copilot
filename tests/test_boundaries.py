@@ -36,3 +36,27 @@ def test_simple_lookup_requires_a_model_plan_and_grounded_search():
         _, route = select_tool(WorkerRequest(prompt=prompt), model)
         assert route.tool == expected
     assert model.complete.call_count == 6
+
+
+def test_ordinals_and_topic_boundaries():
+    from app.dialogue import Memory, resolve, Plan
+    from app.schemas.chat import ChatRequest
+
+    def turn(*codes):
+        return Memory(prompt="?", codes=list(codes))
+
+    def follow(history, ref, position=None):
+        return resolve(
+            ChatRequest(prompt="Et ?"),
+            Plan(tool="lookup", reference=ref, position=position),
+            history,
+        )
+
+    page = turn("30003", "30007", "30005")
+    assert follow([page], "ordinal", 3).codes == ["30005"]
+    assert follow([page], "ordinal", 4).reason == "ambiguous"
+    history = [turn("30003", "30007"), turn("30007")]
+    assert follow(history, "other").codes == ["30003"]
+    assert follow(history, "all").codes == ["30003", "30007"]
+    assert follow(history + [turn("30001")], "other").reason == "ambiguous"
+    assert follow(history + [turn()], "second").reason == "ambiguous"

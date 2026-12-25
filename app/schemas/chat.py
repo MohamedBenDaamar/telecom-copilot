@@ -27,7 +27,7 @@ class ChatRequest(BaseModel):
 
 
 class WorkerRequest(ChatRequest):
-    history: list[Memory] = Field(default_factory=list, max_length=3)
+    history: list[Memory] = Field(default_factory=list, max_length=6)
 
 
 class Citation(BaseModel):
