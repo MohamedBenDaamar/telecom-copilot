@@ -1,0 +1,803 @@
+[
+  {
+    "id": "SMS-01",
+    "question": "Que signale le code 30003 ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Le code d'erreur 30003 de Twilio signifie que le téléphone destinataire est injoignable (Unreachable destination handset) : Twilio a bien accepté le SMS et l'a transmis à l'opérateur, mais la remise finale sur l'appareil a échoué.",
+    "expected_codes": [
+      "30003"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30003",
+        "section": "Description",
+        "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-02",
+    "question": "Le téléphone du destinataire semble hors réseau. Quelles vérifications lui demander ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Lorsqu'une erreur de livraison Twilio (souvent les codes 30003 pour un téléphone injoignable ou 30005 pour un numéro inconnu/désactivé) indique que le téléphone du destinataire est hors réseau, demandez-lui d'effectuer ces vérifications simples :\n\n1. État du réseau et du téléphone\n\n• Vérifier le signal mobile : S'assurer qu'il capte bien le réseau cellulaire (barres de réseau visibles) et qu'il n'est pas en zone blanche ou en sous-sol.\n• Désactiver le mode Avion : Activer puis désactiver le mode Avion pour forcer l'appareil à se reconnecter aux antennes de son opérateur.\n• Vérifier la carte SIM : S'assurer que la ligne est toujours active, que le forfait n'est pas suspendu et que la carte SIM est bien insérée (ou réactiver l'eSIM).\n• Redémarrer l'appareil : Un redémarrage complet permet souvent de réinitialiser l'enregistrement sur le réseau mobile.\n\n2. Paramètres et blocages (SMS / Appels)\n\n• Vérifier le filtrage antispam : Regarder dans les dossiers « Spams » ou « Numéros bloqués » de son application de messagerie (les SMS automatisés ou numéros courts/internationaux de Twilio sont parfois bloqués par défaut).\n• Désactiver « Ne pas déranger » : S'assurer qu'aucun mode de concentration ne bloque les appels ou notifications entrantes.\n• Tester la réception standard : Lui demander s'il reçoit normalement les SMS ou appels d'autres contacts pour confirmer que le problème ne vient pas de sa ligne.",
+    "expected_codes": [
+      "30003"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30003",
+        "section": "Possible solutions",
+        "content": "Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again."
+      },
+      {
+        "code": "30003",
+        "section": "Possible solutions",
+        "content": "Confirm that the device is connected to its home carrier network. Twilio cannot guarantee delivery to devices roaming off-network or internationally."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-03",
+    "question": "Après une erreur 30003, comment vérifier si le mobile reçoit d’autres SMS ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Il n’existe aucun endpoint API Twilio permettant de consulter la boîte de réception d’un destinataire ni de savoir s’il reçoit des SMS provenant de tiers. Après une erreur Twilio 30003 (Unreachable destination handset), la vérification se fait par tests d’isolement et validation technique.",
+    "expected_codes": [
+      "30003"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30003",
+        "section": "Possible solutions",
+        "content": "Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-04",
+    "question": "Un 30005 signifie-t-il que le numéro a définitivement disparu ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Non, pas nécessairement. Bien que l'erreur Twilio 30005 (Unknown destination handset) indique très souvent un numéro résilié ou inexistant, elle peut aussi provenir d'un blocage opérateur ou d'un problème temporaire.",
+    "expected_codes": [
+      "30005"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30005",
+        "section": "Description",
+        "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-05",
+    "question": "Quel format de numéro vérifier après un échec 30005 ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Après une erreur Twilio 30005 (Unknown destination handset), vous devez vérifier que le numéro de destination respecte strictement le format international E.164.",
+    "expected_codes": [
+      "30005"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30005",
+        "section": "Possible solutions",
+        "content": "Verify the destination number is in proper E.164 format with the correct country code and subscriber number."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-06",
+    "question": "Pourquoi tester un SMS court après un 30005 ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Tester un SMS court (moins de 160 caractères sans caractères spéciaux) après une erreur Twilio 30005 permet de vérifier si le blocage provient du contenu du message (filtrage opérateur) ou de l'état réel de la ligne du destinataire",
+    "expected_codes": [
+      "30005"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30005",
+        "section": "Possible solutions",
+        "content": "Test whether the recipient can receive non‑Twilio SMS and whether another Twilio number or a shorter one‑segment message is received."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-07",
+    "question": "Le code 30006 prouve-t-il que le destinataire a une ligne fixe ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Non, le code 30006 ne prouve pas avec certitude qu'il s'agit d'une ligne fixe.\nSelon la documentation officielle de Twilio, l'erreur 30006 (Landline or unreachable carrier) regroupe plusieurs causes possibles :\n• Le numéro est bien une ligne fixe (ou certains numéros VoIP fixes) qui ne peut pas recevoir de SMS.\n• L'opérateur de destination est injoignable depuis votre numéro d'envoi, ce qui arrive fréquemment lorsque vous utilisez un numéro court (Short Code) non pris en charge ou mal routé vers l'opérateur mobile du destinataire.\n• Le type de ligne est incompatible avec l'usage SMS prévu.\n\nComment vérifier avec certitude ?\n\nPour savoir s'il s'agit réellement d'un fixe ou d'un mobile dont l'opérateur bloque/ne route pas le message, utilisez l'API Twilio Lookup (avec l'option Line Type Intelligence). Elle vous renverra le type exact de la ligne (landline, mobile, fixedVoip ou nonFixedVoip).",
+    "expected_codes": [
+      "30006"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30006",
+        "section": "Description",
+        "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-08",
+    "question": "Le service de vérification du numéro indique une ligne fixe. Faut-il répéter le même envoi de SMS ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Non, il ne faut pas répéter l'envoi par SMS. Une ligne fixe ne peut généralement pas recevoir de SMS : réessayer le même envoi entraînera un nouvel échec (souvent facturé par Twilio selon le statut de livraison ou la tentative) et bloquera la vérification de l'utilisateur.\n\nQue faire à la place avec Twilio ?\n\n• Basculer sur l'appel vocal (Voice) : Si vous utilisez l'API Twilio Verify, relancez simplement une vérification vers ce même numéro en précisant le canal call au lieu de sms. Twilio appellera la ligne fixe et dictera le code OTP par synthèse vocale.\n• Demander un autre numéro à l'utilisateur : Si votre flux d'inscription impose exclusivement le SMS (par exemple, pour des notifications ultérieures), affichez un message clair demandant à l'utilisateur de saisir un numéro de mobile valide.\n• Vérifier le type de ligne en amont : Avec l'API Twilio Lookup (line_type_intelligence), vous pouvez détecter qu'un numéro est de type landline avant même le premier envoi pour proposer directement l'appel vocal ou bloquer la saisie.",
+    "expected_codes": [
+      "30006"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30006",
+        "section": "Possible solutions",
+        "content": "If Lookup returns landline, do not retry the same SMS to that destination. Send to a mobile number instead."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-09",
+    "question": "Où retrouver le code 30006 pour surveiller les incidents récurrents ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Vous pouvez retrouver et surveiller le code d'erreur 30006 (Landline or unreachable carrier) directement dans la Console Twilio ainsi que via vos webhooks et l'API.\n\n1. Dans la Console Twilio (Interface web)\n\n• Journaux d'erreurs globaux. Allez dans Monitor > Logs > Error Logs pour voir la liste chronologique de toutes les erreurs et filtrer par code 30006.\n• Journaux de messagerie. Allez dans Monitor > Logs > Messaging, cliquez sur un message au statut Undelivered et consultez le champ ErrorCode pour voir le numéro de destination concerné.\n• Alertes automatiques (Alarmes). Allez dans Monitor > Alarms pour configurer une alerte personnalisée qui vous notifie (par e-mail ou webhook) dès qu'un pic d'erreurs 30006 survient.\n\n2. Par programmation (Surveillance automatisée)\n\n• Webhooks StatusCallback. Si vous renseignez une URL StatusCallback lors de l'envoi d'un SMS, Twilio y envoie automatiquement le paramètre ErrorCode=30006 dès que l'opérateur signale l'échec de livraison.\n• Ressource Message (API REST). Vous pouvez interroger l'état d'un message via GET /2010-04-01/Accounts/{AccountSid}/Messages/{MessageSid}.json et lire la propriété error_code.",
+    "expected_codes": [
+      "30006"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30006",
+        "section": "Possible solutions",
+        "content": "Review the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-10",
+    "question": "Que signifie le code 30007 ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Le code d’erreur 30007 sur Twilio signale que le message (Message filtered) a été bloqué ou filtré avant d’arriver chez le destinataire, soit par Twilio, soit par l’opérateur mobile.",
+    "expected_codes": [
+      "30007"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30007",
+        "section": "Description",
+        "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-11",
+    "question": "Le message a été filtré. Peut-on en déduire que le blocage vient de l’opérateur ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Non, pas uniquement. L’erreur 30007 (« Message filtered ») chez Twilio signifie que le SMS a été bloqué soit par l’opérateur mobile du destinataire, soit par les propres filtres de Twilio.",
+    "expected_codes": [
+      "30007"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30007",
+        "section": "Description",
+        "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-12",
+    "question": "Si le contenu est conforme, que préparer pour faire examiner un 30007 par le support ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Pour faire examiner une erreur 30007 par le support Twilio lorsque votre contenu est conforme, vous devez réunir au moins 3 exemples récents de Message SIDs ayant le statut undelivered et accompagnés du contexte de votre trafic.",
+    "expected_codes": [
+      "30007"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30007",
+        "section": "Possible solutions",
+        "content": "If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-13",
+    "question": "Comment distinguer 30003 et 30007 et que vérifier en premier pour chaque incident ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "La différence fondamentale réside dans la cause du blocage : l'erreur 30003 indique un problème technique de joignabilité du téléphone (éteint, hors réseau, ligne fixe), tandis que l'erreur 30007 signifie que le message a été volontairement bloqué par un filtre anti-spam (de Twilio ou de l'opérateur).\n\nComparaison rapide\n\n\nCritère\tErreur 30003\tErreur 30007\nSignification officielle\tUnreachable destination handset (Terminal injoignable)\tMessage filtered (Message filtré / bloqué)\nOrigine du blocage\tLe terminal du destinataire ou le réseau mobile local\tLes systèmes anti-spam de Twilio ou de l'opérateur\nCaractère de l'erreur\tSouvent temporaire (sauf ligne fixe)\tDéfinitif pour ce message précis (nécessite une correction)\nRéessai automatique\tPertinent après un délai (ex. : quelques heures)\tInutile sans modifier le contenu ou la configuration\n\n(Note : Une hausse soudaine d'erreurs 30003 sur des numéros pourtant valides peut parfois masquer un filtrage opérateur silencieux, proche d'une 30007).",
+    "expected_codes": [
+      "30003",
+      "30007"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30003",
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30003",
+        "section": "Description",
+        "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable."
+      },
+      {
+        "code": "30003",
+        "section": "Possible solutions",
+        "content": "Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again."
+      },
+      {
+        "code": "30007",
+        "section": "Description",
+        "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+      },
+      {
+        "code": "30007",
+        "section": "Possible solutions",
+        "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy"
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-14",
+    "question": "Quelle différence entre une destination inconnue et une ligne qui ne peut pas recevoir de SMS ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Chez Twilio, la différence tient principalement à l'existence ou l'état de la ligne (erreur 30005) par rapport à sa capacité technique à accepter les SMS (erreurs 30006 ou 21635).",
+    "expected_codes": [
+      "30005",
+      "30006"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005",
+      "https://www.twilio.com/docs/api/errors/30006"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30005",
+        "section": "Description",
+        "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you."
+      },
+      {
+        "code": "30006",
+        "section": "Description",
+        "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-15",
+    "question": "Deux incidents touchent un numéro mal formaté et un message filtré. Quelles vérifications distinguent 30005 de 30007 ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Pour distinguer l'erreur 30005 (Unknown destination handset — numéro invalide ou injoignable) de l'erreur 30007 (Message filtered — message bloqué par filtrage) dans Twilio, il faut isoler la validité du destinataire de la conformité du trafic.\nVoici les vérifications techniques permettant de trancher entre les deux incidents :\n\n1. Tableau comparatif du diagnostic\n\n\nCritère de vérification\tErreur 30005 (Numéro / Terminal)\tErreur 30007 (Filtrage / Contenu)\nFormat et existence du numéro\tNuméro mal formaté (hors norme E.164), résilié ou inexistant.\tNuméro valide, actif et correctement formaté.\nType de ligne (Lookup)\tLigne fixe (landline) ou VoIP ne supportant pas les SMS.\tLigne mobile active capable de recevoir des SMS.\nPérimètre de l'incident\tIsolé sur un destinataire précis (ou un lot de numéros mal importés).\tTouche plusieurs destinataires valides sur un même modèle de message ou numéro d'envoi.\nTest avec un message neutre\tÉchoue même avec un SMS simple (ex. : « Test »).\tUn SMS court, sans lien ni mot-clé promotionnel, passe généralement.\nStatut de conformité (A2P)\tIndépendant de l'enregistrement de la campagne.\tSouvent lié à un trafic non enregistré (A2P 10DLC, Toll-Free) ou à un contenu jugé indésirable.\n\n\n2. Vérifications pas à pas pour isoler l'erreur\n\n• Vérifier le formatage E.164 et l'état de la ligne (cible le 30005). Contrôlez que le paramètre To commence par + suivi de l'indicatif pays et du numéro sans espace ni zéro initial (ex. : +33612345678). Interrogez l'API Twilio Lookup avec le package line_type_intelligence : si la ligne est fixe (landline) ou non attribuée, l'incident relève d'un 30005.\n• Tester l'envoi vers un numéro témoin valide (cible le 30007). Envoyez exactement le même corps de message depuis le même numéro expéditeur vers un mobile de test connu et actif. Si le message échoue également sur ce numéro témoin, il s'agit d'un blocage anti-spam (30007).\n• Isoler le contenu du message (cible le 30007). Remplacez temporairement le texte par un message transactionnel minimaliste de moins de 160 caractères (sans lien raccourci type bit.ly, sans majuscules excessives et avec une mention d'arrêt type STOP). Si ce message passe sur le numéro initialement en échec, l'incident est un 30007 déclenché par le contenu.\n• Vérifier les journaux d'erreurs et l'opérateur (cas limite T-Mobile). Dans la Console Twilio (Messaging Logs), vérifiez si les échecs sont concentrés sur un seul opérateur. Note : certains opérateurs (notamment T-Mobile aux États-Unis) renvoient parfois un code 30005 lorsqu'un abonné a activé l'option de blocage des expéditeurs professionnels (Shortcode Blocklist), mimant un numéro inconnu alors qu'il s'agit d'un filtrage côté abonné.",
+    "expected_codes": [
+      "30005",
+      "30007"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30005",
+      "https://www.twilio.com/docs/api/errors/30007"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30005",
+        "section": "Possible solutions",
+        "content": "Verify the destination number is in proper E.164 format with the correct country code and subscriber number."
+      },
+      {
+        "code": "30007",
+        "section": "Possible solutions",
+        "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy"
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-16",
+    "question": "Que signifie le code 30008 et quelle première vérification effectuer ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Dans Twilio, le code 30008 (« Unknown error ») indique un échec générique de livraison d'un SMS ou MMS. Il signifie que Twilio a transmis le message, mais que l'opérateur téléphonique ou un fournisseur en aval a renvoyé un rejet sans fournir de motif précis",
+    "expected_codes": [
+      "30008"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30008"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30008",
+        "section": "Description",
+        "content": "This error means we received a generic delivery failure from a carrier or downstream provider and did not receive enough detail to classify the failure more specifically. You can see 30008 in Messaging logs, in the Message resource error_code, and in StatusCallback requests when a message transitions to failed or undelivered."
+      },
+      {
+        "code": "30008",
+        "section": "Possible solutions",
+        "content": "Review the message in Messaging logs and inspect the delivery events, ErrorCode, and request details so you can confirm whether the message ended in failed or undelivered."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-17",
+    "question": "Après une erreur 30017, que vérifier dans les envois de MMS et comment limiter les pics ?",
+    "category": "destination",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "L'erreur Twilio 30017 signale une congestion du réseau de l'opérateur destinataire sur le trafic MMS. Lorsqu'un opérateur subit un pic de charge et rejette la requête (même après les tentatives automatiques de renvoi de Twilio), il est nécessaire d'ajuster votre stratégie de débit et de file d'attente.\n\n1. Que vérifier dans vos envois de MMS ?\n\n• Le profil de vos rafales (bursts). Analysez les journaux dans la console Twilio pour repérer si l'erreur survient lors de l'envoi simultané d'un grand volume de messages sur un court laps de temps.\n• Le débit (MPS) de vos expéditeurs. Vérifiez les limites de messages par seconde associées à vos numéros dans les limites de débit MMS Twilio (par exemple : 3 MPS par défaut pour un numéro Toll-Free US, jusqu'à 50 MPS pour un Short Code, ou 100 MPS max par compte sur les Long Codes).\n• Le poids et le format des médias. Bien que le code 30017 soit lié à la congestion, le transcodage et la taille des fichiers alourdissent le traitement côté opérateur : privilégiez les formats supportés (jpeg, png, gif) et gardez les pièces jointes sous 600 Ko pour une compatibilité maximale.\n• L'urgence réelle des messages. Distinguez les envois critiques (alertes temps réel, codes) des campagnes marketing ou notifications non urgentes qui peuvent être différées.\n\n2. Comment limiter et lisser les pics ?\n\n• Étaler les envois dans le temps. Évitez de soumettre toute une campagne d'un seul coup à l'API ; lissez vos appels sur une plage horaire plus large.\n• Planifier le trafic non urgent. Utilisez les paramètres ScheduleType et SendAt de l'API Messaging pour répartir la charge de livraison de manière uniforme.\n• Activer le Traffic Shaping. Si vous gérez de gros volumes, utilisez la fonctionnalité Traffic Shaping de Twilio pour prioriser automatiquement les messages critiques et éviter l'engorgement au niveau de l'expéditeur.\n• Multiplier les expéditeurs (Messaging Services). Répartissez le trafic sortant sur un pool de plusieurs numéros au sein d'un Messaging Service afin de diluer la pression par numéro auprès des opérateurs.\n• Implémenter un backoff exponentiel. Si votre application gère ses propres retries sur réception d'un webhook d'échec 30017, espacez progressivement les nouvelles tentatives plutôt que de relancer immédiatement.",
+    "expected_codes": [
+      "30017"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30017"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30017",
+        "section": "Description",
+        "content": "This error indicates that the downstream carrier is experiencing high MMS traffic and isn't accepting the message request. The request is retried during temporary carrier congestion and 30017 is returned if the carrier still doesn't accept it."
+      },
+      {
+        "code": "30017",
+        "section": "Possible solutions",
+        "content": "Review your MMS throughput and queueing strategy for the account and sender types you use so peak traffic doesn't add avoidable burst pressure."
+      },
+      {
+        "code": "30017",
+        "section": "Possible solutions",
+        "content": "Send messages over a longer period of time instead of sending large bursts."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-18",
+    "question": "Après un 30004, que vérifier dans le contenu si un filtrage est suspecté ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Lorsqu'une erreur 30004 (Message blocked) survient sur Twilio et que vous suspectez un filtrage (plutôt qu'un blocage par le destinataire ou un STOP), vérifiez les éléments suivants dans le contenu et le format de votre message :\n\n1. Liens et URLs\n\n• Raccourcisseurs d'URL. Évitez les domaines publics gratuits (comme bit.ly, tinyurl.com, goo.gl). Les opérateurs les bloquent très fréquemment car ils masquent la destination finale.\n• Domaines de marque. Privilégiez un domaine complet et identifiable appartenant directement à votre entreprise.\n\n2. Mise en forme et longueur\n\n• Segmentation du message. Testez l'envoi avec un texte court tenant en un seul segment (moins de 160 caractères en encodage GSM-7 standard, ou 70 caractères si le message contient des accents/émojis).\n• Typographie agressive. Supprimez les mots entièrement en MAJUSCULES, l'abus de points d'exclamation (!!!) ou les symboles monétaires excessifs ($$$).\n• Émojis et caractères spéciaux. Réduisez ou retirez les émojis, qui peuvent déclencher certains filtres anti-spam tout en forçant un encodage UCS-2 multi-segments.\n\n3. Vocabulaire et conformité\n\n• Politique de messagerie Twilio. Vérifiez que le texte respecte la Politique de messagerie de Twilio (aucune incitation financière trompeuse, phishing, contenu adulte, jeux d'argent, cannabis/CBD ou substances réglementées).\n• Mots-clés promotionnels. Évitez le jargon agressif lié au marketing (« Gratuit », « Urgent », « Gagnez », « Offre limitée »).\n• Mentions obligatoires (A2P). Identifiez clairement votre marque dès le début du SMS et incluez une mention de désabonnement (ex. : « Répondez STOP pour vous désinscrire ») si le trafic est promotionnel.\n\n4. Expéditeur et règles locales\n\n• Alphanumeric Sender ID. Si vous utilisez un nom d'expéditeur alphanumérique, vérifiez qu'il est pré-enregistré dans le pays de destination. Testez le même contenu avec un numéro long classique pour isoler le problème.\n• Modèles enregistrés (DLT / pays régulés). Pour des pays comme l'Inde, assurez-vous que le texte correspond au caractère près au modèle (template) validé auprès des registres locaux.\nTest rapide recommandé : Envoyez via l'API un SMS très simple et purement transactionnel (sans lien, sans émoji, en un seul segment) vers le même numéro. S'il passe, le blocage venait bien du contenu initial.",
+    "expected_codes": [
+      "30004"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30004"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30004",
+        "section": "Description",
+        "content": "Error 30004 indicates the destination number is blocked from receiving the message. You see an ErrorCode value of 30004 when a message transitions to a failed or undelivered state in the Programmable Messaging logs or status callbacks."
+      },
+      {
+        "code": "30004",
+        "section": "Possible solutions",
+        "content": "If filtering is suspected, adjust content to comply with Twilio's Messaging Policy and avoid prohibited or high‑risk content patterns."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-19",
+    "question": "Que signifie le code 30038 pour un message entrant et que faire avec un compte d’essai ?",
+    "category": "filtrage",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Sur Twilio, le code d'erreur 30038 (« OTP Message Body Filtered ») signifie que Twilio a détecté un code de vérification à usage unique (OTP) dans le contenu d'un SMS entrant, a masqué ce code et a marqué le message comme ayant échoué.",
+    "expected_codes": [
+      "30038"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30038"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30038",
+        "section": "Description",
+        "content": "Twilio detected an OTP in the inbound message body. Twilio redacts the passcode and marks the message failed to help prevent abuse of Twilio numbers."
+      },
+      {
+        "code": "30038",
+        "section": "Possible solutions",
+        "content": "If you are using a Trial account and need to receive inbound OTP messages, upgrade your account."
+      },
+      {
+        "code": "30038",
+        "section": "Possible solutions",
+        "content": "Use a different message template while you stay on Trial."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-20",
+    "question": "Que signale le code 30018 côté expéditeur ?",
+    "category": "expediteur",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Le code 30018 sur Twilio signale que l'opérateur de destination exige un pré-enregistrement de l'identifiant d'expéditeur alphanumérique (Destination carrier requires sender ID pre-registration).",
+    "expected_codes": [
+      "30018"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30018"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30018",
+        "section": "Description",
+        "content": "You sent a message (message SID: SMXXXXX) to a mobile number in a country that requires Alphanumeric Sender ID pre-registration. Our records indicate that you do not have a registered Alphanumeric Sender ID for this country. This can result in lower delivery quality."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-21",
+    "question": "Quelles informations vérifier pour un échec 30024 lié à l’expéditeur ?",
+    "category": "expediteur",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "L’erreur Twilio 30024 (Numeric Sender ID Not Provisioned on Carrier) signifie que l’opérateur de destination exige un expéditeur numérique préenregistré et que votre numéro n’est pas encore activé (provisionné) sur son réseau.",
+    "expected_codes": [
+      "30024"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30024"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30024",
+        "section": "Description",
+        "content": "This error means the destination carrier requires a pre-registered numeric sender and the sender you used isn't provisioned on that carrier. You can also see this error while a newly registered sender is still being provisioned for production traffic."
+      },
+      {
+        "code": "30024",
+        "section": "Possible solutions",
+        "content": "Confirm which sender type you are using for that destination and complete any required registration or verification before sending production traffic."
+      },
+      {
+        "code": "30024",
+        "section": "Possible solutions",
+        "content": "If you are sending with a US 10DLC number, verify that your Brand and Campaign registration are complete and allow time for carrier provisioning to finish."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-22",
+    "question": "Après un 30001, où surveiller la file d’attente et comment répartir la charge ?",
+    "category": "capacite",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Après une erreur 30001 (Queue overflow), surveillez la file d’attente dans Messaging Insights (onglet Latency and Scale) de la console Twilio et répartissez la charge en regroupant plusieurs expéditeurs dans un Messaging Service",
+    "expected_codes": [
+      "30001"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30001"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30001",
+        "section": "Possible causes",
+        "content": "You tried to send too many messages too quickly and your message queue overflowed."
+      },
+      {
+        "code": "30001",
+        "section": "Description",
+        "content": "You can monitor the length on your queue via the Queue Insights dashboard."
+      },
+      {
+        "code": "30001",
+        "section": "Possible solutions",
+        "content": "Recommended Try using a Messaging Service with multiple senders and it will load balance for you."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-23",
+    "question": "Que signifie le code 30022 et dans quel cas peut-il concerner un seul destinataire ?",
+    "category": "capacite",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Le code d'erreur 30022 de Twilio (US A2P 10DLC - Rate Limits Exceeded) signifie qu'un opérateur mobile américain a rejeté votre message parce que votre trafic a dépassé la limite de débit (messages par seconde ou MPS) autorisée pour votre campagne enregistrée.",
+    "expected_codes": [
+      "30022"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30022"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30022",
+        "section": "Description",
+        "content": "This error occurs when a downstream carrier rejects your US A2P 10DLC message because your traffic exceeded the rate allowed for your registered campaign. In rare cases, you can also receive this error when you send too many messages to the same destination number in a short period."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-24",
+    "question": "Que signifie le code 30002 côté compte ?",
+    "category": "compte",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Sur Twilio, le code d'erreur 30002 (Account suspended) signifie que votre compte a été suspendu entre le moment où la requête d'envoi a été mise en file d'attente et le moment où Twilio a tenté de livrer le message.",
+    "expected_codes": [
+      "30002"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30002"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30002",
+        "section": "Description",
+        "content": "This error means Twilio accepted the message for queueing, but your account was suspended before Twilio could send it. You can also see this error in Messaging status callbacks, the Message resource ErrorCode, and Twilio Console error logs."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-25",
+    "question": "Que signifiait le code 30010 et quels caractères vérifier dans le SMS ?",
+    "category": "compte",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Dans Twilio, le code d'erreur 30010 (obsolète) signifiait que le prix du message dépassait le plafond défini dans le paramètre MaxPrice de votre requête API.",
+    "expected_codes": [
+      "30010"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30010"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30010",
+        "section": "Description",
+        "content": "The error code is obsolete. Find more information in the changelog."
+      },
+      {
+        "code": "30010",
+        "section": "Description",
+        "content": "You provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified."
+      },
+      {
+        "code": "30010",
+        "section": "Description",
+        "content": "Please note that SMS pricing is per-segment. SMS messages longer than 160 characters (or longer than 70 characters, if emojis or special characters are used) will require multiple segments. For a detailed explanation of message segmentation and encoding, see What the Heck is a Segment?."
+      },
+      {
+        "code": "30010",
+        "section": "Possible causes",
+        "content": "The message price exceeded the MaxPrice you specified in your API request."
+      },
+      {
+        "code": "30010",
+        "section": "Possible solutions",
+        "content": "Check your message body for any Unicode-only characters such as emojis, glyphs, or curly apostrophes or quotation marks which could cause the message to require additional segments."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-26",
+    "question": "Après un code 30019, que vérifier sur la taille du contenu du message et son encodage ?",
+    "category": "message",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Après une erreur Twilio 30019 (Content size exceeds carrier limit), vous devez vérifier l'encodage détecté (GSM-7 vs UCS-2), le nombre exact d'octets ou de segments générés, ainsi que le poids des médias joints (en cas de MMS).",
+    "expected_codes": [
+      "30019"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30019"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30019",
+        "section": "Description",
+        "content": "Message failed because the size of the content associated with the message exceeded carrier limit"
+      },
+      {
+        "code": "30019",
+        "section": "Possible causes",
+        "content": "Content size exceeded carrier limit could be caused by too many characters or bytes in the message. UCS-2 encoded messages could have different limitations than GSM encoded messages."
+      },
+      {
+        "code": "30019",
+        "section": "Possible solutions",
+        "content": "Content size should be within carrier limits."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  },
+  {
+    "id": "SMS-27",
+    "question": "Quel diagnostic associer au code 30020 et que noter pour le support si l’erreur persiste ?",
+    "category": "message",
+    "scope": "in_scope",
+    "answerable": true,
+    "reference": "Le code d'erreur Twilio 30020 correspond à un échec interne lié à la planification de l'envoi d'un message (Internal failure with message scheduling).",
+    "expected_codes": [
+      "30020"
+    ],
+    "sources": [
+      "https://www.twilio.com/docs/api/errors/30020"
+    ],
+    "human_reviewed": true,
+    "reviewed_on": "2026-12-25",
+    "review_decision": "ACCEPTED",
+    "supporting_passages": [
+      {
+        "code": "30020",
+        "section": "Description",
+        "content": "An internal error has occurred with Message Scheduling that prevented Twilio from processing your request."
+      },
+      {
+        "code": "30020",
+        "section": "Possible solutions",
+        "content": "Note the time of the error and what you were trying to do when it occurred."
+      },
+      {
+        "code": "30020",
+        "section": "Possible solutions",
+        "content": "If the error persists, contact Twilio Support to help figure out what happened and how to fix it."
+      }
+    ],
+    "reviewer": "Mohamed BEN DAAMAR"
+  }
+]

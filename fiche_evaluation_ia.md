@@ -13,11 +13,11 @@ Le test porte sur l’aide au diagnostic des SMS sortants à partir de 34 fiches
 | Précision du contexte | Questions traitables avec leurs contextes récupérés | À mesurer |
 | Rappel du contexte | Mêmes questions et références humaines | À mesurer |
 | Couverture | Cas traitables ayant reçu une réponse / total traitable | À mesurer |
-| Refus corrects | Contrôles hors périmètre correctement refusés / total des contrôles | À mesurer |
+| Refus corrects | Contrôles de refus compatibles avec le protocole | Aucun dans ce jeu |
 
 ## Conditions de validation
 
-La revue documentaire des 30 propositions reste distincte du jugement humain. Le jeu officiel doit comporter au moins 15 cas métier acceptés répartis sur six catégories, avec dates, sources, identifiants et références distinctes. Les contrôles négatifs ne comptent pas dans ce minimum. Aucune décision humaine enregistrée à cette révision. Conserver le nombre de refus et de demandes de clarification. Un contexte manquant doit interrompre la mesure et faire l’objet d’une analyse.
+La revue documentaire des 30 propositions reste distincte du jugement humain. Le jeu officiel doit comporter au moins 15 cas métier acceptés répartis sur six catégories, avec dates, sources, identifiants et références distinctes. Les contrôles négatifs ne comptent pas dans ce minimum. La [relecture individuelle](docs/review/M4-relecture-individuelle.md) compte 27 cas métier acceptés. Les trois autres décisions demandent une aide externe. Elles sont exclues du score SMS. Des références dépassent la portée des passages ou omettent des actions. Conserver le nombre de refus et de demandes de clarification. Un contexte manquant doit interrompre la mesure et faire l’objet d’une analyse.
 
 Le [protocole V2](docs/testing/V2.md) indique les commandes de collecte. Joindre le jeu accepté, les reçus aveugles, les quatre scores, la version du juge et les cas d’échec avant signature. Un juge local utilisant la même famille que le générateur peut introduire un biais. Les contrôles synthétiques antérieurs restent des tests du calcul.
 
