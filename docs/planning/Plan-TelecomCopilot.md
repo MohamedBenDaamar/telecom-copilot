@@ -48,7 +48,7 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M6-01 | S5 | Next.js 14, React, Tailwind et fetch-event-source. Historique, progression, citations ouvrant nom, section, extrait exact et score normalisé | docs/testing/M6.md | 07 | VALIDÉ |
 | M6-02 | S5 | Stop via AbortController coupe aussi le traitement serveur. Afficher délai du premier jeton, temps total et score moyen | docs/testing/M6.md | 07 | VALIDÉ |
 | M7-01 | S6 | Pytest async isolé avec mocks, 422, top_k de 1 à 20, RRF et événements SSE. Tous les tests passent en moins de 3 s, couverture minimale de 80 %, aucun appel payant | docs/testing/M7.md | 08 | VALIDÉ |
-| M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | [Configuration et essais locaux](../testing/M7.md), exécutions PR et main attendues | 08 | OUVERT |
+| M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | docs/testing/M7.md | 08 | VALIDÉ |
 | M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | docs/testing/M8.md | 09 | VALIDÉ |
 | M8-02 | S7 | docker compose -f docker-compose.prod.yml up --build -d depuis un état vierge, contrôles de santé, interface 3000, API 8000 et parcours complet | docs/testing/M8.md | 09 | VALIDÉ |
 | M8-03 | S7 | Deployment, Services, Ingress et HPA Kubernetes si le temps le permet | Manifests et contrôle du cluster | 09 | OPTION |

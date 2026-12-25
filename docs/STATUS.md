@@ -1,5 +1,11 @@
 # État de coordination
 
+## M7-02 · Intégration continue validée le 25 décembre 2026
+
+La [demande de fusion n° 2](https://github.com/MohamedBenDaamar/telecom-copilot/pull/2) a intégré `5c5eb33` dans `main` à la révision `54d97c5`. Les six tâches ont réussi sur la branche publiée, la [PR n° 2](https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51801243775) et [main](https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51801960792). Sur la branche principale, 189 tests ont réussi en 2,445 s avec 90,12 % de couverture, trois tests facultatifs ignorés et un avertissement. Voir les [journaux et le protocole](testing/M7.md).
+
+La [matrice](planning/Plan-TelecomCopilot.md) compte 15 critères obligatoires validés sur 20. M4-01 à M4-03 restent ouverts pour la validation humaine et l’évaluation des réponses. M9-01 et M9-02 restent ouverts pour la répétition chronométrée, le contrôle de l’accès du jury et la remise. GitHub indique que le dépôt est public. Les entrées suivantes décrivent chaque étape au moment de sa réalisation.
+
 ## M4 · Revue documentaire du 25 décembre 2026
 
 La [revue des 30 références](review/Evaluer-Web.html) contient les réponses françaises, les décisions, les justifications et les liens vers les fiches. Sur les 27 questions métier, 24 sont retenues et trois sont à reformuler. Les trois contrôles négatifs sont retenus pour évaluer le refus. Le [fichier JSON](review/M4-revue-web.json) conserve la provenance documentaire. Aucun export des décisions humaines n’a pu être récupéré. Les critères M4 restent ouverts.
@@ -14,7 +20,7 @@ La branche locale `feat/m9-report-defense` reprend directement `25da9c6`, après
 
 **Contrôles locaux** — 187 tests réussis en 0,99 s, couverture de 90,12 %, trois tests facultatifs ignorés et un avertissement. Ruff, format, mypy, catalogue et liens conformes. Les deux PDF ont été rendus et vérifiés. Une archive propre confirme les 187 réussites en 1,16 s et reproduit le texte du rapport. Les notes prévoient dix minutes d’exposé. La répétition orale reste à faire.
 
-**Suite** — M4-01 à M4-03 ouverts, aucune décision humaine sur 30, mesures Ragas officielles en attente. M7-02 attend les exécutions distantes. M9-01 et M9-02 attendent la répétition chronométrée, la vérification de l’accès du jury et la remise. La démonstration dépend toujours du moteur MLX natif.
+**Suite** — M4-01 à M4-03 ouverts, aucune décision humaine sur 30, mesures Ragas officielles en attente. M7-02 a été validé après la fusion. M9-01 et M9-02 attendent la répétition chronométrée, la vérification de l’accès du jury et la remise. La démonstration dépend toujours du moteur MLX natif.
 
 ## Évaluation technique sur la base de M8
 
@@ -30,9 +36,9 @@ La comparaison réelle a livré quatre citations en 15,80 s. Le processus suivan
 
 184 tests réussis, 3 facultatifs ignorés, 90,12 % de couverture. Ruff, format, mypy, TypeScript et construction de production réussis. Les 12 reçus de suggestions et les 33 citations restent intacts. Aucun appel payant, envoi distant ni fusion.
 
-**Suite.** Revue indépendante de la recette et répétition sur la machine de soutenance. Le temps de préparation sur un Mac sans cache Qwen reste inconnu. M4 demeure ouvert avec 30 décisions humaines en attente, M7-02 attend les exécutions distantes. Kubernetes reste optionnel.
+**Suite.** Revue indépendante de la recette et répétition sur la machine de soutenance. Le temps de préparation sur un Mac sans cache Qwen reste inconnu. M4 demeure ouvert avec 30 décisions humaines en attente, M7-02 a été validé après la fusion. Kubernetes reste optionnel.
 
-## M7 · Contrôles locaux terminés, validation distante ouverte
+## M7 · Contrôles locaux avant publication
 
 25 décembre 2026 · Branche `feat/m7-quality-ci` depuis le correctif du volet Sources `c05f987`. La révision `900d81f` intègre le [plan](planning/Plan-M7.md), les tests asynchrones isolés, le contrôle du réseau, la couverture, mypy et la construction frontend en CI. [Recette](testing/M7.md) · [Chapitre 8](report/chapters/08-qualite.md)
 
@@ -40,7 +46,7 @@ La comparaison réelle a livré quatre citations en 15,80 s. Le processus suivan
 
 Ruff, le format, mypy, TypeScript, la construction Next.js, trois parcours Playwright et le test de persistance dans une pile Docker jetable ont réussi. Les 12 réponses et les 33 citations archivées concordent avec le corpus. Aucune modification des reçus, des décisions humaines ni des règles de validation factuelle.
 
-**M7-02 ouvert.** Lorsque la publication sera autorisée, relever les liens et les révisions des exécutions sur PR et main. Le workflow conserve les contrôles Docker de panne et de réindexation. **M4 reste ouvert**, avec zéro décision humaine sur 30. Aucun appel payant, envoi distant ou fusion.
+**M7-02 était ouvert lors des essais locaux.** Les exécutions sur PR et main sont désormais [consignées](testing/M7.md). Le workflow conserve les contrôles Docker de panne et de réindexation. **M4 reste ouvert**, avec zéro décision humaine sur 30. Aucun appel payant, envoi distant ou fusion.
 
 ## Reprise après revue de 82fcdca
 
