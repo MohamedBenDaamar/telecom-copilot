@@ -1,0 +1,8 @@
+Container telecom-m8-bmhqrb-qdrant-1 Restarting
+ Container telecom-m8-bmhqrb-postgres-1 Restarting
+ Container telecom-m8-bmhqrb-frontend-1 Restarting
+ Container telecom-m8-bmhqrb-backend-1 Restarting
+ Container telecom-m8-bmhqrb-qdrant-1 Started
+ Container telecom-m8-bmhqrb-frontend-1 Started
+ Container telecom-m8-bmhqrb-postgres-1 Started
+ Container telecom-m8-bmhqrb-backend-1 Started

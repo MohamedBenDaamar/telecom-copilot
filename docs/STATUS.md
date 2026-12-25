@@ -1,5 +1,17 @@
 # État de coordination
 
+## M8 · Déploiement hybride vérifié sur Mac Apple Silicon
+
+25 décembre 2026 · La revue indépendante locale de M7 a réussi. Branche `feat/m8-production-deployment` issue de `3f99bdf`. [Plan](planning/Plan-M8.md) · [Recette](testing/M8.md) · [Chapitre 9](report/chapters/09-deploiement.md)
+
+**M8-01 et M8-02 validés en configuration hybride.** Archive Git `1006eee`, volumes neufs, services sous UID 10001 et backend à 278 Mo selon Docker. Le moteur MLX sur le Mac reste obligatoire. Les fichiers de poids E5 et Qwen représentent 2,38 Go hors images. Les services HTTP répondent après 85,280 s, hors préparation native. Le contrôle hors ligne a nécessité au préalable de compléter les fichiers du cache Qwen.
+
+La comparaison réelle a livré quatre citations en 15,80 s. Le processus suivant a été arrêté en 172 ms sans tour partiel. Les historiques et 239 passages sont identiques après redémarrage, remplacement des conteneurs de stockage et réingestion. Arrêt de MLX constaté par un 503 sur la disponibilité, puis récupération vérifiée. Les services de recette sont arrêtés, leurs volumes conservés. Les quatre conteneurs de développement d’origine sont de nouveau sains.
+
+184 tests réussis, 3 facultatifs ignorés, 90,12 % de couverture. Ruff, format, mypy, TypeScript et construction de production réussis. Les 12 reçus de suggestions et les 33 citations restent intacts. Aucun appel payant, envoi distant ni fusion.
+
+**Suite.** Revue indépendante de la recette et répétition sur la machine de soutenance. Le temps de préparation sur un Mac sans cache Qwen reste inconnu. M4 demeure ouvert avec 30 décisions humaines en attente, M7-02 attend les exécutions distantes. Kubernetes reste optionnel. M9 n’a pas commencé.
+
 ## M7 · Contrôles locaux terminés, validation distante ouverte
 
 25 décembre 2026 · Branche `feat/m7-quality-ci` depuis le correctif du volet Sources `c05f987`. La révision `900d81f` intègre le [plan](planning/Plan-M7.md), les tests asynchrones isolés, le contrôle du réseau, la couverture, mypy et la construction frontend en CI. [Recette](testing/M7.md) · [Chapitre 8](report/chapters/08-qualite.md)

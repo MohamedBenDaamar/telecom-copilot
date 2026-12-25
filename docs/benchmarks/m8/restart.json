@@ -1,0 +1,41 @@
+{
+  "project": "telecom-m8-bmhqrb",
+  "start": "2026-12-25T12:54:23.132014+00:00",
+  "command": "docker compose -f docker-compose.prod.yml restart postgres qdrant backend frontend",
+  "command_seconds": 0.592,
+  "ready": {
+    "status": "ready",
+    "postgres": true,
+    "qdrant": true,
+    "worker": true
+  },
+  "http_seconds": 1.736,
+  "health_seconds": 6.184,
+  "states": {
+    "backend": [
+      "running",
+      "healthy",
+      0
+    ],
+    "frontend": [
+      "running",
+      "healthy",
+      0
+    ],
+    "ingest": [
+      "exited",
+      "",
+      0
+    ],
+    "postgres": [
+      "running",
+      "healthy",
+      0
+    ],
+    "qdrant": [
+      "running",
+      "healthy",
+      0
+    ]
+  }
+}

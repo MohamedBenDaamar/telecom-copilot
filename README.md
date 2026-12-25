@@ -2,6 +2,8 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur BI-AI-3. Développement individuel.
 
+**M8 · Déploiement local sur Mac Apple Silicon** — [Procédure de reproduction](#déployer-la-version-m8) · [Preuves](docs/testing/M8.md) · [Chapitre 9](docs/report/chapters/09-deploiement.md). La conversation nécessite le moteur MLX sur le Mac en plus de Docker.
+
 **M6 · Espace de diagnostic** — [Ouvrir TelecomCopilot](http://127.0.0.1:3000) après démarrage de Compose et du moteur natif décrit dans la section M5. [Recette navigateur](docs/testing/M6.md) · [Chapitre 7](docs/report/chapters/07-interface.md)
 
 **M5 · Conversation locale** — [Essais sur 239 passages](docs/testing/M5.md) et [exemples HTTP](requests.http). Le backend diffuse les réponses vérifiées et conserve les tours terminés. Le moteur Qwen fonctionne sur le Mac.
@@ -15,6 +17,52 @@ Aide au diagnostic des échecs de livraison de SMS à partir de la documentation
 - [Catalogue de 34 sources et protocole de collecte](docs/data/corpus.md)
 - [Références proposées pour relecture humaine](data/benchmark_candidates.json)
 - [Contrôles du cadrage](docs/testing/M0.md)
+
+## Déployer la version M8
+
+Ce profil est destiné à une démonstration sur une machine de confiance. Il exécute Next.js, FastAPI, PostgreSQL, Qdrant et l’indexation dans Docker. **Le moteur natif reste indispensable** pour la recherche hybride et la génération Qwen. L’API communique avec lui via `host.docker.internal:18768`. Le Mac accède à Qdrant sur `127.0.0.1:16333`. Les ports publiés sont locaux. Il n’y a ni authentification des utilisateurs ni terminaison TLS. Ne pas exposer cette pile sur Internet.
+
+### Préparer le Mac
+
+Utiliser un Mac Apple Silicon avec Metal, Docker Desktop et Compose récent, Git et uv. La [configuration mesurée](docs/testing/M8.md) est un M4 de 16 Go. Les autres architectures n’ont pas été validées. Python 3.12 est géré par uv. Le premier lancement nécessite l’accès aux registres Docker, PyPI, npm et Hugging Face. Aucun compte Twilio, modèle distant payant ni fichier du Mac de développement n’est nécessaire. Chrome et Node locaux servent uniquement à la recette automatisée.
+
+Depuis cette branche, créer un répertoire neuf dans un emplacement partagé avec Docker Desktop. Si les ports 3000 et 8000 servent au développement, exécuter d’abord `docker compose stop frontend backend` dans le dépôt de développement. Laisser les bases de développement en place. Les ports 16333 et 18768 doivent aussi être libres.
+
+```bash
+dest=$(mktemp -d "$HOME/telecom-m8.XXXXXX")
+git archive HEAD | tar -x -C "$dest"
+cd "$dest"
+pwd
+uv run --isolated --python 3.12 --with-requirements requirements.prod-native.txt python -m scripts.production prepare
+```
+
+Conserver le chemin affiché. Si la remise est déjà une archive M8, l’extraire dans un répertoire neuf puis y lancer la dernière commande. La préparation crée un mot de passe PostgreSQL aléatoire dans `.env` avec le mode 0600. Ne pas partager ce fichier. Conserver le même fichier pour retrouver les volumes lors d’une reprise. La commande vérifie les sources figées, télécharge E5 dans `data/cache/` et prépare Qwen dans le cache Hugging Face de l’utilisateur. Laisser la connexion active pour cette étape.
+
+### Lancer le moteur et les services
+
+Dans le premier terminal, depuis le répertoire préparé, lancer la commande suivante et la laisser active. Attendre `Chat worker listening on 127.0.0.1:18768` après le contrôle des deux modèles. La commande suivante utilise les dépendances mises en cache à l’étape précédente.
+
+```bash
+uv run --offline --isolated --python 3.12 --with-requirements requirements.prod-native.txt python -m scripts.production serve 2>&1 | tee data/cache/production-worker.log
+```
+
+Dans un deuxième terminal, rejoindre **le même répertoire** avec `cd`. Par défaut, le projet Compose s’appelle `telecom-production`. Pour chaque nouvelle installation indépendante, choisir un nom unique via `COMPOSE_PROJECT_NAME` et le conserver pour toutes les commandes de cette installation. Ne jamais reprendre celui du développement.
+
+```bash
+docker compose -f docker-compose.prod.yml up --build -d
+docker compose -f docker-compose.prod.yml ps -a
+docker compose -f docker-compose.prod.yml logs ingest
+curl -fsS http://127.0.0.1:8000/ready
+curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
+```
+
+Le service ponctuel `ingest` doit terminer avec le code 0 et annoncer 34 documents et 239 passages. Les quatre services permanents doivent devenir sains. Ouvrir [TelecomCopilot](http://127.0.0.1:3000), envoyer la comparaison 30003/30007, examiner les citations et actualiser. [Swagger](http://127.0.0.1:8000/docs) décrit l’API. Si le démarrage échoue, examiner `docker compose -f docker-compose.prod.yml logs --tail 50` et le terminal MLX. Une réponse 503 avec `worker=false` indique un moteur absent ou incompatible. Après correction, relancer la commande de démarrage.
+
+### Arrêter et reprendre
+
+Exécuter `docker compose -f docker-compose.prod.yml stop` puis interrompre le moteur avec Ctrl+C. Conserver le répertoire, son fichier privé, le nom de projet et les volumes. Pour reprendre, relancer le moteur puis Compose. Pour remettre le développement sur les mêmes ports, exécuter `docker compose start --wait backend frontend` dans son dépôt d’origine. Ne pas utiliser l’option de suppression des volumes.
+
+L’[essai M8](docs/testing/M8.md) a mesuré 278 Mo pour le backend selon Docker, 85,280 s jusqu’aux réponses HTTP et 15,80 s pour la comparaison. Le démarrage a réutilisé des couches de construction et les poids Qwen. Le protocole complet inclut l’installation des outils de navigateur, la vérification des arrêts et le contrôle des données après redémarrage.
 
 ## Démarrer en local
 

@@ -1,0 +1,399 @@
+Image telecom-m8-bmhqrb-postgres Building
+ Image telecom-m8-bmhqrb-qdrant Building
+ Image telecom-m8-bmhqrb-ingest Building
+ Image telecom-m8-bmhqrb-backend Building
+ Image telecom-m8-bmhqrb-frontend Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.47kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 513B done
+#2 DONE 0.0s
+
+#3 [backend internal] load build definition from Dockerfile.backend
+#3 transferring dockerfile: 497B done
+#3 DONE 0.0s
+
+#4 [postgres internal] load build definition from Dockerfile.production
+#4 transferring dockerfile: 982B done
+#4 DONE 0.0s
+
+#5 [ingest internal] load metadata for docker.io/library/python:3.12-slim
+#5 ...
+
+#6 [qdrant internal] load metadata for docker.io/qdrant/qdrant:v1.15.4
+#6 DONE 0.2s
+
+#7 [frontend internal] load metadata for docker.io/library/node:22-alpine
+#7 DONE 0.2s
+
+#8 [postgres internal] load metadata for docker.io/library/postgres:16-alpine
+#8 DONE 0.2s
+
+#9 [frontend internal] load .dockerignore
+#9 transferring context: 71B done
+#9 DONE 0.0s
+
+#10 [qdrant internal] load .dockerignore
+#10 transferring context: 669B done
+#10 DONE 0.0s
+
+#11 [frontend build 1/6] FROM docker.io/library/node:22-alpine@sha256:4d64b49e6c891c8fc821007cb1cdc6c0db7773110ac2c34bf2e6960adef62ed3
+#11 resolve docker.io/library/node:22-alpine@sha256:4d64b49e6c891c8fc821007cb1cdc6c0db7773110ac2c34bf2e6960adef62ed3 0.0s done
+#11 DONE 0.0s
+
+#12 [postgres postgres 1/2] FROM docker.io/library/postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
+#12 resolve docker.io/library/postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777 0.0s done
+#12 CACHED
+
+#13 [frontend internal] load build context
+#13 transferring context: 111.50kB done
+#13 DONE 0.0s
+
+#14 [frontend build 2/6] WORKDIR /site
+#14 CACHED
+
+#15 [frontend build 3/6] COPY package.json package-lock.json ./
+#15 DONE 0.0s
+
+#16 [qdrant qdrant 1/2] FROM docker.io/qdrant/qdrant:v1.15.4@sha256:6ac4807063bbecddca0250bfbcff52acf18c22263b904d12919349e6d0a408f1
+#16 resolve docker.io/qdrant/qdrant:v1.15.4@sha256:6ac4807063bbecddca0250bfbcff52acf18c22263b904d12919349e6d0a408f1 0.0s done
+#16 DONE 0.1s
+
+#17 [frontend build 4/6] RUN npm ci --no-audit --no-fund
+#17 ...
+
+#10 [backend internal] load .dockerignore
+#10 transferring context: 669B done
+#10 DONE 0.0s
+
+#18 [postgres postgres 2/2] RUN addgroup -g 10001 telecom && adduser -D -u 10001 -G telecom telecom
+#18 DONE 0.1s
+
+#5 [backend internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.3s
+
+#19 [backend internal] load build context
+#19 transferring context: 158.57kB done
+#19 DONE 0.0s
+
+#20 [ingest internal] load build context
+#20 transferring context: 122.21kB done
+#20 DONE 0.0s
+
+#21 [ingest build 1/3] FROM docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+#21 resolve docker.io/library/python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 0.0s done
+#21 CACHED
+
+#22 [backend build 2/3] COPY requirements.txt /tmp/requirements.txt
+#22 CACHED
+
+#23 [backend build 3/3] RUN pip install --no-cache-dir --prefix=/install -r /tmp/requirements.txt
+#23 CACHED
+
+#24 [backend stage-1 2/5] WORKDIR /srv
+#24 CACHED
+
+#25 [backend stage-1 3/5] COPY --from=build /install /usr/local
+#25 CACHED
+
+#26 [ingest packages 2/3] COPY requirements.prod-index.txt /tmp/
+#26 DONE 0.0s
+
+#27 [backend stage-1 4/5] COPY app ./app
+#27 DONE 0.0s
+
+#28 [postgres] exporting to image
+#28 exporting layers 0.1s done
+#28 exporting manifest sha256:b6c597fd636ea57656f83e8874d997dd7fcc3c5f61821dff74310def4feb93f0 0.0s done
+#28 exporting config sha256:98549c8627198307777b7f28d4156ef23cf7d3b950b23fcf010a1c71e27b0467 0.0s done
+#28 exporting attestation manifest sha256:87ffe02ec68815c4b9b47a0b0f913c809dd12511e439bf2bc06836c19a044e2d 0.0s done
+#28 exporting manifest list sha256:670e5c975104aca7f123a92cc6ca7052ec38069d0a13814ae7f009ceca5a437f done
+#28 naming to docker.io/library/telecom-m8-bmhqrb-postgres:latest done
+#28 unpacking to docker.io/library/telecom-m8-bmhqrb-postgres:latest 0.0s done
+#28 DONE 0.2s
+
+#29 [qdrant qdrant 2/2] RUN mkdir -p /qdrant/storage /qdrant/snapshots && chown 10001:10001 /qdrant/storage /qdrant/snapshots
+#29 DONE 0.3s
+
+#30 [backend stage-1 5/5] COPY data/raw/twilio_sample.json ./data/raw/twilio_sample.json
+#30 DONE 0.1s
+
+#31 [backend] exporting to image
+#31 exporting layers 0.1s done
+#31 exporting manifest sha256:805f3ca23f100bf15863c98abdd7ca6d395109b7959fe33405f8ab0f94186f86 0.0s done
+#31 exporting config sha256:6eb2cf560bf8c2e2deec71c8da190a5baa5762e3222c6dc96d3b757b01cd1baf
+#31 exporting config sha256:6eb2cf560bf8c2e2deec71c8da190a5baa5762e3222c6dc96d3b757b01cd1baf done
+#31 exporting attestation manifest sha256:e987a14941bf3dc31a33be49008d4393e7158f195667f8587c5c6db1b9379675 0.0s done
+#31 exporting manifest list sha256:47320a139dfb602e97b46c30d6dca5cf545a3cd6c3dd8d71847a60c1e4579f35 0.0s done
+#31 naming to docker.io/library/telecom-m8-bmhqrb-backend:latest done
+#31 unpacking to docker.io/library/telecom-m8-bmhqrb-backend:latest 0.0s done
+#31 DONE 0.2s
+
+#32 [postgres] resolving provenance for metadata file
+#32 DONE 0.0s
+
+#33 [qdrant] exporting to image
+#33 exporting layers 0.1s done
+#33 exporting manifest sha256:481bcd53954ab4e6659f7f50715b1ad94f26c5edf96165ac395a0356e43f8c98 done
+#33 exporting config sha256:55847e5eb8436f4fec5b88f34023b8ebf7ecbb3f5fe0957e858f40394e59536d done
+#33 exporting attestation manifest sha256:fcd6f1eb400363cfe95e65ca7dda9bbea8c996e6a974c1015a5204a82f5814ec 0.0s done
+#33 exporting manifest list sha256:b87f8ad23a5648088f823d1a4efb41079a6636a0ae1ecbd34ff7fd56804ec187 done
+#33 naming to docker.io/library/telecom-m8-bmhqrb-qdrant:latest done
+#33 unpacking to docker.io/library/telecom-m8-bmhqrb-qdrant:latest 0.0s done
+#33 DONE 0.2s
+
+#34 [backend] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [qdrant] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [ingest packages 3/3] RUN pip install --no-cache-dir --prefix=/install -r /tmp/requirements.prod-index.txt
+#36 1.651 Collecting httpx==0.28.1 (from -r /tmp/requirements.prod-index.txt (line 1))
+#36 2.387   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#36 4.691 Collecting numpy==2.2.6 (from -r /tmp/requirements.prod-index.txt (line 2))
+#36 4.820   Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (63 kB)
+#36 5.550 Collecting onnxruntime==1.22.1 (from -r /tmp/requirements.prod-index.txt (line 3))
+#36 5.650   Downloading onnxruntime-1.22.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (4.9 kB)
+#36 6.480 Collecting tokenizers==0.21.2 (from -r /tmp/requirements.prod-index.txt (line 4))
+#36 6.661   Downloading tokenizers-0.21.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.8 kB)
+#36 6.810 Collecting anyio (from httpx==0.28.1->-r /tmp/requirements.prod-index.txt (line 1))
+#36 6.896   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#36 7.037 Collecting certifi (from httpx==0.28.1->-r /tmp/requirements.prod-index.txt (line 1))
+#36 7.130   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#36 7.238 Collecting httpcore==1.* (from httpx==0.28.1->-r /tmp/requirements.prod-index.txt (line 1))
+#36 7.291   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#36 7.370 Collecting idna (from httpx==0.28.1->-r /tmp/requirements.prod-index.txt (line 1))
+#36 7.409   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#36 7.465 Collecting coloredlogs (from onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 7.493   Downloading coloredlogs-15.0.1-py2.py3-none-any.whl.metadata (12 kB)
+#36 7.543 Collecting flatbuffers (from onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 7.575   Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+#36 7.626 Collecting packaging (from onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 7.667   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#36 8.209 Collecting protobuf (from onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 8.242   Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl.metadata (587 bytes)
+#36 8.291 Collecting sympy (from onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 8.317   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+#36 8.492 Collecting huggingface-hub<1.0,>=0.16.4 (from tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 8.545   Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+#36 8.627 Collecting h11>=0.16 (from httpcore==1.*->httpx==0.28.1->-r /tmp/requirements.prod-index.txt (line 1))
+#36 8.668   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#36 8.762 Collecting filelock (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 8.790   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+#36 8.844 Collecting fsspec>=2023.5.0 (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 8.874   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+#36 9.012 Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 9.042   Downloading hf_xet-1.8.2-cp38-abi3-manylinux_2_28_aarch64.whl.metadata (4.9 kB)
+#36 9.158 Collecting pyyaml>=5.1 (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 9.196   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.3 kB)
+#36 9.260 Collecting requests (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 9.291   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#36 9.371 Collecting tqdm>=4.42.1 (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 9.406   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+#36 9.527 Collecting typing-extensions>=3.7.4.3 (from huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 9.576   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#36 9.662 Collecting humanfriendly>=9.1 (from coloredlogs->onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 9.717   Downloading humanfriendly-10.1-py2.py3-none-any.whl.metadata (9.2 kB)
+#36 9.806 Collecting mpmath<1.4,>=1.1.0 (from sympy->onnxruntime==1.22.1->-r /tmp/requirements.prod-index.txt (line 3))
+#36 9.879   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+#36 10.51 Collecting charset_normalizer<4,>=2 (from requests->huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 10.59   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#36 10.76 Collecting urllib3<3,>=1.26 (from requests->huggingface-hub<1.0,>=0.16.4->tokenizers==0.21.2->-r /tmp/requirements.prod-index.txt (line 4))
+#36 10.84   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#36 10.93 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#36 11.08 Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (14.0 MB)
+#36 21.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 1.4 MB/s eta 0:00:00
+#36 21.66 Downloading onnxruntime-1.22.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (14.5 MB)
+#36 30.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.5/14.5 MB 1.7 MB/s eta 0:00:00
+#36 30.44 Downloading tokenizers-0.21.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (3.0 MB)
+#36 32.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 1.8 MB/s eta 0:00:00
+#36 32.16 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#36 32.23 Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+#36 32.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 1.7 MB/s eta 0:00:00
+#36 32.57 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#36 32.70 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#36 32.80 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#36 32.88 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#36 32.96 Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+#36 33.02 Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+#36 33.06 Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl (359 kB)
+#36 33.29 Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+#36 36.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 1.7 MB/s eta 0:00:00
+#36 37.00 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#36 37.14 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#36 37.19 Downloading hf_xet-1.8.2-cp38-abi3-manylinux_2_28_aarch64.whl (4.2 MB)
+#36 39.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 1.8 MB/s eta 0:00:00
+#36 39.53 Downloading humanfriendly-10.1-py2.py3-none-any.whl (86 kB)
+#36 39.61 Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+#36 39.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 2.0 MB/s eta 0:00:00
+#36 39.92 Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (815 kB)
+#36 40.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.1/815.1 kB 672.2 kB/s eta 0:00:00
+#36 40.92 Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+#36 41.00 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#36 41.06 Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+#36 41.24 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#36 41.33 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (239 kB)
+#36 41.54 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#36 41.71 Installing collected packages: mpmath, flatbuffers, urllib3, typing-extensions, tqdm, sympy, pyyaml, protobuf, packaging, numpy, idna, humanfriendly, hf-xet, h11, fsspec, filelock, charset_normalizer, certifi, requests, httpcore, coloredlogs, anyio, onnxruntime, huggingface-hub, httpx, tokenizers
+#36 47.17 Successfully installed anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 coloredlogs-15.0.1 filelock-4.7.0 flatbuffers-26.12.11 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore-1.0.9 httpx-0.28.1 huggingface-hub-0.36.2 humanfriendly-10.1 idna-3.22 mpmath-1.3.0 numpy-2.2.6 onnxruntime-1.22.1 packaging-26.4 protobuf-7.37.1 pyyaml-6.0.5 requests-2.34.2 sympy-1.14.0 tokenizers-0.21.2 tqdm-4.70.2 typing-extensions-4.16.0 urllib3-2.8.1
+#36 47.17 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#36 47.57
+#36 47.57 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#36 47.57 [notice] To update, run: pip install --upgrade pip
+#36 DONE 47.8s
+
+#17 [frontend build 4/6] RUN npm ci --no-audit --no-fund
+#17 ...
+
+#24 [ingest stage-1 2/5] WORKDIR /srv
+#24 CACHED
+
+#37 [ingest index 3/8] COPY --from=packages /install /usr/local
+#37 DONE 0.7s
+
+#17 [frontend build 4/6] RUN npm ci --no-audit --no-fund
+#17 ...
+
+#38 [ingest index 4/8] COPY app/__init__.py app/
+#38 DONE 0.1s
+
+#39 [ingest index 5/8] COPY app/retrieval/ app/retrieval/
+#39 DONE 0.0s
+
+#40 [ingest index 6/8] COPY scripts/production.py scripts/
+#40 DONE 0.0s
+
+#41 [ingest index 7/8] COPY data/sources.csv data/
+#41 DONE 0.0s
+
+#42 [ingest index 8/8] COPY deployment/twilio.json deployment/
+#42 DONE 0.0s
+
+#43 [ingest] exporting to image
+#43 exporting layers
+#43 exporting layers 3.9s done
+#43 exporting manifest sha256:6cff5626e0deb20a7c0bf1c39e0262a2adfdc1bec0ece97844bb0bf2ff4d5fe3
+#43 exporting manifest sha256:6cff5626e0deb20a7c0bf1c39e0262a2adfdc1bec0ece97844bb0bf2ff4d5fe3 done
+#43 exporting config sha256:36e1532ef7a7a189574b9c8b2b7e59c571265050d4322833ab41462fab5c3009 done
+#43 exporting attestation manifest sha256:fa54015015dcb7750b2c78848dff125bffffe889ce19829e23124feb6e4cc603 done
+#43 exporting manifest list sha256:4df3235ec892f7a2ba9ea5caf6cb4fb9f4932c5976e1f1b400706525f425b0c8 done
+#43 naming to docker.io/library/telecom-m8-bmhqrb-ingest:latest done
+#43 unpacking to docker.io/library/telecom-m8-bmhqrb-ingest:latest
+#43 unpacking to docker.io/library/telecom-m8-bmhqrb-ingest:latest 1.0s done
+#43 DONE 4.9s
+
+#44 [ingest] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#17 [frontend build 4/6] RUN npm ci --no-audit --no-fund
+#17 57.59
+#17 57.59 added 109 packages in 57s
+#17 57.59 npm notice
+#17 57.59 npm notice New major version of npm available! 10.9.7 -> 12.2.3
+#17 57.59 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#17 57.59 npm notice To update run: npm install -g npm@12.2.3
+#17 57.59 npm notice
+#17 DONE 57.8s
+
+#45 [frontend build 5/6] COPY . .
+#45 DONE 0.1s
+
+#46 [frontend build 6/6] RUN npm run build
+#46 0.153
+#46 0.153 > telecom-copilot-web@0.1.0 build
+#46 0.153 > next build
+#46 0.153
+#46 0.402   ▲ Next.js 14.2.35
+#46 0.402   - Experiments (use with caution):
+#46 0.402     · cpus
+#46 0.402
+#46 0.408    Creating an optimized production build ...
+#46 4.510  ✓ Compiled successfully
+#46 4.510    Linting and checking validity of types ...
+#46 5.639    Collecting page data ...
+#46 5.936    Generating static pages (0/4) ...
+#46 5.988    Generating static pages (1/4)
+#46 5.988    Generating static pages (2/4)
+#46 5.989    Generating static pages (3/4)
+#46 5.989  ✓ Generating static pages (4/4)
+#46 6.033    Finalizing page optimization ...
+#46 6.033    Collecting build traces ...
+#46 10.61
+#46 10.61 Route (app)                              Size     First Load JS
+#46 10.61 ┌ ƒ /                                    11.5 kB        98.7 kB
+#46 10.61 └ ○ /_not-found                          873 B          88.1 kB
+#46 10.61 + First Load JS shared by all            87.2 kB
+#46 10.61   ├ chunks/117-f48404e42cb32be4.js       31.7 kB
+#46 10.61   ├ chunks/fd9d1056-0807e69ea9c303ac.js  53.6 kB
+#46 10.61   └ other shared chunks (total)          1.86 kB
+#46 10.61
+#46 10.61
+#46 10.61 ○  (Static)   prerendered as static content
+#46 10.61 ƒ  (Dynamic)  server-rendered on demand
+#46 10.61
+#46 DONE 10.7s
+
+#47 [frontend stage-1 3/4] COPY --from=build --chown=10001:10001 /site/.next/standalone ./
+#47 DONE 0.1s
+
+#48 [frontend stage-1 4/4] COPY --from=build --chown=10001:10001 /site/.next/static ./.next/static
+#48 DONE 0.0s
+
+#49 [frontend] exporting to image
+#49 exporting layers
+#49 exporting layers 0.3s done
+#49 exporting manifest sha256:0c5db6f3878ce4c0e94bb35c3005591a93bb57531304fd0f2aca185bf34d9d3e
+#49 exporting manifest sha256:0c5db6f3878ce4c0e94bb35c3005591a93bb57531304fd0f2aca185bf34d9d3e done
+#49 exporting config sha256:afa8702dfa8f6405a991ce8887d4dbf387d949415343e39a5e81757f544824e2 done
+#49 exporting attestation manifest sha256:aa992d91e82bcc41065aef1d8ea8f42a0c6448f90ccf9ea3689ca4018eb7bc27 done
+#49 exporting manifest list sha256:4d0eacf0c78d926cb0896ada273d09a66f3e773c05dd1645d24950e924fd2d5f done
+#49 naming to docker.io/library/telecom-m8-bmhqrb-frontend:latest done
+#49 unpacking to docker.io/library/telecom-m8-bmhqrb-frontend:latest 0.1s done
+#49 DONE 0.5s
+
+#50 [frontend] resolving provenance for metadata file
+#50 DONE 0.0s
+ Image telecom-m8-bmhqrb-qdrant Built
+ Image telecom-m8-bmhqrb-ingest Built
+ Image telecom-m8-bmhqrb-postgres Built
+ Image telecom-m8-bmhqrb-backend Built
+ Image telecom-m8-bmhqrb-frontend Built
+ Network telecom-m8-bmhqrb_default Creating
+ Network telecom-m8-bmhqrb_default Created
+ Volume telecom-m8-bmhqrb_database Creating
+ Volume telecom-m8-bmhqrb_database Created
+ Volume telecom-m8-bmhqrb_vectors Creating
+ Volume telecom-m8-bmhqrb_vectors Created
+ Container telecom-m8-bmhqrb-qdrant-1 Creating
+ Container telecom-m8-bmhqrb-postgres-1 Creating
+ Container telecom-m8-bmhqrb-postgres-1 Created
+ Container telecom-m8-bmhqrb-qdrant-1 Created
+ Container telecom-m8-bmhqrb-ingest-1 Creating
+ Container telecom-m8-bmhqrb-ingest-1 Created
+ Container telecom-m8-bmhqrb-backend-1 Creating
+ Container telecom-m8-bmhqrb-backend-1 Created
+ Container telecom-m8-bmhqrb-frontend-1 Creating
+ Container telecom-m8-bmhqrb-frontend-1 Created
+ Container telecom-m8-bmhqrb-postgres-1 Starting
+ Container telecom-m8-bmhqrb-qdrant-1 Starting
+ Container telecom-m8-bmhqrb-postgres-1 Started
+ Container telecom-m8-bmhqrb-qdrant-1 Started
+ Container telecom-m8-bmhqrb-qdrant-1 Waiting
+ Container telecom-m8-bmhqrb-qdrant-1 Healthy
+ Container telecom-m8-bmhqrb-ingest-1 Starting
+ Container telecom-m8-bmhqrb-ingest-1 Started
+ Container telecom-m8-bmhqrb-postgres-1 Waiting
+ Container telecom-m8-bmhqrb-qdrant-1 Waiting
+ Container telecom-m8-bmhqrb-ingest-1 Waiting
+ Container telecom-m8-bmhqrb-postgres-1 Healthy
+ Container telecom-m8-bmhqrb-qdrant-1 Healthy
+ Container telecom-m8-bmhqrb-ingest-1 Exited
+ Container telecom-m8-bmhqrb-backend-1 Starting
+ Container telecom-m8-bmhqrb-backend-1 Started
+ Container telecom-m8-bmhqrb-backend-1 Waiting
+ Container telecom-m8-bmhqrb-backend-1 Healthy
+ Container telecom-m8-bmhqrb-frontend-1 Starting
+ Container telecom-m8-bmhqrb-frontend-1 Started

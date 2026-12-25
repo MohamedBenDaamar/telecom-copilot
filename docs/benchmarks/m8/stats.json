@@ -1,0 +1,80 @@
+{
+  "project": "telecom-m8-bmhqrb",
+  "start": "2026-12-25T12:53:30.342125+00:00",
+  "samples": [
+    {
+      "state": "idle",
+      "utc": "2026-12-25T12:53:32.653135+00:00",
+      "docker": [
+        {
+          "Name": "telecom-m8-bmhqrb-backend-1",
+          "CPUPerc": "0.31%",
+          "MemUsage": "56.64MiB / 7.653GiB"
+        },
+        {
+          "Name": "telecom-m8-bmhqrb-frontend-1",
+          "CPUPerc": "0.00%",
+          "MemUsage": "31.63MiB / 7.653GiB"
+        },
+        {
+          "Name": "telecom-m8-bmhqrb-postgres-1",
+          "CPUPerc": "0.03%",
+          "MemUsage": "33.68MiB / 7.653GiB"
+        },
+        {
+          "Name": "telecom-m8-bmhqrb-qdrant-1",
+          "CPUPerc": "0.18%",
+          "MemUsage": "76.19MiB / 7.653GiB"
+        }
+      ],
+      "host_max_rss_sample": {
+        "69572": [
+          69572,
+          17792,
+          0.0,
+          false
+        ]
+      }
+    },
+    {
+      "state": "active",
+      "utc": "2026-12-25T12:53:48.356496+00:00",
+      "docker": [
+        {
+          "Name": "telecom-m8-bmhqrb-backend-1",
+          "CPUPerc": "0.48%",
+          "MemUsage": "56.95MiB / 7.653GiB"
+        },
+        {
+          "Name": "telecom-m8-bmhqrb-frontend-1",
+          "CPUPerc": "0.00%",
+          "MemUsage": "33.96MiB / 7.653GiB"
+        },
+        {
+          "Name": "telecom-m8-bmhqrb-postgres-1",
+          "CPUPerc": "0.02%",
+          "MemUsage": "33.68MiB / 7.653GiB"
+        },
+        {
+          "Name": "telecom-m8-bmhqrb-qdrant-1",
+          "CPUPerc": "0.16%",
+          "MemUsage": "97.05MiB / 7.653GiB"
+        }
+      ],
+      "host_max_rss_sample": {
+        "69833": [
+          69833,
+          429200,
+          85.0,
+          true
+        ],
+        "69572": [
+          69572,
+          11344,
+          0.1,
+          false
+        ]
+      }
+    }
+  ]
+}

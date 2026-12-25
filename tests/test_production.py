@@ -1,6 +1,6 @@
 import asyncio
 import json
-from unittest.mock import AsyncMock, Mock, patch
+from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
 import httpx
 import pytest
@@ -77,3 +77,103 @@ async def test_readiness_requires_matching_worker_but_health_does_not(monkeypatc
             assert response.status_code == (200 if expected else 503)
             assert response.json()["worker"] is expected
             writer.wait_closed.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "collection,count", [("other", 239), (production.COLLECTION, 238), (production.COLLECTION, 239)]
+)
+async def test_vector_readiness_requires_published_collection_and_exact_count(
+    monkeypatch, collection, count
+):
+    from app.storage import connections
+
+    for key in ("POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_DB"):
+        monkeypatch.setenv(key, "fixture")
+    monkeypatch.setenv("CHAT_COLLECTION", production.COLLECTION)
+    engine = MagicMock(dispose=AsyncMock())
+
+    def respond(request):
+        if request.url.path == "/readyz":
+            return httpx.Response(200)
+        if request.url.path == "/aliases":
+            return httpx.Response(
+                200,
+                json={
+                    "result": {
+                        "aliases": [{"alias_name": "sms_current", "collection_name": collection}]
+                    }
+                },
+            )
+        assert request.url.path == "/collections/sms_current/points/count"
+        assert json.loads(request.content) == {"exact": True}
+        return httpx.Response(200, json={"result": {"count": count}})
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(respond), base_url="http://test")
+    with (
+        patch("app.storage.create_async_engine", return_value=engine),
+        patch("app.storage.httpx.AsyncClient", return_value=client),
+    ):
+        async with connections() as ((_, vector_ready), _):
+            assert await vector_ready() is (collection == production.COLLECTION and count == 239)
+
+
+def test_recorded_production_state_survives_restart_recreation_and_reindex():
+    root = production.ROOT / "docs/benchmarks/m8"
+    receipt = json.loads((root / "receipt.json").read_text())
+    before = json.loads((root / "before.json").read_text())
+    for stage in ("restarted", "recreated", "reindexed"):
+        assert json.loads((root / f"{stage}.json").read_text()) == before
+    payloads = {p["id"]: p["payload"] for p in index.passages(production.read_snapshot(), 256)}
+    assert index.digest(payloads) == before["inventory_sha256"]
+    assert before["points"] == len(payloads)
+    assert receipt["comparison"]["done"]["request_id"] == before["request_ids"][0]
+    assert before["cancelled_absent"] == receipt["cancelled"]["id"]
+    assert before["cancelled_absent"] not in before["request_ids"]
+    assert receipt["cancelled"]["worker"][-1].endswith("exit=-9")
+    assert before["citations"] == [
+        c["passage_id"] for c in receipt["comparison"]["result"]["citations"]
+    ]
+    assert all(p in payloads for p in before["citations"])
+    assert receipt["restored"] and not receipt["errors"]
+
+
+@pytest.mark.asyncio
+async def test_verify_production_rejects_partial_turn_or_corrupt_citation():
+    from scripts.verify_production import inspect
+
+    root = production.ROOT / "docs/benchmarks/m8"
+    receipt = json.loads((root / "receipt.json").read_text())
+    payloads = {p["id"]: p["payload"] for p in index.passages(production.read_snapshot(), 256)}
+    answer = receipt["comparison"]
+    row = {
+        "request_id": answer["done"]["request_id"],
+        "prompt": receipt["posts"][0]["prompt"],
+        "result": answer["result"],
+    }
+    other = {
+        "request_id": "outside",
+        "prompt": receipt["posts"][2]["prompt"],
+        "result": receipt["outside"],
+    }
+    rows = [row]
+
+    def respond(request):
+        if request.url.path == "/ready":
+            return httpx.Response(200, json={"worker": True, "postgres": True, "qdrant": True})
+        return httpx.Response(
+            200, json=rows if receipt["posts"][0]["session_id"] in request.url.path else [other]
+        )
+
+    with patch("scripts.verify_production.inventory", return_value=payloads):
+        async with httpx.AsyncClient(
+            transport=httpx.MockTransport(respond), base_url="http://test"
+        ) as client:
+            assert (await inspect(receipt, client, None))["points"] == 239
+            rows.append({"request_id": receipt["cancelled"]["id"]})
+            with pytest.raises(ValueError, match="partial"):
+                await inspect(receipt, client, None)
+            rows.pop()
+            row["result"]["citations"][0]["content"] = "unrelated text"
+            with pytest.raises(ValueError, match="Citation differs"):
+                await inspect(receipt, client, None)

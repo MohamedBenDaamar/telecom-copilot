@@ -1,0 +1,23 @@
+{
+  "health": {
+    "status": 200,
+    "json": {
+      "status": "ok"
+    }
+  },
+  "ready": {
+    "status": 503,
+    "json": {
+      "status": "degraded",
+      "postgres": true,
+      "qdrant": true,
+      "worker": false
+    }
+  },
+  "api/v1/chat/stream": {
+    "status": 500,
+    "json": {
+      "detail": "Le service de conversation est indisponible."
+    }
+  }
+}

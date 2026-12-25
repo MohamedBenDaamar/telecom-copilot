@@ -1,0 +1,18 @@
+tokenizer.json 17082730 bytes
+model_quantized.onnx 118308185 bytes
+model.safetensors 2263022417 bytes
+MLX and E5 preflight passed 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
+Chat worker listening on 127.0.0.1:18768
+1d600920-5455-4d37-b494-964ecb49ee09 started pid=69833
+1d600920-5455-4d37-b494-964ecb49ee09 loading pid=69833
+1d600920-5455-4d37-b494-964ecb49ee09 generating pid=69833
+1d600920-5455-4d37-b494-964ecb49ee09 result=answered reason=- retrieved=5
+1d600920-5455-4d37-b494-964ecb49ee09 stopped pid=69833 exit=0
+c362da9c-b3ff-4918-befb-9981e947d169 started pid=69893
+c362da9c-b3ff-4918-befb-9981e947d169 loading pid=69893
+c362da9c-b3ff-4918-befb-9981e947d169 generating pid=69893
+c362da9c-b3ff-4918-befb-9981e947d169 disconnect
+c362da9c-b3ff-4918-befb-9981e947d169 stopped pid=69893 exit=-9
+e7b16133-c76d-43bd-b558-e4dac220be49 started pid=69912
+e7b16133-c76d-43bd-b558-e4dac220be49 result=abstained reason=insufficient_relevance retrieved=5
+e7b16133-c76d-43bd-b558-e4dac220be49 stopped pid=69912 exit=0

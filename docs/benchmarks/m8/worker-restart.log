@@ -1,0 +1,5 @@
+tokenizer.json 17082730 bytes
+model_quantized.onnx 118308185 bytes
+model.safetensors 2263022417 bytes
+MLX and E5 preflight passed 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
+Chat worker listening on 127.0.0.1:18768

@@ -1,0 +1,13 @@
+time="2026-12-25T13:55:02+01:00" level=warning msg="No services to build"
+ Container telecom-m8-bmhqrb-postgres-1 Recreate
+ Container telecom-m8-bmhqrb-qdrant-1 Recreate
+ Container telecom-m8-bmhqrb-qdrant-1 Recreated
+ Container telecom-m8-bmhqrb-postgres-1 Recreated
+ Container telecom-m8-bmhqrb-qdrant-1 Starting
+ Container telecom-m8-bmhqrb-postgres-1 Starting
+ Container telecom-m8-bmhqrb-qdrant-1 Started
+ Container telecom-m8-bmhqrb-postgres-1 Started
+ Container telecom-m8-bmhqrb-postgres-1 Waiting
+ Container telecom-m8-bmhqrb-qdrant-1 Waiting
+ Container telecom-m8-bmhqrb-qdrant-1 Healthy
+ Container telecom-m8-bmhqrb-postgres-1 Healthy

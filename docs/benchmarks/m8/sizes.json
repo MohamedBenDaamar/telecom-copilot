@@ -1,0 +1,36 @@
+{
+  "project": "telecom-m8-bmhqrb",
+  "start": "2026-12-25T12:53:21.011657+00:00",
+  "images": {
+    "backend": {
+      "id": "sha256:47320a139dfb602e97b46c30d6dca5cf545a3cd6c3dd8d71847a60c1e4579f35",
+      "uid": "10001:10001",
+      "size_bytes": 59848036,
+      "running_uid_verified": true
+    },
+    "frontend": {
+      "id": "sha256:4d0eacf0c78d926cb0896ada273d09a66f3e773c05dd1645d24950e924fd2d5f",
+      "uid": "10001:10001",
+      "size_bytes": 62691097,
+      "running_uid_verified": true
+    },
+    "ingest": {
+      "id": "sha256:4df3235ec892f7a2ba9ea5caf6cb4fb9f4932c5976e1f1b400706525f425b0c8",
+      "uid": "10001:10001",
+      "size_bytes": 113247608,
+      "running_uid_verified": false
+    },
+    "postgres": {
+      "id": "sha256:670e5c975104aca7f123a92cc6ca7052ec38069d0a13814ae7f009ceca5a437f",
+      "uid": "10001:10001",
+      "size_bytes": 113861839,
+      "running_uid_verified": true
+    },
+    "qdrant": {
+      "id": "sha256:b87f8ad23a5648088f823d1a4efb41079a6636a0ae1ecbd34ff7fd56804ec187",
+      "uid": "10001:10001",
+      "size_bytes": 65270830,
+      "running_uid_verified": true
+    }
+  }
+}
