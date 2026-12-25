@@ -55,3 +55,7 @@ La nouvelle collecte exige le moteur Mac et le service de dialogue. Exécuter `b
 ## Contrôles locaux
 
 La suite compte 292 réussites, trois tests facultatifs ignorés et 92,78 % de couverture de l’application. Le lint, le formatage, mypy et le contrôle des liens passent. La reproduction du filtre donne le même fichier octet pour octet. Le contrôle d’identité sur les résultats initiaux donne des écarts nuls pour les quatre métriques. Le test rejette une comparaison avec un autre juge.
+
+## Plan du correctif après comparaison du 26 décembre
+
+Les mesures de la révision `4110e6b` sont figées dans `2fd7538`. Sur plusieurs demandes de contrôle, les solutions figuraient dans les premiers résultats, mais la sélection finale ne conservait que les causes. Pour tester ce mécanisme, rejouer la sélection des cas avec un seul code et uniquement des causes retenues, sans relancer le modèle. Le thème du plan est une hypothèse à contrôler par reproduction des identifiants. Conserver les cinq passages déjà classés lorsque le thème indique une cause. Vérifier la présence des solutions, des sources initiales et des identifiants. Ne modifier aucune note observée.
