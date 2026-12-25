@@ -66,6 +66,11 @@ export default function Workspace({ api, health, incidents }: Props) {
   const invalid = settings.code !== '' && !/^3\d{4}$/.test(settings.code);
   const busy = !!pending || restoring;
   const last = turns[turns.length - 1];
+  // Only an explicit citation click pins a historical turn.
+  const sources = panel?.turn?.result.citations ?? pending?.citations ?? last?.result.citations ?? [];
+  useEffect(() => {
+    setPanel((current) => (current ? { source: last?.result.citations[0] } : null));
+  }, [last]);
   const states = [
     ['API', !!health],
     ['PostgreSQL', health?.postgres],
@@ -246,15 +251,11 @@ export default function Workspace({ api, health, incidents }: Props) {
           <button
             className="sources-btn ml-auto"
             aria-expanded={!!panel}
-            onClick={() =>
-              panel ? setPanel(null) : setPanel({ turn: last, source: last?.result.citations[0] })
-            }
+            onClick={() => (panel ? setPanel(null) : setPanel({ source: sources[0] }))}
           >
             <BookOpen size={16} />
             Sources
-            <span className="count">
-              {panel?.turn?.result.citations.length ?? last?.result.citations.length ?? 0}
-            </span>
+            <span className="count">{sources.length}</span>
           </button>
         </header>
         <div className="feed" ref={scroll}>
@@ -450,7 +451,7 @@ export default function Workspace({ api, health, incidents }: Props) {
       </main>
       {panel && (
         <Evidence
-          sources={panel.turn?.result.citations ?? pending?.citations ?? last?.result.citations ?? []}
+          sources={sources}
           selected={panel.source}
           show={(source) => setPanel({ ...panel, source: source === panel.source ? undefined : source })}
           close={() => setPanel(null)}

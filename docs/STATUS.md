@@ -1,6 +1,10 @@
 # État de coordination
 
-## Régression des suggestions · M7 en pause
+## Reprise après revue de 82fcdca
+
+La revue indépendante des douze réponses a réussi. Le test Playwright de deux tours reproduisait quatre sources obsolètes après une abstention. Après correction et reconstruction de production, le volet affiche zéro source pendant la nouvelle requête et après le refus. Les citations du premier tour restent accessibles. TypeScript et le rejeu Chrome de deux réponses M6 ont réussi. Prochaine étape, les contrôles de la séance 6.
+
+## Régression des suggestions · historique de la pause
 
 25 décembre 2026 · Démonstration corrigée sur `feat/m6-chat-interface`. Le correctif indépendant `fdcd03f` a été repris par `3f98d85` avec un arbre identique. Les refus initiaux restent documentés. Le rejeu de 30007 a reproduit `unsupported_claim` avec cinq et douze passages. Le premier essai après reprise a encore refusé la comparaison de destinations pour `incomplete_comparison`. [Diagnostic et rapport](report/chapters/07-interface.md)
 
