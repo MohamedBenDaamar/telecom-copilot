@@ -1,5 +1,17 @@
 # État de coordination
 
+## Régression des suggestions · M7 en pause
+
+25 décembre 2026 · Démonstration corrigée sur `feat/m6-chat-interface`. Le correctif indépendant `fdcd03f` a été repris par `3f98d85` avec un arbre identique. Les refus initiaux restent documentés. Le rejeu de 30007 a reproduit `unsupported_claim` avec cinq et douze passages. Le premier essai après reprise a encore refusé la comparaison de destinations pour `incomplete_comparison`. [Diagnostic et rapport](report/chapters/07-interface.md)
+
+Le contexte de génération cible désormais les définitions et contrôles demandés. Les deux situations à distinguer sont présentées ensemble, avec une source par affirmation. La correction grammaticale précède la vérification. Les mêmes juges de support et de complétude restent actifs.
+
+**12 réponses sur 12, 33 citations contrôlées** sur trois passages consécutifs des quatre suggestions. Les durées complètes de 30007 sont 11,538 s, 11,613 s et 12,082 s. Sur l’ensemble, les durées vont de 11,538 à 26,948 s. [Résultats individuels et preuves](testing/M6-starters.md) · [Plan](planning/Plan-starters.md)
+
+La construction frontend de production, TypeScript, Ruff, les 156 tests standard et les trois tests facultatifs hors ligne ont réussi. Les quatre services Docker sont sains. Le moteur MLX a été relancé sans traces de diagnostic. Aucun appel payant, aucune publication ni fusion. Les preuves antérieures et les 30 décisions en attente sont inchangées.
+
+M7 reste en pause pour la revue de la correction. Les limites de latence et de formulation persistent. Cette vérification technique ne clôt aucun critère M4.
+
 25 décembre 2026 · M6 sur `feat/m6-chat-interface` depuis `620e605`
 
 ## M6 · interface et tests locaux

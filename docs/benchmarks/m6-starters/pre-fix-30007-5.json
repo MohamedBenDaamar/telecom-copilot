@@ -1,0 +1,119 @@
+{
+  "id": "32dd3138-8d2c-4f13-bf07-643df513bdc1",
+  "question": "Que signifie le code 30007 et comment vérifier si mon SMS a été filtré ?",
+  "attempts": [
+    {
+      "raw_prediction": "Le code 30007 signifie que le message a été filtré, soit parce qu'il a été identifié comme spam ou message indésirable par le système de filtrage de Twilio, soit parce qu'il a été marqué comme objectionnable et bloqué par un opérateur de téléphonie (carrier) [C1]. Pour vérifier si votre SMS a été filtré, collectez 3 ou plus d'exemples de Message SIDs ayant l'état 'undelivered' avec l'erreur 30007, puis contactez l'équipe de support pour qu'ils examinent votre messagerie et déterminent s'il y a eu une erreur, en cas de besoin, en liaison avec l'équipe de conformité [C2].",
+      "model_output": [
+        {
+          "code": "30007",
+          "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"Le code 30007 signifie que le message a été filtré, soit parce qu'il a été identifié comme spam ou message indésirable par le système de filtrage de Twilio, soit parce qu'il a été marqué comme objectionnable et bloqué par un opérateur de téléphonie (carrier).\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Pour vérifier si votre SMS a été filtré, collectez 3 ou plus d'exemples de Message SIDs ayant l'état 'undelivered' avec l'erreur 30007, puis contactez l'équipe de support pour qu'ils examinent votre messagerie et déterminent s'il y a eu une erreur, en cas de besoin, en liaison avec l'équipe de conformité.\"\n  }\n]",
+          "finish_reason": "stop"
+        }
+      ],
+      "abstention_reason": "unsupported_claim"
+    }
+  ],
+  "model_output": [
+    {
+      "code": "30007",
+      "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"Le code 30007 signifie que le message a été filtré, soit parce qu'il a été identifié comme spam ou message indésirable par le système de filtrage de Twilio, soit parce qu'il a été marqué comme objectionnable et bloqué par un opérateur de téléphonie (carrier).\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Pour vérifier si votre SMS a été filtré, collectez 3 ou plus d'exemples de Message SIDs ayant l'état 'undelivered' avec l'erreur 30007, puis contactez l'équipe de support pour qu'ils examinent votre messagerie et déterminent s'il y a eu une erreur, en cas de besoin, en liaison avec l'équipe de conformité.\"\n  }\n]",
+      "finish_reason": "stop"
+    }
+  ],
+  "raw_prediction": "Le code 30007 signifie que le message a été filtré, soit parce qu'il a été identifié comme spam ou message indésirable par le système de filtrage de Twilio, soit parce qu'il a été marqué comme objectionnable et bloqué par un opérateur de téléphonie (carrier) [C1]. Pour vérifier si votre SMS a été filtré, collectez 3 ou plus d'exemples de Message SIDs ayant l'état 'undelivered' avec l'erreur 30007, puis contactez l'équipe de support pour qu'ils examinent votre messagerie et déterminent s'il y a eu une erreur, en cas de besoin, en liaison avec l'équipe de conformité [C2].",
+  "status": "abstained",
+  "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+  "citations": [],
+  "abstention_reason": "unsupported_claim",
+  "contexts": [
+    "Learn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+    "If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+    "We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+    "Your message was identified as spam or unwanted messaging by Twilio's message filtering system\nYour message was flagged as objectionable and blocked by a wireless carrier",
+    "These carrier filters are used to block abusive traffic, as well as to enforce rules or regulations about what types of messaging are allowed to that country or mobile network.\nLearn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada."
+  ],
+  "evidence": [
+    {
+      "citation_id": "C1",
+      "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Description",
+      "content": "Learn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+      "score": 0.032266458495966696,
+      "offset": 676,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C2",
+      "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible solutions",
+      "content": "If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+      "score": 0.0315136476426799,
+      "offset": 313,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C3",
+      "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible solutions",
+      "content": "We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+      "score": 0.030330882352941176,
+      "offset": 528,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C4",
+      "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible causes",
+      "content": "Your message was identified as spam or unwanted messaging by Twilio's message filtering system\nYour message was flagged as objectionable and blocked by a wireless carrier",
+      "score": 0.03007688828584351,
+      "offset": 0,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C5",
+      "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Description",
+      "content": "These carrier filters are used to block abusive traffic, as well as to enforce rules or regulations about what types of messaging are allowed to that country or mobile network.\nLearn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+      "score": 0.029726775956284153,
+      "offset": 499,
+      "sentence_aligned": true
+    }
+  ],
+  "retrieved_codes": [
+    "30007",
+    "30007",
+    "30007",
+    "30007",
+    "30007"
+  ],
+  "timing_ms": {
+    "first_token": 4583.294,
+    "generation": 20888.814,
+    "validation": 0.764
+  },
+  "checks": [
+    {
+      "claim": "Le code 30007 signifie que le message a été filtré, soit parce qu'il a été identifié comme spam ou message indésirable par le système de filtrage de Twilio, soit parce qu'il a été marqué comme objectionnable et bloqué par un opérateur de téléphonie (carrier) .",
+      "citations": [
+        "C1"
+      ],
+      "accepted": false
+    }
+  ]
+}

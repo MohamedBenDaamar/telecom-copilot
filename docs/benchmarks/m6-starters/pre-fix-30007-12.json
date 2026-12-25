@@ -1,0 +1,217 @@
+{
+  "id": "dbae73f5-34df-43d2-968b-35a9ed240ff8",
+  "question": "Que signifie le code 30007 et comment vérifier si mon SMS a été filtré ?",
+  "attempts": [
+    {
+      "raw_prediction": "Pour le code 30007, votre message a été identifié comme spam ou message non souhaité par le système de filtrage de Twilio, ou a été marqué comme dérangeant et bloqué par un opérateur de téléphonie mobile [C4]. Pour le code 30007, votre message a été filtré (bloqué) par Twilio ou par l'opérateur [C7]. Cela peut être dû à une violation de la politique de messagerie de Twilio ou de la politique d'usage accepté, ou par un opérateur pour une violation de ses règles ou réglementations [C7]. Des exemples de messagerie bloquée par Twilio incluent le spam, le phishing et la fraude [C7].",
+      "model_output": [
+        {
+          "code": "30007",
+          "completion": "[\n  {\n    \"source\": \"C4\",\n    \"phrase\": \"Votre message a été identifié comme spam ou message non souhaité par le système de filtrage de Twilio, ou a été marqué comme dérangeant et bloqué par un opérateur de téléphonie mobile.\"\n  },\n  {\n    \"source\": \"C7\",\n    \"phrase\": \"Votre message a été filtré (bloqué) par Twilio ou par l'opérateur. Cela peut être dû à une violation de la politique de messagerie de Twilio ou de la politique d'usage accepté, ou par un opérateur pour une violation de ses règles ou réglementations. Des exemples de messagerie bloquée par Twilio incluent le spam, le phishing et la fraude.\"\n  }\n]",
+          "finish_reason": "stop"
+        }
+      ],
+      "abstention_reason": "unsupported_claim"
+    }
+  ],
+  "model_output": [
+    {
+      "code": "30007",
+      "completion": "[\n  {\n    \"source\": \"C4\",\n    \"phrase\": \"Votre message a été identifié comme spam ou message non souhaité par le système de filtrage de Twilio, ou a été marqué comme dérangeant et bloqué par un opérateur de téléphonie mobile.\"\n  },\n  {\n    \"source\": \"C7\",\n    \"phrase\": \"Votre message a été filtré (bloqué) par Twilio ou par l'opérateur. Cela peut être dû à une violation de la politique de messagerie de Twilio ou de la politique d'usage accepté, ou par un opérateur pour une violation de ses règles ou réglementations. Des exemples de messagerie bloquée par Twilio incluent le spam, le phishing et la fraude.\"\n  }\n]",
+      "finish_reason": "stop"
+    }
+  ],
+  "raw_prediction": "Pour le code 30007, votre message a été identifié comme spam ou message non souhaité par le système de filtrage de Twilio, ou a été marqué comme dérangeant et bloqué par un opérateur de téléphonie mobile [C4]. Pour le code 30007, votre message a été filtré (bloqué) par Twilio ou par l'opérateur [C7]. Cela peut être dû à une violation de la politique de messagerie de Twilio ou de la politique d'usage accepté, ou par un opérateur pour une violation de ses règles ou réglementations [C7]. Des exemples de messagerie bloquée par Twilio incluent le spam, le phishing et la fraude [C7].",
+  "status": "abstained",
+  "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+  "citations": [],
+  "abstention_reason": "unsupported_claim",
+  "contexts": [
+    "Learn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+    "If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+    "We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+    "Your message was identified as spam or unwanted messaging by Twilio's message filtering system\nYour message was flagged as objectionable and blocked by a wireless carrier",
+    "These carrier filters are used to block abusive traffic, as well as to enforce rules or regulations about what types of messaging are allowed to that country or mobile network.\nLearn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+    "The destination number cannot receive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking.",
+    "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that would be blocked by Twilio are spam, phishing, and fraud.",
+    "If you send with a short code, add alternative senders to a Messaging Service so Twilio can fall back to a long code when the short code cannot be used to reach the user.\nReview the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends.",
+    "If Lookup returns landline, do not retry the same SMS to that destination. Send to a mobile number instead.\nIf you send with a short code, add alternative senders to a Messaging Service so Twilio can fall back to a long code when the short code cannot be used to reach the user.",
+    "The destination number is a landline number, which generally cannot receive SMS messages.\nYou sent the message with a short code and the destination carrier could not be reached with that sender.\nThe destination number is valid, but its line type is not appropriate for your SMS use case.",
+    "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered (blocked)?",
+    "The error code is obsolete. Find more information in the changelog.\nYou provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified.\nPlease note that SMS pricing is per-segment."
+  ],
+  "evidence": [
+    {
+      "citation_id": "C1",
+      "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Description",
+      "content": "Learn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+      "score": 0.032266458495966696,
+      "offset": 676,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C2",
+      "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible solutions",
+      "content": "If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+      "score": 0.0315136476426799,
+      "offset": 313,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C3",
+      "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible solutions",
+      "content": "We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.",
+      "score": 0.030330882352941176,
+      "offset": 528,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C4",
+      "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible causes",
+      "content": "Your message was identified as spam or unwanted messaging by Twilio's message filtering system\nYour message was flagged as objectionable and blocked by a wireless carrier",
+      "score": 0.03007688828584351,
+      "offset": 0,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C5",
+      "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Description",
+      "content": "These carrier filters are used to block abusive traffic, as well as to enforce rules or regulations about what types of messaging are allowed to that country or mobile network.\nLearn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada.",
+      "score": 0.029726775956284153,
+      "offset": 499,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C6",
+      "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+      "code": "30003",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "title": "30003: Unreachable destination handset",
+      "section": "Possible causes",
+      "content": "The destination number cannot receive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking.",
+      "score": 0.02886002886002886,
+      "offset": 156,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C7",
+      "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Description",
+      "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that would be blocked by Twilio are spam, phishing, and fraud.",
+      "score": 0.028665028665028666,
+      "offset": 0,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C8",
+      "passage_id": "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+      "code": "30006",
+      "source": "https://www.twilio.com/docs/api/errors/30006",
+      "title": "30006: Landline or unreachable carrier",
+      "section": "Possible solutions",
+      "content": "If you send with a short code, add alternative senders to a Messaging Service so Twilio can fall back to a long code when the short code cannot be used to reach the user.\nReview the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends.",
+      "score": 0.026709401709401708,
+      "offset": 284,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C9",
+      "passage_id": "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+      "code": "30006",
+      "source": "https://www.twilio.com/docs/api/errors/30006",
+      "title": "30006: Landline or unreachable carrier",
+      "section": "Possible solutions",
+      "content": "If Lookup returns landline, do not retry the same SMS to that destination. Send to a mobile number instead.\nIf you send with a short code, add alternative senders to a Messaging Service so Twilio can fall back to a long code when the short code cannot be used to reach the user.",
+      "score": 0.016129032258064516,
+      "offset": 176,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C10",
+      "passage_id": "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+      "code": "30006",
+      "source": "https://www.twilio.com/docs/api/errors/30006",
+      "title": "30006: Landline or unreachable carrier",
+      "section": "Possible causes",
+      "content": "The destination number is a landline number, which generally cannot receive SMS messages.\nYou sent the message with a short code and the destination carrier could not be reached with that sender.\nThe destination number is valid, but its line type is not appropriate for your SMS use case.",
+      "score": 0.015625,
+      "offset": 0,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C11",
+      "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "title": "30007: Message filtered",
+      "section": "Possible solutions",
+      "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered (blocked)?",
+      "score": 0.015384615384615385,
+      "offset": 0,
+      "sentence_aligned": true
+    },
+    {
+      "citation_id": "C12",
+      "passage_id": "64333ecb-2c4e-515f-928d-64f4d210045b",
+      "code": "30010",
+      "source": "https://www.twilio.com/docs/api/errors/30010",
+      "title": "30010: Message price exceeds max price",
+      "section": "Description",
+      "content": "The error code is obsolete. Find more information in the changelog.\nYou provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified.\nPlease note that SMS pricing is per-segment.",
+      "score": 0.014925373134328358,
+      "offset": 0,
+      "sentence_aligned": true
+    }
+  ],
+  "retrieved_codes": [
+    "30007",
+    "30007",
+    "30007",
+    "30007",
+    "30007",
+    "30003",
+    "30007",
+    "30006",
+    "30006",
+    "30006",
+    "30007",
+    "30010"
+  ],
+  "timing_ms": {
+    "first_token": 6692.289,
+    "generation": 14028.663,
+    "validation": 0.607
+  },
+  "checks": [
+    {
+      "claim": "Pour le code 30007, votre message a été identifié comme spam ou message non souhaité par le système de filtrage de Twilio, ou a été marqué comme dérangeant et bloqué par un opérateur de téléphonie mobile .",
+      "citations": [
+        "C4"
+      ],
+      "accepted": false
+    }
+  ]
+}

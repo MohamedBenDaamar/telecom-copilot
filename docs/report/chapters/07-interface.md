@@ -42,4 +42,38 @@ Une demande sur le filtrage 30007 a produit une abstention après 15,90 s côté
 
 Le [rejeu local](../../benchmarks/m6-starters-retrieval.json) utilise les 239 passages de l’instantané, les vecteurs E5 normalisés, le calcul direct des similarités cosinus, BM25 et RRF, avec cinq passages sans filtre. Dans le classement initial, la définition de 30007 et le contrôle de conformité sont absents des cinq premiers passages. La recherche par code privilégie désormais les débuts des sections demandées pour un incident isolé comme pour une comparaison. Pour 30007, la définition arrive au premier rang et la vérification des politiques au deuxième. Pour 30003, le premier passage contient le contrôle de l’alimentation du téléphone et du signal. La dernière suggestion nomme maintenant les codes 30005 et 30006 car la formulation initiale échouait au contrôle de pertinence.
 
-Les quatre propositions passent le contrôle de pertinence hors ligne. Le [test des quatre boutons](../../../tests/browser_starters.cjs) exige une réponse par suggestion, avec les codes cités et une seule requête par clic sur Envoyer. La vérification des quatre réponses avec Qdrant et le moteur natif reste à effectuer. Le contrôle hors ligne porte uniquement sur les passages transmis au modèle.
+Les quatre propositions passent le contrôle de pertinence hors ligne. Le [test des quatre boutons](../../../tests/browser_starters.cjs) exige une réponse par suggestion, avec les codes cités et une seule requête par clic sur Envoyer. Ce contrôle initial portait uniquement sur les passages transmis au modèle.
+
+### 7.5.1 Pourquoi 30007 a été refusé
+
+Trois tours antérieurs conservés dans PostgreSQL pour cette question portent le motif `unsupported_claim`. Un essai utilisait cinq passages et deux en utilisaient douze. Les propositions brutes historiques n’étaient pas enregistrées. Le rejeu du récupérateur de `1fbee62` avec le même modèle et le même index a reproduit le motif aux deux profondeurs. Il ne permet pas d’attribuer une formulation exacte au tour signalé.
+
+Avec [cinq passages](../../benchmarks/m6-starters/pre-fix-30007-5.json), Qwen attribue le blocage à un classement comme spam ou à un contenu jugé contestable. Le passage C1, à la position 676 dans la description, renvoie à des articles complémentaires. Il ne soutient pas ces affirmations. Avec [douze passages](../../benchmarks/m6-starters/pre-fix-30007-12.json), le modèle présente comme constatée une cause seulement possible en C4. Augmenter la profondeur ne suffisait donc pas.
+
+### 7.5.2 Ce que mesurent les essais des boutons
+
+Le [premier passage navigateur](../../benchmarks/m6-starters/starter-live.json) après reprise de `fdcd03f` a donné trois réponses et une abstention. L’inspection des [propositions et des passages](../../benchmarks/m6-starters/initial-diagnostics.json) a montré pourquoi la présence des bons codes ne suffit pas.
+
+- La comparaison 30003 et 30007 a pris 33,36 s et contenait un terme anglais mal formé.
+- La question sur le téléphone a pris 17,25 s. La première vérification était justifiée. Le modèle ajoutait que le numéro ne pouvait pas recevoir de SMS, en citant une hypothèse.
+- La question 30007 a pris 18,31 s. Le diagnostic était cité, mais le conseil de contacter le support omettait la condition de conformité préalable des messages.
+- La comparaison 30005 et 30006 a pris 44,67 s et a été refusée pour `incomplete_comparison`. La proposition réduisait la seconde situation à un opérateur inaccessible et perdait la condition liée au numéro court. Un rejeu de diagnostic de 30007 était simultané pendant une partie de cet essai.
+
+La génération utilise désormais les débuts des sections pertinentes pour les demandes générales portant sur des codes explicites. Une définition et une première vérification ont des fonctions différentes. Le modèle reçoit des phrases extraites des passages, avec les identifiants initiaux. Les conditions explicites sont conservées. Pour distinguer deux situations, une même proposition structurée peut réunir les deux diagnostics et leurs contrôles. Chaque affirmation reste liée à un seul passage. Le texte français corrigé est soumis aux contrôles habituels sur les passages complets avant diffusion. Les réponses proposées pour la relecture humaine ne sont pas utilisées.
+
+### 7.5.3 Confirmation sur douze demandes
+
+Les quatre boutons ont été testés chacun trois fois dans Chrome avec un nouvel UUID par demande, cinq passages sans filtre et Qwen3-4B sur le Mac. Les [douze mesures par question](../../testing/M6-starters.md) distinguent le premier contenu interne, le premier fragment validé et la fin de réponse dans le navigateur. Chaque cellule du tableau indique la durée complète en secondes.
+
+| Suggestion | Série 1 | Série 2 | Série 3 | Passages cités par réponse |
+|---|---:|---:|---:|---:|
+| Comparer 30003 et 30007 | 21,936 | 21,426 | 22,640 | 4 |
+| Téléphone injoignable | 11,581 | 12,388 | 11,689 | 1 |
+| Filtrage 30007 | 11,538 | 11,613 | 12,082 | 2 |
+| Destination 30005 et 30006 | 25,242 | 26,666 | 26,948 | 4 |
+
+Les douze demandes ont produit douze réponses, sans abstention ni second envoi. Les réponses et leurs citations sont identiques d’une série à l’autre pour chaque suggestion. Les 33 occurrences de passages cités ont été rapprochées de l’instantané Twilio par identifiant et texte exact. Dans la question sur le téléphone, trois passages non cités changent d’ordre entre la recherche hors ligne et Qdrant. Le passage utilisé pour vérifier l’alimentation et le signal reste premier. [Rangs observés](../../benchmarks/m6-starters/ranks.json)
+
+Pour 30007, le message a été filtré par Twilio ou par l’opérateur. Le modèle conserve cette incertitude et recommande de vérifier la conformité de l’usage. Pour 30005, il indique que le numéro est inconnu et peut ne plus exister. Pour 30006, il distingue la ligne fixe du cas où le numéro court ne peut pas atteindre l’opérateur de destination. Les contrôles portent respectivement sur le format E.164 et le type de ligne.
+
+Les délais restent supérieurs au repère de 800 ms. Le français conserve des lourdeurs et une alternance de registre. Les trois répétitions de quatre questions ciblées mesurent la stabilité de ce parcours. Elles ne permettent pas d’estimer la qualité générale et ne remplacent ni les décisions humaines ni les mesures Ragas du chapitre 5.

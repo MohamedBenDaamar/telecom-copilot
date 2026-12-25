@@ -121,7 +121,9 @@ Après le démarrage de M5, ouvrir [Diagnostic SMS](http://127.0.0.1:3000). L’
 
 ### Captures de la recette
 
-La confirmation locale a donné un premier fragment après **31,67 s** et une réponse complète en **31,69 s**. Le modèle avait commencé à produire du contenu interne après 2,45 s de génération. Le contrôle intégral de M5 retarde l’affichage. Le score moyen de 90,35 % est un score de recherche.
+Les [quatre suggestions](docs/testing/M6-starters.md) disposent d’une recette distincte après correction de la sélection des passages. Les captures ci-dessous et leurs temps correspondent à la campagne M6 antérieure.
+
+La confirmation locale initiale a donné un premier fragment après **31,67 s** et une réponse complète en **31,69 s**. Le modèle avait commencé à produire du contenu interne après 2,45 s de génération. Le contrôle intégral de M5 retarde l’affichage. Le score moyen de 90,35 % est un score de recherche.
 
 **Bureau · 1 440 × 900.** Les suggestions préremplissent la question. Le panneau de droite s’ouvre au clic sur une citation. Sur la capture de la comparaison, le passage sélectionné concerne les vérifications associées à 30007.
 

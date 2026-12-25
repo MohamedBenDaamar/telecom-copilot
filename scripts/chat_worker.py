@@ -52,10 +52,10 @@ async def retrieve(chat, http, vector, lexical):
 
 
 async def infer(chat: ChatRequest) -> Answer:
+    from app.chat_generation import ChatInstruct, focused_evidence
     from app.generation import (
         Evidence,
         GroundedAnswerGenerator,
-        NativeInstruct,
         complete_context,
         relevant,
     )
@@ -81,7 +81,7 @@ async def infer(chat: ChatRequest) -> Answer:
     retrieval_ms = (time.perf_counter() - started) * 1000
     if relevant(chat.prompt, evidence):
         print("loading", flush=True)
-        model = NativeInstruct()
+        model = ChatInstruct()
         print("generating", flush=True)
     else:
         model = None
@@ -93,6 +93,17 @@ async def infer(chat: ChatRequest) -> Answer:
         GroundedAnswerGenerator(model),
         repair=True,
     )
+    # Local diagnostic capture only for UUIDs explicitly armed by the browser test.
+    if os.getenv("CHAT_TEST_TRACES") == "1":
+        trace = CACHE / "starter-traces" / str(chat.session_id)
+        if trace.with_suffix(".armed").is_file():
+            from dataclasses import asdict
+
+            row["proposal_evidence"] = (
+                [asdict(item) for item in focused_evidence(chat.prompt, evidence)] if model else []
+            )
+            with trace.with_suffix(".json").open("x", encoding="utf-8") as out:
+                json.dump(row, out, ensure_ascii=False, indent=2)
     timing = row["timing_ms"]
     # RRF has a maximum of two rank-one contributions.
     citations = [{**item, "score": item["score"] / (2 / (RRF_K + 1))} for item in row["citations"]]

@@ -323,7 +323,7 @@ class NativeInstruct:
             self.last_finish_reason = response.finish_reason
         return "".join(pieces).strip(), first, (time.perf_counter() - start) * 1000
 
-    def generate_with_timings(self, question, evidence, *, repair_reason=None):
+    def generate_with_timings(self, question, evidence, *, repair_reason=None, guidance=""):
         start = time.perf_counter()
         first = None
         self.raw_output = []
@@ -349,6 +349,7 @@ class NativeInstruct:
                 "soutenue par cet extrait). Utilise au plus deux éléments, sans répétition. "
                 "Si les preuves sont insuffisantes, retourne une liste claims vide."
             )
+            instruction += guidance
             if any(SHORT_TRIAL.search(item.content) for item in choices.values()):
                 instruction += (
                     " Si la source propose un essai avec un message court, décris le test de "
@@ -409,7 +410,7 @@ class NativeInstruct:
         return response.get("claims") if isinstance(response, dict) else response
 
     @classmethod
-    def parse_claims(cls, raw, choices, code):
+    def parse_claims(cls, raw, choices, code, *, bind_source_code=False):
         claims = cls.claim_list(raw)
         if not isinstance(claims, list) or not 1 <= len(claims) <= 5:
             return []
@@ -430,7 +431,8 @@ class NativeInstruct:
                 return []
             if not cls.french_claim(phrase):
                 return []
-            answer.append(cls.cite_phrase(phrase, choices[source], code))
+            item = choices[source]
+            answer.append(cls.cite_phrase(phrase, item, item.code if bind_source_code else code))
         return answer
 
     @staticmethod
