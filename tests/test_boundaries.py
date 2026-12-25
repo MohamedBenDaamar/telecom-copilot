@@ -89,11 +89,9 @@ def test_generation_only_uses_passages_and_protects_verifier_tokens():
     m.emit = Mock()
     m.complete = Mock(return_value=("text", 0, 1))
     m.last_finish_reason = "stop"
-    assert m.generate_with_timings("my question", [])[0] == "text"
-    assert m.complete.call_args.kwargs["emit"] is m.emit
-    m.last_finish_reason = "length"
-    assert m.generate_with_timings("reformulate", [], repair_reason="incomplete")[0] == "[ABSTAIN]"
-    assert m.complete.call_args.kwargs["emit"] is None
+    assert m.generate_with_timings("my question", [])[0] == "[ABSTAIN]"
+    m.complete.assert_not_called()
+    m.emit.assert_not_called()
 
 
 def test_scenario_manifest_is_distinct_from_human_references():

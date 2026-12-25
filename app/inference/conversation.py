@@ -3,7 +3,6 @@
 import json
 import re
 import time
-from dataclasses import asdict
 from app.generation import NativeInstruct, ERROR_CODE, CITATION, sentences
 from app.prompts.conversation import DIAGNOSIS
 
@@ -45,19 +44,57 @@ class ConversationalModel(NativeInstruct):
             len(codes) > 1 and self.topic == "check"
         ):
             return self.from_sections(question, evidence, codes, repair_reason)
+        if not evidence:
+            return "[ABSTAIN]", None, 0.0
         data = dict(
             question=question,
             history=self.history,
-            passages=[{**asdict(e), "marker": f"[{e.citation_id}]"} for e in evidence],
+            passages=[
+                dict(
+                    source=e.citation_id,
+                    code=e.code,
+                    title=e.title,
+                    section=e.section,
+                    text=e.content,
+                )
+                for e in evidence
+            ],
             previous_validation_error=repair_reason,
         )
-        raw, first, ms = self.complete(
-            json.dumps(data, ensure_ascii=False),
-            640,
-            DIAGNOSIS,
-            emit=self.emit if not repair_reason else None,
-        )
-        return raw if self.last_finish_reason == "stop" else "[ABSTAIN]", first, ms
+        # The wire format is private. Publish only the validated answer through the API.
+        raw, first, ms = self.complete(json.dumps(data, ensure_ascii=False), 512, DIAGNOSIS)
+        if self.last_finish_reason != "stop" or self.explicit_abstention(raw):
+            return "[ABSTAIN]", first, ms
+        return self.bind_claims(raw, evidence), first, ms
+
+    @classmethod
+    def bind_claims(cls, raw, evidence):
+        """A missing or ambiguous source must never default to the first result."""
+        claims = cls.claim_list(raw)
+        if not isinstance(claims, list) or not 1 <= len(claims) <= 4:
+            return ""
+        by_id = {e.citation_id: e for e in evidence}
+        lines = []
+        for claim in claims:
+            if not isinstance(claim, dict) or set(claim) != {"source", "phrase"}:
+                return ""
+            key, phrase = claim["source"], claim["phrase"]
+            if not isinstance(key, str) or not isinstance(phrase, str):
+                return ""
+            item = by_id.get(key)
+            phrase = phrase.strip()
+            if (
+                item is None
+                or not phrase
+                or len(phrase) > 650
+                or re.search(r"[{}\[\]\n\r]", phrase)
+                or set(ERROR_CODE.findall(phrase)) - {item.code}
+            ):
+                return ""
+            if item.code not in ERROR_CODE.findall(phrase):
+                phrase = f"{item.code} — {phrase}"
+            lines.append(cls.cite_phrase(phrase, item, item.code))
+        return "\n".join(dict.fromkeys(lines))
 
     @staticmethod
     def language(question):
@@ -192,7 +229,7 @@ class ConversationalModel(NativeInstruct):
                 ):
                     return "[ABSTAIN]", first, (time.perf_counter() - start) * 1000
                 if language == "French":
-                    raw = re.sub(r"\b([Cc])et erreur\b", r"\1ette erreur", raw)
+                    raw = re.sub(r"\b([Cc])(?:et [Ee]|eE)rreur\b", r"\1ette erreur", raw)
                     if "numeric sender" in excerpt.lower():
                         raw = re.sub(
                             r"\b(expéditeurs?) numérisé(s?)\b", r"\1 numérique\2", raw, flags=re.I

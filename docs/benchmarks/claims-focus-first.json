@@ -1,0 +1,557 @@
+{
+  "method": "Offline replay of frozen top-k with inferred topic. No Ragas or new generation.",
+  "totals": {
+    "original": {
+      "passages": 124,
+      "matching_sections": 73,
+      "exact": 33,
+      "sections": 47
+    },
+    "focused": {
+      "passages": 53,
+      "matching_sections": 47,
+      "exact": 26,
+      "sections": 39
+    }
+  },
+  "rows": [
+    {
+      "id": "SMS-01",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5"
+      ]
+    },
+    {
+      "id": "SMS-02",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 1,
+        "sections": 2
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 0,
+        "exact": 0,
+        "sections": 0
+      },
+      "passage_ids": [
+        "17734240-4175-5b73-8ad1-2a3c8cf08b94",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+        "f06a5ba9-36f7-5362-b2fa-ff8b694196ad"
+      ]
+    },
+    {
+      "id": "SMS-03",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 5,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 3,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b"
+      ]
+    },
+    {
+      "id": "SMS-04",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "dab36e1a-3733-59d6-9f5c-5c82d753f1bf"
+      ]
+    },
+    {
+      "id": "SMS-05",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 3,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 3,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068"
+      ]
+    },
+    {
+      "id": "SMS-06",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068"
+      ]
+    },
+    {
+      "id": "SMS-07",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a"
+      ]
+    },
+    {
+      "id": "SMS-08",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+        "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+        "9be7a33e-256c-55f9-8469-650dd5e11fb2"
+      ]
+    },
+    {
+      "id": "SMS-09",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57"
+      ]
+    },
+    {
+      "id": "SMS-10",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 4,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f"
+      ]
+    },
+    {
+      "id": "SMS-11",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b"
+      ]
+    },
+    {
+      "id": "SMS-12",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88"
+      ]
+    },
+    {
+      "id": "SMS-13",
+      "hint": "both",
+      "original": {
+        "passages": 5,
+        "matching_sections": 5,
+        "exact": 3,
+        "sections": 4
+      },
+      "focused": {
+        "passages": 4,
+        "matching_sections": 4,
+        "exact": 3,
+        "sections": 4
+      },
+      "passage_ids": [
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+      ]
+    },
+    {
+      "id": "SMS-14",
+      "hint": "meaning",
+      "original": {
+        "passages": 0,
+        "matching_sections": 0,
+        "exact": 0,
+        "sections": 0
+      },
+      "focused": {
+        "passages": 0,
+        "matching_sections": 0,
+        "exact": 0,
+        "sections": 0
+      },
+      "passage_ids": []
+    },
+    {
+      "id": "SMS-15",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 3,
+        "exact": 2,
+        "sections": 2
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 2,
+        "sections": 2
+      },
+      "passage_ids": [
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "67f8ed17-35ee-5446-a90d-25069fd1092a"
+      ]
+    },
+    {
+      "id": "SMS-16",
+      "hint": "both",
+      "original": {
+        "passages": 5,
+        "matching_sections": 5,
+        "exact": 1,
+        "sections": 2
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 1,
+        "sections": 2
+      },
+      "passage_ids": [
+        "a6996bd0-f48b-5caf-849a-fad54762d68e",
+        "9cefd6d2-f340-51fd-8c8f-0cef4c74c667"
+      ]
+    },
+    {
+      "id": "SMS-17",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 4,
+        "exact": 3,
+        "sections": 3
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 3,
+        "exact": 2,
+        "sections": 2
+      },
+      "passage_ids": [
+        "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+        "918d5307-378b-5b53-b527-5db12a9a3f45",
+        "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6"
+      ]
+    },
+    {
+      "id": "SMS-18",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 3,
+        "exact": 2,
+        "sections": 2
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "d63eb495-690a-5d46-addd-640745293cce",
+        "3e88feac-153b-598a-ad63-61da347f6059"
+      ]
+    },
+    {
+      "id": "SMS-19",
+      "hint": "both",
+      "original": {
+        "passages": 3,
+        "matching_sections": 2,
+        "exact": 3,
+        "sections": 3
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 3,
+        "sections": 3
+      },
+      "passage_ids": [
+        "0057871a-3ba0-510d-9a26-707b90671971",
+        "394c72cb-3d44-5cc1-8e34-fb923cf80581"
+      ]
+    },
+    {
+      "id": "SMS-20",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "ee81dd97-2bd2-5b26-a327-187f801f2f73"
+      ]
+    },
+    {
+      "id": "SMS-21",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 4,
+        "exact": 1,
+        "sections": 3
+      },
+      "focused": {
+        "passages": 3,
+        "matching_sections": 3,
+        "exact": 0,
+        "sections": 2
+      },
+      "passage_ids": [
+        "699f5c81-0cf8-5055-ba91-185e068f0e47",
+        "2bfd16ca-1466-527c-a00a-932615951b79",
+        "709998f5-3621-5724-9879-fdac6767e895"
+      ]
+    },
+    {
+      "id": "SMS-22",
+      "hint": "check",
+      "original": {
+        "passages": 5,
+        "matching_sections": 5,
+        "exact": 1,
+        "sections": 2
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+        "39da3b27-6776-571b-a659-558e38721e09"
+      ]
+    },
+    {
+      "id": "SMS-23",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 2,
+        "exact": 0,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 0,
+        "sections": 1
+      },
+      "passage_ids": [
+        "0f5e0125-84ed-5180-9f87-4e960eaabcdb"
+      ]
+    },
+    {
+      "id": "SMS-24",
+      "hint": "meaning",
+      "original": {
+        "passages": 5,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "d4675a18-7a57-5a83-a5b9-ddede9268a17"
+      ]
+    },
+    {
+      "id": "SMS-25",
+      "hint": "both",
+      "original": {
+        "passages": 5,
+        "matching_sections": 5,
+        "exact": 2,
+        "sections": 4
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 2,
+        "sections": 4
+      },
+      "passage_ids": [
+        "31f5d8fa-494f-55b7-92a6-5968865d8452",
+        "64333ecb-2c4e-515f-928d-64f4d210045b"
+      ]
+    },
+    {
+      "id": "SMS-26",
+      "hint": "check",
+      "original": {
+        "passages": 3,
+        "matching_sections": 3,
+        "exact": 3,
+        "sections": 3
+      },
+      "focused": {
+        "passages": 1,
+        "matching_sections": 1,
+        "exact": 1,
+        "sections": 1
+      },
+      "passage_ids": [
+        "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf"
+      ]
+    },
+    {
+      "id": "SMS-27",
+      "hint": "both",
+      "original": {
+        "passages": 3,
+        "matching_sections": 2,
+        "exact": 3,
+        "sections": 3
+      },
+      "focused": {
+        "passages": 2,
+        "matching_sections": 2,
+        "exact": 3,
+        "sections": 3
+      },
+      "passage_ids": [
+        "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+        "4f57e875-eccf-5d87-99a7-918a2320c242"
+      ]
+    }
+  ]
+}

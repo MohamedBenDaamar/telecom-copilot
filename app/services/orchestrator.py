@@ -32,6 +32,19 @@ def select_tool(chat: WorkerRequest, model) -> tuple[Plan, Route]:
         if plural and inventory:
             plan = plan.model_copy(update={"tool": "catalogue"})
     route = resolve(chat, plan, chat.history)
+    if (
+        route.tool == "clarify"
+        and route.reason == "unclear"
+        and not route.codes
+        and re.search(r"\b(?:sms|mms|twilio)\b", chat.prompt, re.I)
+        and re.search(
+            r"\b(?:différence entre|difference between|compare[rz]?)\b.+\b(?:et|and|to|with)\b.+",
+            chat.prompt,
+            re.I,
+        )
+    ):
+        plan = plan.model_copy(update={"tool": "diagnose", "topic": "specific"})
+        route = resolve(chat, plan, chat.history)
     if route.tool == "lookup" and not route.missing:
         # Even a single bare code requires retrieval and a grounded explanation.
         route = route.model_copy(update={"tool": "diagnose"})
@@ -47,6 +60,15 @@ def select_tool(chat: WorkerRequest, model) -> tuple[Plan, Route]:
         plan = plan.model_copy(update={"topic": "meaning"})
     if route.tool == "diagnose" and route.codes:
         facets = preferred_sections(chat.prompt)
+        if len(route.codes) == 1 and (
+            (facets == ("Possible solutions",) and plan.topic == "meaning")
+            or re.search(
+                r"\b(?:où|where)\b.*\b(?:consult|retrouv|surveill|voir|find|monitor|look|check)",
+                chat.prompt,
+                re.I,
+            )
+        ):
+            plan = plan.model_copy(update={"topic": "check"})
         if len(facets) == 2:
             plan = plan.model_copy(update={"tool": "diagnose", "topic": "both"})
             route = resolve(chat, plan, chat.history)

@@ -6,6 +6,7 @@ from itertools import zip_longest
 import math
 import time
 from functools import lru_cache
+from dataclasses import replace
 
 from app.catalogue import verified_passages
 from app.generation import Evidence, GroundedAnswerGenerator
@@ -86,6 +87,42 @@ async def rank(query, hits, codes, preferred, limit, model):
         for i, h in enumerate(ordered, 1)
     ]
     return [Evidence.from_hit(h, i) for i, h in enumerate(selected, 1)], trace
+
+
+def focus(evidence, trace, codes, topic):
+    """Reduce the top-k context, keeping rank order and per-code coverage."""
+    if not evidence:
+        return evidence, trace
+    sections = {
+        "meaning": ("Description",),
+        "both": ("Description", "Possible solutions"),
+        "check": ("Description", "Possible solutions"),
+        "cause": ("Possible causes",),
+    }.get(topic, ())
+    keep = set()
+    if not codes or not sections or (topic == "check" and len(evidence) <= 3):
+        return evidence, trace
+    if topic == "check" and len(codes) > 1:
+        sections = ("Possible solutions",)
+    for code in codes:
+        group = [e for e in evidence if e.code == code]
+        for section in sections:
+            matches = [e for e in group if e.section == section]
+            if not matches:
+                continue
+            # Follow the section generator's exact choice for definitions and comparisons.
+            if len(codes) > 1 or topic == "meaning":
+                keep.add(min(matches, key=lambda e: e.offset).passage_id)
+            else:
+                keep.update(e.passage_id for e in matches)
+        if group and not any(e.passage_id in keep for e in group):
+            keep.add(group[0].passage_id)
+    chosen = [e for e in evidence if e.passage_id in keep]
+    positions = {e.passage_id: i for i, e in enumerate(chosen, 1)}
+    return (
+        [replace(e, citation_id=f"C{i}") for i, e in enumerate(chosen, 1)],
+        [dict(row, selected=positions.get(row["passage_id"])) for row in trace],
+    )
 
 
 def generate(question, evidence, model, require_check, eligible):

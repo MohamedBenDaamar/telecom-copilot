@@ -7,7 +7,7 @@ import sys
 import time
 from contextlib import suppress
 from uuid import UUID
-from app.services.rag_engine import retrieve, cross_encoder, rank, generate
+from app.services.rag_engine import retrieve, cross_encoder, rank, generate, focus
 
 from functools import lru_cache
 from app.services.streaming import PREFIX, Delta, publish
@@ -109,6 +109,7 @@ async def infer(chat: WorkerRequest) -> Answer:
     evidence, trace = await rank(
         query, hits, route.codes, sections_by_topic[plan.topic], chat.top_k, cross_encoder()
     )
+    evidence, trace = focus(evidence, trace, route.codes, plan.topic)
     retrieval_ms = (time.perf_counter() - started) * 1000
     eligible = bool(evidence) and set(route.codes) <= {e.code for e in evidence}
     if eligible:
