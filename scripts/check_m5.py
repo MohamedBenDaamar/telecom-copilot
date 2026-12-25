@@ -15,7 +15,7 @@ API = "http://127.0.0.1:8000"
 STREAM = "/api/v1/chat/stream"
 LOG = Path("data/cache/m5-worker.log")
 FILTERED = {
-    "prompt": "Que signifie le code 30003 ?",
+    "prompt": "Quels contrôles effectuer sur le téléphone pour le code 30003 ?",
     "filters": {"category": "destination", "code": "30003"},
 }
 COMPARE = {
@@ -113,12 +113,13 @@ async def campaign(client):
     assert (report["swagger"], report["invalid_top_k"]) == (200, 422)
     report["cancelled"] = await check_cancel(client)
     session = str(uuid4())
+    other = str(uuid4())
     ready = [asyncio.Event(), asyncio.Event()]
     start = time.perf_counter()
     async with asyncio.TaskGroup() as group:
         tasks = [
-            group.create_task(stream({**case, "session_id": session}, start, flag))
-            for case, flag in zip([FILTERED, COMPARE], ready, strict=True)
+            group.create_task(stream({**case, "session_id": sid}, start, flag))
+            for sid, case, flag in zip([session, other], [FILTERED, COMPARE], ready, strict=True)
         ]
         await asyncio.wait_for(asyncio.gather(*(e.wait() for e in ready)), timeout=90)
         probe = time.perf_counter()
@@ -138,14 +139,19 @@ async def campaign(client):
     )
     assert outside["frames"][-1]["data"]["status"] == "abstained"
     report["outside"] = outside
-    rows = await history(client, session)
-    assert len(rows) == 3
+    primary = await history(client, session)
+    secondary = await history(client, other)
+    assert len(primary) == 2 and len(secondary) == 1
+    rows = primary + secondary
     for case in [*runs, outside]:
         frames = case["frames"]
         done = frames[-1]["data"]
         row = next(r for r in rows if r["request_id"] == done["request_id"])
         assert row["prompt"] == case["input"]["prompt"]
-        assert row["session_id"] == session and row["result"]["status"] == done["status"]
+        assert (
+            row["session_id"] == case["input"]["session_id"]
+            and row["result"]["status"] == done["status"]
+        )
         assert row["result"]["answer"] == "".join(
             f["data"]["text"] for f in frames if f["event"] == "token"
         )
@@ -159,7 +165,9 @@ async def campaign(client):
 
 async def verify(client, path):
     before = json.loads(path.read_text())
-    rows = await history(client, before["history"][0]["session_id"])
+    rows = []
+    for sid in dict.fromkeys(r["session_id"] for r in before["history"]):
+        rows.extend(await history(client, sid))
     assert rows == before["history"]
     cancelled = before["cancelled"]["frames"][0]["data"]["session_id"]
     assert await history(client, cancelled) == []

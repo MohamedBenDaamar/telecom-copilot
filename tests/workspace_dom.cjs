@@ -163,7 +163,7 @@ async function test() {
   await waitFor(() => $('.history-search input'));
   assert.equal(all('.starters button').length, 4);
   assert.equal(all('.choices button').length, 34);
-  assert.equal($('[data-service="MLX"]').dataset.ready, 'false');
+  assert.equal($('[data-service="Moteur local"]').dataset.ready, 'false');
   await change($('.catalog-tools input'), 'filtre');
   assert.equal(all('.choices button').length, 1);
   assert.ok($('.choices button').textContent.includes('30007'));

@@ -529,8 +529,14 @@ class ExtractiveGenerator:
 class GroundedAnswerGenerator:
     """Run a text generator and reject unsupported or uncited output."""
 
-    def __init__(self, generator: TextGenerator | StructuredGenerator | Callable[[str], str]):
+    def __init__(
+        self,
+        generator: TextGenerator | StructuredGenerator | Callable[[str], str],
+        *,
+        require_check=False,
+    ):
         self.generator = generator
+        self.require_check = require_check
 
     def answer(self, question: str, evidence: list[Evidence]) -> GroundedAnswer:
         if not evidence:
@@ -580,7 +586,7 @@ class GroundedAnswerGenerator:
             r"\ben premier\b|\bpremi[èe]r|\bd[’']abord\b", question, re.I
         )
         initial_checks = set()
-        requested_check = CHECK_REQUEST.search(question)
+        requested_check = self.require_check or CHECK_REQUEST.search(question)
         supported_checks: set[str] = set()
         for sentence in sentences(raw):
             if not sentence.strip():

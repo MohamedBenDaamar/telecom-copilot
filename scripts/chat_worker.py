@@ -96,9 +96,10 @@ async def index_for_turn(http):
 
 
 async def infer(chat: WorkerRequest) -> Answer:
-    from app.dialogue import SIMPLE, numbers, plan_turn, resolve
+    from app.dialogue import SIMPLE, numbers, plan_turn, resolve, redact
 
     started = time.perf_counter()
+    chat = chat.model_copy(update={"prompt": redact(chat.prompt)})
     model = None
     if not SIMPLE.fullmatch(chat.prompt):
         print("loading", flush=True)
@@ -158,13 +159,13 @@ async def infer(chat: WorkerRequest) -> Answer:
     eligible = bool(evidence) and set(route.codes) <= {e.code for e in evidence}
     if eligible:
         print("generating", flush=True)
-        model.full_context = plan.topic == "specific" or plan.reference != "none"
+        model.full_context = plan.topic in ("specific", "cause") or plan.reference != "none"
     row = answer_trace(
         str(chat.session_id),
         question,
         evidence,
         model,
-        GroundedAnswerGenerator(model),
+        GroundedAnswerGenerator(model, require_check=plan.topic in ("both", "check")),
         repair=True,
         eligible=eligible,
     )

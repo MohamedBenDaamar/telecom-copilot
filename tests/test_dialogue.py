@@ -240,3 +240,17 @@ def test_structured_diagnostic_cannot_forge_an_excerpt():
     source["content"] += " An invented fact."
     with pytest.raises(ValidationError, match="Unknown diagnostic"):
         Answer.model_validate(row)
+
+
+def test_requested_action_is_required_even_after_an_unfamiliar_reformulation():
+    from app.generation import Evidence, GroundedAnswerGenerator
+
+    evidence = [Evidence("C1", "id", "30003", "", "", "Description", "Handset unavailable.")]
+    model = Mock()
+    model.supports.return_value = True
+    result = GroundedAnswerGenerator(model, require_check=True).validate(
+        "Any troubleshooting tips for 30003?",
+        evidence,
+        "Le téléphone est injoignable pour le code 30003 [C1].",
+    )
+    assert result.abstention_reason == "missing_supported_check"

@@ -393,10 +393,14 @@ def test_scoped_history_masking_and_concurrent_guard(service):
 
 def test_service_panel_distinguishes_worker_outage(service):
     client, _, _, _, _ = service
-    with patch("app.main.worker_ready", new=AsyncMock(return_value=False)):
+    with (
+        patch("app.main.worker_ready", new=AsyncMock(return_value=False)),
+        patch("app.retrieval.index.api", new=AsyncMock(return_value={"count": 239})),
+    ):
         assert client.get("/api/v1/services").json() == {
             "status": "degraded",
             "postgres": True,
             "qdrant": True,
             "worker": False,
+            "index": True,
         }

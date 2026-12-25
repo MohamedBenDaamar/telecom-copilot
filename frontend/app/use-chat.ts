@@ -39,6 +39,7 @@ type Session = { id: string; title: string };
 export type Options = { top_k: number; category: string; code: string };
 export const phases = {
   connecting: 'Connexion au service',
+  preparing: 'Préparation de la conversation',
   retrieving: 'Recherche des passages',
   loading: 'Préparation du modèle',
   planning: 'Interprétation de la demande',
@@ -231,7 +232,7 @@ export function useChat(api: string) {
               !frame.request_id ||
               (request && frame.request_id !== request) ||
               sources ||
-              !['retrieving', 'loading', 'planning', 'generating'].includes(frame.phase)
+              !['preparing', 'retrieving', 'loading', 'planning', 'generating'].includes(frame.phase)
             )
               throw invalid();
             request = frame.request_id;

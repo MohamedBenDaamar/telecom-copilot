@@ -145,7 +145,7 @@ async def chat_stream(chat: ChatRequest, request: Request):
 
     async def events():
         try:
-            yield event("status", **ids, phase="retrieving")
+            yield event("status", **ids, phase="preparing")
             payload = {"request_id": str(request_id), "chat": internal.model_dump(mode="json")}
             writer.write(json.dumps(payload).encode() + b"\n")
             await writer.drain()

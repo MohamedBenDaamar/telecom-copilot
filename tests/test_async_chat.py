@@ -102,7 +102,7 @@ async def test_cancelling_sse_before_validation_closes_worker_without_saving():
         response = await chat.chat_stream(ChatRequest(prompt="30003 ?"), SimpleNamespace(app=api))
         stream = response.body_iterator
         status = await anext(stream)
-        assert status.event == "status" and json.loads(status.data)["phase"] == "retrieving"
+        assert status.event == "status" and json.loads(status.data)["phase"] == "preparing"
         task = asyncio.create_task(anext(stream))
         await asyncio.wait_for(waiting.wait(), 1)
         task.cancel()

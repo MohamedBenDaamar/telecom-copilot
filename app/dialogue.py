@@ -68,7 +68,9 @@ tool: help pour identité, accueil ou capacités; catalogue pour inventaire ou l
 next pour la page suivante; lookup pour le sens simple ou la différence de codes;
 diagnose pour symptômes, causes, vérifications, procédures ou précisions;
 unavailable pour agir ou accéder réellement au compte; outside pour un autre domaine;
-clarify si l'intention est indéterminée. Les codes sont extraits par le serveur.
+clarify si l'intention est indéterminée ou si plusieurs diagnostics restent plausibles sans détail distinctif.
+Un code absent du catalogue relève de lookup. Une demande d'explication reste documentaire même si elle parle du compte.
+Toute demande de confirmation sur un envoi réel exige de distinguer les possibilités documentées d'un accès au compte. Les codes sont extraits par le serveur.
 reference: none si sujet nouveau, one pour un renvoi singulier, first, second, last ou all
 pour une relance sur les codes affichés. Un nouveau code remplace le précédent sauf comparaison explicite.
 topic: meaning pour simple définition, cause pour causes, check pour vérifications, both pour
@@ -155,7 +157,10 @@ def resolve(chat, plan: Plan, history: list[Memory]) -> Route:
         return Route(tool="clarify", reason="budget")
     if tool in ("outside", "unavailable"):
         return Route(tool=tool, reason="scope" if tool == "outside" else "capability")
-    if quantity and (not codes or plan.quantities):
+    if quantity and not codes:
+        return Route(tool="clarify", reason="quantity")
+    # If a number is ambiguous, never silently discard one side of a comparison.
+    if plan.quantities and set(numbers(chat.prompt)[0]) - set(codes):
         return Route(tool="clarify", reason="quantity")
     if tool == "help" and not codes:
         return Route(tool=tool)
@@ -238,7 +243,8 @@ def guidance(route: Route) -> str:
             and any(not re.fullmatch("3[0-9]{4}", c) for c in route.missing)
             else ""
         )
-        return f"Je ne dispose pas de définition pour {values} dans mes {len(cards)} fiches.{limits} Vérifiez le code complet dans le journal de livraison ou dans le dictionnaire Twilio."
+        scope = "Seules les définitions disponibles sont présentées. " if route.codes else ""
+        return f"{scope}Je ne dispose pas de définition pour {values} dans mes {len(cards)} fiches.{limits} Vérifiez le code complet dans le journal de livraison ou dans le dictionnaire Twilio."
     if route.tool == "help":
         tools = [
             "expliquer un code",
@@ -251,8 +257,6 @@ def guidance(route: Route) -> str:
         )
     if route.tool == "unavailable":
         return f"Je peux consulter {selection}, sans accès à votre compte ni possibilité d’envoyer un SMS. Quel code ou statut voyez-vous dans le journal de livraison ?"
-    if route.tool == "outside":
-        return f"Mon domaine est le diagnostic de livraison SMS à partir de {selection}. Quel incident souhaitez-vous examiner ?"
     if route.reason == "filter":
         return "Les filtres actifs excluent une partie de la demande. Voulez-vous les réinitialiser ou préciser le code ?"
     if route.reason == "budget":
@@ -261,6 +265,8 @@ def guidance(route: Route) -> str:
         return "Vous indiquez une quantité. Cherchez-vous à vérifier le débit, la file d’attente ou un échec de livraison précis ?"
     if route.reason == "end":
         return "Vous avez atteint la fin de cette sélection. Quelle catégorie souhaitez-vous explorer ?"
+    if route.reason == "ambiguous" and route.codes:
+        return f"De quel code parlez-vous parmi {', '.join(route.codes)} ?"
     if route.codes:
         return f"Quel point voulez-vous approfondir pour {', '.join(route.codes)} ? Précisez le code et le contrôle souhaité."
     return "Quel code, symptôme ou statut de livraison souhaitez-vous examiner ?"

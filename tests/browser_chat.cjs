@@ -66,8 +66,7 @@ async function main() {
       (r) => r.url().endsWith('/chat/stream') && r.request().method() === 'POST',
     );
     await button('Envoyer').click();
-    await phase('retrieving');
-    await phase('loading');
+    await phase('planning');
     const id = await phase('generating');
     const elapsed = await page.locator('.progress').innerText();
     await wait(650);
@@ -86,6 +85,8 @@ async function main() {
         return { event: event.slice(7), data: JSON.parse(data.slice(6)) };
       });
     assert.match(frames.map((f) => f.event).join(' '), /^status( status)* sources( token)+ done$/);
+    assert.deepEqual(frames.filter((f) => f.event === 'status').map((f) => f.data.phase),
+      ['preparing', 'loading', 'planning', 'retrieving', 'generating']);
     const done = frames.at(-1).data;
     const session = report.posts[0].session_id;
     const [row] = await read(session);
@@ -150,7 +151,7 @@ async function main() {
     await page.getByLabel('Passages (top_k)').selectOption('4');
     await page.getByLabel('Catégorie').selectOption('destination');
     await page.getByLabel('Code Twilio').fill('999');
-    await question.fill('Que signifie le code 30003 ?');
+    await question.fill('Quels contrôles effectuer sur le téléphone pour le code 30003 ?');
     assert(await button('Envoyer').isDisabled());
     await page.getByLabel('Code Twilio').fill('30003');
     await shot('mobile-filtres');

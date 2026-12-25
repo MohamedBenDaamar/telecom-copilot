@@ -29,7 +29,7 @@ import { Welcome, CitedText, Elapsed, Metrics, Evidence } from './diagnostic';
 
 type Props = {
   api: string;
-  health: { postgres: boolean; qdrant: boolean; worker?: boolean } | null;
+  health: { postgres: boolean; qdrant: boolean; worker?: boolean; index?: boolean } | null;
   incidents: Incident[];
 };
 const defaults: Options = { top_k: 5, category: '', code: '' };
@@ -49,6 +49,8 @@ function reasonFor(turn: Turn) {
     case 'missing_supported_check':
     case 'missing_initial_check':
       return 'Aucune vérification suffisamment documentée pour cette demande.';
+    case 'generator_abstained':
+      return 'La documentation ne permet pas de conclure. Précisez le code ou le statut affiché dans le journal de livraison.';
     case 'unsupported_claim':
     case 'unsupported_segment_diagnosis':
       return 'Les sources ne confirment pas cette explication.';
@@ -145,7 +147,8 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
     ['API', !!health],
     ['PostgreSQL', health?.postgres],
     ['Qdrant', health?.qdrant],
-    ...(health?.worker === undefined ? [] : [['MLX', health.worker] as const]),
+    ...(health?.index === undefined ? [] : [['Index SMS', health.index] as const]),
+    ...(health?.worker === undefined ? [] : [['Moteur local', health.worker] as const]),
   ] as const;
   const ready = states.every(([, ok]) => ok);
   function openSession(id: string) {

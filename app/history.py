@@ -76,7 +76,7 @@ class History:
                     if code in result.answer
                     else len(result.answer)
                 )
-            if not codes and route and route.reason == "ambiguous":
+            if not codes and route and (route.reason == "ambiguous" or route.tool == "diagnose"):
                 codes = route.codes
             history.append(
                 Memory(

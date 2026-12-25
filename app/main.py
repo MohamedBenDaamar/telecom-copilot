@@ -33,6 +33,7 @@ class Readiness(BaseModel):
     postgres: bool
     qdrant: bool
     worker: bool | None = None
+    index: bool | None = None
 
 
 async def probe(check: Check, timeout: float) -> bool:
@@ -92,16 +93,27 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             worker=states[2] if len(states) > 2 else None,
         )
 
-    @api.get("/api/v1/services")
+    async def index_available() -> bool:
+        from app.retrieval.index import ALIAS, api as query, client
+        from app.catalogue import verified_passages
+
+        async with client() as http:
+            details = await query(
+                http, "POST", f"/collections/{ALIAS}/points/count", {"exact": True}
+            )
+            return details["count"] == len(verified_passages())
+
+    @api.get("/api/v1/services", response_model_exclude_none=True)
     async def services() -> Readiness:
-        pg, db, worker = await asyncio.gather(
-            *(probe(check, timeout) for check in (*api.state.checks, worker_ready))
+        pg, db, worker, index = await asyncio.gather(
+            *(probe(check, timeout) for check in (*api.state.checks, worker_ready, index_available))
         )
         return Readiness(
-            status="ready" if pg and db and worker else "degraded",
+            status="ready" if pg and db and worker and index else "degraded",
             postgres=pg,
             qdrant=db,
             worker=worker,
+            index=index,
         )
 
     @api.get("/api/v1/catalogue")
