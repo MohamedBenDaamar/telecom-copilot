@@ -1,10 +1,12 @@
 import asyncio
+import os
 from collections.abc import Awaitable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Response
+from fastapi.middleware.cors import CORSMiddleware
 from app.chat import router
 from app.history import History
 from pydantic import BaseModel, HttpUrl, TypeAdapter
@@ -58,6 +60,13 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
 
     api = FastAPI(title="TelecomCopilot", version="0.1.0", lifespan=lifespan)
 
+    web_port = int(os.getenv("WEB_PORT", "3000"))
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origins=[f"http://{host}:{web_port}" for host in ("127.0.0.1", "localhost")],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
     api.include_router(router)
 
     @api.get("/health")

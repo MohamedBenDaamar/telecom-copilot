@@ -15,6 +15,7 @@ const assert = require('node:assert/strict');
       assert.equal(status, String(!(service === 'Qdrant' && degraded)), service);
     }
     assert.equal(await page.locator('.docs').getAttribute('href'), 'http://127.0.0.1:8000/docs');
+    await page.getByRole('button',{name:'Fiches Twilio'}).click();
     assert.equal(await page.locator('.choices button').count(), 4);
     const search = page.getByRole('searchbox');
     await search.fill('filtre');
@@ -23,7 +24,7 @@ const assert = require('node:assert/strict');
     await search.fill('99999');
     await page.getByText('Aucune fiche trouvée').waitFor();
     await page.getByText('Effacer la recherche').click();
-    await page.getByRole('button',{name:/30003/}).click();
+    await page.locator('.choices').getByRole('button',{name:/30003/}).click();
     await page.locator('article').getByText('Téléphone injoignable').waitFor();
     for(const width of [375,1280]){
       await page.setViewportSize({ width, height: 850 });

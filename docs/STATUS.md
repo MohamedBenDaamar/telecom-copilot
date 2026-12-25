@@ -1,5 +1,17 @@
 # État de coordination
 
+25 décembre 2026 · M6 sur `feat/m6-chat-interface` depuis `620e605`
+
+## M6 · interface et tests locaux
+
+M6-01 et M6-02 disposent de leurs preuves. Le [plan de la séance 5](planning/Plan-M6.md), la [recette](testing/M6.md), le [chapitre 7](report/chapters/07-interface.md) et les [captures du README](../README.md) décrivent le parcours. Les données et preuves de M4 et M5 restent intactes, avec 30 décisions en attente et les trois critères M4 ouverts.
+
+Les deux passages Playwright ont rétabli la comparaison 30003 et 30007 depuis PostgreSQL et contrôlé quatre citations. La confirmation a mesuré 31,67 s au premier fragment validé, 31,69 s au total et 90,35 % de score moyen de recherche. L’arrêt mobile en génération a terminé le processus 52753 sans ajouter de tour. La demande météo a produit une abstention. [Premier essai](benchmarks/m6/receipt.json) · [Confirmation](benchmarks/m6-final/receipt.json)
+
+Les cinq scénarios d’erreur ont chacun effectué un seul POST. TypeScript strict, production Next.js, Ruff, les 133 tests standard et les trois tests facultatifs dans leurs environnements isolés ont réussi. Le script de CI exécuté localement a contrôlé la panne et le retour de Qdrant. Les quatre services sont sains et l’index contient toujours 239 passages. [Incidents contrôlés](benchmarks/m6/errors.json)
+
+Les principales limites restent le temps de validation avant affichage, le français produit par Qwen et la dépendance au moteur MLX sur Mac. Les conversations visibles sont celles dont ce navigateur conserve les identifiants. La suite prévue est la revue de M6 puis M7. Aucune publication, fusion ou dépense.
+
 25 décembre 2026 · M5 sur `feat/m5-streaming-api`, base M4 gelée à `4773fbe`
 
 ## M5 · vérifications locales du 25 décembre

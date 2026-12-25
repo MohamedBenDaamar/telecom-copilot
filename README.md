@@ -2,7 +2,9 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur BI-AI-3. Développement individuel.
 
-**M5 · Conversation locale** — [Essais sur 239 passages](docs/testing/M5.md) et [exemples HTTP](requests.http). Le backend diffuse les réponses vérifiées et conserve les tours terminés. Le moteur Qwen fonctionne sur le Mac. L’intégration dans le navigateur relève de M6.
+**M6 · Espace de diagnostic** — [Ouvrir TelecomCopilot](http://127.0.0.1:3000) après démarrage de Compose et du moteur natif décrit dans la section M5. [Recette navigateur](docs/testing/M6.md) · [Chapitre 7](docs/report/chapters/07-interface.md)
+
+**M5 · Conversation locale** — [Essais sur 239 passages](docs/testing/M5.md) et [exemples HTTP](requests.http). Le backend diffuse les réponses vérifiées et conserve les tours terminés. Le moteur Qwen fonctionne sur le Mac.
 
 **M2 · Recherche vectorielle en console** — 34 fiches et 239 passages dans l’[essai de référence](docs/report/chapters/03-ingestion.md). Le découpage par défaut limite chaque extrait à 256 caractères.
 
@@ -26,13 +28,13 @@ docker compose ps
 
 La première commande crée `.env` avec un mot de passe aléatoire et préserve tout fichier existant. En cas de configuration manuelle, renseigner les valeurs de `.env.example` dans `.env`, y compris un mot de passe non vide. Conserver ce fichier privé. Les ports hôtes sont configurables et limités à la boucle locale.
 
-1. Ouvrir [Diagnostic SMS](http://127.0.0.1:3000). Saisir « filtre » pour retrouver 30007 puis ouvrir sa fiche Twilio.
+1. Ouvrir [Diagnostic SMS](http://127.0.0.1:3000). Ouvrir **Fiches Twilio** dans le menu puis saisir « filtre » pour retrouver 30007 puis ouvrir sa fiche Twilio.
 2. Effacer la recherche, sélectionner 30003 et comparer les vérifications proposées.
 3. Consulter [Swagger](http://127.0.0.1:8000/docs) et le [tableau de bord Qdrant](http://127.0.0.1:6333/dashboard). Pour alimenter Qdrant, suivre la procédure ci-dessous.
 
 | Service | Accès par défaut | Fonction |
 |---|---|---|
-| Next.js | 127.0.0.1:3000 | Interface et lecture des états à chaque chargement |
+| Next.js | 127.0.0.1:3000 | Conversation, fiches et état des bases au chargement |
 | FastAPI | 127.0.0.1:8000 | `/health` pour le processus, `/ready` pour les deux bases, `/api/v1/examples` pour les fiches |
 | PostgreSQL | 127.0.0.1:5435 | Historique des questions, réponses et citations |
 | Qdrant | 127.0.0.1:6333 | Stockage vectoriel persistant |
@@ -107,6 +109,31 @@ Le serveur accepte un `prompt` de 1 à 2 000 caractères après retrait des espa
 Les événements `status` signalent la progression. Le serveur attend la validation intégrale avant `sources` et les fragments `token`. Concaténer `text` sans ajouter d’espace. Une abstention fournit une liste vide et un texte fixe. `done` confirme l’écriture en base. Le temps `model_first_raw_token` part de la génération, `first_public_token` du début du traitement API. En concurrence, curl a reçu le premier fragment de la comparaison en 42,302 s. Interrompre curl avec Ctrl+C pendant la génération arrête le processus associé.
 
 Le contrôle `/ready` vérifie les bases. Le service natif écoute séparément sur la boucle locale au port 8768. Un corps invalide renvoie HTTP 422, un moteur inaccessible avant l’ouverture renvoie HTTP 500. En cours de flux, traiter `error` comme un échec terminal. [Recette reproductible](docs/testing/M5.md) · [Chapitre 6](docs/report/chapters/06-api-conversation.md)
+
+## M6 · Résoudre un incident dans le navigateur
+
+Après le démarrage de M5, ouvrir [Diagnostic SMS](http://127.0.0.1:3000). L’API autorise le navigateur sur `http://127.0.0.1` et `http://localhost` avec le port `WEB_PORT` de Compose (3000 par défaut). L’état en bas de la navigation concerne l’API et les deux bases. Il ne garantit pas que le moteur MLX est lancé.
+
+1. Sélectionner **Comparer deux codes** pour remplir la zone de saisie. Ajuster **Filtres** si nécessaire. Le nombre de passages va de 1 à 20. Une catégorie et un code peuvent être combinés. Pour comparer plusieurs codes, laisser le filtre de code vide.
+2. Appuyer sur Entrée ou sur la flèche. Maj + Entrée insère une ligne. La recherche, le chargement et la génération suivent les événements de M5. **Arrêter** coupe la connexion et le processus de calcul associé.
+3. Ouvrir une citation dans la réponse. Le volet présente le passage exact, son score de recherche et le lien Twilio. Le premier jeton est mesuré à la réception du premier fragment public validé. Le temps total se termine à la réception de `done`. La moyenne porte sur les passages cités, sans recompter un marqueur répété.
+4. Actualiser la page ou sélectionner un titre de l’historique pour relire les tours de PostgreSQL. **Nouvelle conversation** démarre une autre session. Les questions restent autonomes. Le navigateur conserve localement les UUID, le début de la première question et les chronométrages. Effacer le stockage local supprime cet accès depuis ce profil sans effacer les lignes en base. Utiliser des exemples sans données client.
+
+### Captures de la recette
+
+La confirmation locale a donné un premier fragment après **31,67 s** et une réponse complète en **31,69 s**. Le modèle avait commencé à produire du contenu interne après 2,45 s de génération. Le contrôle intégral de M5 retarde l’affichage. Le score moyen de 90,35 % est un score de recherche.
+
+**Bureau · 1 440 × 900.** Les suggestions préremplissent la question. Le panneau de droite s’ouvre au clic sur une citation. Sur la capture de la comparaison, le passage sélectionné concerne les vérifications associées à 30007.
+
+![Question, réponse, chronométrages et volet Twilio](docs/benchmarks/m6-final/sources.png)
+
+**Mobile · 390 × 844.** À gauche, le menu donne accès aux conversations. Au centre, les filtres sont réglés sur quatre passages de la catégorie Destination et le code 30003. À droite, la citation C1 présente le texte d’origine et son URL.
+
+| Accueil | Paramètres | Passage cité |
+|---|---|---|
+| ![Accueil mobile](docs/benchmarks/m6-final/mobile.png) | ![Filtres mobiles](docs/benchmarks/m6-final/mobile-filtres.png) | ![Source mobile](docs/benchmarks/m6-final/mobile-source.png) |
+
+[Accueil bureau](docs/benchmarks/m6-final/accueil.png) · [Génération et arrêt](docs/benchmarks/m6-final/generation.png) · [Conversation terminée](docs/benchmarks/m6-final/conversation.png)
 
 ## Vérifications du socle
 

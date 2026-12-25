@@ -45,8 +45,8 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M5-01 | S4 | Python 3.11+, FastAPI async, Pydantic v2, UUID, filtres, bornes du prompt et de top_k, erreurs 422 et 500 gérées | docs/testing/M5.md | 06 | VALIDÉ |
 | M5-02 | S4 | POST /api/v1/chat/stream via sse-starlette, status → sources → token → done, annulation et absence de blocage de la boucle | docs/testing/M5.md | 06 | VALIDÉ |
 | M5-03 | S4 | SQLAlchemy 2 async et asyncpg enregistrent session, question, réponse et identifiants cités dans PostgreSQL | docs/testing/M5.md | 06 | VALIDÉ |
-| M6-01 | S5 | Next.js 14, React, Tailwind et fetch-event-source. Historique, progression, citations ouvrant nom, section, extrait exact et score normalisé | Captures annotées du README | 07 | OUVERT |
-| M6-02 | S5 | Stop via AbortController coupe aussi le traitement serveur. Afficher délai du premier jeton, temps total et score moyen | Test navigateur et trace serveur corrélée | 07 | OUVERT |
+| M6-01 | S5 | Next.js 14, React, Tailwind et fetch-event-source. Historique, progression, citations ouvrant nom, section, extrait exact et score normalisé | docs/testing/M6.md | 07 | VALIDÉ |
+| M6-02 | S5 | Stop via AbortController coupe aussi le traitement serveur. Afficher délai du premier jeton, temps total et score moyen | docs/testing/M6.md | 07 | VALIDÉ |
 | M7-01 | S6 | Pytest async isolé avec mocks, 422, top_k de 1 à 20, RRF et événements SSE. Tous les tests passent en moins de 3 s, couverture minimale de 80 %, aucun appel payant | Sorties pytest -v et pytest --cov=app | 08 | OUVERT |
 | M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | Liens et révisions des exécutions | 08 | OUVERT |
 | M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | Inspection des images, tailles et utilisateur | 09 | OUVERT |
