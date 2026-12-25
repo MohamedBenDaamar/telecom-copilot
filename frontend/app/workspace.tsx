@@ -3,6 +3,9 @@
 import { useState, useRef, useEffect } from 'react';
 import {
   Activity,
+  Moon,
+  Sun,
+  Pencil,
   ArrowUp,
   BookOpen,
   BookOpenText,
@@ -63,6 +66,12 @@ function reasonFor(turn: Turn) {
 }
 
 export default function Workspace({ api, health: initialHealth, incidents }: Props) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    try {
+      setDark(localStorage.getItem('telecom.theme') === 'dark');
+    } catch {}
+  }, []);
   const [health, setHealth] = useState(initialHealth);
   useEffect(() => {
     let closed = false;
@@ -90,6 +99,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
   }, [api]);
   const {
     sessions,
+    rename,
     active,
     select,
     turns,
@@ -196,8 +206,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
     return () => window.removeEventListener('keydown', escape);
   }, []);
   useEffect(() => {
-    if (panel?.source)
-      document.querySelector('.source-list .selected')?.scrollIntoView({ block: 'nearest' });
+    if (panel?.source) document.querySelector('.source-list .selected')?.scrollIntoView({ block: 'nearest' });
   }, [panel]);
 
   useEffect(() => {
@@ -324,6 +333,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
   );
   return (
     <div
+      data-theme={dark ? 'dark' : 'light'}
       className={
         'shell ' + (compact ? 'compact ' : '') + (drawer ? 'drawer ' : '') + (panel ? 'has-sources' : '')
       }
@@ -338,14 +348,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
       />
       <aside className="sidebar" aria-label="Conversations">
         <div className="brand flex items-center">
-          <svg
-            className="mark"
-            width="36"
-            height="36"
-            viewBox="0 0 36 36"
-            fill="none"
-            aria-hidden="true"
-          >
+          <svg className="mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <g strokeWidth="4.6" strokeLinecap="round">
               <path d="M4 21 L7 13" stroke="#ffb49a" />
               <path d="M10 27 L17 7" stroke="#ddd6ff" />
@@ -412,6 +415,11 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
         </div>
         <div className="resources">
           {active && (
+            <button disabled={busy} onClick={rename}>
+              <Pencil size={16} /> Renommer
+            </button>
+          )}
+          {active && (
             <button
               className="forget"
               disabled={busy}
@@ -462,11 +470,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
           </div>
           <button aria-expanded={services} onClick={() => setServices(!services)}>
             <i className={ready ? 'ok' : ''} />
-            {ready
-              ? health?.worker
-                ? 'Services en ligne'
-                : 'API et bases en ligne'
-              : 'Services dégradés'}
+            {ready ? (health?.worker ? 'Services en ligne' : 'API et bases en ligne') : 'Services dégradés'}
             <ChevronDown className="ml-auto" size={16} />
           </button>
         </div>
@@ -489,7 +493,19 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
           <MessagesSquare size={19} className="hidden sm:block" />
           Diagnostic SMS
           <button
-            className="sources-btn ml-auto"
+            className="icon theme ml-auto"
+            aria-label={dark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+            onClick={() => {
+              setDark(!dark);
+              try {
+                localStorage.setItem('telecom.theme', dark ? 'light' : 'dark');
+              } catch {}
+            }}
+          >
+            {dark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button
+            className="sources-btn"
             aria-expanded={!!panel}
             onClick={() => (panel ? setPanel(null) : setPanel({ source: sources[0] }))}
           >
@@ -502,7 +518,9 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
           {restoring ? (
             <p className="m-auto text-slate-500">Chargement…</p>
           ) : welcome ? (
-            <Welcome choose={choose}>{composer}</Welcome>
+            <Welcome incidents={incidents} choose={choose}>
+              {composer}
+            </Welcome>
           ) : (
             <div className="thread">
               {turns.map((turn) => (
@@ -522,7 +540,7 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
                         ? categories[turn.result.route.category as keyof typeof categories]
                         : 'Catalogue SMS'}
                       {' · '}
-                      {turn.result.citations.length} définitions sourcées
+                      {turn.result.citations.length} fiches du catalogue
                     </p>
                   )}
                   <CitedText
@@ -600,7 +618,10 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
                   </div>
                   {pending.answer ? (
                     <div className="draft" aria-live="off">
-                      <div role="status"><LoaderCircle className="animate-spin" size={15} />Brouillon · vérification en cours</div>
+                      <div role="status">
+                        <LoaderCircle className="animate-spin" size={15} />
+                        Brouillon · vérification en cours
+                      </div>
                       <p>{pending.answer}</p>
                     </div>
                   ) : (

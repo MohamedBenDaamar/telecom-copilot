@@ -164,7 +164,13 @@ async function test() {
   assert.equal(all('.starters button').length, 4);
   assert.equal(all('.choices button').length, 34);
   assert.equal($('[data-service="Moteur local"]').dataset.ready, 'false');
-  await change($('.catalog-tools input'), 'filtered');
+  await click('.theme');
+  assert.equal($('.shell').dataset.theme,'dark');
+  await click('.theme');
+  await click('.rotate-examples');
+  assert.ok($('.starters button').textContent.includes('30001'));
+  for(let page=1;page<10;page++) await click('.rotate-examples');
+  await change($('.catalog-tools input'), '30007');
   assert.equal(all('.choices button').length, 1);
   assert.ok($('.choices button').textContent.includes('30007'));
   await change($('.catalog-tools input'), '99999');

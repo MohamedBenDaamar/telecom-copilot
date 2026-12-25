@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  RefreshCw,
   GitCompareArrows,
   ShieldCheck,
   Smartphone,
@@ -40,11 +41,27 @@ const starters = [
 
 export function Welcome({
   choose,
+  incidents,
   children,
 }: {
   choose: (value: string) => void;
+  incidents: { code: string; title: string }[];
   children: React.ReactNode;
 }) {
+  const [page, setPage] = useState(0);
+  const available = starters.filter(([, , q]) =>
+    q.match(/\d{5}/g)?.every((c) => incidents.some((d) => d.code === c)),
+  );
+  const more = incidents.map(
+    (d) =>
+      [
+        BookOpen,
+        d.title,
+        `Que signifie le code ${d.code} et quelles vérifications sont documentées ?`,
+      ] as const,
+  );
+  const pages = [...available, ...more];
+  const items = pages.slice(page * 4, page * 4 + 4);
   return (
     <div className="welcome">
       <div className="hero">
@@ -61,10 +78,22 @@ export function Welcome({
         </div>
       </div>
       {children}
-      <h2 className="examples-label">Exemples de diagnostic</h2>
+      {pages.length > 0 && (
+        <div className="examples-label">
+          <h2>Explorer · {incidents.length} fiches</h2>
+          {pages.length > 4 && (
+            <button
+              className="rotate-examples"
+              onClick={() => setPage((page + 1) % Math.ceil(pages.length / 4))}
+            >
+              <RefreshCw size={13} /> Autres exemples
+            </button>
+          )}
+        </div>
+      )}
       <div className="starters grid sm:grid-cols-2">
-        {starters.map(([Icon, label, prompt]) => (
-          <button key={label} onClick={() => choose(prompt)} title={prompt}>
+        {items.map(([Icon, label, prompt]) => (
+          <button key={prompt} onClick={() => choose(prompt)} title={prompt}>
             <i>
               <Icon size={19} strokeWidth={1.8} />
             </i>
@@ -107,8 +136,8 @@ export function Metrics({ turn }: { turn: Turn }) {
         </>
       )}
       {scores.length > 0 && (
-        <span title="Rang moyen normalisé des passages cités. Ce score ne mesure pas la justesse de la réponse.">
-          <Gauge /> Score de recherche{' '}
+        <span title="Pertinence moyenne des passages cités. Ce score ne mesure pas la justesse de la réponse.">
+          <Gauge /> {sources.some((c) => c.ranking) ? 'Pertinence BGE' : 'Score historique'}{' '}
           <b>{percent(scores.reduce((a, b) => a + b, 0) / scores.length)}</b>
         </span>
       )}
@@ -176,9 +205,7 @@ export function Evidence({
         </button>
       </div>
       {!sources.length ? (
-        <p className="empty-source">
-          Les passages cités apparaîtront ici après vérification de la réponse.
-        </p>
+        <p className="empty-source">Les passages cités apparaîtront ici après vérification de la réponse.</p>
       ) : (
         <div className="source-list">
           {sources.map((c) => (
@@ -198,11 +225,30 @@ export function Evidence({
                       <span>Définition issue du catalogue · extrait original</span>
                     ) : (
                       <>
-                        <span>Score de recherche</span>
+                        <span>{c.ranking ? 'Cross-Encoder · BGE' : 'Score historique'}</span>
                         <b>{percent(c.score)}</b>
                       </>
                     )}
                   </div>
+                  {c.ranking && (
+                    <details className="trace">
+                      <summary>Classement · rang {c.ranking.rank}</summary>
+                      <dl>
+                        {Object.entries({
+                          Dense: c.ranking.dense,
+                          BM25: c.ranking.bm25,
+                          RRF: c.ranking.rrf,
+                          'BGE brut': c.ranking.logit,
+                        }).map(([name, value]) => (
+                          <div key={name}>
+                            <dt>{name}</dt>
+                            <dd>{value?.toFixed(4) ?? '—'}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <code>{c.passage_id}</code>
+                    </details>
+                  )}
                   <blockquote lang="en">{c.content}</blockquote>
                   <a href={c.source} target="_blank" rel="noreferrer">
                     Voir la fiche Twilio <ExternalLink size={14} />
@@ -214,8 +260,8 @@ export function Evidence({
           ))}
           {sources.some((c) => c.score != null) && (
             <p>
-              Le score mesure le classement du passage dans la recherche hybride. Il ne garantit pas
-              l’exactitude de la réponse.
+              Le score BGE est la sigmoïde du score brut. Les anciens scores conservent leur méthode
+              d’origine. Il ne garantit pas l’exactitude de la réponse.
             </p>
           )}
         </div>

@@ -12,13 +12,27 @@ export type Citation = {
   source: string;
   content: string;
   score: number | null;
+  ranking?: Rank;
 };
+type Rank = {
+  passage_id: string;
+  dense: number | null;
+  bm25: number | null;
+  rrf: number;
+  logit: number;
+  rank: number;
+  selected: number;
+};
+function attachRanking(citations: Citation[], ranking: Rank[] = []): Citation[] {
+  return citations.map((c) => ({ ...c, ranking: ranking.find((r) => r.passage_id === c.passage_id) }));
+}
 type Times = { first: number; total: number };
 export type Turn = {
   request_id: string;
   prompt: string;
   parameters?: { top_k: number; filters: { category?: string | null; code?: string | null } };
   result: {
+    ranking?: Rank[];
     answer: string;
     citations: Citation[];
     status: 'answered' | 'abstained' | 'guidance' | 'partial';
@@ -110,7 +124,13 @@ export function useChat(api: string) {
       if (!res.ok) throw new Error();
       const rows: Turn[] = await res.json();
       if (history.current === controller) {
-        setTurns(rows.map((row) => ({ ...row, times: read(timingKey(row.request_id), undefined) })));
+        setTurns(
+          rows.map((row) => ({
+            ...row,
+            result: { ...row.result, citations: attachRanking(row.result.citations, row.result.ranking) },
+            times: read(timingKey(row.request_id), undefined),
+          })),
+        );
         const saved = read<Session[]>(indexKey, []);
         if (rows.length && !saved.some((s) => s.id === id)) {
           const updated = [{ id, title: rows[0].prompt.slice(0, 90) }, ...saved];
@@ -120,9 +140,7 @@ export function useChat(api: string) {
       }
     } catch {
       if (history.current === controller)
-        setMessage(
-          'Historique indisponible. Sélectionnez à nouveau cette conversation pour la recharger.',
-        );
+        setMessage('Historique indisponible. Sélectionnez à nouveau cette conversation pour la recharger.');
     } finally {
       clearTimeout(timeout);
       if (history.current === controller) setRestoring(false);
@@ -224,16 +242,16 @@ export function useChat(api: string) {
           if (controller.signal.aborted || finished || (!event && !data)) return;
           const frame = JSON.parse(data);
           if (event === 'error')
-            throw new StreamError(
-              'Le traitement a échoué. Vérifiez les services et consultez l’historique.',
-            );
+            throw new StreamError('Le traitement a échoué. Vérifiez les services et consultez l’historique.');
           if (event === 'status') {
             if (
               frame.session_id !== id ||
               !frame.request_id ||
               (request && frame.request_id !== request) ||
               sources ||
-              !['preparing', 'retrieving', 'reranking', 'loading', 'planning', 'generating'].includes(frame.phase)
+              !['preparing', 'retrieving', 'reranking', 'loading', 'planning', 'generating'].includes(
+                frame.phase,
+              )
             )
               throw invalid();
             request = frame.request_id;
@@ -241,13 +259,23 @@ export function useChat(api: string) {
           } else if (event === 'sources' && request && !sources && Array.isArray(frame.sources)) {
             sources = frame.sources;
             setPending((prev) => prev && { ...prev, citations: frame.sources });
-          } else if (event === 'token' && request && (sources || frame.provisional === true) && typeof frame.text === 'string' && frame.text) {
+          } else if (
+            event === 'token' &&
+            request &&
+            (sources || frame.provisional === true) &&
+            typeof frame.text === 'string' &&
+            frame.text
+          ) {
             first ??= elapsed();
             answer += frame.text;
-            setPending(
-              (prev) => prev && { ...prev, phase: 'receiving', answer: prev.answer + frame.text },
-            );
-          } else if (event === 'correction' && sources && first !== undefined && typeof frame.text === 'string' && frame.text) {
+            setPending((prev) => prev && { ...prev, phase: 'receiving', answer: prev.answer + frame.text });
+          } else if (
+            event === 'correction' &&
+            sources &&
+            first !== undefined &&
+            typeof frame.text === 'string' &&
+            frame.text
+          ) {
             answer = frame.text;
             setPending((prev) => prev && { ...prev, answer });
           } else if (
@@ -269,7 +297,7 @@ export function useChat(api: string) {
               parameters: frame.parameters,
               result: {
                 answer,
-                citations: sources,
+                citations: attachRanking(sources, frame.ranking),
                 status: frame.status,
                 route: frame.route,
                 notice: frame.notice,
@@ -283,11 +311,7 @@ export function useChat(api: string) {
             const others = read<Session[]>(indexKey, sessions);
             const updated = [item, ...others.filter((s) => s.id !== id)];
             setSessions(updated);
-            if (
-              !write(indexKey, updated) ||
-              !write(selectedKey, id) ||
-              !write(timingKey(request), times)
-            )
+            if (!write(indexKey, updated) || !write(selectedKey, id) || !write(timingKey(request), times))
               setStorageUnavailable(true);
           } else throw invalid();
         },
@@ -312,7 +336,17 @@ export function useChat(api: string) {
     }
   }
 
+  function rename() {
+    const item = sessions.find((s) => s.id === active);
+    if (!item || pending) return;
+    const title = window.prompt('Nom local de la conversation', item.title)?.trim().slice(0, 90);
+    if (!title) return;
+    const next = sessions.map((s) => (s.id === active ? { ...s, title } : s));
+    setSessions(next);
+    if (!write(indexKey, next)) setStorageUnavailable(true);
+  }
   return {
+    rename,
     sessions,
     active,
     select,
