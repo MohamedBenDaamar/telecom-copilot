@@ -1,5 +1,7 @@
 # État de coordination
 
+[Recette du dialogue en direct](testing/V2-live.md) · Catalogue, deux comparaisons et renvoi ordinal vérifiés en cours de correction. 248 tests réussis, trois ignorés. Le bilan ci-dessous décrit la révision antérieure.
+
 ## V2 · révision locale du 25 décembre 2026
 
 Le [protocole](testing/V2.md) distingue les contrôles hors ligne du parcours réel. Les 72 essais avec codes explicites ont conservé les identifiants avant BGE. La conservation d’un code ne mesure pas la qualité d’une réponse. Le catalogue est extrait des 34 fiches. La génération et le reclassement natifs restent à qualifier. Le formulaire servi en local dispose d’un historique SQLite. Aucun résultat Ragas officiel ni décision humaine supplémentaire. Le statut des versions antérieures ne vaut pas acceptation de la V2.

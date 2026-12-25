@@ -14,6 +14,6 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Les mesures de production et les captures précédentes concernent les versions historiques. La V2 doit encore être vérifiée avec les modèles et les conteneurs actifs. Les 140 scénarios préparés complètent la revue humaine. Il faut au moins 15 questions métier acceptées sur les six catégories avant de mesurer les quatre indicateurs Ragas. La cible de fidélité reste fixée à 0,85.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Le français reste perfectible. Les quatre mesures Ragas exigent encore la validation humaine de 15 cas métier sur les six catégories. La cible de fidélité reste fixée à 0,85.
 
-> Recette et limites, docs/testing/V2.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.
+> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.
