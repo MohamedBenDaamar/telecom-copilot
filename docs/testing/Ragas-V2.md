@@ -25,3 +25,12 @@ Le répertoire de reprise `data/cache/ragas-v2-*` dépend des empreintes des don
 ## Contrôles préalables
 
 La révision `a905c80` passe 274 tests, avec trois tests facultatifs ignorés et une couverture de 92,64 %. Les tests simulent une interruption, une abstention et un tour sans contexte. Le contrôle local a vérifié les entrées, la présence des poids et le chargement des composants Ragas et E5. Ces contrôles ne mesurent pas la qualité des réponses.
+
+## Incident de collecte et plan de reprise
+
+Sur la révision `95b496f`, les 27 tours ont été enregistrés. La conversion des traces s’est arrêtée avant la notation. Pour SMS-14, le moteur a demandé une précision sans lancer la recherche. Le protocole initial bloquait tout tour sans passage. La correction prévue avant le premier calcul est la suivante.
+
+1. Reprendre exclusivement les fichiers enregistrés, à partir de la révision d’origine et des empreintes du jeu, du corpus et des modèles. Interdire tout nouvel appel au dialogue en reprise de notation.
+2. Compter une clarification explicite sans recherche comme une question manquée. Vérifier l’absence de classement, de passages et de citations. Continuer à rejeter un diagnostic dont les preuves manquent.
+3. Conserver 27 cas au dénominateur de couverture. Évaluer le contexte pour les 26 recherches et la réponse pour les 13 réponses produites. Identifier séparément le cas sans recherche. Aucune note artificielle.
+4. Vérifier les 27 empreintes avant et après la conversion, tester les refus et la reprise, puis présenter les effectifs dans le rapport.
