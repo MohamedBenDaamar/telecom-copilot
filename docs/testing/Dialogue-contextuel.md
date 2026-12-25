@@ -66,3 +66,21 @@ Plan de correction avant modification du moteur
 1. Séparer la navigation documentaire de la génération de diagnostics. Mesurer une sélection sémantique avec E5 local sur les demandes de catalogue, les relances et des contre-exemples. N’enregistrer aucun texte de réponse par question.
 2. Déduire les quantités de leurs unités ou du contexte numérique explicite. Empêcher une annotation erronée du modèle de faire disparaître des codes de comparaison. Conserver le contrôle des actions et des filtres.
 3. Rejouer les saisies utilisateur par le véritable point d’entrée du moteur, puis contrôler la sélection hybride des deux codes et des deux vérifications. Distinguer les décisions, les preuves retrouvées et la qualité de la génération native.
+
+### Correction et vérification du 25 décembre · code `0022b1e`
+
+L’ancienne interprétation pouvait perdre des codes si le modèle les classait comme quantités. Le serveur ne s’appuie désormais que sur le contexte numérique observable pour cette décision. Il traite la comparaison avec contrôles comme un diagnostic nécessitant les deux rubriques pour chaque code. Qwen produit toujours les explications à partir des sources. Pour une demande générale de catalogue, E5 compare localement la saisie aux descriptions des fonctions. Une décision incertaine ou une demande ciblée retourne au planificateur. Le texte affiché vient des fiches. Les seuils internes de similarité et d’écart de rang sont expérimentaux, sans valeur de probabilité. Le motif exact des trois anciennes clarifications reste inconnu, car les sorties internes n’ont pas été conservées.
+
+**Essai dans le navigateur sur le profil 13000 déjà démarré.** Nouvelle session, cinq passages par demande. Durées de la saisie à la réception de la confirmation finale, relevées à l’écran pendant la correction.
+
+| Demande | Avant | Après | Résultat observé |
+|---|---:|---:|---|
+| Inventaire abrégé en anglais | 15,26 s | 1,97 s | 30001 à 30005, cinq sources |
+| Relance avec la mention Twilio | 15,77 s | 1,53 s | Cinq définitions et accès aux 34 fiches |
+| Liste complète en français avec fautes | 12,13 s | 1,58 s | Cinq définitions et 29 fiches restantes |
+| Page suivante | — | 1,98 s | 30006, 30007, 30008, 30010 et 30017, cinq sources |
+| Comparaison 30003 et 30007 avec vérifications | 13,41 s | 31,61 s | Deux descriptions et deux contrôles, quatre citations |
+
+Avant correction, les quatre temps mesuraient des clarifications inadaptées. Pour la comparaison corrigée, le premier fragment visible est arrivé à 31,59 s. Le panneau des sources présente C1 et C3 pour 30003, C2 et C4 pour 30007. La vérification de conformité proposée pour 30007 ne permet pas de déterminer qui a bloqué cet envoi. La réponse alterne encore tutoiement et vouvoiement. Aucun des temps observés ne respecte le repère de 800 ms.
+
+Après ajustement des descriptions de navigation, les trois formulations initiales ont de nouveau abouti à la première page dans le sous-processus réel. Le [rejeu E5 sur processeur](../benchmarks/navigation-e5.json) couvre neuf formulations, six changements de page jusqu’à la dernière fiche et six demandes laissées au planificateur. Reproduction avec `python -m scripts.check_navigation` dans l’environnement natif disposant des poids E5. Ces exemples de développement ne constituent pas un jeu indépendant. Les 632 consultations exactes donnent la même empreinte. La suite standard passe avec 220 tests en 2,32 s, trois tests facultatifs ignorés, 91,36 % de couverture et un avertissement de dépréciation. Ruff, formatage, mypy et contrôle du catalogue ont réussi. Les essais navigateur sont des observations ponctuelles. La campagne complète, les critères M4 et la remise restent à vérifier.

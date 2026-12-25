@@ -1,5 +1,9 @@
 # État de coordination
 
+## Correction des demandes de catalogue et des comparaisons · 25 décembre 2026
+
+Code local `0022b1e`. Les trois demandes de catalogue, la page suivante et la comparaison ont été vérifiées dans le navigateur sur le profil isolé. [Mesures, limites et tests](testing/Dialogue-contextuel.md). La comparaison complète reste à 31,61 s. La suite standard compte 220 tests réussis. Les résultats ci-dessous décrivent les révisions précédentes.
+
 ## Dialogue contextuel · candidat local du 25 décembre 2026
 
 La [recette locale](testing/Dialogue-contextuel.md) documente la révision de code `3669582` sur `feat/contextual-dialogue`. Les 632 consultations de contrôle ont réussi. L’archive compte 205 tests réussis et 91,19 % de couverture. Les 46 demandes libres et les douze conversations avec Qwen, le rendu réel, Docker et les temps de cette version restent à vérifier. Les PDF, les résultats historiques et les cinq critères ouverts restent inchangés.
