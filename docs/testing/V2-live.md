@@ -29,3 +29,11 @@ Le plan reste proposé par le modèle. Des règles bornent les filtres de famill
 Le français reste perfectible, notamment « Cet erreur ». La pertinence BGE moyenne affichée pour la comparaison 30003 / 30007 est de 0,62 %. Cette transformation des scores bruts ne mesure pas l’exactitude. Les extraits retenus peuvent être moins bien classés pour couvrir les deux codes et les sections nécessaires.
 
 La suite locale a donné 248 réussites et trois tests facultatifs ignorés en 3,71 s, avec 92,23 % de couverture. Le seuil de trois secondes est dépassé sur cet essai. Ruff, le formatage, mypy, les contrôles du catalogue et du périmètre ont réussi. Le contrôle des associations a vérifié 632 cas avec plans fournis. La revue humaine et les mesures Ragas restent ouvertes.
+
+## Correction des demandes de sens et de contrôle pour un code
+
+Le bouton de suggestion construit une question pour chaque fiche. La question sur 30024 a abouti à un refus malgré une description et des consignes dans l’index. Le message affiché correspond au contrôle des actions. Le détail du brouillon retiré est inconnu.
+
+1. Reproduire le défaut de sélection sur une question qui demande le sens et les vérifications pour un seul code.
+2. Appliquer les mêmes garanties de couverture que pour plusieurs codes. Conserver les filtres, le budget, la provenance et le contrôle des affirmations.
+3. Contrôler les 34 suggestions sur les passages indexés, puis vérifier la réponse à 30024 dans le navigateur. Distinguer les essais avec modèles simulés et réels.
