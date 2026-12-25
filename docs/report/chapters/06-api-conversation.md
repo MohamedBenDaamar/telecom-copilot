@@ -47,3 +47,7 @@ Pour une formulation libre, le modèle local doit sélectionner une opération d
 Au premier essai du dialogue contextuel, trois demandes de liste suscitaient la même question de clarification. Une comparaison entre deux codes était interprétée comme une quantité. J’ai confié au serveur la distinction entre un volume et un code, puis utilisé E5 pour rapprocher les demandes de navigation des descriptions des fonctions. Une demande incertaine reste soumise au planificateur.
 
 Lors du [nouvel essai dans le navigateur](../../testing/Dialogue-contextuel.md), les trois demandes ont chacune donné cinq définitions sourcées en 1,53 à 1,97 s. La page suivante a fourni cinq autres fiches. La comparaison a retrouvé le téléphone injoignable pour 30003 et le filtrage pour 30007 avec un contrôle pour chaque code et quatre citations. Elle a pris 31,61 s et conserve une alternance de registre en français. Ce résultat concerne ces demandes précises. Il ne permet ni d’estimer la qualité générale ni de valider les objectifs de M4.
+
+## Évolution du protocole en V2
+
+Les temps ci-dessus décrivent M5. Le protocole V2 transmet désormais les fragments provisoires du modèle. Le navigateur les identifie comme brouillon et les retire si le flux échoue. L’événement de correction remplace le brouillon lorsque le texte validé diffère. Le test asynchrone interrompt la lecture entre deux fragments puis vérifie le remplacement et la persistance du résultat final. La [recette](../../testing/V2.md) distingue cette vérification logicielle de la démonstration native encore nécessaire.

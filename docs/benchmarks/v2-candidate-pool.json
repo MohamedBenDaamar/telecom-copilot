@@ -1,0 +1,1213 @@
+{
+  "method": "Explicit code retention before BGE, using filtered E5 cosine in memory plus BM25 and RRF. No generation or semantic grading.",
+  "chunks": 239,
+  "cases": 72,
+  "covered": 72,
+  "results": [
+    {
+      "prompt": "c koi l'ereur 30001 ?",
+      "covered": true,
+      "candidates": [
+        "39da3b27-6776-571b-a659-558e38721e09",
+        "2e4b1234-f6df-54a1-976a-14200e0d1fbc",
+        "5c02767c-4450-5ca4-9530-19523da51731",
+        "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+        "d8cc4e4d-01e8-554e-b4af-1ff5f761a502",
+        "2cd58c15-94e6-53b3-ac3d-392fd51fa0ba",
+        "69456836-a88b-5093-bc9e-c1e4e0514b75",
+        "350671df-a0b6-5347-8bb9-3a2932bbfa5e"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30002 ?",
+      "covered": true,
+      "candidates": [
+        "48f5a9cc-3032-5983-9b68-596680fa016f",
+        "290efa8e-2a31-5e7f-84a6-232e2a44e7fe",
+        "d4675a18-7a57-5a83-a5b9-ddede9268a17",
+        "3723c7d5-009e-5e83-9d5d-2fc4ebc00c67",
+        "cf969976-8303-5129-9f48-fda1b141b86d",
+        "4c8a47f9-6d42-568a-84fc-6baca77c3c12",
+        "0c6f277e-a1bb-5373-846f-add6a974ff40"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30003 ?",
+      "covered": true,
+      "candidates": [
+        "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "fdd0e8ff-1714-53f8-a7ff-23cb595a468f",
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30004 ?",
+      "covered": true,
+      "candidates": [
+        "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+        "326e9f9f-68b4-5829-a316-ea00faa013b2",
+        "276b4a53-0832-5790-960e-22fb4ca0c72f",
+        "d63eb495-690a-5d46-addd-640745293cce",
+        "499dabde-cd6b-55d9-8230-c20b4ce46090",
+        "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+        "3e88feac-153b-598a-ad63-61da347f6059",
+        "5a6dd6c8-b581-5499-ac33-c5e9253ea4e1",
+        "6eaaed2a-b0eb-5b10-8975-28f852e77a1a"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30005 ?",
+      "covered": true,
+      "candidates": [
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "64b199b6-785c-5e65-beaa-b6f529d69337",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+        "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "b826ad68-3b73-5023-87cc-649fed6176ca"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30006 ?",
+      "covered": true,
+      "candidates": [
+        "3a8377e0-6268-5190-973e-59fde48e356b",
+        "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+        "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+        "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "1da49612-adb4-5b1f-a31f-01e9cb7f139f"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30007 ?",
+      "covered": true,
+      "candidates": [
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30008 ?",
+      "covered": true,
+      "candidates": [
+        "6c729ae1-3438-5e7d-a88e-1b410088d599",
+        "a6996bd0-f48b-5caf-849a-fad54762d68e",
+        "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac",
+        "c6c8be7e-6b69-5747-97dd-9a1d17d744c5",
+        "6fef4071-c1ed-51ba-939e-6dfb51dfee15",
+        "9cefd6d2-f340-51fd-8c8f-0cef4c74c667",
+        "f06a5ba9-36f7-5362-b2fa-ff8b694196ad",
+        "c967b7c6-4e5f-5d36-9320-95d58e2e3bb6",
+        "9d8fdd64-dbe8-5c75-855a-ec1a4c32b8e4",
+        "17734240-4175-5b73-8ad1-2a3c8cf08b94",
+        "d1717f94-02f1-5077-9a93-ddc65218447d"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30010 ?",
+      "covered": true,
+      "candidates": [
+        "97b8b1e0-6049-5c91-930c-62b42dc10a71",
+        "31f5d8fa-494f-55b7-92a6-5968865d8452",
+        "21ab1a31-0a78-59de-9cfa-2efb2f02436d",
+        "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
+        "1ae072bb-9149-53e6-bf0a-b511eb1bd6b7",
+        "64333ecb-2c4e-515f-928d-64f4d210045b"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30017 ?",
+      "covered": true,
+      "candidates": [
+        "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+        "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6",
+        "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+        "e2e8ff84-d015-5548-a67c-67fec18a1256",
+        "918d5307-378b-5b53-b527-5db12a9a3f45"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30018 ?",
+      "covered": true,
+      "candidates": [
+        "066a4810-a452-5c1e-8f51-1a97a398ad92",
+        "ee81dd97-2bd2-5b26-a327-187f801f2f73",
+        "8751b0f2-0ab5-5cce-bb56-d378b263d582",
+        "c4ac6241-f9a4-5541-9b37-8479b37e9999",
+        "a5a829e3-4c4e-5176-b98a-31f653fa963a",
+        "be768489-e11a-52bc-8ff5-99bfaa6a16b5",
+        "fc04d0f1-b451-5b93-9ca0-ba43f19b2183"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30019 ?",
+      "covered": true,
+      "candidates": [
+        "2810469c-9a20-5541-87c6-0a67571687dc",
+        "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+        "b407343b-0e3f-5d58-ac81-538592c5fe87"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30020 ?",
+      "covered": true,
+      "candidates": [
+        "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+        "f2b74133-957a-5b0a-9d4d-ab36d98a9165",
+        "4f57e875-eccf-5d87-99a7-918a2320c242"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30021 ?",
+      "covered": true,
+      "candidates": [
+        "57f3fb2c-49ae-5f86-89fc-51e1ef77a824",
+        "cb59d620-c74f-5955-8db6-2237f91e5c0a",
+        "db66f313-0b37-56b0-a470-429e9cb85c97"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30022 ?",
+      "covered": true,
+      "candidates": [
+        "2ea5e390-cbd0-5b7e-8c2f-5c6b843f7cf4",
+        "bf83eea5-d742-5ad3-8f23-392f24002858",
+        "61099e7a-63bc-5622-8af3-2a01bd39d405",
+        "c43cabf2-623a-5db5-b750-78bf4c8bd7c3",
+        "0f5e0125-84ed-5180-9f87-4e960eaabcdb",
+        "99fdaea0-42b8-5895-8fe2-cf489ebd3f1a"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30023 ?",
+      "covered": true,
+      "candidates": [
+        "f9f8fab8-3921-5f7f-8a67-f18ad3e2d549",
+        "15eb3bbe-fe9d-5f86-8fd8-8cfaaa015900",
+        "55b61d06-6611-54b3-a15a-3919bd1f62b1",
+        "0590f12d-63b1-5ea3-a8de-e26c2ea7ec49",
+        "05cf1d17-c94f-5fa6-be30-b098d6f65a65",
+        "eef1ada8-44ce-5022-96f5-3ec37abbe967",
+        "5db431d3-999b-53ad-aedd-c0154b20eb98",
+        "f93062dd-b51a-576a-88d4-1733d2b443eb",
+        "ed871e8e-81b9-52ca-b15e-41a09237e333"
+      ]
+    },
+    {
+      "prompt": "c koi l'ereur 30024 ?",
+      "covered": true,
+      "candidates": [
+        "2bfd16ca-1466-527c-a00a-932615951b79",
+        "5a158a21-3a73-59b5-a95e-f91e2ef8ab58",
+        "a5448f33-49f7-5b24-acb1-2bf1281c39b8",
+        "699f5c81-0cf8-5055-ba91-185e068f0e47",
+        "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+        "a0c44496-2843-5bbf-ae16-e41feaa5a509",
+        "1a49d709-0f21-56e2-bc27-e3694c73047c",
+        "4b3f201f-7c60-5883-a8f6-bd702556719a",
+        "b89ffba0-fe57-5a98-9e33-97d6efbe22f0",
+        "3b0908bb-8b34-5f7b-8510-a0b6133fd907",
+        "709998f5-3621-5724-9879-fdac6767e895"
+      ]
+    },
+    {
+      "prompt": "Compare 30001 et 30002",
+      "covered": true,
+      "candidates": [
+        "39da3b27-6776-571b-a659-558e38721e09",
+        "48f5a9cc-3032-5983-9b68-596680fa016f",
+        "2e4b1234-f6df-54a1-976a-14200e0d1fbc",
+        "290efa8e-2a31-5e7f-84a6-232e2a44e7fe",
+        "5c02767c-4450-5ca4-9530-19523da51731",
+        "4c8a47f9-6d42-568a-84fc-6baca77c3c12",
+        "2cd58c15-94e6-53b3-ac3d-392fd51fa0ba",
+        "3723c7d5-009e-5e83-9d5d-2fc4ebc00c67",
+        "d8cc4e4d-01e8-554e-b4af-1ff5f761a502",
+        "cf969976-8303-5129-9f48-fda1b141b86d",
+        "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+        "0c6f277e-a1bb-5373-846f-add6a974ff40",
+        "69456836-a88b-5093-bc9e-c1e4e0514b75",
+        "d4675a18-7a57-5a83-a5b9-ddede9268a17",
+        "350671df-a0b6-5347-8bb9-3a2932bbfa5e"
+      ]
+    },
+    {
+      "prompt": "Compare 30002 et 30003",
+      "covered": true,
+      "candidates": [
+        "48f5a9cc-3032-5983-9b68-596680fa016f",
+        "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "290efa8e-2a31-5e7f-84a6-232e2a44e7fe",
+        "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "3723c7d5-009e-5e83-9d5d-2fc4ebc00c67",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "4c8a47f9-6d42-568a-84fc-6baca77c3c12",
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "cf969976-8303-5129-9f48-fda1b141b86d",
+        "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "0c6f277e-a1bb-5373-846f-add6a974ff40",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "d4675a18-7a57-5a83-a5b9-ddede9268a17",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "fdd0e8ff-1714-53f8-a7ff-23cb595a468f",
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa"
+      ]
+    },
+    {
+      "prompt": "Compare 30003 et 30004",
+      "covered": true,
+      "candidates": [
+        "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+        "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "5a6dd6c8-b581-5499-ac33-c5e9253ea4e1",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "326e9f9f-68b4-5829-a316-ea00faa013b2",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "276b4a53-0832-5790-960e-22fb4ca0c72f",
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "d63eb495-690a-5d46-addd-640745293cce",
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+        "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "3e88feac-153b-598a-ad63-61da347f6059",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "499dabde-cd6b-55d9-8230-c20b4ce46090",
+        "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "6eaaed2a-b0eb-5b10-8975-28f852e77a1a",
+        "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "fdd0e8ff-1714-53f8-a7ff-23cb595a468f"
+      ]
+    },
+    {
+      "prompt": "Compare 30004 et 30005",
+      "covered": true,
+      "candidates": [
+        "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "5a6dd6c8-b581-5499-ac33-c5e9253ea4e1",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+        "326e9f9f-68b4-5829-a316-ea00faa013b2",
+        "64b199b6-785c-5e65-beaa-b6f529d69337",
+        "276b4a53-0832-5790-960e-22fb4ca0c72f",
+        "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "d63eb495-690a-5d46-addd-640745293cce",
+        "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+        "b826ad68-3b73-5023-87cc-649fed6176ca",
+        "3e88feac-153b-598a-ad63-61da347f6059",
+        "499dabde-cd6b-55d9-8230-c20b4ce46090",
+        "6eaaed2a-b0eb-5b10-8975-28f852e77a1a"
+      ]
+    },
+    {
+      "prompt": "Compare 30005 et 30006",
+      "covered": true,
+      "candidates": [
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+        "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "64b199b6-785c-5e65-beaa-b6f529d69337",
+        "3a8377e0-6268-5190-973e-59fde48e356b",
+        "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+        "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "b826ad68-3b73-5023-87cc-649fed6176ca",
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+        "1da49612-adb4-5b1f-a31f-01e9cb7f139f"
+      ]
+    },
+    {
+      "prompt": "Compare 30006 et 30007",
+      "covered": true,
+      "candidates": [
+        "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "3a8377e0-6268-5190-973e-59fde48e356b",
+        "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+        "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+        "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b"
+      ]
+    },
+    {
+      "prompt": "Compare 30007 et 30008",
+      "covered": true,
+      "candidates": [
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "6c729ae1-3438-5e7d-a88e-1b410088d599",
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "a6996bd0-f48b-5caf-849a-fad54762d68e",
+        "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "6fef4071-c1ed-51ba-939e-6dfb51dfee15",
+        "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac",
+        "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "c6c8be7e-6b69-5747-97dd-9a1d17d744c5",
+        "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "f06a5ba9-36f7-5362-b2fa-ff8b694196ad",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "9cefd6d2-f340-51fd-8c8f-0cef4c74c667",
+        "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "c967b7c6-4e5f-5d36-9320-95d58e2e3bb6",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "9d8fdd64-dbe8-5c75-855a-ec1a4c32b8e4",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b",
+        "17734240-4175-5b73-8ad1-2a3c8cf08b94"
+      ]
+    },
+    {
+      "prompt": "Compare 30008 et 30010",
+      "covered": true,
+      "candidates": [
+        "6c729ae1-3438-5e7d-a88e-1b410088d599",
+        "97b8b1e0-6049-5c91-930c-62b42dc10a71",
+        "a6996bd0-f48b-5caf-849a-fad54762d68e",
+        "21ab1a31-0a78-59de-9cfa-2efb2f02436d",
+        "c6c8be7e-6b69-5747-97dd-9a1d17d744c5",
+        "1ae072bb-9149-53e6-bf0a-b511eb1bd6b7",
+        "6fef4071-c1ed-51ba-939e-6dfb51dfee15",
+        "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
+        "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac",
+        "31f5d8fa-494f-55b7-92a6-5968865d8452",
+        "f06a5ba9-36f7-5362-b2fa-ff8b694196ad",
+        "64333ecb-2c4e-515f-928d-64f4d210045b",
+        "9cefd6d2-f340-51fd-8c8f-0cef4c74c667",
+        "c967b7c6-4e5f-5d36-9320-95d58e2e3bb6",
+        "9d8fdd64-dbe8-5c75-855a-ec1a4c32b8e4",
+        "17734240-4175-5b73-8ad1-2a3c8cf08b94",
+        "d1717f94-02f1-5077-9a93-ddc65218447d"
+      ]
+    },
+    {
+      "prompt": "Compare 30010 et 30017",
+      "covered": true,
+      "candidates": [
+        "97b8b1e0-6049-5c91-930c-62b42dc10a71",
+        "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+        "21ab1a31-0a78-59de-9cfa-2efb2f02436d",
+        "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6",
+        "1ae072bb-9149-53e6-bf0a-b511eb1bd6b7",
+        "918d5307-378b-5b53-b527-5db12a9a3f45",
+        "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
+        "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+        "31f5d8fa-494f-55b7-92a6-5968865d8452",
+        "e2e8ff84-d015-5548-a67c-67fec18a1256",
+        "64333ecb-2c4e-515f-928d-64f4d210045b"
+      ]
+    },
+    {
+      "prompt": "Compare 30017 et 30018",
+      "covered": true,
+      "candidates": [
+        "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+        "066a4810-a452-5c1e-8f51-1a97a398ad92",
+        "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6",
+        "a5a829e3-4c4e-5176-b98a-31f653fa963a",
+        "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+        "fc04d0f1-b451-5b93-9ca0-ba43f19b2183",
+        "918d5307-378b-5b53-b527-5db12a9a3f45",
+        "ee81dd97-2bd2-5b26-a327-187f801f2f73",
+        "e2e8ff84-d015-5548-a67c-67fec18a1256",
+        "be768489-e11a-52bc-8ff5-99bfaa6a16b5",
+        "c4ac6241-f9a4-5541-9b37-8479b37e9999",
+        "8751b0f2-0ab5-5cce-bb56-d378b263d582"
+      ]
+    },
+    {
+      "prompt": "Compare 30018 et 30019",
+      "covered": true,
+      "candidates": [
+        "066a4810-a452-5c1e-8f51-1a97a398ad92",
+        "2810469c-9a20-5541-87c6-0a67571687dc",
+        "ee81dd97-2bd2-5b26-a327-187f801f2f73",
+        "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+        "a5a829e3-4c4e-5176-b98a-31f653fa963a",
+        "b407343b-0e3f-5d58-ac81-538592c5fe87",
+        "be768489-e11a-52bc-8ff5-99bfaa6a16b5",
+        "c4ac6241-f9a4-5541-9b37-8479b37e9999",
+        "fc04d0f1-b451-5b93-9ca0-ba43f19b2183",
+        "8751b0f2-0ab5-5cce-bb56-d378b263d582"
+      ]
+    },
+    {
+      "prompt": "Compare 30019 et 30020",
+      "covered": true,
+      "candidates": [
+        "2810469c-9a20-5541-87c6-0a67571687dc",
+        "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+        "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+        "f2b74133-957a-5b0a-9d4d-ab36d98a9165",
+        "b407343b-0e3f-5d58-ac81-538592c5fe87",
+        "4f57e875-eccf-5d87-99a7-918a2320c242"
+      ]
+    },
+    {
+      "prompt": "Compare 30020 et 30021",
+      "covered": true,
+      "candidates": [
+        "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+        "57f3fb2c-49ae-5f86-89fc-51e1ef77a824",
+        "f2b74133-957a-5b0a-9d4d-ab36d98a9165",
+        "cb59d620-c74f-5955-8db6-2237f91e5c0a",
+        "4f57e875-eccf-5d87-99a7-918a2320c242",
+        "db66f313-0b37-56b0-a470-429e9cb85c97"
+      ]
+    },
+    {
+      "prompt": "Compare 30021 et 30022",
+      "covered": true,
+      "candidates": [
+        "57f3fb2c-49ae-5f86-89fc-51e1ef77a824",
+        "2ea5e390-cbd0-5b7e-8c2f-5c6b843f7cf4",
+        "cb59d620-c74f-5955-8db6-2237f91e5c0a",
+        "c43cabf2-623a-5db5-b750-78bf4c8bd7c3",
+        "db66f313-0b37-56b0-a470-429e9cb85c97",
+        "bf83eea5-d742-5ad3-8f23-392f24002858",
+        "61099e7a-63bc-5622-8af3-2a01bd39d405",
+        "0f5e0125-84ed-5180-9f87-4e960eaabcdb",
+        "99fdaea0-42b8-5895-8fe2-cf489ebd3f1a"
+      ]
+    },
+    {
+      "prompt": "Compare 30022 et 30023",
+      "covered": true,
+      "candidates": [
+        "2ea5e390-cbd0-5b7e-8c2f-5c6b843f7cf4",
+        "f9f8fab8-3921-5f7f-8a67-f18ad3e2d549",
+        "c43cabf2-623a-5db5-b750-78bf4c8bd7c3",
+        "15eb3bbe-fe9d-5f86-8fd8-8cfaaa015900",
+        "bf83eea5-d742-5ad3-8f23-392f24002858",
+        "55b61d06-6611-54b3-a15a-3919bd1f62b1",
+        "61099e7a-63bc-5622-8af3-2a01bd39d405",
+        "0590f12d-63b1-5ea3-a8de-e26c2ea7ec49",
+        "0f5e0125-84ed-5180-9f87-4e960eaabcdb",
+        "5db431d3-999b-53ad-aedd-c0154b20eb98",
+        "99fdaea0-42b8-5895-8fe2-cf489ebd3f1a",
+        "05cf1d17-c94f-5fa6-be30-b098d6f65a65",
+        "ed871e8e-81b9-52ca-b15e-41a09237e333",
+        "eef1ada8-44ce-5022-96f5-3ec37abbe967",
+        "f93062dd-b51a-576a-88d4-1733d2b443eb"
+      ]
+    },
+    {
+      "prompt": "Compare 30023 et 30024",
+      "covered": true,
+      "candidates": [
+        "f9f8fab8-3921-5f7f-8a67-f18ad3e2d549",
+        "2bfd16ca-1466-527c-a00a-932615951b79",
+        "15eb3bbe-fe9d-5f86-8fd8-8cfaaa015900",
+        "a5448f33-49f7-5b24-acb1-2bf1281c39b8",
+        "55b61d06-6611-54b3-a15a-3919bd1f62b1",
+        "699f5c81-0cf8-5055-ba91-185e068f0e47",
+        "0590f12d-63b1-5ea3-a8de-e26c2ea7ec49",
+        "5a158a21-3a73-59b5-a95e-f91e2ef8ab58",
+        "5db431d3-999b-53ad-aedd-c0154b20eb98",
+        "a0c44496-2843-5bbf-ae16-e41feaa5a509",
+        "05cf1d17-c94f-5fa6-be30-b098d6f65a65",
+        "709998f5-3621-5724-9879-fdac6767e895",
+        "ed871e8e-81b9-52ca-b15e-41a09237e333",
+        "4b3f201f-7c60-5883-a8f6-bd702556719a",
+        "eef1ada8-44ce-5022-96f5-3ec37abbe967",
+        "b89ffba0-fe57-5a98-9e33-97d6efbe22f0",
+        "f93062dd-b51a-576a-88d4-1733d2b443eb",
+        "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+        "3b0908bb-8b34-5f7b-8510-a0b6133fd907",
+        "1a49d709-0f21-56e2-bc27-e3694c73047c"
+      ]
+    },
+    {
+      "prompt": "Compare 30024 et 30025",
+      "covered": true,
+      "candidates": [
+        "2bfd16ca-1466-527c-a00a-932615951b79",
+        "e3a7d904-bacb-52d7-bd86-888234f25614",
+        "a5448f33-49f7-5b24-acb1-2bf1281c39b8",
+        "cd85206a-6306-51fb-9460-8ddc1b2bd11f",
+        "699f5c81-0cf8-5055-ba91-185e068f0e47",
+        "7ad1afe7-e62a-5bc8-a759-8566eeeb5144",
+        "5a158a21-3a73-59b5-a95e-f91e2ef8ab58",
+        "06b8ec6e-060b-5058-bd11-1abd2f3e0e43",
+        "3b0908bb-8b34-5f7b-8510-a0b6133fd907",
+        "03856c81-9ca6-5556-a530-c33241087b8c",
+        "4b3f201f-7c60-5883-a8f6-bd702556719a",
+        "137c707d-4eee-560e-a623-b8b9778586d5",
+        "709998f5-3621-5724-9879-fdac6767e895",
+        "96d30e66-3b0f-5f2a-84d7-112d482422dc",
+        "b89ffba0-fe57-5a98-9e33-97d6efbe22f0",
+        "a10ce839-aec0-57bc-bde4-8f513b32c49d",
+        "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+        "a0c44496-2843-5bbf-ae16-e41feaa5a509",
+        "1a49d709-0f21-56e2-bc27-e3694c73047c"
+      ]
+    },
+    {
+      "prompt": "Compare 30025 et 30026",
+      "covered": true,
+      "candidates": [
+        "e3a7d904-bacb-52d7-bd86-888234f25614",
+        "55768119-3554-55c8-abe7-69b66cedcf02",
+        "cd85206a-6306-51fb-9460-8ddc1b2bd11f",
+        "051bc457-6155-5f65-a311-5ff3ab559447",
+        "7ad1afe7-e62a-5bc8-a759-8566eeeb5144",
+        "14a54a13-bef7-5a91-b91d-53749f7f363f",
+        "06b8ec6e-060b-5058-bd11-1abd2f3e0e43",
+        "01a89ad8-f8fe-53a4-86de-d3d7f94140fa",
+        "03856c81-9ca6-5556-a530-c33241087b8c",
+        "1786c4c9-c357-5898-867a-d43b2d98af40",
+        "137c707d-4eee-560e-a623-b8b9778586d5",
+        "7c2a8c00-b0b7-5a53-97a2-2cd694d9f3d0",
+        "96d30e66-3b0f-5f2a-84d7-112d482422dc",
+        "5ddc4ca0-bd11-51e3-8530-0948b848c5f2",
+        "a10ce839-aec0-57bc-bde4-8f513b32c49d",
+        "709be256-0341-5ad0-8aef-666b0fce2f9d"
+      ]
+    },
+    {
+      "prompt": "Compare 30026 et 30027",
+      "covered": true,
+      "candidates": [
+        "55768119-3554-55c8-abe7-69b66cedcf02",
+        "8e92a001-f562-5ebf-9a21-0276ff9fd135",
+        "051bc457-6155-5f65-a311-5ff3ab559447",
+        "ca96b681-66c1-546b-af95-c03d53b56199",
+        "14a54a13-bef7-5a91-b91d-53749f7f363f",
+        "5a6294b5-edf0-5176-b0d2-148fe74d5527",
+        "01a89ad8-f8fe-53a4-86de-d3d7f94140fa",
+        "8eff1aed-ec67-5f66-90a1-11524ca095a9",
+        "1786c4c9-c357-5898-867a-d43b2d98af40",
+        "03520d1a-5af5-548b-92de-2c7904b4c71d",
+        "7c2a8c00-b0b7-5a53-97a2-2cd694d9f3d0",
+        "d37b7e56-c79a-5609-b4d0-af30ce926579",
+        "5ddc4ca0-bd11-51e3-8530-0948b848c5f2",
+        "517ab02d-a0ca-5da1-a212-7fe794a0ecb7",
+        "709be256-0341-5ad0-8aef-666b0fce2f9d",
+        "1e3f2b20-7846-565c-88b4-402271a12a7d",
+        "703e0c65-5ded-5cc3-a023-cb177e33b764",
+        "9c2c70ed-4160-5fae-8914-f9f8c21f675b"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30001 et 30045 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "350671df-a0b6-5347-8bb9-3a2932bbfa5e",
+        "0a3818dd-8aab-59f8-ac7a-2def6cdfe5b9",
+        "2cd58c15-94e6-53b3-ac3d-392fd51fa0ba",
+        "29b73a9c-3496-5dba-beb3-26c89f9de750",
+        "39da3b27-6776-571b-a659-558e38721e09",
+        "b6a89ff9-1e71-5eb8-96d8-0db18f9d3997",
+        "5c02767c-4450-5ca4-9530-19523da51731",
+        "1e72d00e-5c6b-5873-8a0a-902841ece1f6",
+        "2e4b1234-f6df-54a1-976a-14200e0d1fbc",
+        "c15db7d4-cf05-5e77-bf36-4860d73e0de6",
+        "d8cc4e4d-01e8-554e-b4af-1ff5f761a502",
+        "c0d8a9d4-a1eb-52b1-a888-b5d36762513b",
+        "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+        "69456836-a88b-5093-bc9e-c1e4e0514b75"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30002 et 30044 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "d4675a18-7a57-5a83-a5b9-ddede9268a17",
+        "c9848251-02fa-542d-b3ec-0233ad30bddc",
+        "0c6f277e-a1bb-5373-846f-add6a974ff40",
+        "b1c9b8f3-0d30-5055-b971-89d3315ead57",
+        "48f5a9cc-3032-5983-9b68-596680fa016f",
+        "69f93452-a606-5be2-8469-f0e7a2c11387",
+        "3723c7d5-009e-5e83-9d5d-2fc4ebc00c67",
+        "24ddb071-ce71-5080-906d-249c2f9c65a0",
+        "290efa8e-2a31-5e7f-84a6-232e2a44e7fe",
+        "17c01c4f-72a1-5a33-809b-27d2fa2dfe63",
+        "cf969976-8303-5129-9f48-fda1b141b86d",
+        "6d7d8a9f-aecd-56d9-804b-487b66973b01",
+        "4c8a47f9-6d42-568a-84fc-6baca77c3c12",
+        "a9d45812-bcea-5f8b-82c3-9476652c082e"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30003 et 30043 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "33c6f081-9be8-59b2-b071-7fd4b68b4ae0",
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "e05988b2-a222-55b6-b045-a633e550047d",
+        "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "39b4fb56-366a-5331-b772-53362c2ec774",
+        "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "67339a1e-b616-50c4-b273-efbbd0a5bbf5",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "13ca9465-f366-5454-a3fe-eee3dc71899e",
+        "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "fdd0e8ff-1714-53f8-a7ff-23cb595a468f"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30004 et 30042 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+        "5ff47129-45df-5bca-9b28-9598576b6c87",
+        "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+        "b53cda82-0b31-5ffb-8bca-0ee4ece47ce3",
+        "326e9f9f-68b4-5829-a316-ea00faa013b2",
+        "34198446-021c-5c05-95e2-d494266cb109",
+        "276b4a53-0832-5790-960e-22fb4ca0c72f",
+        "93bc0531-1692-5f77-9a42-fc83d2890e20",
+        "5a6dd6c8-b581-5499-ac33-c5e9253ea4e1",
+        "eb4fa507-ad38-594e-b1f3-8cd636169560",
+        "499dabde-cd6b-55d9-8230-c20b4ce46090",
+        "e54f49b8-9acc-58b7-9bb7-8dfe2a728d2b",
+        "d63eb495-690a-5d46-addd-640745293cce",
+        "d30e20fb-eb78-5d85-9336-96ade353c746",
+        "3e88feac-153b-598a-ad63-61da347f6059",
+        "6eaaed2a-b0eb-5b10-8975-28f852e77a1a"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30005 et 30041 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "5fc252fe-f9bb-572e-803e-a1b46f15db9b",
+        "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "f1211e6e-9f70-5f0f-b56f-b25ee87bfe19",
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "cd61a891-f346-596e-b587-6abda2cd7010",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+        "84725373-e4a3-586f-979d-02e67d741f8d",
+        "64b199b6-785c-5e65-beaa-b6f529d69337",
+        "9c96bf17-ae5f-50bd-a0d0-555d621d9234",
+        "b826ad68-3b73-5023-87cc-649fed6176ca",
+        "47b0417e-9a58-54ed-b1a3-5f727224858d",
+        "e449287b-dace-5997-b9ad-9de1310dc400"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30006 et 30040 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "85f835fb-f34e-5f39-b908-4d7efd6978a6",
+        "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "689bc244-35bd-5abc-ba32-a05d8cbc056d",
+        "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+        "1cde16dd-9c5f-5c38-a71f-1f02e560c3cf",
+        "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+        "ac141297-1634-57ec-8be2-f23d7ed46e0b",
+        "3a8377e0-6268-5190-973e-59fde48e356b",
+        "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30007 et 30039 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "6b87abeb-95c4-55a6-a3ef-fe64513ce2b5",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "260ff359-2ffe-5e28-98b9-4414ff71cd38",
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "c3803b16-1baf-50c1-ad6c-c37a1b79c4a9",
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "a430a4d8-c63f-583d-a0c6-1af9f3ac9d7d",
+        "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "480f92ec-4d08-5ff2-83fd-429c2a7840a3",
+        "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "b754c91c-5c7b-5518-bd91-7167cf12b9e2",
+        "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30008 et 30038 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "a6996bd0-f48b-5caf-849a-fad54762d68e",
+        "0057871a-3ba0-510d-9a26-707b90671971",
+        "9cefd6d2-f340-51fd-8c8f-0cef4c74c667",
+        "394c72cb-3d44-5cc1-8e34-fb923cf80581",
+        "6c729ae1-3438-5e7d-a88e-1b410088d599",
+        "1b685533-a288-52e4-b7d8-225e6a6f15c2",
+        "c6c8be7e-6b69-5747-97dd-9a1d17d744c5",
+        "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac",
+        "6fef4071-c1ed-51ba-939e-6dfb51dfee15",
+        "f06a5ba9-36f7-5362-b2fa-ff8b694196ad",
+        "c967b7c6-4e5f-5d36-9320-95d58e2e3bb6",
+        "9d8fdd64-dbe8-5c75-855a-ec1a4c32b8e4",
+        "17734240-4175-5b73-8ad1-2a3c8cf08b94",
+        "d1717f94-02f1-5077-9a93-ddc65218447d"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30010 et 30037 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "64333ecb-2c4e-515f-928d-64f4d210045b",
+        "c24ff621-a09e-5e32-8a0b-6a7e9e0dcd2f",
+        "31f5d8fa-494f-55b7-92a6-5968865d8452",
+        "e61dedf2-fe5e-50aa-a43c-6455334a03ea",
+        "97b8b1e0-6049-5c91-930c-62b42dc10a71",
+        "c3feaf95-bc34-5a32-9121-d8b2169f9a51",
+        "1ae072bb-9149-53e6-bf0a-b511eb1bd6b7",
+        "85aaea8b-bdbc-57d0-96ba-32057a5b23fe",
+        "21ab1a31-0a78-59de-9cfa-2efb2f02436d",
+        "6a77a6ea-9ec2-5d2f-879c-2255208975a8",
+        "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
+        "f14c30fc-61e8-5979-978b-2a7a8a9a386c"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30017 et 30036 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+        "e2a407d7-906b-5779-b2c5-e81aa53fdb0d",
+        "918d5307-378b-5b53-b527-5db12a9a3f45",
+        "ddfc0aae-36cf-50ff-b307-9ea40698ddcf",
+        "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6",
+        "fb38ab95-8f4a-5aa9-ba31-054768ef0cf7",
+        "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+        "a40c8993-63c0-5106-bfe8-d12571cb1f37",
+        "e2e8ff84-d015-5548-a67c-67fec18a1256",
+        "a5406f78-e3b6-5125-91fb-a6a58fc0bc0f",
+        "de2d5ab5-3566-51f1-9664-a4799dd9bf16",
+        "e6078ac8-e6d9-582b-b937-f24c0dac9d3f"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30018 et 30035 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "ee81dd97-2bd2-5b26-a327-187f801f2f73",
+        "d3a12d5f-625a-5cf6-b5fe-2e6ae348e120",
+        "8751b0f2-0ab5-5cce-bb56-d378b263d582",
+        "7eed82bf-61b6-5798-8428-22534db37101",
+        "066a4810-a452-5c1e-8f51-1a97a398ad92",
+        "a3b1bfb0-f78e-50df-bb4c-aa82e9678192",
+        "c4ac6241-f9a4-5541-9b37-8479b37e9999",
+        "64bd0c3f-ed05-5570-9ebc-b4e765e48788",
+        "fc04d0f1-b451-5b93-9ca0-ba43f19b2183",
+        "94434655-1960-529f-9cc4-354b74f2f6a2",
+        "be768489-e11a-52bc-8ff5-99bfaa6a16b5",
+        "598d6a74-dbc3-51c5-b895-6e0404d58636",
+        "a5a829e3-4c4e-5176-b98a-31f653fa963a",
+        "77e8aebf-8454-5f9b-a7cd-a77fb6a5658d",
+        "4f0a3d9b-457a-5f08-8dcf-23efe27143a5",
+        "e4e65bda-cbe1-566d-9cfd-00c8e2cf3439"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30019 et 30034 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "2810469c-9a20-5541-87c6-0a67571687dc",
+        "f3d0fed3-df81-5bd4-bc32-43ddf0716d29",
+        "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+        "3d6315a4-cf7f-5774-85c7-00e19450e3c3",
+        "b407343b-0e3f-5d58-ac81-538592c5fe87",
+        "58d377e0-017f-53f6-9282-b383a2234c22",
+        "9c9c92cc-90a6-5ae1-8628-78dea999cb4a",
+        "ee02c674-50b9-5dfb-b2a0-139af7ee21f3",
+        "2b207e9e-3e7b-5e60-8032-ebab353dbee8",
+        "89be90d0-ace1-567d-bc94-bf381d037803",
+        "c801a84e-2f75-599e-8b9b-8abfaa2cf35e",
+        "55613ecc-0bbf-51f7-9362-8aa7c89b0422"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30020 et 30033 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "4f57e875-eccf-5d87-99a7-918a2320c242",
+        "0cc3f132-2351-5721-ba5d-d23411c58f2c",
+        "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+        "a941b22c-b904-5452-a223-4a7b4b6e2c3d",
+        "f2b74133-957a-5b0a-9d4d-ab36d98a9165",
+        "3852e865-5fd3-519a-bb06-83ce273d73f6",
+        "8840d7b6-48d3-5909-8fc4-0fb7c9c62f8b",
+        "828dcf90-cf1b-5d2b-a523-671613ca2abf",
+        "f020409f-2858-568d-8339-38df49022f55"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30021 et 30032 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "cb59d620-c74f-5955-8db6-2237f91e5c0a",
+        "d1481c49-db82-5aa2-9759-e2efbb388e31",
+        "57f3fb2c-49ae-5f86-89fc-51e1ef77a824",
+        "d5cba5f8-5ee1-567a-a9f3-bb7c2c1c8b93",
+        "db66f313-0b37-56b0-a470-429e9cb85c97",
+        "59356fe2-d0d8-5a4d-853e-1800eb4286cb",
+        "fdcd0844-9df5-508d-a76d-294f907d01af",
+        "dbc65b3b-7119-5352-be95-9acf53d91e7e",
+        "6ba7dd95-187b-5a20-afca-0fa047fddbca",
+        "3349ec91-a214-55b9-8f9b-697c7a1a0731",
+        "911892ce-84b0-5758-a89b-7494e608278e"
+      ]
+    },
+    {
+      "prompt": "Différence entre 30022 et 30027 et contrôles utiles ?",
+      "covered": true,
+      "candidates": [
+        "0f5e0125-84ed-5180-9f87-4e960eaabcdb",
+        "1e3f2b20-7846-565c-88b4-402271a12a7d",
+        "99fdaea0-42b8-5895-8fe2-cf489ebd3f1a",
+        "703e0c65-5ded-5cc3-a023-cb177e33b764",
+        "bf83eea5-d742-5ad3-8f23-392f24002858",
+        "8e92a001-f562-5ebf-9a21-0276ff9fd135",
+        "2ea5e390-cbd0-5b7e-8c2f-5c6b843f7cf4",
+        "ca96b681-66c1-546b-af95-c03d53b56199",
+        "c43cabf2-623a-5db5-b750-78bf4c8bd7c3",
+        "5a6294b5-edf0-5176-b0d2-148fe74d5527",
+        "61099e7a-63bc-5622-8af3-2a01bd39d405",
+        "8eff1aed-ec67-5f66-90a1-11524ca095a9",
+        "517ab02d-a0ca-5da1-a212-7fe794a0ecb7",
+        "d37b7e56-c79a-5609-b4d0-af30ce926579",
+        "03520d1a-5af5-548b-92de-2c7904b4c71d",
+        "9c2c70ed-4160-5fae-8914-f9f8c21f675b"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30001 ?",
+      "covered": true,
+      "candidates": [
+        "2cd58c15-94e6-53b3-ac3d-392fd51fa0ba",
+        "39da3b27-6776-571b-a659-558e38721e09",
+        "2e4b1234-f6df-54a1-976a-14200e0d1fbc",
+        "5c02767c-4450-5ca4-9530-19523da51731",
+        "d8cc4e4d-01e8-554e-b4af-1ff5f761a502",
+        "40a4dae8-f9ba-5ac0-9d36-dfaf9d74cd12",
+        "69456836-a88b-5093-bc9e-c1e4e0514b75",
+        "350671df-a0b6-5347-8bb9-3a2932bbfa5e"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30002 ?",
+      "covered": true,
+      "candidates": [
+        "0c6f277e-a1bb-5373-846f-add6a974ff40",
+        "48f5a9cc-3032-5983-9b68-596680fa016f",
+        "cf969976-8303-5129-9f48-fda1b141b86d",
+        "290efa8e-2a31-5e7f-84a6-232e2a44e7fe",
+        "3723c7d5-009e-5e83-9d5d-2fc4ebc00c67",
+        "d4675a18-7a57-5a83-a5b9-ddede9268a17",
+        "4c8a47f9-6d42-568a-84fc-6baca77c3c12"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30003 ?",
+      "covered": true,
+      "candidates": [
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "fdd0e8ff-1714-53f8-a7ff-23cb595a468f"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30004 ?",
+      "covered": true,
+      "candidates": [
+        "2ee4ab6d-fe39-58a5-a18b-da137ed337d8",
+        "fbf85938-d78a-5b1f-a8d0-af754b99df16",
+        "326e9f9f-68b4-5829-a316-ea00faa013b2",
+        "3e88feac-153b-598a-ad63-61da347f6059",
+        "276b4a53-0832-5790-960e-22fb4ca0c72f",
+        "6eaaed2a-b0eb-5b10-8975-28f852e77a1a",
+        "499dabde-cd6b-55d9-8230-c20b4ce46090",
+        "d63eb495-690a-5d46-addd-640745293cce",
+        "5a6dd6c8-b581-5499-ac33-c5e9253ea4e1"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30005 ?",
+      "covered": true,
+      "candidates": [
+        "67f8ed17-35ee-5446-a90d-25069fd1092a",
+        "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+        "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+        "64b199b6-785c-5e65-beaa-b6f529d69337",
+        "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+        "b826ad68-3b73-5023-87cc-649fed6176ca"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30006 ?",
+      "covered": true,
+      "candidates": [
+        "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+        "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+        "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+        "3a8377e0-6268-5190-973e-59fde48e356b",
+        "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+        "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+        "1da49612-adb4-5b1f-a31f-01e9cb7f139f"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30007 ?",
+      "covered": true,
+      "candidates": [
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30008 ?",
+      "covered": true,
+      "candidates": [
+        "9cefd6d2-f340-51fd-8c8f-0cef4c74c667",
+        "a6996bd0-f48b-5caf-849a-fad54762d68e",
+        "6c729ae1-3438-5e7d-a88e-1b410088d599",
+        "c6c8be7e-6b69-5747-97dd-9a1d17d744c5",
+        "f8df20b1-1271-5ff5-8a4a-aca0ab3b39ac",
+        "6fef4071-c1ed-51ba-939e-6dfb51dfee15",
+        "f06a5ba9-36f7-5362-b2fa-ff8b694196ad",
+        "c967b7c6-4e5f-5d36-9320-95d58e2e3bb6",
+        "d1717f94-02f1-5077-9a93-ddc65218447d",
+        "9d8fdd64-dbe8-5c75-855a-ec1a4c32b8e4",
+        "17734240-4175-5b73-8ad1-2a3c8cf08b94"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30010 ?",
+      "covered": true,
+      "candidates": [
+        "31f5d8fa-494f-55b7-92a6-5968865d8452",
+        "97b8b1e0-6049-5c91-930c-62b42dc10a71",
+        "1ae072bb-9149-53e6-bf0a-b511eb1bd6b7",
+        "5bfc10d4-d912-5ac7-9e5d-5f1097651d79",
+        "21ab1a31-0a78-59de-9cfa-2efb2f02436d",
+        "64333ecb-2c4e-515f-928d-64f4d210045b"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30017 ?",
+      "covered": true,
+      "candidates": [
+        "918d5307-378b-5b53-b527-5db12a9a3f45",
+        "007bc4b4-193c-511c-9560-33c7cab4a1f8",
+        "1a0b7a96-1e37-553b-9786-b3cf7d8a3fd6",
+        "83ec8d19-0588-5e1a-a4ba-208a10a2486e",
+        "e2e8ff84-d015-5548-a67c-67fec18a1256"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30018 ?",
+      "covered": true,
+      "candidates": [
+        "8751b0f2-0ab5-5cce-bb56-d378b263d582",
+        "066a4810-a452-5c1e-8f51-1a97a398ad92",
+        "c4ac6241-f9a4-5541-9b37-8479b37e9999",
+        "be768489-e11a-52bc-8ff5-99bfaa6a16b5",
+        "fc04d0f1-b451-5b93-9ca0-ba43f19b2183",
+        "a5a829e3-4c4e-5176-b98a-31f653fa963a",
+        "ee81dd97-2bd2-5b26-a327-187f801f2f73"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30019 ?",
+      "covered": true,
+      "candidates": [
+        "9fcb4c0c-0288-59bf-9b16-3a7f141ba5cf",
+        "2810469c-9a20-5541-87c6-0a67571687dc",
+        "b407343b-0e3f-5d58-ac81-538592c5fe87"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30020 ?",
+      "covered": true,
+      "candidates": [
+        "a6dbb817-a907-5f92-8a3e-a6ffe81c6266",
+        "f2b74133-957a-5b0a-9d4d-ab36d98a9165",
+        "4f57e875-eccf-5d87-99a7-918a2320c242"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30021 ?",
+      "covered": true,
+      "candidates": [
+        "57f3fb2c-49ae-5f86-89fc-51e1ef77a824",
+        "cb59d620-c74f-5955-8db6-2237f91e5c0a",
+        "db66f313-0b37-56b0-a470-429e9cb85c97"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30022 ?",
+      "covered": true,
+      "candidates": [
+        "99fdaea0-42b8-5895-8fe2-cf489ebd3f1a",
+        "2ea5e390-cbd0-5b7e-8c2f-5c6b843f7cf4",
+        "bf83eea5-d742-5ad3-8f23-392f24002858",
+        "0f5e0125-84ed-5180-9f87-4e960eaabcdb",
+        "c43cabf2-623a-5db5-b750-78bf4c8bd7c3",
+        "61099e7a-63bc-5622-8af3-2a01bd39d405"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30023 ?",
+      "covered": true,
+      "candidates": [
+        "f93062dd-b51a-576a-88d4-1733d2b443eb",
+        "15eb3bbe-fe9d-5f86-8fd8-8cfaaa015900",
+        "f9f8fab8-3921-5f7f-8a67-f18ad3e2d549",
+        "0590f12d-63b1-5ea3-a8de-e26c2ea7ec49",
+        "55b61d06-6611-54b3-a15a-3919bd1f62b1",
+        "05cf1d17-c94f-5fa6-be30-b098d6f65a65",
+        "eef1ada8-44ce-5022-96f5-3ec37abbe967",
+        "5db431d3-999b-53ad-aedd-c0154b20eb98",
+        "ed871e8e-81b9-52ca-b15e-41a09237e333"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30024 ?",
+      "covered": true,
+      "candidates": [
+        "b89ffba0-fe57-5a98-9e33-97d6efbe22f0",
+        "2bfd16ca-1466-527c-a00a-932615951b79",
+        "1a49d709-0f21-56e2-bc27-e3694c73047c",
+        "699f5c81-0cf8-5055-ba91-185e068f0e47",
+        "a5448f33-49f7-5b24-acb1-2bf1281c39b8",
+        "0de971f7-6d1c-592c-8b95-a3e3519b0591",
+        "5a158a21-3a73-59b5-a95e-f91e2ef8ab58",
+        "a0c44496-2843-5bbf-ae16-e41feaa5a509",
+        "4b3f201f-7c60-5883-a8f6-bd702556719a",
+        "709998f5-3621-5724-9879-fdac6767e895",
+        "3b0908bb-8b34-5f7b-8510-a0b6133fd907"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30025 ?",
+      "covered": true,
+      "candidates": [
+        "137c707d-4eee-560e-a623-b8b9778586d5",
+        "cd85206a-6306-51fb-9460-8ddc1b2bd11f",
+        "e3a7d904-bacb-52d7-bd86-888234f25614",
+        "96d30e66-3b0f-5f2a-84d7-112d482422dc",
+        "06b8ec6e-060b-5058-bd11-1abd2f3e0e43",
+        "03856c81-9ca6-5556-a530-c33241087b8c",
+        "7ad1afe7-e62a-5bc8-a759-8566eeeb5144",
+        "a10ce839-aec0-57bc-bde4-8f513b32c49d"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30026 ?",
+      "covered": true,
+      "candidates": [
+        "7c2a8c00-b0b7-5a53-97a2-2cd694d9f3d0",
+        "55768119-3554-55c8-abe7-69b66cedcf02",
+        "1786c4c9-c357-5898-867a-d43b2d98af40",
+        "051bc457-6155-5f65-a311-5ff3ab559447",
+        "709be256-0341-5ad0-8aef-666b0fce2f9d",
+        "01a89ad8-f8fe-53a4-86de-d3d7f94140fa",
+        "14a54a13-bef7-5a91-b91d-53749f7f363f",
+        "5ddc4ca0-bd11-51e3-8530-0948b848c5f2"
+      ]
+    },
+    {
+      "prompt": "Que vérifier pour l'erreur 30027 ?",
+      "covered": true,
+      "candidates": [
+        "703e0c65-5ded-5cc3-a023-cb177e33b764",
+        "8e92a001-f562-5ebf-9a21-0276ff9fd135",
+        "d37b7e56-c79a-5609-b4d0-af30ce926579",
+        "5a6294b5-edf0-5176-b0d2-148fe74d5527",
+        "9c2c70ed-4160-5fae-8914-f9f8c21f675b",
+        "8eff1aed-ec67-5f66-90a1-11524ca095a9",
+        "03520d1a-5af5-548b-92de-2c7904b4c71d",
+        "517ab02d-a0ca-5da1-a212-7fe794a0ecb7",
+        "ca96b681-66c1-546b-af95-c03d53b56199",
+        "1e3f2b20-7846-565c-88b4-402271a12a7d"
+      ]
+    },
+    {
+      "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+      "covered": true,
+      "candidates": [
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+        "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "d17d7da5-f8aa-570a-a647-270dd3b2862b"
+      ]
+    }
+  ]
+}

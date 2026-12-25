@@ -1,5 +1,9 @@
 # État de coordination
 
+## V2 · révision locale du 25 décembre 2026
+
+Le [protocole](testing/V2.md) distingue les contrôles hors ligne du parcours réel. Les 72 essais avec codes explicites ont conservé les identifiants avant BGE. La conservation d’un code ne mesure pas la qualité d’une réponse. Le catalogue est extrait des 34 fiches. La génération et le reclassement natifs restent à qualifier. Le formulaire servi en local dispose d’un historique SQLite. Aucun résultat Ragas officiel ni décision humaine supplémentaire. Le statut des versions antérieures ne vaut pas acceptation de la V2.
+
 ## Correction des demandes de catalogue et des comparaisons · 25 décembre 2026
 
 Code local `0022b1e`. Les trois demandes de catalogue, la page suivante et la comparaison ont été vérifiées dans le navigateur sur le profil isolé. [Mesures, limites et tests](testing/Dialogue-contextuel.md). La comparaison complète reste à 31,61 s. La suite standard compte 220 tests réussis. Les résultats ci-dessous décrivent les révisions précédentes.

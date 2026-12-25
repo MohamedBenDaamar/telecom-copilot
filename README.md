@@ -2,7 +2,9 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur individuel · BI-AI-3 · **Mohamed BEN DAAMAR**
 
-**Essai local du dialogue contextuel** — [État, limites et commandes](docs/testing/Dialogue-contextuel.md). Avec les caches du Mac préparés pour M8, lancer `bash scripts/try_dialogue.sh` et ouvrir [le profil isolé](http://127.0.0.1:13000) après démarrage du moteur. Utiliser Ctrl+C puis `bash scripts/try_dialogue.sh --stop` pour arrêter cet essai. La version de soutenance reste celle des essais antérieurs.
+**V2 · branche locale en cours de validation** — [Protocole et limites](docs/testing/V2.md) · [Plan](docs/planning/Plan-V2.md) · [Fiche d’évaluation](fiche_evaluation_ia.md). Les fiches proviennent de l’instantané Twilio. Un plan de lecture typé pilote le diagnostic. Le worker reclasse les candidats avec BGE et diffuse un brouillon provisoire avant validation. Les mesures et diapositives M3–M9 documentent les versions antérieures.
+
+**Essai local du dialogue contextuel** — [État, limites et commandes](docs/testing/Dialogue-contextuel.md). Après préparation des caches E5, Qwen et BGE décrite dans le protocole V2, lancer `bash scripts/try_dialogue.sh` et ouvrir [le profil isolé](http://127.0.0.1:13000) après démarrage du moteur. Utiliser Ctrl+C puis `bash scripts/try_dialogue.sh --stop` pour arrêter cet essai. La version de soutenance reste celle des essais antérieurs.
 
 **Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/TelecomCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
 
@@ -138,19 +140,19 @@ Le chapitre 5 donne les commandes de rejeu Docker, de génération native sur Ma
 
 ## M5 · Interroger le modèle local
 
-La configuration testée associe Docker Desktop pour l’API, PostgreSQL et Qdrant à un moteur MLX sur Mac Apple Silicon. Utiliser l’index de M2 et le cache natif de M4. Pour préparer un Mac sans cache, après ingestion, copier l’instantané et l’encodeur depuis le volume puis télécharger une fois les poids publics de Qwen. Ignorer ce bloc si le cache est déjà prêt.
+La configuration testée associe Docker Desktop pour l’API, PostgreSQL et Qdrant à un moteur MLX sur Mac Apple Silicon. Utiliser l’index de M2 et le cache natif de M4. Pour préparer un Mac sans cache, après ingestion, copier l’instantané et l’encodeur depuis le volume puis télécharger une fois les poids publics de Qwen et BGE. Ignorer ce bloc si le cache est déjà prêt.
 
 ```bash
 mkdir -p data/cache
 docker compose run --rm -T --no-deps ingest tar -C /srv/data/cache -cf - twilio.json 761b726dd34fb83930e26aab4e9ac3899aa1fa78 | tar -xkf - -C data/cache
-uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt python -c 'from app.generation import NativeInstruct; NativeInstruct()'
+uv run --isolated --python 3.12 --with-requirements requirements.prod-native.txt python -m scripts.production prepare-models
 ```
 
 Depuis la racine, laisser ce terminal ouvert. Les ports supposent les valeurs par défaut. Si le port publié de Qdrant change, exporter `QDRANT_URL` avant le lancement.
 
 ```bash
 docker compose up -d --build --wait backend
-HF_HUB_DISABLE_PROGRESS_BARS=1 uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt --with pydantic==2.11.7 python -m scripts.chat_worker >> data/cache/m5-worker.log 2>&1
+HF_HUB_DISABLE_PROGRESS_BARS=1 uv run --isolated --python 3.12 --with-requirements requirements.prod-native.txt python -m scripts.chat_worker >> data/cache/m5-worker.log 2>&1
 ```
 
 Dans un deuxième terminal, suivre le flux sans mise en tampon par curl. Reprendre l’UUID de session du premier événement pour consulter l’historique ou poser une autre question.
@@ -164,7 +166,7 @@ curl "http://127.0.0.1:8000/api/v1/sessions/$SESSION_ID/history"
 
 Le serveur accepte un `prompt` de 1 à 2 000 caractères après retrait des espaces périphériques, un UUID `session_id` facultatif et un `top_k` entier de 1 à 20 (5 par défaut). Les filtres facultatifs `filters.code` et `filters.category` se cumulent. Le champ de filtre accepte cinq chiffres commençant par 3, conformément à la sélection locale. La saisie libre accepte aussi des codes absents de cette sélection. [Swagger](http://127.0.0.1:8000/docs) indique les six catégories. L’UUID délimite la mémoire des trois derniers tours. Une opération concurrente sur le même UUID renvoie 409. Cet accès local sans authentification est réservé aux exemples publics.
 
-Les événements `status` signalent la progression. Le serveur attend la validation intégrale avant `sources` et les fragments `token`. Concaténer `text` sans ajouter d’espace. Les statuts `answered` et `partial` comportent des citations. Une réponse partielle possède aussi une indication de périmètre dans `notice`. Les statuts `guidance` et `abstained` ont une liste de sources vide. `done` confirme l’écriture en base. Le temps `model_first_raw_token` part de la génération, `first_public_token` du début du traitement API. En concurrence, curl a reçu le premier fragment de la comparaison en 42,302 s. Interrompre curl avec Ctrl+C pendant la génération arrête le processus associé.
+Les événements `status` suivent les étapes. Les fragments `token` marqués `provisional` restent provisoires. `sources` annonce les citations validées. `correction` remplace le brouillon. Seul `done` confirme le texte final et sa sauvegarde. Annuler ou recevoir `error` retire le brouillon.
 
 Le contrôle `/ready` vérifie les bases. Le service natif écoute séparément sur la boucle locale au port 8768. Un corps invalide renvoie HTTP 422, un moteur inaccessible avant l’ouverture renvoie HTTP 500. En cours de flux, traiter `error` comme un échec terminal. [Recette reproductible](docs/testing/M5.md) · [Chapitre 6](docs/report/chapters/06-api-conversation.md)
 
@@ -228,15 +230,18 @@ flowchart TD
     B --> C[Qdrant HNSW]
     B --> D[BM25]
     E[Next.js] --> F[FastAPI]
-    F --> C
-    F --> D
+    F --> K[Plan de lecture et mémoire de session]
+    K --> C
+    K --> D
+    K --> L[Catalogue et aide]
     C --> G[Fusion RRF]
     D --> G
-    G -->|RRF, cinq extraits| I
-    G -->|Option| H[Réordonnancement de 20 à 5 extraits]
-    H --> I[Génération avec citations]
-    I -->|SSE| E
-    I --> J[Historique PostgreSQL]
+    G --> H[Cross-Encoder BGE · 20 candidats au maximum]
+    H --> I[Qwen avec cinq passages par défaut]
+    I -->|Brouillon SSE| E
+    I --> V[Validation des affirmations et citations]
+    V --> J[Historique PostgreSQL]
+    V -->|Confirmation ou correction| E
 ```
 
 ## Contrôle du cadrage

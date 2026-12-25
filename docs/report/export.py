@@ -137,7 +137,7 @@ y = block(
     740,
 )
 y = block(
-    "Le rejeu de la recherche retrouve les codes attendus pour 27 demandes sur 27. Après réduction du contexte, 17 demandes conservent tous les extraits visés. L’essai de production livre quatre citations en 15,80 s. La relecture humaine et les mesures Ragas restent à effectuer.",
+    "Les essais de production et les captures concernent la version antérieure. La V2 introduit un plan de lecture, un reclassement systématique des diagnostics et un flux provisoire. Sa validation en conditions réelles, la relecture humaine et les mesures Ragas restent ouvertes.",
     y - 12,
 )
 label(L, y - 49, "Sommaire", 19, navy, "Bold")

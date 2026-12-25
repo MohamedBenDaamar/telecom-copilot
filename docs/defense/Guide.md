@@ -4,6 +4,12 @@
 
 [Diapositives PDF](../../output/pdf/Soutenance_TelecomCopilot.pdf) · [Support avec notes](TelecomCopilot.pptx) · [Rapport](../../output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Revue technique](../testing/M4-evaluation.md)
 
+## Présenter la V2 après validation du parcours réel
+
+Les diapositives et les captures M6 et M8 sont historiques. Présenter séparément le nouveau parcours. Une demande d’inventaire consulte les titres de la version publiée. Une demande d’explication passe par la fusion puis par BGE. Le score affiché indique la pertinence du passage. Le brouillon peut être retiré avant enregistrement.
+
+Pour l’essai de dix minutes, consacrer deux minutes à une liste demandée avec une faute puis à une référence ordinale. Pendant trois minutes, comparer deux codes choisis par le jury et ouvrir les passages originaux et leurs rangs. Prendre deux minutes pour une référence inconnue et une question hors domaine. Montrer la restauration puis l’annulation en deux minutes. Réserver la dernière minute à la distinction entre couverture technique et évaluation humaine. Si le moteur est indisponible, annoncer clairement le passage à la démonstration historique.
+
 ## Avant d’entrer en salle
 
 - Préparer la [version de production](../../README.md) sur le Mac Apple Silicon avant la séance. Conserver le répertoire extrait et son projet Compose isolé. Vérifier les ports 3000, 8000, 16333 et 18768. Garder les volumes et le fichier privé en place.

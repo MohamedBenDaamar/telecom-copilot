@@ -145,24 +145,25 @@ Le protocole exige au moins 15 références métier relues par une personne sur 
 
 Le navigateur transmet la question par POST sur /api/v1/chat/stream. L’API valide une question non vide de 2 000 caractères au plus, un identifiant de session UUID s’il est fourni, les filtres et un nombre entier de passages compris entre 1 et 20. Elle crée un identifiant par requête pour rapprocher les événements du navigateur, du moteur et de la base.
 
-## La frontière entre calcul et publication
+## Publication du brouillon dans la V2
 
 | Événement SSE | Contenu visible pour le technicien |
 | --- | --- |
 | status | La recherche commence, puis le modèle se charge et prépare la réponse. |
-| sources | Les extraits cités dans la réponse vérifiée deviennent disponibles. Une abstention donne une liste vide. |
-| token | Le serveur diffuse les fragments du texte après les contrôles. |
+| token | Les fragments du modèle sont provisoires pendant la génération. |
+| sources | Les citations vérifiées deviennent disponibles. |
+| correction | Si le texte change, le client remplace le brouillon intégralement. |
 | done | Le serveur confirme l’enregistrement du tour et fournit les durées. |
 
 Une entrée invalide produit une réponse HTTP 422. Si le moteur est indisponible avant l’ouverture du flux, l’API renvoie une erreur 500 générique. Après l’envoi des en-têtes, l’événement error termine un flux en échec. Le navigateur évite les nouvelles tentatives automatiques pour ne pas doubler le traitement.
 
 ## Concurrence et annulation
 
-Chaque connexion possède son propre processus de calcul. Le superviseur autorise deux calculs simultanés. Lors d’un essai avec deux demandes, la sonde de vie a répondu en 12,276 ms. Les deux diagnostics ont pris 31,238 s et 42,312 s. Ce contrôle illustre la disponibilité de la boucle asynchrone sous deux requêtes. Il ne mesure pas le débit en forte charge.
+Dans la version M5, chaque connexion possédait son propre processus de calcul. Le superviseur autorise deux calculs simultanés. Lors d’un essai avec deux demandes, la sonde de vie a répondu en 12,276 ms. Les deux diagnostics ont pris 31,238 s et 42,312 s. Ce contrôle illustre la disponibilité de la boucle asynchrone sous deux requêtes. Il ne mesure pas le débit en forte charge.
 
 Le bouton Arrêter ferme la connexion. Le moteur retire une requête en attente ou interrompt le processus actif puis libère sa place. PostgreSQL conserve le texte, les paramètres et les extraits des tours terminés. Une demande interrompue pendant la génération ne crée aucun tour partiel dans l’essai du chapitre 9.
 
-> Contrat et concurrence, docs/testing/M5.md et docs/benchmarks/m5_local.json. Traitement des interruptions, app/chat.py et scripts/chat_worker.py.
+> Contrat et concurrence, docs/testing/M5.md et docs/benchmarks/m5_local.json. Traitement des interruptions, app/api/routes/chat.py et scripts/chat_worker.py.
 
 # 7. Vérifier une réponse dans l’interface
 
@@ -254,18 +255,18 @@ Lorsque le moteur natif s’arrête, /health reste à 200 tandis que /ready pass
 
 TelecomCopilot permet à un technicien de passer d’un code d’erreur à un contrôle documenté. Dans la comparaison de production, l’utilisateur peut lire les deux diagnostics, examiner les quatre extraits et retrouver l’échange après redémarrage. Il peut aussi interrompre un calcul qui ne lui est plus utile.
 
-## La principale limite se situe dans le choix des phrases
+## Du classement à la réponse
 
 Le rejeu du sélecteur retrouve les codes attendus sur les 27 questions traitables. Pourtant, après réduction du contexte, seules 17 questions conservent l’intégralité de leurs extraits de référence. La copie intégrale d’un paragraphe n’est pas toujours nécessaire. En revanche, supprimer une condition ou remplacer une action par une autre peut modifier la décision du technicien.
 
-Je propose de conserver l’action demandée et les conditions qui s’y rattachent. Une question sur le suivi d’un événement doit garder l’instruction de consultation des journaux. Il faudra mesurer l’effet de cette règle sur des cas inédits et conserver les refus au dénominateur.
+## Ce qui change dans la V2
 
-## Deux conditions pour élargir l’usage
+Un plan structuré de Qwen distingue le catalogue, l’aide et le diagnostic. Le catalogue présente les titres de l’instantané. Pour une explication, la recherche combine les rangs dense et lexical puis BGE reclasse au plus vingt passages. La sélection réserve des places aux codes et aux sections demandés. Le technicien peut consulter le passage original et distinguer le score brut de sa transformation par une sigmoïde.
 
-La première concerne la qualité. Une personne doit revoir les propositions sans connaître les prédictions, notamment les six formulations signalées. Après constitution d’un jeu accepté, l’évaluation Ragas pourra mesurer la fidélité, la pertinence et la qualité du contexte. La cible de fidélité de 0,85 reste un objectif.
+Sur 72 questions contenant des codes explicites, les filtres et la fusion ont conservé les identifiants demandés dans tous les lots de candidats. Le calcul emploie E5, un cosinus en mémoire et BM25 sur 239 passages. Cet essai s’arrête avant le reclassement. Il ne mesure ni la compréhension des questions ni la qualité des réponses.
 
-La seconde concerne le délai. L’essai de comparaison a duré 15,80 s et aucun des douze envois de suggestions n’a respecté 800 ms. Une expérience utile serait de précharger le modèle tout en conservant l’interruption du travail et le contrôle avant affichage. Il faudrait alors comparer le temps du premier mot visible, la mémoire et la qualité sous plusieurs requêtes simultanées.
+## Conditions de validation
 
-Le périmètre actuel reste celui d’une aide locale à la consultation documentaire. Une utilisation partagée exigerait également de protéger les accès aux conversations et de définir une politique de conservation des données.
+Les mesures de production et les captures précédentes concernent les versions historiques. La V2 doit encore être vérifiée avec les modèles et les conteneurs actifs. Les 140 scénarios préparés complètent la revue humaine. Il faut au moins 15 questions métier acceptées sur les six catégories avant de mesurer les quatre indicateurs Ragas. La cible de fidélité reste fixée à 0,85.
 
-> Limites de la revue, docs/testing/M4-evaluation.md. Décisions à renseigner, docs/review/M4-saisie.csv. État des critères, docs/planning/Plan-TelecomCopilot.md.
+> Recette et limites, docs/testing/V2.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.
