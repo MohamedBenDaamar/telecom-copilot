@@ -277,7 +277,32 @@ def evaluate_populations(rows, score_batch):
     return scores, summaries
 
 
-def measure_rows(rows, *, openai_model=None, allow_openai=False):
+def resume_scores(batch, names, folder, score_batch):
+    """Keep completed measurements, including missing values, across interruptions."""
+    results = []
+    for i, row in enumerate(batch, 1):
+        key = fingerprint([row, names])
+        path = folder / f"{names[0]}-{key}.json"
+        if not path.exists():
+            print(f"Ragas {names[0]} + {names[1]} · {i}/{len(batch)}", flush=True)
+            (values,) = score_batch([row], names)
+            scores = {
+                name: float(values[name])
+                if values.get(name) is not None and math.isfinite(values[name])
+                else None
+                for name in names
+            }
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"key": key, "scores": scores}, allow_nan=False))
+            tmp.replace(path)
+        saved = json.loads(path.read_text())
+        if saved["key"] != key or set(saved["scores"]) != set(names):
+            raise ValueError(f"Invalid saved result: {path}")
+        results.append(saved["scores"])
+    return results
+
+
+def measure_rows(rows, *, openai_model=None, allow_openai=False, checkpoint=None):
     if openai_model is not None:
         require_openai(allow_openai, openai_model)
     if not rows:
@@ -315,19 +340,33 @@ def measure_rows(rows, *, openai_model=None, allow_openai=False):
             run_config=RunConfig(max_workers=1, max_retries=1, timeout=180),
         ).scores
 
-    scores, summaries = evaluate_populations(rows, score_batch)
+    def run(batch, names):
+        if checkpoint is None:
+            return score_batch(batch, names)
+        return resume_scores(batch, names, checkpoint, score_batch)
+
+    scores, summaries = evaluate_populations(rows, run)
     return scores, summaries, llm_name, embedding_name
 
 
 def evaluate_file(
-    golden: Path, traces: Path, output: Path, *, openai_model=None, allow_openai=False
+    golden: Path,
+    traces: Path,
+    output: Path,
+    *,
+    openai_model=None,
+    allow_openai=False,
+    checkpoint=None,
 ):
     if output.exists():
         raise FileExistsError(output)
     cases = load_reviewed_golden(golden)
     rows, outcomes = load_traces(traces, cases)
     scores, summaries, llm_name, embedding_name = measure_rows(
-        rows, openai_model=openai_model, allow_openai=allow_openai
+        rows,
+        openai_model=openai_model,
+        allow_openai=allow_openai,
+        checkpoint=checkpoint,
     )
     eligible_ids = [case["id"] for case in cases if case["answerable"]]
     result = {
