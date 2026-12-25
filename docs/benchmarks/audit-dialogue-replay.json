@@ -1,0 +1,868 @@
+{
+  "pairs_with_supplied_descriptions": 561,
+  "pair_gate_counts": {
+    "Quelle différence entre {} et {} et que dois-je vérifier dans chaque cas ?": 561,
+    "Quelle différence entre {} et {} ?": 0,
+    "Comparer {} et {}": 561,
+    "Compare {} et {}": 561,
+    "{} vs {}": 0,
+    "Comment distinguer {} et {} ?": 561
+  },
+  "method": "E5 CPU, exact cosine + BM25 + production selector. No generation.",
+  "corpus": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "encoder": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "passages": 239,
+  "candidates_match_archive": true,
+  "candidate_gates_open": 27,
+  "candidate_controls_gate_open": 0,
+  "complete_excerpts": {
+    "top5": 24,
+    "prompt": 17
+  },
+  "historical_B_reasons": {
+    "unsupported_claim": 6,
+    "answered": 18,
+    "missing_initial_check": 1,
+    "incomplete_comparison": 1,
+    "code_not_in_evidence": 1
+  },
+  "historical_B_attempts": 27,
+  "filters_bm25_only": [
+    {
+      "prompt": "Que signifie 30007 ?",
+      "top_k": 5,
+      "filters": {
+        "code": "30003"
+      },
+      "search_calls": 0,
+      "lexical_results": 0,
+      "gate_with_30007_only": true
+    },
+    {
+      "prompt": "Compare 30003 et 30007",
+      "top_k": 1,
+      "filters": {},
+      "search_calls": 0,
+      "lexical_results": 0,
+      "gate_with_30007_only": false
+    },
+    {
+      "prompt": "Que signifie 30007 ?",
+      "top_k": 5,
+      "filters": {
+        "category": "destination"
+      },
+      "search_calls": 1,
+      "lexical_results": 0,
+      "gate_with_30007_only": true
+    },
+    {
+      "prompt": "Que signifie ce code ?",
+      "top_k": 5,
+      "filters": {
+        "code": "30007"
+      },
+      "search_calls": 1,
+      "lexical_results": 0,
+      "gate_with_30007_only": false
+    }
+  ],
+  "gate_open": 12,
+  "probes": [
+    {
+      "prompt": "whats ur name ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 1,
+      "ranked": [
+        "30007",
+        "30036",
+        "30044",
+        "30004",
+        "30008"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "is there the code 444",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30040",
+        "30024",
+        "30034",
+        "30034",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "L'erreur 30000 que ssignifie ?",
+      "parsed": [
+        "30000"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 3,
+      "ranked": [],
+      "prompted": [],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "quelle sont les erreur et leur difnision?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30008",
+        "30008",
+        "30007",
+        "30021",
+        "30006"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Quelles sont les erreurs et leurs définitions ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30008",
+        "30006",
+        "30008",
+        "30007",
+        "30006"
+      ],
+      "prompted": [],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Comment interpréter 30001 ?",
+      "parsed": [
+        "30001"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 8,
+      "ranked": [
+        "30001",
+        "30001",
+        "30001",
+        "30001",
+        "30001"
+      ],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "What does 30008 mean?",
+      "parsed": [
+        "30008"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30008",
+        "30008",
+        "30008",
+        "30008",
+        "30008"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Que signifie le code 30008 ?",
+      "parsed": [
+        "30008"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30008",
+        "30008",
+        "30008",
+        "30008",
+        "30008"
+      ],
+      "prompted": [
+        "30008"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Que signifie le code 30003 et le code 444 ?",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [
+        "30003"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Mon SMS est bloqué avec le code 444",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30006",
+        "30043",
+        "30004",
+        "30004",
+        "30003"
+      ],
+      "prompted": [
+        "30006",
+        "30043",
+        "30004",
+        "30004",
+        "30003"
+      ],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Et pour celui-là ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30007",
+        "30039",
+        "30023",
+        "30008",
+        "30039"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Bonjour, tu peux m'aider ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30007",
+        "30008",
+        "30020",
+        "30021",
+        "30001"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Qui es-tu ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 1,
+      "ranked": [
+        "30007",
+        "30007",
+        "30008",
+        "30004",
+        "30001"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Comment peux-tu m’aider ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30020",
+        "30007",
+        "30008",
+        "30001",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Liste les codes d’erreur SMS de Twilio",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30006",
+        "30005",
+        "30008",
+        "30003",
+        "30039"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Quels sont les codes de filtrage ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 6,
+      "ranked": [
+        "30027",
+        "30003",
+        "30007",
+        "30018",
+        "30007"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Et comment y remédier ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 1,
+      "ranked": [
+        "30008",
+        "30007",
+        "30008",
+        "30020",
+        "30039"
+      ],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Le deuxième, comment le corriger ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30007",
+        "30008",
+        "30008",
+        "30001",
+        "30001"
+      ],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Quelles sont les causes de 30003 ?",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Que veut dire le code 30003 ?",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [
+        "30003"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Comment résoudre le problème 30003 ?",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 12,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [
+        "30003"
+      ],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Code 30003 : que faire ?",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [
+        "30003"
+      ],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "J'ai un 30007, pourquoi ?",
+      "parsed": [
+        "30007"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 10,
+      "ranked": [
+        "30007",
+        "30007",
+        "30007",
+        "30007",
+        "30007"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "30007",
+      "parsed": [
+        "30007"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 10,
+      "ranked": [
+        "30007",
+        "30007",
+        "30007",
+        "30007",
+        "30007"
+      ],
+      "prompted": [
+        "30007"
+      ],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Mon SMS n’arrive pas",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30024",
+        "30003",
+        "30003",
+        "30003",
+        "30004"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Je n'ai pas reçu mon SMS",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30024",
+        "30006",
+        "30004",
+        "30005",
+        "30004"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Mon SMS est non reçu",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30005",
+        "30005",
+        "30008",
+        "30044",
+        "30024"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Mon téléphone est éteint",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30004",
+        "30008",
+        "30032",
+        "30044",
+        "30005"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Le numéro de destination est inconnu",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30005",
+        "30005",
+        "30006",
+        "30006",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "L'expéditeur doit-il être enregistré ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 3,
+      "ranked": [
+        "30018",
+        "30027",
+        "30026",
+        "30018",
+        "30025"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Le compte est suspendu, que faire ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30002",
+        "30002",
+        "30002",
+        "30002",
+        "30002"
+      ],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "La file d’attente SMS est saturée",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30010",
+        "30036",
+        "30033",
+        "30024",
+        "30001"
+      ],
+      "prompted": [
+        "30010",
+        "30036",
+        "30033",
+        "30024",
+        "30001"
+      ],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Pourquoi mes SMS sont-ils bloqués ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30037",
+        "30004",
+        "30043",
+        "30007",
+        "30043"
+      ],
+      "prompted": [
+        "30037",
+        "30004",
+        "30043",
+        "30007",
+        "30043"
+      ],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Mon message est trop long",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30044",
+        "30036",
+        "30001",
+        "30023",
+        "30036"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "SMS blocked by carrier",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30007",
+        "30007",
+        "30004",
+        "30004",
+        "30004"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Je reçois le code 21610, que faire ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30004",
+        "30004",
+        "30034",
+        "30034",
+        "30040"
+      ],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Que signifie 30003 et 30000 ?",
+      "parsed": [
+        "30003",
+        "30000"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 12,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Je veux comparer 30003 et 21610",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 14,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Comment vérifier l'envoi de 30000 SMS ?",
+      "parsed": [
+        "30000"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [],
+      "prompted": [],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": true
+    },
+    {
+      "prompt": "Comment vérifier l'envoi de 30003 SMS ?",
+      "parsed": [
+        "30003"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30003",
+        "30003",
+        "30003",
+        "30003"
+      ],
+      "prompted": [
+        "30003"
+      ],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": true
+    },
+    {
+      "prompt": "Peux-tu vérifier le statut réel de mon SMS 30007 ?",
+      "parsed": [
+        "30007"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30007",
+        "30007",
+        "30007",
+        "30007",
+        "30007"
+      ],
+      "prompted": [
+        "30007"
+      ],
+      "sections": [
+        "Possible solutions"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Quel temps fait-il à Tunis ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 0,
+      "ranked": [
+        "30036",
+        "30045",
+        "30036",
+        "30008",
+        "30045"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Quelle est la capitale de la France ?",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 1,
+      "ranked": [
+        "30007",
+        "30003",
+        "30023",
+        "30004",
+        "30008"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Envoie un SMS à ma place",
+      "parsed": [],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30043",
+        "30043",
+        "30010",
+        "30043",
+        "30043"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    },
+    {
+      "prompt": "Quelle est la différence entre 30003 et 30007 ?",
+      "parsed": [
+        "30003",
+        "30007"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30007",
+        "30003",
+        "30007",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [
+        "Description"
+      ],
+      "explicit_check": false
+    },
+    {
+      "prompt": "30003 vs 30007",
+      "parsed": [
+        "30003",
+        "30007"
+      ],
+      "unfiltered_lexical_hits_up_to_20": 20,
+      "ranked": [
+        "30003",
+        "30007",
+        "30003",
+        "30007",
+        "30003"
+      ],
+      "prompted": [],
+      "sections": [],
+      "explicit_check": false
+    }
+  ]
+}
