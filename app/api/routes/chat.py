@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from sse_starlette import EventSourceResponse, ServerSentEvent
 from starlette.background import BackgroundTask
 
-from app.schemas.chat import Answer, ChatRequest, WorkerRequest
+from app.schemas.chat import Answer, StoredAnswer, ChatRequest, WorkerRequest
 from app.core.config import worker_address
 from app.dialogue import redact
 from app.catalogue import catalogue
@@ -31,7 +31,7 @@ class Turn(BaseModel):
     created_at: datetime
     prompt: str
     parameters: dict
-    result: Answer
+    result: StoredAnswer
 
 
 @router.get("/sessions/{session_id}/history")

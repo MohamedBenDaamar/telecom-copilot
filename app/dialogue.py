@@ -281,7 +281,7 @@ def page_entries(route: Route):
     return [catalogue()[c] for c in route.codes]
 
 
-def definitions(route: Route) -> str:
+def listing(route: Route) -> str:
     return "\n\n".join(
-        f"{d['code']} — {d['content']} [C{i}]." for i, d in enumerate(page_entries(route), 1)
+        f"{d['code']} — {d['title']} [C{i}]." for i, d in enumerate(page_entries(route), 1)
     )

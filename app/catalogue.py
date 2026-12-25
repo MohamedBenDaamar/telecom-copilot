@@ -1,12 +1,10 @@
-"""Localised document metadata. Diagnostics use the original evidence, never the summaries."""
+"""Build the public catalogue and the evidence registry from the same immutable snapshot."""
 
-import csv
 import json
 from pathlib import Path
 from functools import lru_cache
 
 from app.retrieval.corpus import digest
-from app.generation import complete_context
 from app.retrieval.index import passages
 
 ROOT = Path(__file__).resolve().parents[1] / "deployment"
@@ -23,37 +21,29 @@ def snapshot() -> list[dict]:
 
 @lru_cache(maxsize=1)
 def verified_passages() -> dict[str, dict]:
-    docs = snapshot()
-    sections = {
-        (doc["source"], s["section"]): s["content"] for doc in docs for s in doc["sections"]
-    }
-    return {h["id"]: complete_context(h, sections)["payload"] for h in passages(docs, 256)}
+    return {h["id"]: h["payload"] for h in passages(snapshot(), 256)}
 
 
-@lru_cache(maxsize=1)
-def catalogue() -> dict[str, dict]:
-    docs = snapshot()
-    with (ROOT / "catalogue.fr.csv").open(encoding="utf-8", newline="") as stream:
-        entries = list(csv.DictReader(stream, delimiter=";"))
+def build_catalogue(docs: list[dict]) -> dict[str, dict]:
     openings = {
         p["payload"]["code"]: p
         for p in passages(docs, 256)
         if p["payload"]["section"] == "Description" and not p["payload"]["offset"]
     }
-    if len(entries) != len(docs) or {e["code"] for e in entries} != set(openings):
-        raise ValueError("Document translations and snapshot differ")
+    if len(openings) != len(docs):
+        raise ValueError("Each document needs its own code and description")
     result = {}
-    for e in entries:
-        code = e["code"]
+    for doc in sorted(docs, key=lambda d: d["code"]):
+        code = doc["code"]
         p = openings[code]
         source = p["payload"]
         if source["source"] != f"https://www.twilio.com/docs/api/errors/{code}":
             raise ValueError("Invalid document link")
         result[code] = dict(
             code=code,
-            title=e["label"],
-            scope=e["scope"],
-            content=e["summary"],
+            title=source["title"].removeprefix(code + ": ").strip(),
+            scope=source["category"],
+            content=next(s["content"] for s in doc["sections"] if s["section"] == "Description"),
             category=source["category"],
             source=source["source"],
             passage_id=p["id"],
@@ -61,3 +51,8 @@ def catalogue() -> dict[str, dict]:
             excerpt=source["content"],
         )
     return result
+
+
+@lru_cache(maxsize=1)
+def catalogue() -> dict[str, dict]:
+    return build_catalogue(snapshot())

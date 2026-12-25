@@ -22,7 +22,7 @@ export default function Explorer({incidents}: {incidents: Incident[]}) {
           <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
         </svg>
         <input type="search" value={query} onChange={e=>setQuery(e.target.value)}
-          aria-label="Rechercher une fiche" placeholder="Code ou symptôme, par ex. 30007 ou filtré"/>
+          aria-label="Rechercher une fiche" placeholder="Code ou symptôme, par ex. 30007 ou filtered"/>
       </div>
       <select aria-label="Catégorie des fiches" value={category} onChange={e=>setCategory(e.target.value)}>
         <option value="">Toutes les catégories</option>
@@ -44,7 +44,7 @@ export default function Explorer({incidents}: {incidents: Incident[]}) {
           {active.excerpt && <details key={active.code}><summary>Extrait original</summary>
             <blockquote lang="en">{active.excerpt}</blockquote></details>}
           <a href={active.source} target="_blank" rel="noreferrer">Consulter la fiche Twilio ↗</a>
-          <small>Résumé en français · Documentation Twilio</small>
+          <small>Description originale · Documentation Twilio</small>
         </article> : <article><h2>Aucune fiche trouvée</h2>
           <p>Essayez un autre terme ou élargissez la catégorie.</p>
           <button onClick={()=>{setQuery('');setCategory('')}}>Effacer la recherche</button></article>}

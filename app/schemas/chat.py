@@ -6,7 +6,7 @@ from uuid import UUID, uuid4
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.catalogue import catalogue, verified_passages
-from app.dialogue import Memory, Route, definitions, guidance, page_entries
+from app.dialogue import Memory, Route, listing, guidance, page_entries
 from app.generation import CITATION, ERROR_CODE, sentences
 
 
@@ -41,7 +41,7 @@ class Citation(BaseModel):
     score: float | None = Field(ge=0, le=1)
 
 
-class Answer(BaseModel):
+class StoredAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: Literal["answered", "abstained", "guidance", "partial"]
     route: Route | None = None
@@ -56,6 +56,8 @@ class Answer(BaseModel):
     generation_ms: float = Field(ge=0)
     validation_ms: float = Field(ge=0)
 
+
+class Answer(StoredAnswer):
     @model_validator(mode="after")
     def verify_binding(self):
         cited = {c.citation_id: c for c in self.citations}
@@ -98,7 +100,7 @@ class Answer(BaseModel):
             raise ValueError("Invalid citations")
         if route and route.tool in ("catalogue", "lookup"):
             cards = page_entries(route)
-            if self.answer != definitions(route) or len(cards) != len(cited):
+            if self.answer != listing(route) or len(cards) != len(cited):
                 raise ValueError("Invalid catalogue text")
             for i, (card, c) in enumerate(zip(cards, self.citations, strict=True), 1):
                 if (
@@ -179,7 +181,7 @@ def tool_result(route: Route, planning_ms: float) -> Answer:
     return Answer(
         status=("partial" if route.missing else "answered") if direct else "guidance",
         route=route,
-        answer=definitions(route) if direct else guidance(route),
+        answer=listing(route) if direct else guidance(route),
         notice=guidance(route) if direct and route.missing else None,
         citations=citations,
         abstention_reason=None,

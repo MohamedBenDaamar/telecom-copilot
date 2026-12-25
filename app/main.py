@@ -120,7 +120,7 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
 
     @api.get("/api/v1/catalogue")
     async def get_catalogue() -> list[dict]:
-        """Fiches de la version publiée, avec extrait anglais et résumé français."""
+        """Fiches de la version publiée, avec titre, description et extrait original."""
         return list(catalogue().values())
 
     @api.get("/api/v1/examples")

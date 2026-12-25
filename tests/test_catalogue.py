@@ -22,3 +22,19 @@ def test_public_catalogue_is_complete_and_each_link_resolves_to_an_indexed_descr
         assert card["excerpt"] == p["content"]
         assert p["section"] == "Description" and p["offset"] == 0
         assert all(card[k] == p[k] for k in ("category", "code", "source"))
+
+
+def test_snapshot_alone_controls_addition_and_removal():
+    from app.catalogue import build_catalogue, snapshot
+
+    item = {
+        **snapshot()[0],
+        "code": "39991",
+        "title": "39991: Temporary subject",
+        "source": "https://www.twilio.com/docs/api/errors/39991",
+        "sections": [{"section": "Description", "content": "New source."}],
+    }
+    cards = build_catalogue([*snapshot(), item])
+    assert cards["39991"]["content"] == "New source."
+    assert cards["39991"]["title"] == "Temporary subject"
+    assert "39991" not in build_catalogue(snapshot())

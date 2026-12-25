@@ -28,4 +28,6 @@
 !scripts/production.py
 !deployment/
 !deployment/twilio.json
-!deployment/catalogue.fr.csv
+
+!app/**/
+!app/**/*.py

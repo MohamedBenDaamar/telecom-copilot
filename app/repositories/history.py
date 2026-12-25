@@ -6,7 +6,7 @@ from sqlalchemy import delete, insert, select
 from app.models.turn import metadata, turns
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from app.schemas.chat import Answer, ChatRequest
+from app.schemas.chat import StoredAnswer, ChatRequest
 from app.dialogue import Memory, redact
 
 
@@ -18,7 +18,7 @@ class History:
         async with self.engine.begin() as conn:
             await conn.run_sync(metadata.create_all)
 
-    async def save(self, request_id: UUID, chat: ChatRequest, result: Answer):
+    async def save(self, request_id: UUID, chat: ChatRequest, result: StoredAnswer):
         async with self.engine.begin() as conn:
             await conn.execute(
                 insert(turns).values(
@@ -41,7 +41,7 @@ class History:
             rows = list((await conn.execute(query)).mappings())
         history = []
         for row in reversed(rows):
-            result = Answer.model_validate(row["result"])
+            result = StoredAnswer.model_validate(row["result"])
             route = result.route
             codes = list(dict.fromkeys(c.code for c in result.citations))
             if codes:
