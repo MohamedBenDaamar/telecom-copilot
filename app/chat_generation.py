@@ -63,11 +63,14 @@ class ChatInstruct(NativeInstruct):
         )
         return NativeInstruct.cite_phrase(phrase, item, code)
 
-    def generate_with_timings(self, question, evidence, *, repair_reason=None):
+    def generate_with_timings(self, question, evidence, *, repair_reason=None, guidance=""):
         focus = focused_evidence(question, evidence)
-        guidance = ""
         if focus is not evidence:
-            guidance = (
+            if len({item.code for item in focus}) == 2 and re.search(
+                r"\b(?:distinguer|différencier)\b", question, re.I
+            ):
+                return self.contrast(question, focus, guidance=guidance)
+            guidance += (
                 " Pour chaque extrait, donne une seule phrase courte en français, sans anglicisme. "
                 "Description : traduis le sens précis du code, en conservant toutes les alternatives "
                 "et leurs conditions. Possible solutions : donne uniquement la première vérification "
@@ -75,15 +78,11 @@ class ChatInstruct(NativeInstruct):
                 "Ne répète pas le code dans la phrase, il sera ajouté automatiquement. "
                 "Vocabulaire : unreachable = injoignable, device = téléphone, wireless plan = forfait mobile."
             )
-            if len({item.code for item in focus}) == 2 and re.search(
-                r"\b(?:distinguer|différencier)\b", question, re.I
-            ):
-                return self.contrast(question, focus)
         return super().generate_with_timings(
             question, focus, repair_reason=repair_reason, guidance=guidance
         )
 
-    def contrast(self, question, evidence):
+    def contrast(self, question, evidence, *, guidance=""):
         """Present both sides together while keeping one source per claim."""
         start = time.perf_counter()
         choices = {item.citation_id: item for item in evidence}
@@ -100,7 +99,7 @@ class ChatInstruct(NativeInstruct):
             "source (identifiant C de l’extrait) et phrase (phrase complète). "
             "Si les informations manquent, retourne une liste vide."
         )
-        raw, first, _ = self.complete(context + "\n" + question, 400, system)
+        raw, first, _ = self.complete(context + "\n" + question, 400, system + guidance)
         self.raw_output = [{"completion": raw, "finish_reason": self.last_finish_reason}]
         self.retryable_output = False
         claims = []

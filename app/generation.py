@@ -328,7 +328,7 @@ class NativeInstruct:
         first = None
         self.raw_output = []
         self.retryable_output = False
-        answer = []
+        answer: list[str] = []
         for code in list(dict.fromkeys(ERROR_CODE.findall(question))) or [None]:
             choices = {item.citation_id: item for item in evidence if not code or item.code == code}
             context = "\n\n".join(
@@ -388,7 +388,7 @@ class NativeInstruct:
                 answer = []
                 break
             answer.extend(claims)
-        unique = {}
+        unique: dict[str, str] = {}
         for sentence in answer:
             unique.setdefault(_normalise(CITATION.sub("", sentence)), sentence)
         return " ".join(unique.values()) or "[ABSTAIN]", first, (time.perf_counter() - start) * 1000
@@ -501,7 +501,7 @@ class ExtractiveGenerator:
     def generate(self, question: str, evidence: list[Evidence]) -> str:
         if not relevant(question, evidence):
             return "[ABSTAIN]"
-        usable = {}
+        usable: dict[str, tuple[Evidence, str]] = {}
         for item in evidence:
             parts = sentences(item.content)
             for part in parts[int(item.offset > 0 and not item.sentence_aligned) :]:
@@ -581,7 +581,7 @@ class GroundedAnswerGenerator:
         )
         initial_checks = set()
         requested_check = CHECK_REQUEST.search(question)
-        supported_checks = set()
+        supported_checks: set[str] = set()
         for sentence in sentences(raw):
             if not sentence.strip():
                 continue

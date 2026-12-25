@@ -34,7 +34,7 @@ class BM25:
         self.frequencies = [Counter(terms) for terms in self.terms]
         self.lengths = [len(terms) for terms in self.terms]
         self.average_length = sum(self.lengths) / len(self.lengths)
-        document_frequency = Counter()
+        document_frequency: Counter[str] = Counter()
         for terms in self.terms:
             document_frequency.update(set(terms))
         count = len(points)
@@ -91,7 +91,7 @@ def rrf(dense: list[dict], lexical: list[dict], *, k: int = RRF_K, limit: int = 
         raise ValueError("RRF k must be positive")
     if not 1 <= limit <= CANDIDATE_LIMIT:
         raise ValueError(f"limit must be between 1 and {CANDIDATE_LIMIT}")
-    fused = {}
+    fused: dict[str, dict] = {}
     for source, hits in (("dense", dense), ("bm25", lexical)):
         for rank, hit in enumerate(hits[:limit], 1):
             row = fused.setdefault(
@@ -144,7 +144,7 @@ def section_rank(query: str, fused: list[dict]) -> list[dict]:
     codes = list(dict.fromkeys(re.findall(r"\b3\d{4}\b", query)))
     if not codes:
         # Keep the code at each rank for symptom-only queries.
-        groups = {}
+        groups: dict[str, list[dict]] = {}
         for hit in fused:
             groups.setdefault(hit["payload"]["code"], []).append(hit)
         ordered = {

@@ -35,13 +35,15 @@ def clean(line):
 
 
 def html_to_markdown(raw):
-    from bs4 import BeautifulSoup
+    from bs4 import BeautifulSoup, Tag
 
     soup = BeautifulSoup(raw, "html.parser")
     for node in soup.select("script,style,nav,footer,aside,button,svg"):
         node.decompose()
     lines = []
     for tag in soup.find_all(["h1", "h2", "h3", "h4", "p", "li"]):
+        if not isinstance(tag, Tag) or not tag.name:
+            continue
         if tag.name in {"p", "li"} and tag.find_parent("li"):
             continue
         prefix = "#" * int(tag.name[1]) + " " if tag.name.startswith("h") else ""
@@ -55,7 +57,7 @@ def parse(row, raw):
     if not heading:
         raise ValueError(f"{code}: missing matching article title")
     section = ""
-    parts = {}
+    parts: dict[str, list[str]] = {}
     seen = set()
     for line in raw[heading.end() :].splitlines():
         line = line.strip()
