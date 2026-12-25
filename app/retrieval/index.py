@@ -135,9 +135,14 @@ async def publish(http, name):
     await api(http, "POST", "/collections/aliases", {"actions": actions})
 
 
-async def search(http, vector, *, name=ALIAS, category=None, limit=5):
+async def search(http, vector, *, name=ALIAS, category=None, code=None, limit=5):
     body = {"query": vector, "limit": limit, "with_payload": True, "with_vector": False}
-    if category:
-        body["filter"] = {"must": [{"key": "category", "match": {"value": category}}]}
+    conditions = [
+        {"key": key, "match": {"value": value}}
+        for key, value in (("category", category), ("code", code))
+        if value
+    ]
+    if conditions:
+        body["filter"] = {"must": conditions}
     result = await api(http, "POST", f"/collections/{name}/points/query", body)
     return result["points"]

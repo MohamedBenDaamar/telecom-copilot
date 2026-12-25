@@ -4,3 +4,4 @@ uvicorn==0.34.3
 SQLAlchemy[asyncio]==2.0.41
 asyncpg==0.30.0
 httpx==0.28.1
+sse-starlette==3.0.3

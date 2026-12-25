@@ -29,6 +29,6 @@ async def connections():
             async def qdrant() -> bool:
                 return (await client.get("/readyz")).status_code == 200
 
-            yield postgres, qdrant
+            yield (postgres, qdrant), engine
     finally:
         await engine.dispose()

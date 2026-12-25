@@ -44,6 +44,9 @@ services:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       QDRANT_URL: http://qdrant:6333
+      CHAT_WORKER_HOST: host.docker.internal
+    extra_hosts:
+      - host.docker.internal:host-gateway
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:

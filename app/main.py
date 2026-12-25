@@ -5,6 +5,8 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Response
+from app.chat import router
+from app.history import History
 from pydantic import BaseModel, HttpUrl, TypeAdapter
 
 Check = Callable[[], Awaitable[bool]]
@@ -48,11 +50,15 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             return
         from app.storage import connections
 
-        async with connections() as live_checks:
+        async with connections() as (live_checks, engine):
             api.state.checks = live_checks
+            api.state.history = History(engine)
+            await api.state.history.initialize()
             yield
 
     api = FastAPI(title="TelecomCopilot", version="0.1.0", lifespan=lifespan)
+
+    api.include_router(router)
 
     @api.get("/health")
     async def health() -> dict[str, str]:

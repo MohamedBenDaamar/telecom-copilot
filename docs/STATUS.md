@@ -1,6 +1,16 @@
 # État de coordination
 
-25 décembre 2026 · Reprise M4 sur `feat/m4-grounded-generation`
+25 décembre 2026 · M5 sur `feat/m5-streaming-api`, base M4 gelée à `4773fbe`
+
+## M5 · vérifications locales du 25 décembre
+
+Les deux flux simultanés ont produit deux et quatre citations sur l’index de 239 passages. Pendant la génération, la sonde de vie a répondu en 12,276 ms. La comparaison a livré son premier fragment à curl après 42,302 s. L’arrêt du client pendant une autre génération a provoqué la fin du PID 48145 avec le code −9. La session interrompue est restée vide. Les trois tours terminés, dont une abstention météo, sont identiques après redémarrage de PostgreSQL et du backend. [Flux](benchmarks/m5_local.json) · [Relecture](benchmarks/m5_restart.json)
+
+Les deux premiers essais de comparaison se sont abstenus. Le parcours M5 distribue désormais les places entre les codes explicitement demandés et privilégie le début des sections pertinentes. La génération et ses contrôles restent ceux de M4. La formulation française, la lenteur et les trois critères de M4 restent à traiter. [Premiers essais](benchmarks/m5_comparison_trials.json)
+
+M5-01, M5-02 et M5-03 disposent de leurs preuves locales. Les 128 tests standard ont réussi et les trois tests facultatifs ont réussi séparément hors ligne. [Recette M5](testing/M5.md) · [Chapitre 6](report/chapters/06-api-conversation.md) · [Exemples HTTP](../requests.http)
+
+La suite prévue est la revue de M5, puis l’intégration navigateur de M6 avec mesure à réception et arrêt par AbortController. Le moteur natif reste nécessaire. Aucun appel payant, aucune publication et aucune fusion. Les 30 décisions humaines restent en attente.
 
 ## Dernière itération M4 · confirmation locale
 
@@ -117,3 +127,7 @@ C corrigé a retenu 15 réponses sur les 27 cas traitables. Sur SMS-06, C cite l
 La première campagne de sections a révélé un refus excessif lorsque la fiche permet explicitement d’isoler le type d’expéditeur ou le contenu. Le correctif conserve le contrôle des affirmations supplémentaires. La confirmation des quatre modes utilise des reçus distincts `m4_confirm_`. Le contrôle Ragas synthétique avec le juge local a produit deux résultats finis pour chacune des métriques de contexte et un pour chacune des métriques de réponse sur deux exemples dont une abstention. [Dénominateurs synthétiques](benchmarks/m4_sections_ragas_synthetic.json)
 
 Confirmation B et S avec le correctif ciblé. Chaque variante a retenu 18/27 réponses et s’est abstenue sur les trois demandes hors périmètre. Les preuves ordonnées coïncident intégralement avec les essais précédents de chaque mode. Dans les deux modes, seule SMS-02 passe d’une abstention à une réponse. SMS-06 demeure une abstention. [B de confirmation](benchmarks/m4_confirm_B.json) · [S de confirmation](benchmarks/m4_confirm_S.json)
+
+## M5 · ouverture sur feat/m5-streaming-api
+
+M4 est gelé au commit `4773fbe` avec ses trois critères ouverts et 30 décisions en attente. Le plan de la séance 4 est écrit avant implémentation. Les résultats de recette M5 restent à établir. [Plan M5](planning/Plan-M5.md)

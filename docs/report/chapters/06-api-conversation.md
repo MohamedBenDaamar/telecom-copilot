@@ -1,0 +1,31 @@
+# Chapitre 6 · Diffuser une réponse vérifiée et conserver ses sources
+
+## 6.1 Du diagnostic à la réponse
+
+Le technicien demande la différence entre les erreurs 30003 et 30007 et les contrôles à effectuer. Les deux premiers essais ont conduit à une abstention. La fusion des vingt premiers résultats, puis la sélection de cinq extraits en privilégiant les sections demandées, ont chacune laissé passer une proposition que le contrôle de support a rejetée. L’inspection du classement a montré que les instructions d’escalade arrivaient avant les premières vérifications. [Essais refusés](../../benchmarks/m5_comparison_trials.json)
+
+Pour une comparaison explicite, lorsque le nombre de places le permet et qu’aucun filtre ne fixe un code unique, le service lance la recherche hybride pour chaque code. Il alterne les résultats et donne la priorité au premier extrait disponible des sections pertinentes. Pour les autres requêtes, il conserve l’ordre de fusion RRF. Dans les deux parcours, la catégorie et le code éventuels s’appliquent aux recherches lexicale et vectorielle. Le score de fusion est divisé par son maximum théorique de 2/61. Ce score renseigne sur le classement du passage, sans estimer la probabilité de vérité de la réponse.
+
+Dans l’essai concurrent, quatre passages ont étayé la comparaison. Pour 30003, le modèle évoque un téléphone indisponible sur le réseau et propose de vérifier son alimentation et le signal. Pour 30007, il indique un filtrage possible par Twilio ou l’opérateur et recommande de contrôler la conformité de l’usage aux politiques de messagerie. Chaque code est associé à une description et à une solution. La formulation conserve des défauts, dont « inreachable » et l’alternance entre tutoiement et vouvoiement. Cet essai unique ne démontre pas une amélioration générale. Les trois critères de M4 restent ouverts.
+
+## 6.2 Ce que le technicien reçoit
+
+FastAPI accepte la question par POST sur `/api/v1/chat/stream`. Pydantic v2 valide le corps avant la recherche. Le serveur assigne un UUID de session si nécessaire et un UUID de requête à chaque tour. Un corps invalide produit HTTP 422. Si le moteur local est inaccessible à l’ouverture, l’API renvoie HTTP 500 avec un message générique. Une fois les en-têtes envoyés, une panne donne un événement terminal `error`.
+
+La bibliothèque sse-starlette transmet les événements `status` pendant le travail. Qwen3-4B produit sa proposition dans un processus natif. Le moteur conserve le texte brut jusqu’au contrôle de la pertinence, des assertions, des codes, des citations et de la complétude. Le backend vérifie encore les liens entre les marqueurs, les codes et les URL. Il envoie alors `sources`, puis le texte validé par fragments `token`. Une réponse refusée utilise une liste vide et une phrase d’abstention fixe. La question sur la météo a déclenché ce parcours malgré cinq passages retrouvés, avant tout appel au modèle.
+
+Cette mise en mémoire tampon retarde le premier mot visible. Pour la comparaison, le premier statut a été reçu en 62 ms. Le premier contenu brut a pris 3,573 s à partir du début de la génération. Le premier fragment visible est arrivé après 42,302 s et la fin du flux après 42,312 s depuis le lancement côté client. L’écart entre les deux derniers instants montre que la diffusion du texte validé est très brève. La majeure partie de l’attente précède l’affichage. Les durées incluent ici le démarrage des processus, le chargement des poids locaux et la concurrence, contrairement aux mesures à chaud du chapitre 5. [Chronométrage détaillé](../../testing/M5.md)
+
+## 6.3 Concurrence et interruption
+
+Le backend Docker communique par une connexion dédiée avec le moteur MLX sur le Mac. Deux processus de calcul au maximum s’exécutent simultanément sur les 16 Gio de mémoire unifiée. Le reste attend une place. Pendant les deux générations, la sonde de vie a répondu en 12,276 ms. Le premier diagnostic a fini en 31,238 s et la comparaison en 42,312 s. Ces mesures portent sur une paire de requêtes. Elles ne caractérisent pas le débit en forte charge.
+
+Une interruption du flux ferme la connexion avec le moteur. Le superviseur retire la tâche en attente ou tue le processus actif, attend sa terminaison puis libère la place. Pour l’essai d’annulation, le journal relie la déconnexion au processus 48145 en génération puis à sa sortie par signal 9. L’arrêt du calcul est ainsi observable indépendamment de l’arrêt de l’affichage. [Trace des événements et du processus](../../benchmarks/m5_local.json)
+
+## 6.4 Historique et limites
+
+Après émission du texte, une transaction asynchrone SQLAlchemy et asyncpg conserve la question, les paramètres, la réponse ou l’abstention, ainsi que les passages cités. L’événement `done` suit la validation de la transaction. Si la connexion se coupe après la validation en base, le tour peut exister même si le client n’a pas reçu cet événement. Le client peut le retrouver par son UUID dans `GET /api/v1/sessions/{session_id}/history`. Les tours suivent l’ordre d’insertion, qui peut différer de l’ordre de lancement.
+
+Après redémarrage de PostgreSQL et du backend, les trois tours et leurs six citations sont restés identiques. La session interrompue pendant le calcul est restée vide. [Contrôle de persistance](../../benchmarks/m5_restart.json)
+
+La session sert au regroupement des échanges. Le modèle reçoit seulement la question courante et ses preuves. La configuration locale exige encore le moteur natif sur le Mac. Le déploiement autonome et le bouton d’arrêt dans le navigateur devront être vérifiés aux jalons correspondants.

@@ -1,0 +1,258 @@
+[
+  {
+    "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+    "ranking": "RRF",
+    "top_k": 20,
+    "frames": [
+      {
+        "event": "status",
+        "data": {
+          "session_id": "2624cf43-85d4-4ec7-8067-8e9bdc9de5e5",
+          "request_id": "79e3b06f-cc2d-41e7-af80-b45b68b97cc6",
+          "phase": "retrieving"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "session_id": "2624cf43-85d4-4ec7-8067-8e9bdc9de5e5",
+          "request_id": "79e3b06f-cc2d-41e7-af80-b45b68b97cc6",
+          "phase": "loading"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "session_id": "2624cf43-85d4-4ec7-8067-8e9bdc9de5e5",
+          "request_id": "79e3b06f-cc2d-41e7-af80-b45b68b97cc6",
+          "phase": "generating"
+        }
+      },
+      {
+        "event": "sources",
+        "data": {
+          "sources": []
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "Je "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "ne "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "peux "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "pas "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "répondre "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "de "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "façon "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "fiable "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "avec "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "les "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "preuves "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "disponibles."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "session_id": "2624cf43-85d4-4ec7-8067-8e9bdc9de5e5",
+          "request_id": "79e3b06f-cc2d-41e7-af80-b45b68b97cc6",
+          "status": "abstained",
+          "abstention_reason": "unsupported_claim",
+          "retrieved": 20,
+          "timing_ms": {
+            "retrieval": 1115.795,
+            "model_first_raw_token": 4466.518,
+            "generation": 21565.97,
+            "validation": 2757.251,
+            "validated": 30644.337,
+            "first_public_token": 30644.632,
+            "total": 30656.64
+          }
+        }
+      }
+    ]
+  },
+  {
+    "prompt": "Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?",
+    "ranking": "RRF + section_rank",
+    "top_k": 5,
+    "frames": [
+      {
+        "event": "status",
+        "data": {
+          "session_id": "c9c8de03-1ccf-4eed-b6f7-e7304ffb586f",
+          "request_id": "24592a28-5690-4d33-b997-93fc5bf4b963",
+          "phase": "retrieving"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "session_id": "c9c8de03-1ccf-4eed-b6f7-e7304ffb586f",
+          "request_id": "24592a28-5690-4d33-b997-93fc5bf4b963",
+          "phase": "loading"
+        }
+      },
+      {
+        "event": "status",
+        "data": {
+          "session_id": "c9c8de03-1ccf-4eed-b6f7-e7304ffb586f",
+          "request_id": "24592a28-5690-4d33-b997-93fc5bf4b963",
+          "phase": "generating"
+        }
+      },
+      {
+        "event": "sources",
+        "data": {
+          "sources": []
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "Je "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "ne "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "peux "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "pas "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "répondre "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "de "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "façon "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "fiable "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "avec "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "les "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "preuves "
+        }
+      },
+      {
+        "event": "token",
+        "data": {
+          "text": "disponibles."
+        }
+      },
+      {
+        "event": "done",
+        "data": {
+          "session_id": "c9c8de03-1ccf-4eed-b6f7-e7304ffb586f",
+          "request_id": "24592a28-5690-4d33-b997-93fc5bf4b963",
+          "status": "abstained",
+          "abstention_reason": "unsupported_claim",
+          "retrieved": 5,
+          "timing_ms": {
+            "retrieval": 957.243,
+            "model_first_raw_token": 2017.751,
+            "generation": 16842.918,
+            "validation": 1808.701,
+            "validated": 24186.319,
+            "first_public_token": 24186.594,
+            "total": 24194.821
+          }
+        }
+      }
+    ]
+  }
+]

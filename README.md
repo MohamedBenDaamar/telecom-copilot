@@ -2,9 +2,11 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur BI-AI-3. Développement individuel.
 
+**M5 · Conversation locale** — [Essais sur 239 passages](docs/testing/M5.md) et [exemples HTTP](requests.http). Le backend diffuse les réponses vérifiées et conserve les tours terminés. Le moteur Qwen fonctionne sur le Mac. L’intégration dans le navigateur relève de M6.
+
 **M2 · Recherche vectorielle en console** — 34 fiches et 239 passages dans l’[essai de référence](docs/report/chapters/03-ingestion.md). Le découpage par défaut limite chaque extrait à 256 caractères.
 
-**M1 · Consultation locale** — Rechercher un code ou un symptôme parmi quatre fiches Twilio résumées en français. Ce filtre textuel sert à valider le parcours entre le navigateur et l’API. La recherche hybride et la génération de réponses seront évaluées séparément.
+**M1 · Consultation locale** — Rechercher un code ou un symptôme parmi quatre fiches Twilio résumées en français. Ce filtre textuel sert à valider le parcours entre le navigateur et l’API. Les chapitres 4 et 5 présentent les essais de recherche et de génération.
 
 - [Plan de réalisation et critères de recette](docs/planning/Plan-TelecomCopilot.md)
 - [Introduction du rapport](docs/report/chapters/01-cadrage.md)
@@ -32,7 +34,7 @@ La première commande crée `.env` avec un mot de passe aléatoire et préserve 
 |---|---|---|
 | Next.js | 127.0.0.1:3000 | Interface et lecture des états à chaque chargement |
 | FastAPI | 127.0.0.1:8000 | `/health` pour le processus, `/ready` pour les deux bases, `/api/v1/examples` pour les fiches |
-| PostgreSQL | 127.0.0.1:5435 | Base relationnelle persistante, réservée à l’historique |
+| PostgreSQL | 127.0.0.1:5435 | Historique des questions, réponses et citations |
 | Qdrant | 127.0.0.1:6333 | Stockage vectoriel persistant |
 
 Pour arrêter les services en conservant les données, exécuter `docker compose down`. Pour tester la persistance dans un projet temporaire indépendant, lancer `python3 scripts/check_storage.py`. Seuls les volumes de ce projet temporaire sont supprimés à la fin du contrôle.
@@ -73,6 +75,38 @@ Le banc M4 prend les cinq premiers passages RRF par défaut. L’option `--reran
 La [fiche comparative](docs/testing/M4.md) rassemble les mesures par configuration. Le [protocole](docs/planning/Plan-M4.md) précise les conditions de rejeu des preuves figées et d’activation du juge indépendant.
 
 Le chapitre 5 donne les commandes de rejeu Docker, de génération native sur Mac et d’évaluation locale avec Ragas, ainsi que les mesures et les refus enregistrés. [Chapitre 5](docs/report/chapters/05-evaluation-generation.md) · [État de coordination](docs/STATUS.md)
+
+## M5 · Interroger le modèle local
+
+La configuration testée associe Docker Desktop pour l’API, PostgreSQL et Qdrant à un moteur MLX sur Mac Apple Silicon. Utiliser l’index de M2 et le cache natif de M4. Pour préparer un Mac sans cache, après ingestion, copier l’instantané et l’encodeur depuis le volume puis télécharger une fois les poids publics de Qwen. Ignorer ce bloc si le cache est déjà prêt.
+
+```bash
+mkdir -p data/cache
+docker compose run --rm -T --no-deps ingest tar -C /srv/data/cache -cf - twilio.json 761b726dd34fb83930e26aab4e9ac3899aa1fa78 | tar -xkf - -C data/cache
+uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt python -c 'from app.generation import NativeInstruct; NativeInstruct()'
+```
+
+Depuis la racine, laisser ce terminal ouvert. Les ports supposent les valeurs par défaut. Si le port publié de Qdrant change, exporter `QDRANT_URL` avant le lancement.
+
+```bash
+docker compose up -d --build --wait backend
+HF_HUB_DISABLE_PROGRESS_BARS=1 uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt --with pydantic==2.11.7 python -m scripts.chat_worker >> data/cache/m5-worker.log 2>&1
+```
+
+Dans un deuxième terminal, suivre le flux sans mise en tampon par curl. Reprendre l’UUID de session du premier événement pour consulter l’historique ou poser une autre question.
+
+```bash
+curl -N -H 'Content-Type: application/json' http://127.0.0.1:8000/api/v1/chat/stream \
+  -d '{"prompt":"Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?","top_k":5}'
+read -r SESSION_ID
+curl "http://127.0.0.1:8000/api/v1/sessions/$SESSION_ID/history"
+```
+
+Le serveur accepte un `prompt` de 1 à 2 000 caractères après retrait des espaces périphériques, un UUID `session_id` facultatif et un `top_k` entier de 1 à 20 (5 par défaut). Les filtres facultatifs `filters.code` et `filters.category` se cumulent. Le code est une chaîne de cinq chiffres commençant par 3. [Swagger](http://127.0.0.1:8000/docs) indique les six catégories. L’UUID regroupe les tours sans injecter l’historique dans la question. Cet accès local sans authentification est réservé aux exemples publics.
+
+Les événements `status` signalent la progression. Le serveur attend la validation intégrale avant `sources` et les fragments `token`. Concaténer `text` sans ajouter d’espace. Une abstention fournit une liste vide et un texte fixe. `done` confirme l’écriture en base. Le temps `model_first_raw_token` part de la génération, `first_public_token` du début du traitement API. En concurrence, curl a reçu le premier fragment de la comparaison en 42,302 s. Interrompre curl avec Ctrl+C pendant la génération arrête le processus associé.
+
+Le contrôle `/ready` vérifie les bases. Le service natif écoute séparément sur la boucle locale au port 8768. Un corps invalide renvoie HTTP 422, un moteur inaccessible avant l’ouverture renvoie HTTP 500. En cours de flux, traiter `error` comme un échec terminal. [Recette reproductible](docs/testing/M5.md) · [Chapitre 6](docs/report/chapters/06-api-conversation.md)
 
 ## Vérifications du socle
 

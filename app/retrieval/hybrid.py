@@ -50,7 +50,14 @@ class BM25:
             [{"id": identifier, "payload": payload} for identifier, payload in points.items()]
         )
 
-    def search(self, query: str, *, category: str | None = None, limit: int = CANDIDATE_LIMIT):
+    def search(
+        self,
+        query: str,
+        *,
+        category: str | None = None,
+        code: str | None = None,
+        limit: int = CANDIDATE_LIMIT,
+    ):
         if not query.strip():
             return []
         if not 1 <= limit <= CANDIDATE_LIMIT:
@@ -61,6 +68,8 @@ class BM25:
             self.points, self.frequencies, self.lengths, strict=True
         ):
             if category and point["payload"]["category"] != category:
+                continue
+            if code and point["payload"]["code"] != code:
                 continue
             score = 0.0
             for term in query_terms:
@@ -213,6 +222,7 @@ async def hybrid_search(
     *,
     name: str = ALIAS,
     category: str | None = None,
+    code: str | None = None,
     candidates: int = CANDIDATE_LIMIT,
     limit: int = RESULT_LIMIT,
     reranker=None,
@@ -224,8 +234,8 @@ async def hybrid_search(
     if section_aware and reranker:
         raise ValueError("Select either section ranking or the cross-encoder")
     dense, lexical = await asyncio.gather(
-        search(http, vector, name=name, category=category, limit=candidates),
-        asyncio.to_thread(bm25.search, query, category=category, limit=candidates),
+        search(http, vector, name=name, category=category, code=code, limit=candidates),
+        asyncio.to_thread(bm25.search, query, category=category, code=code, limit=candidates),
     )
     fused = rrf(dense, lexical, limit=candidates)
     if section_aware:
