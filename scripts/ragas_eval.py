@@ -17,7 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.generation import CITATION, ERROR_CODE, sentences
+from app.generation import CITATION, ERROR_CODE, NativeInstruct, sentences
+from app.hosted import OPENAI_URL, require_openai
 
 URL = re.compile(r"https://www\.twilio\.com/docs/api/errors/(?P<code>[0-9]+)")
 
@@ -72,6 +73,20 @@ def load_traces(path: Path, cases: list[dict]):
     traces = document["traces"]
     if not isinstance(traces, list) or len(traces) != len(cases):
         raise ValueError("Trace count does not match the golden question count")
+    if document.get("configuration") in ("A", "B", "C", "D"):
+        from scripts.m4_grounded_eval import evidence_hash
+
+        if evidence_hash(traces) != document.get("evidence_sha256"):
+            raise ValueError("Campaign evidence fingerprint mismatch")
+        for trace in traces:
+            proof = trace["evidence"]
+            if (
+                len(proof) != 5
+                or len({item["passage_id"] for item in proof}) != len(proof)
+                or [item["content"] for item in proof] != trace["contexts"]
+                or [item["code"] for item in proof] != trace["retrieved_codes"]
+            ):
+                raise ValueError(f"Invalid campaign evidence for {trace['id']}")
     trace_ids = [trace.get("id") for trace in traces]
     if len(trace_ids) != len(set(trace_ids)):
         raise ValueError("Trace IDs must be unique")
@@ -163,15 +178,21 @@ def load_traces(path: Path, cases: list[dict]):
 
 def build_local_models():
     """Configure local-only Ragas models; never fall back to a paid provider."""
-    from app.generation import NativeInstruct
+    if os.getenv("RAGAS_EXTERNAL_INFERENCE", "0") != "0":
+        raise ValueError(
+            "External Ragas inference is disabled; use the explicit hosted judge option"
+        )
+    return build_judge()
+
+
+def build_judge(*, openai_model=None, allow_openai=False):
     from app.retrieval.encoder import Encoder, MODEL
 
-    llm_name = NativeInstruct.qwen_3b
+    llm_name = NativeInstruct.qwen_3b if openai_model is None else openai_model
+    key = "local" if openai_model is None else require_openai(allow_openai, openai_model)
     os.environ["RAGAS_DO_NOT_TRACK"] = "true"
     os.environ["LANGCHAIN_TRACING_V2"] = "false"
     os.environ["LANGSMITH_TRACING"] = "false"
-    if os.getenv("RAGAS_EXTERNAL_INFERENCE", "0") != "0":
-        raise ValueError("External Ragas inference is disabled; use local models only")
     from langchain_openai import ChatOpenAI
     from langchain_core.embeddings import Embeddings
     from langchain_core.messages import SystemMessage
@@ -209,13 +230,15 @@ def build_local_models():
         async def agenerate_text(self, prompt, *args, **kwargs):
             return await super().agenerate_text(self.json_task(prompt), *args, **kwargs)
 
-    llm = LocalJudge(
+    wrapper = LocalJudge if openai_model is None else LangchainLLMWrapper
+    llm = wrapper(
         ChatOpenAI(
             model=llm_name,
             temperature=0,
             max_tokens=1024,
-            base_url="http://127.0.0.1:8767/v1",
-            api_key="local",
+            base_url="http://127.0.0.1:8767/v1" if openai_model is None else OPENAI_URL,
+            api_key=key,
+            max_retries=0,
             http_client=httpx.Client(trust_env=False),
             http_async_client=httpx.AsyncClient(trust_env=False),
         )
@@ -223,7 +246,9 @@ def build_local_models():
     return llm, LangchainEmbeddingsWrapper(LocalEmbeddings()), llm_name, MODEL
 
 
-def measure_rows(rows):
+def measure_rows(rows, *, openai_model=None, allow_openai=False):
+    if openai_model is not None:
+        require_openai(allow_openai, openai_model)
     if not rows:
         from app.generation import NativeInstruct
         from app.retrieval.encoder import MODEL
@@ -232,7 +257,7 @@ def measure_rows(rows):
             name: {"scored": 0, "eligible": 0, "mean": None}
             for name in ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
         }
-        return [], empty, NativeInstruct.qwen_3b, MODEL
+        return [], empty, openai_model or NativeInstruct.qwen_3b, MODEL
     os.environ["RAGAS_DO_NOT_TRACK"] = "true"
     try:
         from ragas import EvaluationDataset, RunConfig, evaluate
@@ -241,23 +266,30 @@ def measure_rows(rows):
         raise SystemExit(
             "Install requirements.m4.txt to run Ragas; input validation succeeded."
         ) from error
-    llm, embeddings, llm_name, embedding_name = build_local_models()
+    llm, embeddings, llm_name, embedding_name = (
+        build_local_models()
+        if openai_model is None
+        else build_judge(openai_model=openai_model, allow_openai=allow_openai)
+    )
+    metrics = [faithfulness, answer_relevancy, context_precision, context_recall]
     result = evaluate(
         EvaluationDataset.from_list(rows),
-        metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
+        metrics=metrics,
         llm=llm,
         embeddings=embeddings,
         run_config=RunConfig(max_workers=1, max_retries=1, timeout=180),
     ).scores
     scores = [
         {
-            key: value if value is not None and math.isfinite(value) else None
-            for key, value in row.items()
+            metric.name: value
+            if (value := row.get(metric.name)) is not None and math.isfinite(value)
+            else None
+            for metric in metrics
         }
         for row in result
     ]
     summaries = {}
-    for metric in (faithfulness, answer_relevancy, context_precision, context_recall):
+    for metric in metrics:
         values = [row[metric.name] for row in scores if row.get(metric.name) is not None]
         summaries[metric.name] = {
             "scored": len(values),
@@ -267,15 +299,22 @@ def measure_rows(rows):
     return scores, summaries, llm_name, embedding_name
 
 
-def evaluate_file(golden: Path, traces: Path, output: Path):
+def evaluate_file(
+    golden: Path, traces: Path, output: Path, *, openai_model=None, allow_openai=False
+):
+    if output.exists():
+        raise FileExistsError(output)
     cases = load_reviewed_golden(golden)
     rows, outcomes = load_traces(traces, cases)
-    scores, summaries, llm_name, embedding_name = measure_rows(rows)
+    scores, summaries, llm_name, embedding_name = measure_rows(
+        rows, openai_model=openai_model, allow_openai=allow_openai
+    )
     result = {
         "ragas_version": "0.2.15",
         "llm_model": llm_name,
         "embedding_model": embedding_name,
-        "inference": "local_only",
+        "inference": "openai_judge_local_embeddings" if openai_model is not None else "local_only",
+        "trace_receipt_sha256": hashlib.sha256(traces.read_bytes()).hexdigest(),
         "scores": dict(zip(outcomes["answered"], scores, strict=True)),
         "metrics": summaries,
         "outcomes": outcomes,
@@ -349,12 +388,21 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("--golden", type=Path)
         parser.add_argument("--traces", type=Path)
+        parser.add_argument(
+            "--openai-judge-model",
+            help="Opt in to an independent hosted chat evaluator with --allow-openai",
+        )
+        parser.add_argument("--allow-openai", action="store_true")
         parser.add_argument("--smoke", action="store_true")
         parser.add_argument("--output", type=Path)
         parser.add_argument("--check-inputs", action="store_true")
         arguments = parser.parse_args()
         if (arguments.smoke or not arguments.check_inputs) and not arguments.output:
             parser.error("Provide --output for a smoke test or evaluation")
+        if arguments.smoke and (arguments.allow_openai or arguments.openai_judge_model):
+            parser.error("The synthetic smoke uses the local evaluator")
+        if arguments.allow_openai != bool(arguments.openai_judge_model):
+            parser.error("Use --openai-judge-model and --allow-openai together")
         if arguments.smoke:
             smoke(arguments.output)
             sys.exit(0)
@@ -365,7 +413,13 @@ if __name__ == "__main__":
         if arguments.check_inputs:
             print(json.dumps(outcomes))
         else:
-            evaluate_file(arguments.golden, arguments.traces, arguments.output)
+            evaluate_file(
+                arguments.golden,
+                arguments.traces,
+                arguments.output,
+                openai_model=arguments.openai_judge_model,
+                allow_openai=arguments.allow_openai,
+            )
             print(f"Ragas result written to {arguments.output}")
     except (ValueError, OSError, KeyError, TypeError) as error:
         raise SystemExit(str(error)) from error

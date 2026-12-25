@@ -25,7 +25,7 @@ Fenêtre annoncée inférieure à 24 h. Les durées ci-dessous sont des plafonds
 - **Must** — Tous les critères obligatoires du tableau. Les contrôles de qualité et les chapitres du rapport font partie de chaque tâche.
 - **Should** — Précharger les modèles, préparer une question de secours et conserver des captures du dernier essai réussi.
 - **Could** — Manifests Kubernetes après validation du parcours local. Le syllabus cite Kubernetes, la séance 7 et la grille le classent en option d'excellence.
-- **Won't** — Authentification, espace administrateur, intégration aux comptes réels, eSIM, agents autonomes et second fournisseur sur cette version.
+- **Won't** — Authentification, espace administrateur, intégration aux comptes réels, eSIM, agents autonomes et second fournisseur en production. La comparaison M4 autorise un fournisseur hébergé sur preuves figées et un juge indépendant après accord explicite.
 
 ## Registre de recette
 
@@ -39,9 +39,9 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M2-01 | S2 | Indexer le corpus complet par lots de 64 avec doc_id, source, page ou section, catégorie, contenu, identifiant stable et recherche filtrée Top 5 | docs/testing/M2.md | 03 | VALIDÉ |
 | M2-02 | S2 | Comparer deux tailles sur les mêmes 10 questions. Fixer modèle, unité de découpage, chevauchement et méthode de calcul | docs/testing/M2.md | 03 | VALIDÉ |
 | M3-01 | S3 | Exécuter en parallèle Qdrant cosinus HNSW et BM25, fusion RRF k=60 par identifiant, puis BAAI/bge-reranker-base sur les 20 premiers vers 5 | docs/benchmarks/m3.json | 04 | VALIDÉ |
-| M4-01 | S3 | Conserver 15 triplets minimum relus humainement dans data/benchmark_golden.json, sans indexer les questions ni les réponses | Jeu relu avec sources et date | 05 | OUVERT |
-| M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | Fiche d'évaluation, versions et mesures par question | 05 | OUVERT |
-| M4-03 | S3 | Générer des réponses appuyées sur les extraits et s'abstenir si la réponse manque. Comparer recherche dense seule et hybride avec puis sans réordonnancement | Exemples avec et sans preuve, rangs et temps | 05 | OUVERT |
+| M4-01 | S3 | Conserver 15 triplets minimum relus humainement dans data/benchmark_golden.json, sans indexer les questions ni les réponses | [30 propositions en attente](../review/M4-golden-review.md), 0 relue, jeu daté attendu | 05 | OUVERT |
+| M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence de la réponse, précision et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | [Médianes complètes de 7 850 à 9 095 ms](../testing/M4.md), Ragas en attente du jeu relu | 05 | OUVERT |
+| M4-03 | S3 | Générer des réponses appuyées sur les extraits et s'abstenir si la réponse manque. Comparer recherche dense seule et hybride avec puis sans réordonnancement | [A 14/27, B et C 15/27](../testing/M4.md), limites du support factuel au chapitre 5 | 05 | OUVERT |
 | M5-01 | S4 | Python 3.11+, FastAPI async, Pydantic v2, UUID, filtres, bornes du prompt et de top_k, erreurs 422 et 500 gérées | Tests de schéma, Swagger et requests.http | 06 | OUVERT |
 | M5-02 | S4 | POST /api/v1/chat/stream via sse-starlette, status → sources → token → done, annulation et absence de blocage de la boucle | Traces curl -N, test concurrent et déconnexion | 06 | OUVERT |
 | M5-03 | S4 | SQLAlchemy 2 async et asyncpg enregistrent session, question, réponse et identifiants cités dans PostgreSQL | Relire après redémarrage | 06 | OUVERT |

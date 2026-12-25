@@ -24,6 +24,9 @@ from app.retrieval.hybrid import BM25, CANDIDATE_LIMIT, CrossEncoder, rerank, rr
 from app.retrieval.index import ALIAS, client, inventory, search
 
 
+RETRY_POLICY = "one_retry_for_unusable_completion_only"
+
+
 async def timed_dense(http, vector):
     started = time.perf_counter_ns()
     hits = await search(http, vector, name=ALIAS, limit=CANDIDATE_LIMIT)
@@ -43,12 +46,15 @@ async def run(
     dataset=DATA / "benchmark_candidates.json",
     native=False,
     native_model=NativeInstruct.qwen_4b,
+    dense_only=False,
 ):
     if output.exists():
         raise FileExistsError(output)
     cases = json.loads(dataset.read_text(encoding="utf-8"))
     queries = [(case["id"], case["question"]) for case in cases]
-    document = await predict(queries, use_transformer, use_reranker, native, native_model)
+    document = await predict(
+        queries, use_transformer, use_reranker, native, native_model, dense_only
+    )
     document["questions_sha256"] = digest(cases)
     traces = document["traces"]
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -62,8 +68,64 @@ async def run(
     return document
 
 
-async def predict(queries, use_transformer, use_reranker, native, native_model):
+def answer_trace(identifier, question, evidence, proposer, validator, *, repair=False):
+    """Keep every proposal and require the complete grounding check after each attempt."""
+    attempts = []
+    first_token = None
+    generation_ms = validation_ms = 0.0
+    result = validator._abstain("insufficient_relevance")
+    started = time.perf_counter_ns()
+    if relevant(question, evidence):
+        for attempt in range(2 if repair else 1):
+            options = {"repair_reason": result.abstention_reason} if attempt else {}
+            before = (time.perf_counter_ns() - started) / 1e6
+            raw, first, elapsed = proposer.generate_with_timings(question, evidence, **options)
+            if first_token is None and first is not None:
+                first_token = before + first
+            generation_ms += elapsed
+            start_check = time.perf_counter_ns()
+            result = validator.validate(question, evidence, raw)
+            validation_ms += (time.perf_counter_ns() - start_check) / 1e6
+            attempts.append(
+                {
+                    "raw_prediction": raw,
+                    "model_output": getattr(proposer, "raw_output", None),
+                    "abstention_reason": result.abstention_reason,
+                }
+            )
+            # Retry an unusable completion. A rejected factual proposal is a final abstention.
+            if (
+                result.abstention_reason != "generator_abstained"
+                or getattr(proposer, "retryable_output", False) is not True
+            ):
+                break
+    return {
+        "id": identifier,
+        "question": question,
+        "attempts": attempts,
+        **({"model_output": attempts[-1]["model_output"] if attempts else ""} if repair else {}),
+        "raw_prediction": attempts[-1]["raw_prediction"] if attempts else "",
+        **result.as_dict(),
+        "citations": list(result.citations),
+        "contexts": [item.content for item in evidence],
+        "evidence": [asdict(item) for item in evidence],
+        "retrieved_codes": [item.code for item in evidence],
+        "timing_ms": {
+            "first_token": round(first_token, 3) if first_token is not None else None,
+            "generation": round(generation_ms, 3),
+            "validation": round(validation_ms, 3),
+        },
+    }
+
+
+def evidence_hash(traces):
+    return digest([{k: row[k] for k in ("id", "question", "evidence")} for row in traces])
+
+
+async def predict(queries, use_transformer, use_reranker, native, native_model, dense_only=False):
     """Inference accepts (id, question) pairs and has no dataset or reference argument."""
+    if dense_only and use_reranker:
+        raise ValueError("Dense-only mode cannot rerank")
     snapshot = json.loads((CACHE / "twilio.json").read_text())["documents"]
     sections = {
         (doc["source"], s["section"]): s["content"] for doc in snapshot for s in doc["sections"]
@@ -83,8 +145,12 @@ async def predict(queries, use_transformer, use_reranker, native, native_model):
         points = await inventory(http, ALIAS)
         if len(points) != 239:
             raise RuntimeError(f"Expected 239 indexed passages, found {len(points)}")
-        bm25 = BM25(
-            [{"id": identifier, "payload": payload} for identifier, payload in points.items()]
+        bm25 = (
+            None
+            if dense_only
+            else BM25(
+                [{"id": identifier, "payload": payload} for identifier, payload in points.items()]
+            )
         )
         traces = []
         for identifier, question in queries:
@@ -92,67 +158,52 @@ async def predict(queries, use_transformer, use_reranker, native, native_model):
             vector = await asyncio.to_thread(encoder.encode, [question], "query")
             embedding_ms = (time.perf_counter_ns() - started) / 1e6
             parallel_started = time.perf_counter_ns()
-            dense, lexical = await asyncio.gather(
-                timed_dense(http, vector[0]), timed_bm25(bm25, question)
-            )
-            retrieval_ms = (time.perf_counter_ns() - parallel_started) / 1e6
-            fused_started = time.perf_counter_ns()
-            fused = rrf(dense[0], lexical[0], limit=CANDIDATE_LIMIT)
-            fusion_ms = (time.perf_counter_ns() - fused_started) / 1e6
-            reranking_ms = 0.0
-            final_hits = fused[:5]
+            fusion_ms = reranking_ms = bm25_ms = 0.0
+            if dense_only:
+                hits, dense_ms = await timed_dense(http, vector[0])
+                retrieval_ms = (time.perf_counter_ns() - parallel_started) / 1e6
+                final_hits = hits[:5]
+            else:
+                dense, lexical = await asyncio.gather(
+                    timed_dense(http, vector[0]), timed_bm25(bm25, question)
+                )
+                retrieval_ms = (time.perf_counter_ns() - parallel_started) / 1e6
+                dense_ms, bm25_ms = dense[1], lexical[1]
+                fused_started = time.perf_counter_ns()
+                fused = rrf(dense[0], lexical[0], limit=CANDIDATE_LIMIT)
+                fusion_ms = (time.perf_counter_ns() - fused_started) / 1e6
+                final_hits = fused[:5]
             if reranker:
                 reranking_started = time.perf_counter_ns()
                 final_hits = await asyncio.to_thread(rerank, question, fused, reranker)
                 reranking_ms = (time.perf_counter_ns() - reranking_started) / 1e6
             evidence = evidence_from_hits([complete_context(hit, sections) for hit in final_hits])
-            generation_started = time.perf_counter_ns()
-            raw = ""
-            validation_ms = 0.0
-            if not relevant(question, evidence):
-                first_token_ms = None
-                generation_ms = 0.0
-                result = generator._abstain("insufficient_relevance")
-            elif hasattr(raw_generator, "generate_with_timings"):
-                raw, first_token_ms, generation_ms = raw_generator.generate_with_timings(
-                    question, evidence
-                )
-                validation_started = time.perf_counter_ns()
-                result = generator.validate(question, evidence, raw)
-                validation_ms = (time.perf_counter_ns() - validation_started) / 1e6
-            else:
-                first_token_ms = None
-                result = generator.answer(question, evidence)
-                generation_ms = (time.perf_counter_ns() - generation_started) / 1e6
-            traces.append(
+            before_model = (time.perf_counter_ns() - started) / 1e6
+            row = answer_trace(
+                identifier, question, evidence, raw_generator, generator, repair=native
+            )
+            timing = row["timing_ms"]
+            timing.update(
                 {
-                    "id": identifier,
-                    "question": question,
-                    "raw_prediction": raw,
-                    **({"model_output": raw_generator.raw_output if raw else ""} if native else {}),
-                    "status": result.status,
-                    "answer": result.answer,
-                    "abstention_reason": result.abstention_reason,
-                    "citations": list(result.citations),
-                    "contexts": [item.content for item in evidence],
-                    "evidence": [asdict(item) for item in evidence],
-                    "retrieved_codes": [item.code for item in evidence],
-                    "timing_ms": {
-                        "embedding": round(embedding_ms, 3),
-                        "dense": round(dense[1], 3),
-                        "bm25": round(lexical[1], 3),
-                        "retrieval_parallel": round(retrieval_ms, 3),
-                        "fusion": round(fusion_ms, 3),
-                        "reranking": round(reranking_ms, 3),
-                        "first_token": round(first_token_ms, 3) if first_token_ms else None,
-                        "generation": round(generation_ms, 3),
-                        "validation": round(validation_ms, 3),
-                        "complete_response": round((time.perf_counter_ns() - started) / 1e6, 3),
-                    },
+                    "embedding": round(embedding_ms, 3),
+                    "dense": round(dense_ms, 3),
+                    "bm25": round(bm25_ms, 3),
+                    "retrieval_parallel": round(retrieval_ms, 3),
+                    "fusion": round(fusion_ms, 3),
+                    "reranking": round(reranking_ms, 3),
+                    "request_first_token": None
+                    if timing["first_token"] is None
+                    else round(before_model + timing["first_token"], 3),
+                    "complete_response": round((time.perf_counter_ns() - started) / 1e6, 3),
                 }
             )
+            traces.append(row)
     return {
         "evidence_status": "blind_predictions",
+        "retry_policy": RETRY_POLICY if native else "none",
+        "configuration": ("A" if dense_only else "C" if use_reranker else "B") if native else None,
+        "retrieval": "dense" if dense_only else "rrf_reranked" if use_reranker else "rrf",
+        "evidence_sha256": evidence_hash(traces),
         "generator": type(raw_generator).__name__,
         "generation_model": getattr(raw_generator, "model_name", None),
         "generation_revision": getattr(raw_generator, "revision", None),
@@ -170,7 +221,9 @@ if __name__ == "__main__":
     models.add_argument(
         "--transformer", action="store_true", help="Use the configured local Transformers model"
     )
-    parser.add_argument("--rerank", action="store_true")
+    retrieval = parser.add_mutually_exclusive_group()
+    retrieval.add_argument("--rerank", action="store_true")
+    retrieval.add_argument("--dense-only", action="store_true")
     models.add_argument("--native", action="store_true")
     parser.add_argument(
         "--native-model", choices=NativeInstruct.revisions, default=NativeInstruct.qwen_4b
@@ -185,5 +238,6 @@ if __name__ == "__main__":
             arguments.dataset,
             arguments.native,
             arguments.native_model,
+            arguments.dense_only,
         )
     )

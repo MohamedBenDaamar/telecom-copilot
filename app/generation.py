@@ -26,6 +26,21 @@ QUALIFIED = re.compile(
     r"hypothèse[s]?|éventuel\w*|aurait|auraient)\b",
     re.I,
 )
+CHECK_REQUEST = re.compile(
+    r"\b(?:quelles? (?:premières? )?vérifications?|que vérifier|comment vérifier|"
+    r"quels? [^?.]{0,32} vérifier|quelles? [^?.]{0,32} vérifier)\b",
+    re.I,
+)
+SOURCE_ACTION = re.compile(
+    r"\b(?:ask|test|try|check|verify|confirm|review|look up|inspect|collect|contact|"
+    r"ensure|validate|compare|examine|consult|monitor|use|open|record|reduce|send)\b",
+    re.I,
+)
+ANSWER_ACTION = re.compile(
+    r"\b(?:demand|test|essay|vérifi|confirm|contrôl|consult|examin|collect|contact|"
+    r"assur|compar|inspect|surveill|utilis|ouvr|relev|rédui|envoy|valid)\w*",
+    re.I,
+)
 # Symptom vocabulary for French questions over English source passages.
 # Generic channel words (e.g. "SMS") alone do not establish diagnostic intent.
 SYMPTOMS = (
@@ -263,10 +278,11 @@ class NativeInstruct:
             self.last_finish_reason = response.finish_reason
         return "".join(pieces).strip(), first, (time.perf_counter() - start) * 1000
 
-    def generate_with_timings(self, question, evidence):
+    def generate_with_timings(self, question, evidence, *, repair_reason=None):
         start = time.perf_counter()
         first = None
         self.raw_output = []
+        self.retryable_output = False
         answer = []
         for code in list(dict.fromkeys(ERROR_CODE.findall(question))) or [None]:
             choices = {item.citation_id: item for item in evidence if not code or item.code == code}
@@ -288,6 +304,17 @@ class NativeInstruct:
                 "soutenue par cet extrait). Utilise au plus deux éléments, sans répétition. "
                 "Si les preuves sont insuffisantes, retourne une liste claims vide."
             )
+            if repair_reason:
+                instruction += (
+                    " La proposition précédente a échoué au contrôle " + repair_reason + ". "
+                    'Format attendu : {"claims":[{"source":"C1","phrase":"…"}]}. '
+                    "Choisis le seul passage qui répond le mieux à cette partie. Donne une "
+                    "phrase courte en français, en traduisant fidèlement le titre ou une "
+                    "instruction précise. Ne transforme pas une possibilité en certitude. "
+                    "Pour une vérification demandée, traduis une action explicitement prescrite "
+                    "dans le passage. Une description ou une cause seule ne prescrit aucune action. "
+                    "Si une étape demandée manque, retourne une liste vide."
+                )
             before = (time.perf_counter() - start) * 1000
             raw, token_ms, _ = self.complete(
                 f"{context}\n\nQuestion : {question}\n{focus}", 240, instruction
@@ -298,6 +325,9 @@ class NativeInstruct:
                 first = before + token_ms
             claims = self.parse_claims(raw, choices, code) if finished == "stop" else []
             if not claims:
+                self.retryable_output = finished == "length" or (
+                    finished == "stop" and not self.explicit_abstention(raw)
+                )
                 answer = []
                 break
             answer.extend(claims)
@@ -306,14 +336,25 @@ class NativeInstruct:
             unique.setdefault(_normalise(CITATION.sub("", sentence)), sentence)
         return " ".join(unique.values()) or "[ABSTAIN]", first, (time.perf_counter() - start) * 1000
 
-    @classmethod
-    def parse_claims(cls, raw, choices, code):
+    @staticmethod
+    def explicit_abstention(raw):
+        if raw.strip().upper() == "[ABSTAIN]":
+            return True
+        value = NativeInstruct.claim_list(raw)
+        return isinstance(value, list) and len(value) == 0
+
+    @staticmethod
+    def claim_list(raw):
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
         try:
             response = json.loads(text)
         except ValueError:
-            return []
-        claims = response.get("claims") if isinstance(response, dict) else response
+            return None
+        return response.get("claims") if isinstance(response, dict) else response
+
+    @classmethod
+    def parse_claims(cls, raw, choices, code):
+        claims = cls.claim_list(raw)
         if not isinstance(claims, list) or not 1 <= len(claims) <= 5:
             return []
         answer = []
@@ -481,6 +522,8 @@ class GroundedAnswerGenerator:
             r"\ben premier\b|\bpremi[èe]r|\bd[’']abord\b", question, re.I
         )
         initial_checks = set()
+        requested_check = CHECK_REQUEST.search(question)
+        supported_checks = set()
         for sentence in sentences(raw):
             if not sentence.strip():
                 continue
@@ -507,6 +550,12 @@ class GroundedAnswerGenerator:
                 initial_checks.update(cited_codes)
             claim = re.sub(r"^Le code \d{5}\s*:\s*", "", CITATION.sub("", sentence)).strip()
             cited = [by_marker[m] for m in sentence_markers]
+            if requested_check and (ANSWER_ACTION.search(claim) or SOURCE_ACTION.search(claim)):
+                supported_checks.update(
+                    item.code
+                    for item in cited
+                    if SOURCE_ACTION.search(item.content) or ANSWER_ACTION.search(item.content)
+                )
             if hasattr(self.generator, "supports"):
                 supported = self.generator.supports(question, claim, cited)
             else:
@@ -525,6 +574,8 @@ class GroundedAnswerGenerator:
         ):
             if not self.generator.complete_comparison(question, raw):
                 return self._abstain("incomplete_comparison")
+        if requested_check and (not supported_checks or required_codes - supported_checks):
+            return self._abstain("missing_supported_check")
         citations = tuple(asdict(by_marker[marker]) for marker in dict.fromkeys(markers))
         return GroundedAnswer("answered", raw, citations)
 

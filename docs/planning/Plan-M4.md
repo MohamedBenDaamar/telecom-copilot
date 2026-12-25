@@ -51,3 +51,30 @@ Chaque optimisation doit avoir un avant/après sur le même jeu, le même matér
 5. mise à jour du chapitre 5 du rapport et du registre de recette.
 
 M4 ne pourra être marqué `VALIDÉ` qu’après conservation de ces preuves. La préparation de ce plan ne constitue pas une validation humaine ni une mesure de qualité.
+
+## Protocole A–D prévu avant exécution
+
+1. Examiner les douze refus de la référence RRF et modifier la proposition de réponse en conservant tous les contrôles finaux. Les 30 candidats restent en attente de relecture.
+2. Figer pour chaque question les cinq preuves ordonnées et les durées de recherche dense, hybride RRF et hybride réordonnée. Exécuter Qwen3-4B localement avec ces trois configurations.
+3. Relier D au reçu B par empreinte. L’appel OpenAI de comparaison et le juge OpenAI de Ragas nécessitent chacun une activation explicite. Cette campagne utilise uniquement des doubles de test pour les appels hébergés.
+4. Comparer après inférence couverture, abstentions et latences. Réserver les quatre mesures Ragas du projet au jeu relu. Vérifier les tests, renseigner la fiche d’évaluation, le chapitre 5, la matrice et STATUS, puis enregistrer les changements dans Git local.
+
+### Reproduction de la campagne
+
+Avec le cache local des poids, le serveur Qdrant de Compose et un nouveau chemin de sortie par essai, exécuter les trois recherches séparément. Les fichiers du cache peuvent inclure les téléchargements initiaux des poids. Qwen utilise MLX, le réordonnanceur utilise PyTorch sur CPU.
+
+```sh
+uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt --with torch python scripts/m4_grounded_eval.py --native --dense-only --output data/cache/run-A.json
+uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt --with torch python scripts/m4_grounded_eval.py --native --output data/cache/run-B.json
+uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt --with torch python scripts/m4_grounded_eval.py --native --rerank --output data/cache/run-C.json
+python scripts/m4_hosted_compare.py --from-b data/cache/run-B.json --check-only
+python scripts/m4_evaluation_sheet.py --a data/cache/run-A.json --b data/cache/run-B.json --c data/cache/run-C.json --output data/cache/fiche.md
+```
+
+Le contrôle de D fonctionne hors ligne. Après autorisation de dépense, son exécution réelle prend les options `--from-b`, `--dataset`, `--model`, `--allow-openai` et un nouveau chemin `--output`. Son environnement est celui du générateur natif avec le SDK `openai==2.54.0`. La clé est fournie par la variable d’environnement `OPENAI_API_KEY`. Le modèle choisi doit accepter les instructions et les sorties textuelles en streaming via Responses. La requête porte uniquement sur la question et le contexte public sélectionné. Toute comparaison de D référence le reçu B par son SHA-256.
+
+Après relecture effective d’au moins quinze cas traitables, passer le même `--dataset data/benchmark_golden.json` aux générateurs. Avec `requirements.m4.txt`, la commande `scripts/ragas_eval.py --golden ... --traces ... --output ...` utilise le juge local. Pour une évaluation indépendante autorisée, ajouter ensemble `--openai-judge-model` et `--allow-openai`, avec un modèle compatible Chat Completions. Ce juge reçoit la question, les passages, la prédiction et, selon la métrique, la référence relue. Les embeddings E5 restent locaux. La fiche accepte les reçus associés via `--ragas-a`, `--ragas-b`, `--ragas-c` et `--ragas-d` avec le même fichier relu. La CI bloque les clients hébergés réels.
+
+La règle finale autorise au plus une nouvelle proposition sur les mêmes preuves après une sortie inutilisable. Une abstention explicite du modèle, une affirmation non étayée ou une vérification manquante terminent la requête. Après le premier essai de reformulation, le contrôle ciblé porte sur SMS-03 (sortie initiale en anglais) et SMS-17 (consigne déduite d’une description). Sur les cinq passages figés de B, alterner une et deux tentatives autorisées pendant trois paires par question. Les deux variantes emploient le même modèle et le même validateur. Mesurer du début de la proposition à la décision finale. Cet essai isole le coût de la seconde tentative sur ces deux cas.
+
+La comparaison hébergée horodate le premier événement de texte non vide et attend un événement terminal pour accepter la proposition. Un flux interrompu rend l’essai inexploitable. [Documentation du streaming Responses](https://developers.openai.com/api/docs/guides/streaming-responses)

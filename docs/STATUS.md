@@ -2,6 +2,18 @@
 
 25 décembre 2026 · Reprise M4 sur `feat/m4-grounded-generation`
 
+## Campagne comparative M4 · résultats et blocages
+
+Les trois configurations Qwen3-4B ont exécuté 90 requêtes sur les 239 passages existants. Le validateur a retenu 14/27 réponses traitables en dense (A), 15/27 en hybride RRF (B) et 15/27 avec réordonnancement (C). Chacune s’est abstenue sur les trois questions hors périmètre. Les médianes de réponse complète sont respectivement 7 850,3, 8 465,6 et 9 094,9 ms. Les quatre services Docker sont sains. [Fiche par question et par configuration](testing/M4.md)
+
+B reste le mode par défaut. Deux des douze abstentions historiques ont donné une réponse citée et deux réponses antérieures sont maintenant refusées. La reprise d’une sortie inutilisable conserve les preuves initiales. Le rejet d’une affirmation ou une abstention explicite clôt la requête. Le chapitre 5 documente les défauts encore visibles sur C. [Analyse française](report/chapters/05-evaluation-generation.md)
+
+La fiche a été recalculée à l’identique dans l’image Docker reconstruite. Le contrôle de D a vérifié les cinq passages de chacune des 30 questions. Les clients du générateur et du juge indépendants restent soumis à une activation explicite. Les 84 tests de la suite standard ont réussi. Les deux tests optionnels ont également réussi dans leurs environnements dédiés, avec MLX et avec les SDK hébergés sur transport simulé. Les 23 tests de campagne ont réussi dans l’environnement évaluateur. Les reçus historiques et le dossier de relecture restent identiques au commit de départ.
+
+**M4-01, M4-02 et M4-03 restent ouverts.** Les 30 décisions humaines sont en attente. La prochaine étape est de constituer le jeu relu, de produire les traces correspondantes puis de mesurer les quatre métriques Ragas. D et le juge hébergé attendent une autorisation de dépense et un modèle explicite. La qualité du support factuel et le repère de 800 ms restent à traiter. [Dossier de relecture](review/M4-golden-review.md) · [Protocole de reproduction](planning/Plan-M4.md)
+
+### Reprise aveugle antérieure
+
 Le banc précédent consultait la cible `answerable` avant la génération. Ses trois abstentions hors périmètre sont invalides comme mesure de détection. Les fichiers historiques restent disponibles pour reproduire ce défaut.
 
 Le contrôle Docker final a rejoué 30 questions avec le fichier candidat puis 31 avec uniquement les identifiants et les questions. Les 30 prédictions communes sont identiques, passages et citations compris. Sur les 27 cas proposés comme traitables, 23 ont reçu un extrait et quatre ont déclenché une abstention. Les trois hors périmètre ainsi que le témoin météo par SMS ont reçu cinq passages et déclenché une abstention. Les résultats sont conservés dans `docs/benchmarks/m4_extractive_verified.json` et `m4_questions_only_verified.json`.
@@ -59,3 +71,17 @@ M3-01 est `VALIDÉ`. M4-01, M4-02 et M4-03 restent `OUVERTS`. Aucun merge ou pus
 ## Prochaine étape M4
 
 Les 30 références proposées attendent la relecture humaine. Après acceptation d’au moins 15 questions traitables, générer les traces depuis le fichier relu puis évaluer la couverture, les abstentions et les quatre métriques de contenu. La qualité française et la latence restent à vérifier sur ce jeu. Les sept reçus antérieurs à cette reprise sont identiques octet par octet à ceux du commit `2d8b474`. Les quatre services Docker sont sains. M4 reste sur la branche locale.
+
+## Journal des essais comparatifs
+
+L’image Docker reconstruite a exécuté les 30 questions sur la collection existante de 239 passages. Le contrôle extractif final a retenu 17 réponses et produit 13 abstentions. L’empreinte des passages RRF de Docker diffère de celle du premier reçu natif pour 16 listes ordonnées sur 30. D doit donc rejouer B directement. Les deux adaptateurs hébergés ont été exercés avec le SDK installé et un transport HTTP en mémoire. Les 17 tests de campagne de cet environnement ont réussi. Le garde Ragas a refusé le fichier candidat à la première décision humaine manquante. [Contrôle Docker](benchmarks/m4_campaign_docker_rrf.json)
+
+La configuration C corrigée a terminé ses 30 requêtes. Le validateur a retenu 19 réponses sur les 27 questions proposées comme traitables. Les trois hors périmètre ont déclenché une abstention. Le premier contenu brut arrive en médiane à 3 161,1 ms sur 26 requêtes ayant produit un jeton. La réponse complète atteint 10 289,3 ms en médiane sur les 30 requêtes. SMS-11 conserve les deux origines possibles du filtrage. SMS-13, SMS-17 et SMS-18 déclenchent une abstention. [Reçu C](benchmarks/m4_campaign_checked_C.json)
+
+La configuration B avec contrôle d’action a retenu 16/27 réponses et refusé les trois demandes hors périmètre. L’examen de SMS-01 révèle une cause réseau absente de C1 après seconde tentative. La politique finale réserve la reformulation aux sorties inutilisables et termine la requête si le validateur rejette une affirmation factuelle. Un test de régression vérifie que le modèle ne reçoit alors aucun deuxième appel. Les trois configurations doivent être remesurées avec cette politique. [Essai intermédiaire B](benchmarks/m4_campaign_checked_B.json)
+
+Trois paires d’essais sur preuves figées ont donné 3/3 réponses sur SMS-03 avec reprise et 0/3 sans reprise. Les six essais sur SMS-17 se sont arrêtés après le rejet factuel. Le test MLX de traduction, de conseil inversé et de quantité inventée a réussi avec Qwen3-4B. [Essais appariés](benchmarks/m4_campaign_retry_pairs.json)
+
+Avec la règle finale, B donne 15 réponses sur 27, trois abstentions hors périmètre sur trois et une médiane complète de 8 465,6 ms. Les 30 listes de preuves sont identiques au témoin historique. SMS-03 et SMS-12 sont récupérées. SMS-25 et SMS-26 déclenchent désormais une abstention faute d’action explicitement étayée. Le total reste à 15. Le contrôle hors ligne de D a vérifié les 150 passages de B. [Reçu B final](benchmarks/m4_campaign_final_B.json)
+
+Le reçu C final donne 15/27 et 3/3 abstentions hors périmètre. Les médianes de premier jeton et de réponse complète sont respectivement 2 893,7 et 9 094,9 ms. L’analyse des réponses propres à C signale une citation insuffisante sur SMS-01, une interprétation de la segmentation sur SMS-06 et une attribution excessive sur SMS-10. Ces limites du juge local sont consignées au chapitre 5. [Reçu C final](benchmarks/m4_campaign_final_C.json)

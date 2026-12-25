@@ -117,8 +117,12 @@ class CrossEncoder:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         self.torch = torch
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_name)
+        # MLX may already have imported the Hub before HF_HOME was configured.
+        cache_dir = os.getenv("HF_HUB_CACHE", os.path.join(os.environ["HF_HOME"], "hub"))
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, cache_dir=cache_dir)
+        self.model = AutoModelForSequenceClassification.from_pretrained(
+            model_name, cache_dir=cache_dir
+        )
         self.model.eval()
         self.model.to("cpu")
         self.model_name = model_name

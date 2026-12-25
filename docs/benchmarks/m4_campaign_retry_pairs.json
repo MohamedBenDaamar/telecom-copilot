@@ -1,0 +1,340 @@
+{
+  "source_receipt_sha256": "b8bf53ff09a314681a380ff5df6f0c4b1d3544c0e68a9d82897b967a196219a8",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "trials": [
+    {
+      "id": "SMS-03",
+      "repetition": 1,
+      "retry_enabled": false,
+      "attempts": [
+        {
+          "raw_prediction": "[ABSTAIN]",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "[\n  {\n    \"source\": \"C3\",\n    \"phrase\": \"Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Ask the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "generator_abstained"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "generator_abstained",
+      "frozen_input_to_decision_ms": 7420.279,
+      "first_token": 3987.057,
+      "generation": 7419.685,
+      "validation": 0.008
+    },
+    {
+      "id": "SMS-03",
+      "repetition": 1,
+      "retry_enabled": true,
+      "attempts": [
+        {
+          "raw_prediction": "[ABSTAIN]",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "[\n  {\n    \"source\": \"C3\",\n    \"phrase\": \"Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Ask the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "generator_abstained"
+        },
+        {
+          "raw_prediction": "Pour le code 30003, demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur [C3].",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "{\"claims\":[{\"source\":\"C3\",\"phrase\":\"Demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur.\"}]}",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": null
+        }
+      ],
+      "status": "answered",
+      "answer": "Pour le code 30003, demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur [C3].",
+      "reason": null,
+      "frozen_input_to_decision_ms": 10913.332,
+      "first_token": 2241.148,
+      "generation": 9930.53,
+      "validation": 982.69
+    },
+    {
+      "id": "SMS-17",
+      "repetition": 1,
+      "retry_enabled": false,
+      "attempts": [
+        {
+          "raw_prediction": "La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée [C1].",
+          "model_output": [
+            {
+              "code": "30017",
+              "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "unsupported_claim"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "unsupported_claim",
+      "frozen_input_to_decision_ms": 5417.219,
+      "first_token": 1196.597,
+      "generation": 4402.523,
+      "validation": 1014.608
+    },
+    {
+      "id": "SMS-17",
+      "repetition": 1,
+      "retry_enabled": true,
+      "attempts": [
+        {
+          "raw_prediction": "La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée [C1].",
+          "model_output": [
+            {
+              "code": "30017",
+              "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "unsupported_claim"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "unsupported_claim",
+      "frozen_input_to_decision_ms": 5290.688,
+      "first_token": 1212.376,
+      "generation": 4310.837,
+      "validation": 979.761
+    },
+    {
+      "id": "SMS-03",
+      "repetition": 2,
+      "retry_enabled": true,
+      "attempts": [
+        {
+          "raw_prediction": "[ABSTAIN]",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "[\n  {\n    \"source\": \"C3\",\n    \"phrase\": \"Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Ask the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "generator_abstained"
+        },
+        {
+          "raw_prediction": "Pour le code 30003, demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur [C3].",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "{\"claims\":[{\"source\":\"C3\",\"phrase\":\"Demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur.\"}]}",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": null
+        }
+      ],
+      "status": "answered",
+      "answer": "Pour le code 30003, demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur [C3].",
+      "reason": null,
+      "frozen_input_to_decision_ms": 10633.675,
+      "first_token": 2366.8,
+      "generation": 9688.757,
+      "validation": 944.791
+    },
+    {
+      "id": "SMS-03",
+      "repetition": 2,
+      "retry_enabled": false,
+      "attempts": [
+        {
+          "raw_prediction": "[ABSTAIN]",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "[\n  {\n    \"source\": \"C3\",\n    \"phrase\": \"Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Ask the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "generator_abstained"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "generator_abstained",
+      "frozen_input_to_decision_ms": 6061.645,
+      "first_token": 2449.612,
+      "generation": 6061.498,
+      "validation": 0.016
+    },
+    {
+      "id": "SMS-17",
+      "repetition": 2,
+      "retry_enabled": true,
+      "attempts": [
+        {
+          "raw_prediction": "La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée [C1].",
+          "model_output": [
+            {
+              "code": "30017",
+              "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "unsupported_claim"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "unsupported_claim",
+      "frozen_input_to_decision_ms": 5389.453,
+      "first_token": 1253.303,
+      "generation": 4383.397,
+      "validation": 1005.971
+    },
+    {
+      "id": "SMS-17",
+      "repetition": 2,
+      "retry_enabled": false,
+      "attempts": [
+        {
+          "raw_prediction": "La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée [C1].",
+          "model_output": [
+            {
+              "code": "30017",
+              "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "unsupported_claim"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "unsupported_claim",
+      "frozen_input_to_decision_ms": 5325.334,
+      "first_token": 1191.597,
+      "generation": 4393.506,
+      "validation": 931.742
+    },
+    {
+      "id": "SMS-03",
+      "repetition": 3,
+      "retry_enabled": false,
+      "attempts": [
+        {
+          "raw_prediction": "[ABSTAIN]",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "[\n  {\n    \"source\": \"C3\",\n    \"phrase\": \"Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Ask the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "generator_abstained"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "generator_abstained",
+      "frozen_input_to_decision_ms": 5763.187,
+      "first_token": 2304.846,
+      "generation": 5763.026,
+      "validation": 0.015
+    },
+    {
+      "id": "SMS-03",
+      "repetition": 3,
+      "retry_enabled": true,
+      "attempts": [
+        {
+          "raw_prediction": "[ABSTAIN]",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "[\n  {\n    \"source\": \"C3\",\n    \"phrase\": \"Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\"\n  },\n  {\n    \"source\": \"C2\",\n    \"phrase\": \"Ask the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "generator_abstained"
+        },
+        {
+          "raw_prediction": "Pour le code 30003, demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur [C3].",
+          "model_output": [
+            {
+              "code": "30003",
+              "completion": "{\"claims\":[{\"source\":\"C3\",\"phrase\":\"Demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur.\"}]}",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": null
+        }
+      ],
+      "status": "answered",
+      "answer": "Pour le code 30003, demandez à l'interlocuteur de tester si le dispositif peut recevoir des SMS provenant d'un autre émetteur [C3].",
+      "reason": null,
+      "frozen_input_to_decision_ms": 10612.698,
+      "first_token": 2355.641,
+      "generation": 9677.923,
+      "validation": 934.66
+    },
+    {
+      "id": "SMS-17",
+      "repetition": 3,
+      "retry_enabled": false,
+      "attempts": [
+        {
+          "raw_prediction": "La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée [C1].",
+          "model_output": [
+            {
+              "code": "30017",
+              "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "unsupported_claim"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "unsupported_claim",
+      "frozen_input_to_decision_ms": 5477.894,
+      "first_token": 1360.72,
+      "generation": 4523.462,
+      "validation": 954.342
+    },
+    {
+      "id": "SMS-17",
+      "repetition": 3,
+      "retry_enabled": true,
+      "attempts": [
+        {
+          "raw_prediction": "La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée [C1].",
+          "model_output": [
+            {
+              "code": "30017",
+              "completion": "[\n  {\n    \"source\": \"C1\",\n    \"phrase\": \"La vérification associée au code 30017 est le diagnostic et le contrôle du trafic MMS vers le réseau de l'opérateur (carrier), car ce code indique que le réseau de l'opérateur est confronté à une congestion due à un trafic élevé de messages MMS, et que la demande de message n'est pas acceptée.\"\n  }\n]",
+              "finish_reason": "stop"
+            }
+          ],
+          "abstention_reason": "unsupported_claim"
+        }
+      ],
+      "status": "abstained",
+      "answer": "Je ne peux pas répondre de façon fiable avec les preuves disponibles.",
+      "reason": "unsupported_claim",
+      "frozen_input_to_decision_ms": 5407.839,
+      "first_token": 1194.424,
+      "generation": 4427.194,
+      "validation": 980.565
+    }
+  ]
+}

@@ -14,6 +14,8 @@
 !scripts/hybrid_test.py
 !scripts/build_review_table.py
 !scripts/m4_grounded_eval.py
+!scripts/m4_hosted_compare.py
+!scripts/m4_evaluation_sheet.py
 !scripts/m4_retrieval_compare.py
 !scripts/ragas_eval.py
 !data/sources.csv

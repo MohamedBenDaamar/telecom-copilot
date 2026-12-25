@@ -1,5 +1,11 @@
 # 5. Évaluation et génération fondée
 
+## Résultats de la campagne locale
+
+Sur les 27 questions candidates proposées comme traitables, Qwen3-4B obtient 14 réponses retenues en recherche dense, 15 en hybride RRF et 15 avec réordonnancement. Les trois demandes hors périmètre ont entraîné une abstention dans chaque mode. La latence complète médiane sur les 30 questions atteint respectivement 7,85 s, 8,47 s et 9,09 s. Aucun mode n’atteint le repère de 800 ms. En mode B, l’encodage et la recherche prennent chacun moins de 10 ms en médiane, contre 6,81 s pour la génération et 1,66 s pour la validation. La fiche précise les populations, les p95 et les décisions individuelles. [Fiche d’évaluation](../../testing/M4.md) · [Reçu dense](../../benchmarks/m4_campaign_final_A.json)
+
+Les quatre métriques Ragas du projet attendent la relecture des références. Le générateur hébergé D et le juge indépendant ont été testés avec des réponses de transport simulées. Seule la vérification hors ligne des preuves figées de D a été effectuée sur les 30 questions. Les observations ci-dessous retracent les essais qui ont conduit à la politique finale.
+
 ## Intégrité du protocole
 
 Le premier extracteur a renvoyé la question dans chacune des quinze réponses. Un second défaut touchait le banc d’essai suivant. La valeur attendue `answerable` commandait directement l’abstention. Les trois abstentions hors périmètre enregistrées par ce banc ne mesurent donc pas la capacité du système à détecter une question sans réponse. Les sorties originales et les essais intermédiaires restent consultables. [Premières réponses](../../benchmarks/m4_grounded_draft.json) · [Essai extractif avec fuite](../../benchmarks/m4_grounded_corrected_extractive.json) · [Essai FLAN avec fuite](../../benchmarks/m4_grounded_corrected_transformer.json)
@@ -91,3 +97,39 @@ Après une relecture humaine effective, utiliser la même version du fichier pou
 uv run --isolated --python 3.12 --with-requirements requirements.m4-native.txt python scripts/m4_grounded_eval.py --native --dataset data/benchmark_golden.json --output data/cache/golden-native.json
 uv run --isolated --python 3.12 --with-requirements requirements.m4.txt python scripts/ragas_eval.py --golden data/benchmark_golden.json --traces data/cache/golden-native.json --output data/cache/golden-ragas.json
 ```
+
+## Comparaison de la génération sur les mêmes candidats
+
+La campagne utilise les 30 questions en attente de relecture. Qwen3-4B-Instruct-2507 produit les propositions sur le Mac M4. A interroge l’index dense seul. B fusionne les rangs d’E5 et de BM25. C réordonne les vingt premiers résultats de cette fusion avec BAAI puis transmet cinq passages. Pour D, le programme vérifie les empreintes du reçu B et de ses preuves ordonnées avant de transmettre la question et les passages au générateur hébergé. Le validateur de citations et de support reste local dans les quatre configurations.
+
+Le premier essai de reformulation a repris exactement les passages du [témoin historique](../../benchmarks/m4_blind_verified.json) pour les 30 questions communes. Sept des douze refus sur questions traitables concernaient une affirmation insuffisamment étayée, quatre une proposition inutilisable et un la première vérification manquante dans une comparaison. Le [premier essai RRF](../../benchmarks/m4_campaign_B.json) a retenu 19 réponses sur 27. SMS-03 et SMS-12 citent respectivement le test de réception et les exemples de Message SID demandés. Pour SMS-17, le modèle a transformé une description de congestion en consigne de surveillance. Pour SMS-18, il a énuméré des causes possibles à la place de la vérification demandée. Ces deux cas ont motivé un contrôle supplémentaire de l’action décrite dans la réponse et dans son passage cité. L’examen technique de ces sorties laisse les décisions du dossier de relecture à la personne chargée de valider les références.
+
+### Origine des douze abstentions du témoin RRF
+
+| Questions | Observation sur la proposition initiale |
+|---|---|
+| SMS-01, SMS-06 | Le modèle a ajouté des causes à un diagnostic ou tiré une conclusion sur la longueur du message au-delà du passage cité. |
+| SMS-10, SMS-11 | La formulation attribuait le filtrage à un acteur alors que plusieurs origines restaient possibles. |
+| SMS-17, SMS-21, SMS-23 | Le contrôle de support a rejeté respectivement une consigne sur le trafic, des vérifications d’enregistrement réunies sous une citation et des causes de dépassement de capacité. |
+| SMS-03 | Le modèle a copié des instructions en anglais. |
+| SMS-12, SMS-18 | La limite de génération a interrompu la réponse structurée. |
+| SMS-15 | Le modèle a produit un identifiant de passage abrégé qui ne correspondait à aucune citation admissible. |
+| SMS-13 | Pour l’un des deux codes, le texte proposait une escalade en cas de persistance alors que la question demandait une première vérification. |
+
+Le contrôle d’action complète le contrôle sémantique existant. Il cherche, pour les demandes de vérification détectées, une action dans la réponse et dans un passage cité du code concerné. La présence d’un verbe à elle seule ne démontre pas que le geste est approprié. La pertinence de la réponse et la qualité du français restent à évaluer sur les références relues.
+
+Le [deuxième essai RRF](../../benchmarks/m4_campaign_checked_B.json) a refusé SMS-17 et SMS-18. Sur SMS-01, la seconde proposition a introduit un problème de réseau de l’opérateur. C1 indique de vérifier la compatibilité du forfait avec les numéros courts et d’examiner le risque de filtrage pour d’autres types d’envoi. L’affirmation supplémentaire a franchi le juge local. La politique finale réserve une seconde tentative aux sorties inutilisables. Après rejet d’une proposition factuelle, la décision est l’abstention. Les témoins intermédiaires restent disponibles pour reproduire ce défaut.
+
+### Effet de la reformulation à preuves constantes
+
+Sur SMS-03, les trois essais à une seule tentative ont déclenché une abstention. Les trois essais autorisant la reprise ont donné une instruction en français citant le passage sur le test de réception. La médiane du temps écoulé entre les preuves disponibles et la décision est passée de 6 061,645 à 10 633,675 ms. Sur SMS-17, le rejet de la proposition factuelle a clos chacun des six essais à la première tentative. Les médianes correspondantes sont de 5 417,219 et 5 389,453 ms. Ces mesures portent sur deux questions sélectionnées pour des défauts différents. Les latences de la campagne complète incluent aussi la recherche. [Trois paires par question](../../benchmarks/m4_campaign_retry_pairs.json)
+
+La campagne native utilise Python 3.12.13, MLX-LM 0.32.2, ONNX Runtime 1.32.0, PyTorch 2.16.0 et Transformers 5.27.1. Le réordonnanceur est chargé depuis la révision locale `2cfc18c9415c912f9d8155881c133215df768a70`. Les requêtes sont traitées une à une avec les modèles chargés. Le premier jeton mesuré est du contenu brut qui précède la validation. Pour D, le point de départ est la disponibilité des passages figés. La comparaison à 800 ms porte sur la réponse complète des modes locaux.
+
+### Résultat final du mode hybride sans réordonnancement
+
+Sur les 30 questions communes, le reçu B final contient les mêmes passages ordonnés que le témoin historique. Deux des douze abstentions initiales sont récupérées. SMS-03 propose de tester la réception depuis un autre émetteur et SMS-12 demande au moins trois Message SID au statut « undelivered ». Dix refus initiaux subsistent. Deux réponses auparavant retenues sont désormais refusées. Pour SMS-25, la description du paramètre MaxPrice explique le calcul par segment et le blocage, mais ne prescrit pas explicitement le contrôle formulé. Pour SMS-26, la réponse décrivait un dépassement de taille sans indiquer la vérification demandée. Le bilan reste de 15 réponses sur 27. Il documente une modification des réponses retenues, sans établir un gain global de couverture ou un score de fidélité. [Reçu B final](../../benchmarks/m4_campaign_final_B.json)
+
+### Effet du réordonnancement
+
+B et C donnent chacun 15 réponses sur les 27 cas proposés comme traitables. B seul répond à SMS-12, SMS-22 et SMS-27. C seul répond à SMS-01, SMS-06 et SMS-10. Sur C, l’inspection technique des premières propositions acceptées révèle trois limites de la vérification automatique. Dans SMS-01, C1 est une consigne d’escalade et ne justifie pas à lui seul la précision sur le téléphone éteint. Dans SMS-06, les passages prescrivent un essai avec un message court, mais ne démontrent pas le problème de segmentation avancé. Dans SMS-10, la première phrase attribue le filtrage à l’opérateur avant que la seconde n’évoque aussi Twilio. Le comptage des réponses retenues surestime donc la qualité pour ces exemples. Le juge indépendant et la relecture restent nécessaires. [Reçu C final](../../benchmarks/m4_campaign_final_C.json)
