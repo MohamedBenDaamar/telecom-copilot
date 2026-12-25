@@ -177,3 +177,41 @@ async def test_verify_production_rejects_partial_turn_or_corrupt_citation():
             row["result"]["citations"][0]["content"] = "unrelated text"
             with pytest.raises(ValueError, match="Citation differs"):
                 await inspect(receipt, client, None)
+
+
+def test_portable_streaming_contract(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from app.inference.portable import PortableModel
+
+    class Streamer:
+        def __init__(self, tokenizer, **options):
+            assert options["skip_prompt"] and options["skip_special_tokens"]
+
+    tokenizer = Mock(return_value={"input_ids": SimpleNamespace(shape=[1, 2])})
+    tokenizer.apply_chat_template.return_value = "request"
+
+    def generate(**kwargs):
+        assert not kwargs["do_sample"]
+        for piece in ("Test ", "message"):
+            kwargs["streamer"].on_finalized_text(piece)
+        return [[4, 5, 6, 7]]
+
+    model = Mock(generate=generate)
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(float32="float"))
+    monkeypatch.setitem(
+        sys.modules,
+        "transformers",
+        SimpleNamespace(
+            TextStreamer=Streamer,
+            AutoTokenizer=Mock(from_pretrained=Mock(return_value=tokenizer)),
+            AutoModelForCausalLM=Mock(from_pretrained=Mock(return_value=Mock(eval=lambda: model))),
+        ),
+    )
+    provider = PortableModel("/weights/qwen")
+    pieces = []
+    text, first, _ = provider.complete("question", 3, "guide", emit=pieces.append)
+    assert text == "Test message" and first is not None and pieces == ["Test ", "message"]
+    assert provider.last_finish_reason == "stop"
+    provider.complete("question", 2)
+    assert provider.last_finish_reason == "length"

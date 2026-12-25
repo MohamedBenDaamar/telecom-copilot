@@ -27,6 +27,9 @@ text, first, _ = NativeInstruct().complete("Répondez oui.", 8)
 if not text or first is None:
     raise RuntimeError("Moteur MLX indisponible")
 PY
+CHAT_BGE_MODEL="$("${native[@]}" -c 'from scripts.production import check_reranker; print(check_reranker())' | tail -n 1)"
+export CHAT_BGE_MODEL
+test -f "$CHAT_BGE_MODEL/model.safetensors"
 python3 scripts/init_env.py
 "${compose[@]}" up -d --wait --wait-timeout 120 postgres qdrant
 "${native[@]}" -m scripts.production index

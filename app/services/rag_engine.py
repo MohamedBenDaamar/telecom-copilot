@@ -1,6 +1,7 @@
 """RAG independent of HTTP transport, benchmark fixtures and reference answers."""
 
 import asyncio
+import os
 from itertools import zip_longest
 import math
 import time
@@ -13,7 +14,8 @@ from app.retrieval.hybrid import CANDIDATE_LIMIT, CrossEncoder
 
 @lru_cache(maxsize=1)
 def cross_encoder():
-    return CrossEncoder()
+    path = os.getenv("CHAT_BGE_MODEL")
+    return CrossEncoder(path) if path else CrossEncoder()
 
 
 def calibrated_score(logit: float) -> float:

@@ -1,0 +1,27 @@
+# Overlay for development. The worker has no published host port.
+services:
+  backend:
+    environment:
+      CHAT_WORKER_HOST: worker
+      CHAT_WORKER_PORT: "8768"
+    depends_on:
+      worker:
+        condition: service_healthy
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      CHAT_WORKER_PORT: "8768"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    volumes:
+      - ./models/cache:/weights:ro
+      - ./data/cache:/srv/data/cache:ro
+    healthcheck:
+      test: ["CMD","python","-c","import socket; s=socket.create_connection(('127.0.0.1',8768),2); s.sendall(b'{\"probe\":\"ready\"}\\n'); assert s.recv(128).strip()==b'development'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30

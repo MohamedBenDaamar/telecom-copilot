@@ -16,6 +16,10 @@ from app.schemas.chat import Answer, WorkerRequest, tool_result
 
 @lru_cache(maxsize=1)
 def instruct():
+    if path := os.getenv("CHAT_CPU_MODEL"):
+        from app.inference.portable import PortableModel
+
+        return PortableModel(path)
     from app.inference.conversation import ConversationalModel
 
     return ConversationalModel()
@@ -243,10 +247,20 @@ async def serve_client(reader, writer, slots):
 
 
 async def serve():
-    slots = asyncio.Semaphore(2)
+    portable = bool(os.getenv("CHAT_CPU_MODEL"))
+    if portable:
+        # Preflight in a child so that inference weights are released before serving.
+        probe = await asyncio.create_subprocess_exec(
+            sys.executable, "-m", "scripts.chat_worker", "--preflight"
+        )
+        if await probe.wait() != 0:
+            raise RuntimeError("Missing or incompatible CPU model files")
+    slots = asyncio.Semaphore(1 if portable else 2)
     port = int(os.getenv("CHAT_WORKER_PORT", "8768"))
     server = await asyncio.start_server(
-        lambda reader, writer: serve_client(reader, writer, slots), "127.0.0.1", port
+        lambda reader, writer: serve_client(reader, writer, slots),
+        os.getenv("CHAT_BIND", "127.0.0.1"),
+        port,
     )
     print(f"Chat worker listening on 127.0.0.1:{port}", flush=True)
     try:
@@ -268,7 +282,11 @@ def run_child(loop):
 
 if __name__ == "__main__":
     os.environ["HF_HUB_OFFLINE"] = "1"
-    if sys.argv[1:] in (["--job"], ["--loop"]):
+    if sys.argv[1:] == ["--preflight"]:
+        encoder().encode(["SMS"], "query")
+        cross_encoder()
+        instruct().complete("SMS", 2)
+    elif sys.argv[1:] in (["--job"], ["--loop"]):
         run_child(sys.argv[1:] == ["--loop"])
     else:
         asyncio.run(serve())

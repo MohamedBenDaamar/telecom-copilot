@@ -78,6 +78,27 @@ async def index(docs):
         print(f"{CORPUS} {len(docs)} documents, {count} passages, {ALIAS} -> {name}")
 
 
+def check_reranker(prepare=False):
+    from huggingface_hub import snapshot_download
+    from app.retrieval.hybrid import RERANKER_MODEL, CrossEncoder
+
+    path = snapshot_download(
+        RERANKER_MODEL,
+        revision="2cfc18c9415c912f9d8155881c133215df768a70",
+        cache_dir=str(CACHE / "huggingface/hub"),
+        local_files_only=not prepare,
+        allow_patterns=["*.json", "*.model", "model.safetensors"],
+    )
+    check_file(
+        Path(path) / "model.safetensors",
+        "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd",
+    )
+    if not prepare:
+        CrossEncoder(path)
+    os.environ["CHAT_BGE_MODEL"] = str(path)
+    return path
+
+
 def native(prepare):
     if (sys.platform, platform.machine()) != ("darwin", "arm64"):
         raise RuntimeError("The production inference worker requires Apple Silicon and macOS")
@@ -93,6 +114,7 @@ def native(prepare):
     revision = NativeInstruct.revisions[model]
     directory = Path(snapshot_download(model, revision=revision, local_files_only=not prepare))
     check_file(directory / "model.safetensors", QWEN_SHA)
+    check_reranker(prepare)
     if prepare:
         print("Prepared", model, revision, flush=True)
         return
@@ -102,7 +124,7 @@ def native(prepare):
     text, first, _ = NativeInstruct().complete("Réponds simplement oui.", 8)
     if not text or first is None:
         raise RuntimeError("MLX preflight failed")
-    print("MLX and E5 preflight passed", revision, flush=True)
+    print("MLX, BGE and E5 preflight passed", revision, flush=True)
     os.environ.update(
         CHAT_COLLECTION=COLLECTION,
         CHAT_WORKER_PORT="18768",
