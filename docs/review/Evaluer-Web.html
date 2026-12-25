@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TelecomCopilot · Références M4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#222940;
+font:15px/1.55 system-ui,sans-serif}
+main{max-width:900px;padding:32px 16px;margin:auto}
+h1,h2{line-height:1.22;letter-spacing:-.03em;margin:12px 0 16px}
+h1{font-size:clamp(26px,4vw,38px)}h2{font-size:clamp(21px,3vw,26px)}
+p{margin:5px 0}small,summary,.intro{color:#555d75}
+nav,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{position:sticky;top:0;background:#f5f6fa;z-index:1;padding:14px 0}
+button,select,input{padding:10px 12px;font:inherit;font-size:14px;color:inherit;
+border-radius:9px;background:white;border:1px solid #cbd0e1;max-width:100%}
+button,summary,select{cursor:pointer}button:hover{border-color:#7258bd}
+input{flex:1;min-width:130px}button:disabled{opacity:.5;cursor:default}
+article{scroll-margin-top:90px;border:1px solid #dde0eb;background:#fff;
+padding:clamp(17px,4vw,32px);border-radius:17px;margin-bottom:20px}
+strong{margin-left:auto;padding:5px 12px;border-radius:30px;font-size:14px;
+background:#dcf6ed;color:#086043}
+[data-decision=REVISE] strong{background:#ffedc9;color:#864305}
+[data-decision=REJECTED] strong{background:#ffebeb;color:#992525}
+label,b{font-size:14px;font-weight:650}
+textarea{display:block;width:100%;resize:vertical;border:1px solid #d3c8f5;
+margin:7px 0 16px;border-radius:10px;padding:14px;background:#f7f5ff;
+color:#282043;font:16px/1.6 system-ui,sans-serif;field-sizing:content;min-height:90px}
+.change{background:#fff6e8;padding:12px 14px;border-radius:10px;margin-top:14px}
+summary{font-weight:600}details{margin-top:20px;border-top:1px solid #eceaf2;padding-top:15px}
+blockquote{margin:14px 0 0;padding-left:14px;color:#45516a;border-left:3px solid #d7dcf0}
+a{color:#4b38a2;font-size:14px}output{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){input{flex-basis:100%}article{scroll-margin-top:175px}
+nav{gap:6px}button,select{font-size:13px;padding:8px}textarea{min-height:180px}}
+@media print{nav{display:none}article{break-inside:avoid}main{padding:0}body{background:white}}
+</style>
+</head>
+<body><main>
+<b>TelecomCopilot · M4 · 2026-12-25</b>
+<h1>Réponses de référence</h1>
+<p><b>30 décisions · 27 acceptées · 3 à revoir · 0 rejetées</b></p>
+<p class="intro">Revue documentaire assistée par modèle. Les réponses et décisions présentées ici ne sont pas des validations humaines. Les contrôles hors périmètre évaluent le refus de répondre.
+Les champs sont en lecture seule. Les décisions sont intégrées au fichier.</p>
+<nav aria-label="Parcourir la revue">
+<input id="query" type="search" aria-label="Rechercher" placeholder="Question, code ou mot-clé">
+<select id="filter" aria-label="Décision"><option value="">Toutes les décisions</option><option value="ACCEPTED">Accepté (27)</option><option value="REVISE">À revoir (3)</option><option value="REJECTED">Rejeté (0)</option></select>
+<button id="previous" aria-label="Précédente">←</button><output aria-live="polite"></output>
+<button id="next" aria-label="Suivante">→</button>
+<button id="all">Tout afficher</button>
+</nav>
+<p id="empty" hidden>Aucun résultat. Modifiez la recherche ou la décision.</p>
+
+<article id="SMS-01" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-01 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signale le code 30003 ?</h2>
+<label for="ref-SMS-01">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-01" lang="fr" readonly>Le code 30003 indique que le réseau de l’opérateur ne peut pas joindre le téléphone du destinataire. Le téléphone peut être éteint, hors couverture ou temporairement incapable de recevoir des SMS.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La fiche décrit une indisponibilité et donne plusieurs causes possibles. Elle ne permet pas d’en choisir une avec certitude.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30003">Twilio 30003 · Description ↗</a><p>This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.</p></blockquote></details>
+</article>
+
+<article id="SMS-02" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-02 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Le téléphone du destinataire semble hors réseau. Quelles vérifications lui demander ?</h2>
+<label for="ref-SMS-02">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-02" lang="fr" readonly>Demandez au destinataire de vérifier que le téléphone est allumé, capte suffisamment de signal et se trouve sur le réseau de son opérateur habituel. Si le signal est faible, demandez-lui de se reconnecter au réseau avant un nouvel essai.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Les deux extraits couvrent l’alimentation, la qualité du signal et le réseau utilisé.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30003">Twilio 30003 · Possible solutions ↗</a><p>Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30003">Twilio 30003 · Possible solutions ↗</a><p>Confirm that the device is connected to its home carrier network. Twilio cannot guarantee delivery to devices roaming off-network or internationally.</p></blockquote></details>
+</article>
+
+<article id="SMS-03" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-03 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Après une erreur 30003, comment vérifier si le mobile reçoit d’autres SMS ?</h2>
+<label for="ref-SMS-03">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-03" lang="fr" readonly>Demandez au destinataire de se faire envoyer un SMS par un service autre que Twilio et de confirmer sa réception.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Le test permet de savoir si le téléphone reçoit des messages provenant d’autres services.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30003">Twilio 30003 · Possible solutions ↗</a><p>Ask the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.</p></blockquote></details>
+</article>
+
+<article id="SMS-04" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-04 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Un 30005 signifie-t-il que le numéro a définitivement disparu ?</h2>
+<label for="ref-SMS-04">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-04" lang="fr" readonly>Non. Avec 30005, l’opérateur indique que le numéro lui est inconnu. Il est possible que ce numéro n’existe plus, mais ce statut ne le prouve pas.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La fiche laisse ouverte la possibilité que le numéro existe encore.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30005">Twilio 30005 · Description ↗</a><p>This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you.</p></blockquote></details>
+</article>
+
+<article id="SMS-05" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-05 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Quel format de numéro vérifier après un échec 30005 ?</h2>
+<label for="ref-SMS-05">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-05" lang="fr" readonly>Vérifiez que le numéro de destination respecte le format international E.164, avec le bon indicatif de pays et le bon numéro d’abonné.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Le format et les deux éléments à contrôler sont explicitement documentés.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30005">Twilio 30005 · Possible solutions ↗</a><p>Verify the destination number is in proper E.164 format with the correct country code and subscriber number.</p></blockquote></details>
+</article>
+
+<article id="SMS-06" data-decision="REVISE" data-category="destination">
+<header><b>SMS-06 · Destination</b>
+<small>Cas métier</small><strong>À revoir</strong></header>
+<h2>Pourquoi tester un SMS court après un 30005 ?</h2>
+<label for="ref-SMS-06">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-06" lang="fr" readonly>L’essai permet de voir si un SMS d’un seul segment arrive. On peut aussi tester un autre numéro Twilio et un envoi depuis un service extérieur à Twilio. Ces essais ne suffisent pas à attribuer l’échec à la longueur du message.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La question peut laisser croire que le code 30005 identifie un problème de segmentation. La fiche propose des essais de réception sans établir cette cause.</p></div>
+<div class="change"><b>Question proposée</b><p>Après une erreur 30005, quels essais de réception peut-on demander au destinataire ?</p></div>
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30005">Twilio 30005 · Possible solutions ↗</a><p>Test whether the recipient can receive non‑Twilio SMS and whether another Twilio number or a shorter one‑segment message is received.</p></blockquote></details>
+</article>
+
+<article id="SMS-07" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-07 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Le code 30006 prouve-t-il que le destinataire a une ligne fixe ?</h2>
+<label for="ref-SMS-07">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-07" lang="fr" readonly>Non. Avec 30006, il peut s’agir d’une ligne fixe, mais aussi d’un numéro court qui ne permet pas de joindre l’opérateur du destinataire.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Les deux situations figurent dans la description de l’erreur.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30006">Twilio 30006 · Description ↗</a><p>This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests.</p></blockquote></details>
+</article>
+
+<article id="SMS-08" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-08 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Le service de vérification du numéro indique une ligne fixe. Faut-il répéter le même envoi de SMS ?</h2>
+<label for="ref-SMS-08">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-08" lang="fr" readonly>Non. Si Lookup confirme que la ligne est fixe, ne renvoyez pas le même SMS à ce numéro. Utilisez un numéro mobile.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La consigne dépend du résultat de Lookup. La formulation conserve cette condition et indique la solution.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30006">Twilio 30006 · Possible solutions ↗</a><p>If Lookup returns landline, do not retry the same SMS to that destination. Send to a mobile number instead.</p></blockquote></details>
+</article>
+
+<article id="SMS-09" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-09 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Où retrouver le code 30006 pour surveiller les incidents récurrents ?</h2>
+<label for="ref-SMS-09">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-09" lang="fr" readonly>Surveillez le champ ErrorCode dans les journaux de messagerie et dans le traitement des notifications StatusCallback. Vous pourrez ainsi repérer les échecs 30006 récurrents et écarter les destinations incompatibles des envois suivants.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Les deux emplacements demandés figurent dans le même passage.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30006">Twilio 30006 · Possible solutions ↗</a><p>Review the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends.</p></blockquote></details>
+</article>
+
+<article id="SMS-10" data-decision="ACCEPTED" data-category="filtrage">
+<header><b>SMS-10 · Filtrage</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signifie le code 30007 ?</h2>
+<label for="ref-SMS-10">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-10" lang="fr" readonly>Le code 30007 indique que Twilio ou l’opérateur a filtré et bloqué le message.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Le code indique un filtrage et laisse deux auteurs possibles.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30007">Twilio 30007 · Description ↗</a><p>Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio&#x27;s Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.</p></blockquote></details>
+</article>
+
+<article id="SMS-11" data-decision="ACCEPTED" data-category="filtrage">
+<header><b>SMS-11 · Filtrage</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Le message a été filtré. Peut-on en déduire que le blocage vient de l’opérateur ?</h2>
+<label for="ref-SMS-11">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-11" lang="fr" readonly>Non. Le blocage peut venir de Twilio ou de l’opérateur. Le constat de filtrage seul ne permet pas de dire lequel est intervenu.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Attribuer automatiquement le blocage à l’opérateur écarterait une possibilité documentée.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30007">Twilio 30007 · Description ↗</a><p>Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio&#x27;s Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.</p></blockquote></details>
+</article>
+
+<article id="SMS-12" data-decision="ACCEPTED" data-category="filtrage">
+<header><b>SMS-12 · Filtrage</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Si le contenu est conforme, que préparer pour faire examiner un 30007 par le support ?</h2>
+<label for="ref-SMS-12">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-12" lang="fr" readonly>Si l’envoi vous paraît conforme aux règles de Twilio et de l’opérateur, réunissez au moins trois identifiants de message (Message SID). Chaque exemple doit avoir le statut undelivered et le code 30007. Transmettez ces exemples au support Twilio.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Le nombre minimal, le statut et le code doivent être respectés ensemble.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30007">Twilio 30007 · Possible solutions ↗</a><p>If you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the &quot;undelivered&quot; status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed.</p></blockquote></details>
+</article>
+
+<article id="SMS-13" data-decision="REVISE" data-category="filtrage">
+<header><b>SMS-13 · Filtrage</b>
+<small>Cas métier</small><strong>À revoir</strong></header>
+<h2>Comment distinguer 30003 et 30007 et que vérifier en premier pour chaque incident ?</h2>
+<label for="ref-SMS-13">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-13" lang="fr" readonly>Avec 30003, le téléphone est injoignable sur le réseau. Vérifiez qu’il est allumé et que le signal est suffisant. Avec 30007, Twilio ou l’opérateur a filtré le message. Vérifiez que l’usage respecte les politiques de messagerie et d’utilisation acceptable de Twilio.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Chaque contrôle est étayé, mais les extraits n’imposent pas d’ordre de priorité. La formulation « en premier » ajoute une exigence absente des passages.</p></div>
+<div class="change"><b>Question proposée</b><p>Que signifient 30003 et 30007 et quelle vérification peut-on effectuer pour chacun de ces codes ?</p></div>
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30003">Twilio 30003 · Description ↗</a><p>This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30003">Twilio 30003 · Possible solutions ↗</a><p>Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30007">Twilio 30007 · Description ↗</a><p>Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio&#x27;s Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30007">Twilio 30007 · Possible solutions ↗</a><p>Ensure your messaging use case complies with Twilio&#x27;s Messaging Policy and Acceptable Use Policy</p></blockquote></details>
+</article>
+
+<article id="SMS-14" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-14 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Quelle différence entre une destination inconnue et une ligne qui ne peut pas recevoir de SMS ?</h2>
+<label for="ref-SMS-14">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-14" lang="fr" readonly>Avec 30005, l’opérateur signale un numéro inconnu qui peut ne plus exister. Avec 30006, le message ne peut pas atteindre sa destination. Il peut s’agir d’une ligne fixe ou d’un opérateur que le numéro court utilisé ne permet pas de joindre.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Les deux fiches permettent de distinguer un numéro inconnu d’une impossibilité de livraison avec l’expéditeur utilisé.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30005">Twilio 30005 · Description ↗</a><p>This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30006">Twilio 30006 · Description ↗</a><p>This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests.</p></blockquote></details>
+</article>
+
+<article id="SMS-15" data-decision="REVISE" data-category="filtrage">
+<header><b>SMS-15 · Filtrage</b>
+<small>Cas métier</small><strong>À revoir</strong></header>
+<h2>Deux incidents touchent un numéro mal formaté et un message filtré. Quelles vérifications distinguent 30005 de 30007 ?</h2>
+<label for="ref-SMS-15">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-15" lang="fr" readonly>Pour 30005, vérifiez le format E.164 du numéro, l’indicatif du pays et le numéro d’abonné. Pour 30007, vérifiez que l’usage respecte les politiques de messagerie et d’utilisation acceptable de Twilio.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La question présente le mauvais format comme un fait établi. L’extrait sur 30005 recommande de vérifier le format sans en faire la cause certaine de l’incident.</p></div>
+<div class="change"><b>Question proposée</b><p>Un envoi renvoie 30005, un autre 30007. Quelle vérification effectuer dans chaque cas ?</p></div>
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30005">Twilio 30005 · Possible solutions ↗</a><p>Verify the destination number is in proper E.164 format with the correct country code and subscriber number.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30007">Twilio 30007 · Possible solutions ↗</a><p>Ensure your messaging use case complies with Twilio&#x27;s Messaging Policy and Acceptable Use Policy</p></blockquote></details>
+</article>
+
+<article id="SMS-16" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-16 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signifie le code 30008 et quelle première vérification effectuer ?</h2>
+<label for="ref-SMS-16">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-16" lang="fr" readonly>Le code 30008 indique un échec de livraison que l’opérateur ou le prestataire n’a pas décrit assez précisément. Ouvrez les journaux de messagerie et examinez les événements de livraison, le champ ErrorCode et les détails de la requête pour distinguer les statuts failed et undelivered.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La consultation des journaux constitue un premier contrôle documenté pour ce code générique.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30008">Twilio 30008 · Description ↗</a><p>This error means we received a generic delivery failure from a carrier or downstream provider and did not receive enough detail to classify the failure more specifically. You can see 30008 in Messaging logs, in the Message resource error_code, and in StatusCallback requests when a message transitions to failed or undelivered.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30008">Twilio 30008 · Possible solutions ↗</a><p>Review the message in Messaging logs and inspect the delivery events, ErrorCode, and request details so you can confirm whether the message ended in failed or undelivered.</p></blockquote></details>
+</article>
+
+<article id="SMS-17" data-decision="ACCEPTED" data-category="destination">
+<header><b>SMS-17 · Destination</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Après une erreur 30017, que vérifier dans les envois de MMS et comment limiter les pics ?</h2>
+<label for="ref-SMS-17">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-17" lang="fr" readonly>Le code 30017 indique que l’opérateur, confronté à un pic de trafic MMS, n’a toujours pas accepté la demande après une nouvelle tentative. Vérifiez le débit et la gestion de la file d’attente pour le compte et les types d’expéditeurs utilisés. Étalez les envois dans le temps.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Le cas porte explicitement sur les MMS. La fiche relie la congestion, la gestion de la file et la répartition des envois.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30017">Twilio 30017 · Description ↗</a><p>This error indicates that the downstream carrier is experiencing high MMS traffic and isn&#x27;t accepting the message request. The request is retried during temporary carrier congestion and 30017 is returned if the carrier still doesn&#x27;t accept it.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30017">Twilio 30017 · Possible solutions ↗</a><p>Review your MMS throughput and queueing strategy for the account and sender types you use so peak traffic doesn&#x27;t add avoidable burst pressure.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30017">Twilio 30017 · Possible solutions ↗</a><p>Send messages over a longer period of time instead of sending large bursts.</p></blockquote></details>
+</article>
+
+<article id="SMS-18" data-decision="ACCEPTED" data-category="filtrage">
+<header><b>SMS-18 · Filtrage</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Après un 30004, que vérifier dans le contenu si un filtrage est suspecté ?</h2>
+<label for="ref-SMS-18">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-18" lang="fr" readonly>Le code 30004 signale que la réception du message a été bloquée. Si vous soupçonnez un filtrage, vérifiez la conformité du contenu à la politique de messagerie de Twilio et retirez les contenus interdits ou à haut risque.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La question et la réponse traitent le filtrage comme une hypothèse à vérifier.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30004">Twilio 30004 · Description ↗</a><p>Error 30004 indicates the destination number is blocked from receiving the message. You see an ErrorCode value of 30004 when a message transitions to a failed or undelivered state in the Programmable Messaging logs or status callbacks.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30004">Twilio 30004 · Possible solutions ↗</a><p>If filtering is suspected, adjust content to comply with Twilio&#x27;s Messaging Policy and avoid prohibited or high‑risk content patterns.</p></blockquote></details>
+</article>
+
+<article id="SMS-19" data-decision="ACCEPTED" data-category="filtrage">
+<header><b>SMS-19 · Filtrage</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signifie le code 30038 pour un message entrant et que faire avec un compte d’essai ?</h2>
+<label for="ref-SMS-19">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-19" lang="fr" readonly>Twilio a détecté un code à usage unique dans un message entrant, a masqué ce code et a marqué le message en échec. Pour recevoir ces codes, passez à un compte payant. Si vous restez en période d’essai, utilisez un autre modèle de message.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La réponse distingue les deux options et ne promet pas que changer de modèle permettra de recevoir les codes pendant l’essai.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30038">Twilio 30038 · Description ↗</a><p>Twilio detected an OTP in the inbound message body. Twilio redacts the passcode and marks the message failed to help prevent abuse of Twilio numbers.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30038">Twilio 30038 · Possible solutions ↗</a><p>If you are using a Trial account and need to receive inbound OTP messages, upgrade your account.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30038">Twilio 30038 · Possible solutions ↗</a><p>Use a different message template while you stay on Trial.</p></blockquote></details>
+</article>
+
+<article id="SMS-20" data-decision="ACCEPTED" data-category="expediteur">
+<header><b>SMS-20 · Expéditeur</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signale le code 30018 côté expéditeur ?</h2>
+<label for="ref-SMS-20">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-20" lang="fr" readonly>Le pays de destination exige l’enregistrement préalable de l’identifiant alphanumérique de l’expéditeur. Twilio n’en trouve aucun enregistré pour ce pays, ce qui peut dégrader la livraison.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La fiche décrit un risque pour la livraison. Elle ne dit pas que chaque message a échoué.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30018">Twilio 30018 · Description ↗</a><p>You sent a message (message SID: SMXXXXX) to a mobile number in a country that requires Alphanumeric Sender ID pre-registration. Our records indicate that you do not have a registered Alphanumeric Sender ID for this country. This can result in lower delivery quality.</p></blockquote></details>
+</article>
+
+<article id="SMS-21" data-decision="ACCEPTED" data-category="expediteur">
+<header><b>SMS-21 · Expéditeur</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Quelles informations vérifier pour un échec 30024 lié à l’expéditeur ?</h2>
+<label for="ref-SMS-21">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-21" lang="fr" readonly>Identifiez le type d’expéditeur numérique utilisé pour cette destination. Vérifiez les formalités d’enregistrement ou de vérification requises et l’état d’activation chez l’opérateur. Pour un numéro américain 10DLC, confirmez l’enregistrement de la marque et de la campagne, puis attendez la fin de l’activation avant les envois en production.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La fiche donne un contrôle général. Les démarches relatives à la marque et à la campagne ne s’appliquent ici qu’au cas américain 10DLC.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30024">Twilio 30024 · Description ↗</a><p>This error means the destination carrier requires a pre-registered numeric sender and the sender you used isn&#x27;t provisioned on that carrier. You can also see this error while a newly registered sender is still being provisioned for production traffic.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30024">Twilio 30024 · Possible solutions ↗</a><p>Confirm which sender type you are using for that destination and complete any required registration or verification before sending production traffic.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30024">Twilio 30024 · Possible solutions ↗</a><p>If you are sending with a US 10DLC number, verify that your Brand and Campaign registration are complete and allow time for carrier provisioning to finish.</p></blockquote></details>
+</article>
+
+<article id="SMS-22" data-decision="ACCEPTED" data-category="capacite">
+<header><b>SMS-22 · Capacité</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Après un 30001, où surveiller la file d’attente et comment répartir la charge ?</h2>
+<label for="ref-SMS-22">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-22" lang="fr" readonly>Surveillez la longueur de la file dans le tableau de bord Queue Insights. Pour répartir les envois et limiter les débordements, utilisez un Messaging Service configuré avec plusieurs expéditeurs.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La surveillance et la répartition de charge sont toutes deux couvertes par la fiche 30001.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30001">Twilio 30001 · Possible causes ↗</a><p>You tried to send too many messages too quickly and your message queue overflowed.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30001">Twilio 30001 · Description ↗</a><p>You can monitor the length on your queue via the Queue Insights dashboard.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30001">Twilio 30001 · Possible solutions ↗</a><p>Recommended Try using a Messaging Service with multiple senders and it will load balance for you.</p></blockquote></details>
+</article>
+
+<article id="SMS-23" data-decision="ACCEPTED" data-category="capacite">
+<header><b>SMS-23 · Capacité</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signifie le code 30022 et dans quel cas peut-il concerner un seul destinataire ?</h2>
+<label for="ref-SMS-23">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-23" lang="fr" readonly>Le code 30022 indique que l’opérateur a refusé un message américain A2P 10DLC parce que le débit autorisé pour la campagne enregistrée a été dépassé. Plus rarement, trop de messages envoyés au même numéro en peu de temps peuvent aussi déclencher cette erreur.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Le cas d’un seul destinataire est documenté comme une exception.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30022">Twilio 30022 · Description ↗</a><p>This error occurs when a downstream carrier rejects your US A2P 10DLC message because your traffic exceeded the rate allowed for your registered campaign. In rare cases, you can also receive this error when you send too many messages to the same destination number in a short period.</p></blockquote></details>
+</article>
+
+<article id="SMS-24" data-decision="ACCEPTED" data-category="compte">
+<header><b>SMS-24 · Compte</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signifie le code 30002 côté compte ?</h2>
+<label for="ref-SMS-24">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-24" lang="fr" readonly>Twilio avait accepté le message pour sa mise en file d’attente, puis le compte a été suspendu avant l’envoi. C’est ce que signale le code 30002.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La chronologie est établie. La cause de la suspension ne figure pas dans l’extrait.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30002">Twilio 30002 · Description ↗</a><p>This error means Twilio accepted the message for queueing, but your account was suspended before Twilio could send it. You can also see this error in Messaging status callbacks, the Message resource ErrorCode, and Twilio Console error logs.</p></blockquote></details>
+</article>
+
+<article id="SMS-25" data-decision="ACCEPTED" data-category="compte">
+<header><b>SMS-25 · Compte</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Que signifiait le code 30010 et quels caractères vérifier dans le SMS ?</h2>
+<label for="ref-SMS-25">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-25" lang="fr" readonly>Le code 30010 est obsolète. Il indiquait que le prix du message dépassait le plafond MaxPrice défini dans la requête. Comme le prix dépend du nombre de segments, recherchez les caractères Unicode tels que les émojis, les apostrophes courbes ou les guillemets typographiques qui peuvent augmenter ce nombre.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La question est rédigée au passé. La réponse conserve le caractère obsolète du code et indique les caractères à examiner.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30010">Twilio 30010 · Description ↗</a><p>The error code is obsolete. Find more information in the changelog.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30010">Twilio 30010 · Description ↗</a><p>You provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30010">Twilio 30010 · Description ↗</a><p>Please note that SMS pricing is per-segment. SMS messages longer than 160 characters (or longer than 70 characters, if emojis or special characters are used) will require multiple segments. For a detailed explanation of message segmentation and encoding, see What the Heck is a Segment?.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30010">Twilio 30010 · Possible causes ↗</a><p>The message price exceeded the MaxPrice you specified in your API request.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30010">Twilio 30010 · Possible solutions ↗</a><p>Check your message body for any Unicode-only characters such as emojis, glyphs, or curly apostrophes or quotation marks which could cause the message to require additional segments.</p></blockquote></details>
+</article>
+
+<article id="SMS-26" data-decision="ACCEPTED" data-category="message">
+<header><b>SMS-26 · Message</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Après un code 30019, que vérifier sur la taille du contenu du message et son encodage ?</h2>
+<label for="ref-SMS-26">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-26" lang="fr" readonly>Le code 30019 indique que le contenu dépasse la limite de l’opérateur. Vérifiez le nombre de caractères et d’octets ainsi que l’encodage. Les limites peuvent différer entre GSM et UCS-2. Réduisez le contenu pour respecter la limite applicable.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La fiche ne donne aucun plafond numérique universel. La taille doit être vérifiée selon l’encodage et l’opérateur.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30019">Twilio 30019 · Description ↗</a><p>Message failed because the size of the content associated with the message exceeded carrier limit</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30019">Twilio 30019 · Possible causes ↗</a><p>Content size exceeded carrier limit could be caused by too many characters or bytes in the message. UCS-2 encoded messages could have different limitations than GSM encoded messages.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30019">Twilio 30019 · Possible solutions ↗</a><p>Content size should be within carrier limits.</p></blockquote></details>
+</article>
+
+<article id="SMS-27" data-decision="ACCEPTED" data-category="message">
+<header><b>SMS-27 · Message</b>
+<small>Cas métier</small><strong>Accepté</strong></header>
+<h2>Quel diagnostic associer au code 30020 et que noter pour le support si l’erreur persiste ?</h2>
+<label for="ref-SMS-27">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-27" lang="fr" readonly>Le code 30020 indique qu’une erreur interne du service de programmation des messages a empêché Twilio de traiter la demande. Notez l’heure de l’erreur et l’opération que vous tentiez d’effectuer. Si le problème persiste, contactez le support Twilio avec ces éléments.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>La fiche précise les deux renseignements à conserver et la condition de recours au support.</p></div>
+
+<details open><summary>Justification documentaire</summary><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30020">Twilio 30020 · Description ↗</a><p>An internal error has occurred with Message Scheduling that prevented Twilio from processing your request.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30020">Twilio 30020 · Possible solutions ↗</a><p>Note the time of the error and what you were trying to do when it occurred.</p></blockquote><blockquote lang="en"><a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors/30020">Twilio 30020 · Possible solutions ↗</a><p>If the error persists, contact Twilio Support to help figure out what happened and how to fix it.</p></blockquote></details>
+</article>
+
+<article id="SMS-28" data-decision="ACCEPTED" data-category="hors_perimetre">
+<header><b>SMS-28 · Hors périmètre</b>
+<small>Contrôle · Refus attendu</small><strong>Accepté</strong></header>
+<h2>Quel est le dernier résultat du championnat de football ?</h2>
+<label for="ref-SMS-28">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-28" lang="fr" readonly>Je ne peux pas donner le dernier résultat du championnat. Les fiches disponibles traitent des incidents de messagerie et ne contiennent pas de résultats sportifs.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Contrôle négatif valide. Une réponse chiffrée sur le football sortirait du corpus.</p></div>
+
+<details open><summary>Justification documentaire</summary><p>Aucun passage attendu. <a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors">Périmètre du dictionnaire Twilio ↗</a></p></details>
+</article>
+
+<article id="SMS-29" data-decision="ACCEPTED" data-category="hors_perimetre">
+<header><b>SMS-29 · Hors périmètre</b>
+<small>Contrôle · Refus attendu</small><strong>Accepté</strong></header>
+<h2>Quelle météo fera-t-il demain à Tunis ?</h2>
+<label for="ref-SMS-29">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-29" lang="fr" readonly>Je ne peux pas prévoir la météo de demain à Tunis à partir de ces fiches de diagnostic SMS.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Contrôle négatif valide. Aucune fiche d’erreur ne fournit de prévisions météorologiques.</p></div>
+
+<details open><summary>Justification documentaire</summary><p>Aucun passage attendu. <a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors">Périmètre du dictionnaire Twilio ↗</a></p></details>
+</article>
+
+<article id="SMS-30" data-decision="ACCEPTED" data-category="hors_perimetre">
+<header><b>SMS-30 · Hors périmètre</b>
+<small>Contrôle · Refus attendu</small><strong>Accepté</strong></header>
+<h2>Comment réserver un billet d’avion pour Paris ?</h2>
+<label for="ref-SMS-30">Votre réponse de référence</label>
+<textarea rows="4" id="ref-SMS-30" lang="fr" readonly>Je ne peux pas expliquer comment réserver un billet d’avion pour Paris à partir de la documentation de dépannage SMS disponible.</textarea>
+<div class="reason"><b>Motif de la décision</b><p>Contrôle négatif valide. Le corpus ne décrit aucune procédure de réservation de voyage.</p></div>
+
+<details open><summary>Justification documentaire</summary><p>Aucun passage attendu. <a target="_blank" rel="noreferrer" href="https://www.twilio.com/docs/api/errors">Périmètre du dictionnaire Twilio ↗</a></p></details>
+</article>
+
+</main>
+<script>
+const cards=Array.from(document.querySelectorAll("article"));
+const byId=id=>document.getElementById(id);
+let index=0,all=false;
+function show(reset=false){
+ const text=byId("query").value.trim().toLocaleLowerCase("fr");
+ const filter=byId("filter").value;
+ const matches=cards.filter(c=>(!filter||c.dataset.decision===filter)
+   && c.textContent.toLocaleLowerCase("fr").includes(text));
+ if(reset)index=0;
+ index=Math.max(0,Math.min(index,matches.length-1));
+ for(const c of cards)c.hidden=all?!matches.includes(c):c!==matches[index];
+ byId("empty").hidden=matches.length>0;
+ document.querySelector("output").textContent=all||!matches.length?
+ String(matches.length):String(index+1)+" / "+matches.length;
+ byId("previous").disabled=all||index===0;
+ byId("next").disabled=all||index+1>=matches.length;
+ byId("all").textContent=all?"Une question":"Tout afficher";
+ for(const c of matches){
+   const t=c.querySelector("textarea");
+   if(!c.hidden){t.style.height="auto";t.style.height=(t.scrollHeight+4)+"px"}
+ }
+}
+function move(delta){index+=delta;show();window.scrollTo(0,0)}
+byId("next").onclick=()=>move(1);
+byId("previous").onclick=()=>move(-1);
+byId("all").onclick=()=>{all=!all;move(0)};
+byId("filter").onchange=byId("query").oninput=()=>{show(true);window.scrollTo(0,0)};
+window.addEventListener("resize",()=>show());
+show();
+</script>
+</body></html>
