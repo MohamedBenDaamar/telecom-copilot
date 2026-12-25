@@ -217,13 +217,13 @@ Les tests isolés remplacent le stockage et les appels aux modèles par des doub
 
 ## Résultats de la suite locale
 
-Après intégration des deux commits d’évaluation, la suite Python a donné 187 réussites en 0,99 s. La couverture des lignes de l’application atteint 90,12 %, au-dessus du seuil de 80 %. Trois essais facultatifs restent ignorés dans cet environnement. Ils nécessitent les bibliothèques des fournisseurs ou un vrai modèle MLX. Un avertissement de dépréciation de Starlette subsiste.
+Sur deux extractions de la révision 5c5eb33, les 189 tests Python ont réussi en 2,216 s puis 1,979 s. La couverture des lignes de l’application atteint 90,12 %, au-dessus du seuil de 80 %. Trois essais facultatifs restent ignorés dans cet environnement. Ils nécessitent les bibliothèques des fournisseurs ou un vrai modèle MLX. Un avertissement de dépréciation de Starlette subsiste.
 
 La durée observée concerne la session Pytest. Elle ne comprend ni la construction des images ni les essais de génération. Une forte couverture du code ne mesure pas la justesse des diagnostics en français.
 
 ## Intégration continue
 
-Le workflow prévoit des contrôles sur chaque envoi et chaque demande de fusion. Ruff, le format, mypy, les tests Python, TypeScript et la construction frontend complètent les essais de stockage, de recherche et de navigation. Les exécutions distantes de cette configuration sur demande de fusion et sur la branche principale restent à confirmer.
+Le 25 décembre 2026, les six tâches de GitHub Actions ont réussi sur la demande de fusion n° 2 puis sur la branche principale (54d97c5). Les 189 tests réussis ont pris respectivement 2,391 s et 2,445 s, sous le seuil de 3 s. La couverture atteint 90,12 % dans les deux cas. Les essais du navigateur rejouent des échanges sans lancer Qwen.
 
 > Configuration, .github/workflows/ci.yml et pyproject.toml. Protocole d’isolation, docs/testing/M7.md. Vérifications finales, docs/testing/M9.md.
 

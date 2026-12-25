@@ -7,3 +7,10 @@ Branche `feat/m7-quality-ci` depuis `c05f987`. Les exigences de la séance 6 son
 3. Mesurer toutes les lignes exécutables de l’application avec pytest-cov, imposer au moins 80 % et chronométrer la suite standard complète, cible inférieure à trois secondes. Distinguer le temps Pytest, le temps du processus et les essais optionnels.
 4. Contrôler Ruff, le format et les types de l’application avec mypy. Sur push et pull request, ajouter les vérifications Python et frontend de production en gardant les contrôles du périmètre, du stockage, du navigateur et de la recherche Docker.
 5. Rejouer les vérifications locales, contrôler les douze preuves de suggestions et l’intégrité des archives. Consigner les sorties, limites et échecs dans la recette, le README, le chapitre 8 et le journal. Garder M7-02 ouvert jusqu’aux réussites observées sur PR et main. Maintenir M4 ouvert et les décisions humaines intactes. Commit local uniquement.
+
+## Suivi de la publication
+
+1. Vérifier la révision publiée, le compte, les auteurs et les messages. Conserver l’historique d’origine.
+2. Attendre les six tâches du push et de la demande de fusion, puis contrôler les six tâches sur la branche principale après la fusion.
+3. Consigner les liens, les révisions, les durées JUnit, les tests ignorés et la couverture. Distinguer les contrôles simulés de la génération native.
+4. Après vérification des résultats, mettre à jour M7-02, le chapitre 8 et le PDF. Vérifier ensuite les liens, le registre et le rendu.

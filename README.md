@@ -214,7 +214,7 @@ python scripts/check_catalog.py
 (cd frontend && npm ci --no-audit --no-fund && npm run typecheck && npm run build)
 ```
 
-Le [workflow GitHub Actions](.github/workflows/ci.yml) s’exécute sur chaque push et pull request. Il exige une couverture globale d’au moins 80 % et une durée de session Pytest strictement inférieure à 3 s. Les vérifications du stockage, de l’interface sous Docker et de la recherche restent séparées. Les exécutions sur PR et main restent à constater. [Recette et sorties](docs/testing/M7.md) · [Chapitre 8](docs/report/chapters/08-qualite.md)
+Le [workflow GitHub Actions](.github/workflows/ci.yml) s’exécute sur chaque push et pull request. Il exige une couverture globale d’au moins 80 % et une durée de session Pytest strictement inférieure à 3 s. Les vérifications du stockage, de l’interface sous Docker et de la recherche restent séparées. Les six tâches ont réussi sur la [PR n° 2](https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51801243775) puis sur [main](https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51801960792) après fusion. Sur `54d97c5`, 189 tests ont réussi en 2,445 s, avec trois tests facultatifs ignorés et 90,12 % de couverture. [Recette et sorties](docs/testing/M7.md) · [Chapitre 8](docs/report/chapters/08-qualite.md)
 
 Le [protocole de recette](docs/testing/M1.md) décrit les contrôles de panne et de reprise. Le [chapitre 2](docs/report/chapters/02-infrastructure.md) distingue les mesures du socle des objectifs de recherche.
 
