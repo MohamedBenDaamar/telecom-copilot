@@ -66,7 +66,7 @@ async function main() {
       (r) => r.url().endsWith('/chat/stream') && r.request().method() === 'POST',
     );
     await button('Envoyer').click();
-    await phase('planning');
+    // The semantic shortcut can finish planning between two browser frames.
     const id = await phase('generating');
     const elapsed = await page.locator('.progress').innerText();
     await wait(650);
@@ -86,7 +86,7 @@ async function main() {
       });
     assert.match(frames.map((f) => f.event).join(' '), /^status( status)* sources( token)+ done$/);
     assert.deepEqual(frames.filter((f) => f.event === 'status').map((f) => f.data.phase),
-      ['preparing', 'loading', 'planning', 'retrieving', 'generating']);
+      ['preparing', 'planning', 'loading', 'retrieving', 'generating']);
     const done = frames.at(-1).data;
     const session = report.posts[0].session_id;
     const [row] = await read(session);
