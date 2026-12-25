@@ -9,6 +9,7 @@ from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from app.chat import router, worker_ready
 from app.history import History
+from app.catalogue import catalogue
 from pydantic import BaseModel, HttpUrl, TypeAdapter
 
 Check = Callable[[], Awaitable[bool]]
@@ -89,6 +90,11 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             qdrant=states[1],
             worker=states[2] if len(states) > 2 else None,
         )
+
+    @api.get("/api/v1/catalogue")
+    async def get_catalogue() -> list[dict]:
+        """Fiches de la version publiée, avec extrait anglais et résumé français."""
+        return list(catalogue().values())
 
     @api.get("/api/v1/examples")
     async def get_examples() -> list[Incident]:

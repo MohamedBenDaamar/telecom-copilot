@@ -16,10 +16,13 @@ const assert = require('node:assert/strict');
     }
     assert.equal(await page.locator('.docs').getAttribute('href'), 'http://127.0.0.1:8000/docs');
     await page.getByRole('button',{name:'Fiches Twilio'}).click();
-    assert.equal(await page.locator('.choices button').count(), 4);
+    assert.equal(await page.locator('.choices button').count(), 34);
+    await page.getByRole('combobox',{name:'Catégorie des fiches'}).selectOption('compte');
+    assert.equal(await page.locator('.choices button').count(),3);
+    await page.getByRole('combobox',{name:'Catégorie des fiches'}).selectOption('');
     const search = page.getByRole('searchbox');
     await search.fill('filtre');
-    await page.getByText('1 FICHE SUR 4').waitFor();
+    await page.getByText('1 FICHE SUR 34').waitFor();
     assert.equal(await page.locator('article a').getAttribute('href'), 'https://www.twilio.com/docs/api/errors/30007');
     await search.fill('99999');
     await page.getByText('Aucune fiche trouvée').waitFor();

@@ -1216,3 +1216,16 @@ article small,
 .service-list [data-ready='false'] b {
   color: #ffbe8c;
 }
+
+.catalog-tools { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px }
+.catalog-tools .search { flex:1 1 260px; min-width:0; margin:0 }
+.catalog-tools select { border:1px solid var(--line); background:white; border-radius:12px; padding:10px; font-size:14px; }
+dialog .choices { max-height: min(51dvh,480px); overflow:auto; scrollbar-width:thin; }
+dialog article { min-width:0; overflow-wrap:anywhere }
+dialog article details { margin-top:16px; font-size:14px; color:var(--muted) }
+dialog article summary { color:var(--violet); cursor:pointer }
+dialog article blockquote { padding:12px; border-left:2px solid var(--violet); margin-top:8px; background:var(--canvas) }
+@media(max-width:767px){
+  dialog .choices { max-height:24dvh; padding:6px }
+  .catalog-tools select { width:100% }
+}

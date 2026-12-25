@@ -23,7 +23,7 @@ async function read<T>(route: string, acceptDegraded = false): Promise<T | null>
 export default async function Home() {
   const [health, incidents] = await Promise.all([
     read<Status>('/ready', true),
-    read<Incident[]>('/api/v1/examples'),
+    read<Incident[]>('/api/v1/catalogue'),
   ]);
   const api = process.env.API_PUBLIC_URL || 'http://127.0.0.1:8000';
   return <Workspace api={api} health={health} incidents={incidents ?? []} />;

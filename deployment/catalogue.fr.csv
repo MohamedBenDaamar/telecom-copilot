@@ -1,0 +1,35 @@
+code;label;scope;summary
+30001;File d’attente saturée;Capacité;Le volume en attente dépasse la capacité de la file d’envoi
+30002;Compte suspendu;Compte;Le compte a été suspendu entre la mise en file et l’envoi
+30003;Téléphone injoignable;Destination;Le téléphone du destinataire est indisponible sur le réseau de son opérateur
+30004;Réception bloquée;Destination;Le numéro de destination est bloqué pour la réception de ce message
+30005;Destination inconnue;Destination;Le numéro est inconnu et peut ne plus exister
+30006;Ligne fixe ou opérateur inaccessible;Destination;La destination est une ligne fixe ou le numéro court ne peut pas atteindre l’opérateur
+30007;Message filtré;Filtrage;Twilio ou l’opérateur a filtré le message
+30008;Échec non précisé;Destination;Le fournisseur a signalé un échec sans assez de détails pour en préciser la cause
+30010;Prix maximal dépassé;Obsolète;Cet ancien code concernait un prix supérieur au plafond indiqué dans la demande
+30017;Réseau saturé;MMS;L’opérateur ne peut pas accepter la demande en raison d’un trafic MMS élevé
+30018;Expéditeur à enregistrer;Expéditeur;Aucun identifiant alphanumérique enregistré pour ce pays ne figure dans les données de Twilio
+30019;Contenu trop volumineux;Message;Le contenu dépasse la taille autorisée par l’opérateur
+30020;Planification interrompue;Message;Une erreur interne de planification a empêché le traitement de la demande
+30021;Erreur interne de messagerie;Message;L’orchestrateur du service de messagerie a échoué en traitant la réponse
+30022;Débit de campagne dépassé;États-Unis · A2P 10DLC;Le trafic peut avoir dépassé le débit autorisé pour la campagne
+30023;Plafond journalier atteint;États-Unis · A2P 10DLC;La marque a atteint sa limite quotidienne de messages vers cet opérateur
+30024;Expéditeur numérique indisponible;Expéditeur;L’expéditeur numérique requis n’est pas encore activé chez cet opérateur
+30025;Moitié du quota consommée;Seuil · T-Mobile;La consommation atteint 50 % de la limite quotidienne T-Mobile
+30026;Consommation à 70 %;Seuil · T-Mobile;La consommation atteint 70 % de la limite quotidienne T-Mobile
+30027;Quota quotidien épuisé;T-Mobile;La limite quotidienne d’envoi vers T-Mobile est atteinte
+30032;Numéro gratuit non vérifié;États-Unis et Canada;La vérification du numéro gratuit utilisé pour cet envoi n’est pas approuvée
+30033;Campagne suspendue;États-Unis · A2P 10DLC;La campagne est suspendue directement ou du fait de la suspension de la marque
+30034;Numéro sans campagne approuvée;États-Unis · A2P 10DLC;Le numéro d’envoi n’est pas associé à une campagne approuvée
+30035;Configuration en cours;États-Unis · A2P 10DLC;Le numéro d’envoi est encore en cours de configuration
+30036;Délai de validité expiré;Message;Le temps passé en file dépasse la période de validité configurée
+30037;Envoi désactivé;Compte;Le compte à l’origine de la demande ne peut pas envoyer de messages sortants
+30038;Code à usage unique masqué;Message entrant;Twilio a détecté un code à usage unique dans le message entrant et l’a masqué
+30039;Prévention des boucles;Avertissement · entrant;Le message entrant semble automatisé et Twilio interrompt son traitement pour éviter une boucle
+30040;Identifiant non enregistré;Expéditeur;Le pays exige un enregistrement préalable et l’identifiant alphanumérique utilisé n’est pas enregistré sur le compte
+30041;Expéditeur restreint;Expéditeur;L’expéditeur n’est pas enregistré ou autorisé pour ce compte dans le pays de destination
+30042;Identifiant alphanumérique refusé;Expéditeur;L’identifiant est bloqué car il est générique, suspect ou non approuvé
+30043;Trafic international mal acheminé;Routage;L’opérateur a identifié un SMS international acheminé par une passerelle nationale
+30044;Message trop long pour un essai;Compte d’essai;Le nombre de segments du message dépasse la limite du compte d’essai
+30045;Période de validité incorrecte;Avertissement;La période de validité demandée ou héritée du service est hors des limites autorisées
