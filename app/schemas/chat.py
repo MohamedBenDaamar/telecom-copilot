@@ -41,11 +41,23 @@ class Citation(BaseModel):
     score: float | None = Field(ge=0, le=1)
 
 
+class Ranking(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False, extra="forbid")
+    passage_id: UUID
+    dense: float | None
+    bm25: float | None
+    rrf: float = Field(gt=0)
+    logit: float
+    rank: int = Field(ge=1, le=20)
+    selected: int | None = Field(ge=1, le=20)
+
+
 class StoredAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     status: Literal["answered", "abstained", "guidance", "partial"]
     route: Route | None = None
     notice: str | None = None
+    ranking: list[Ranking] = Field(default_factory=list, max_length=20)
     planning_ms: float = Field(default=0, ge=0)
     answer: str = Field(min_length=1)
     citations: list[Citation]
@@ -60,6 +72,25 @@ class StoredAnswer(BaseModel):
 class Answer(StoredAnswer):
     @model_validator(mode="after")
     def verify_binding(self):
+        if self.ranking:
+            from app.services.rag_engine import calibrated_score
+
+            selected = [r for r in self.ranking if r.selected]
+            if (
+                [r.rank for r in self.ranking] != list(range(1, len(self.ranking) + 1))
+                or len(set(r.passage_id for r in self.ranking)) != len(self.ranking)
+                or [r.selected for r in selected] != list(range(1, self.retrieved + 1))
+            ):
+                raise ValueError("Inconsistent ranking")
+            by_marker = {f"C{r.selected}": r for r in selected}
+            for c in self.citations:
+                row = by_marker.get(c.citation_id)
+                if (
+                    not row
+                    or row.passage_id != c.passage_id
+                    or calibrated_score(row.logit) != c.score
+                ):
+                    raise ValueError("Invalid relevance score")
         cited = {c.citation_id: c for c in self.citations}
         route = self.route
         if route and (

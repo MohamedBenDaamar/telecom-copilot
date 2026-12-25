@@ -40,6 +40,7 @@ export type Options = { top_k: number; category: string; code: string };
 export const phases = {
   connecting: 'Connexion au service',
   preparing: 'Préparation de la conversation',
+  reranking: 'Classement des passages',
   retrieving: 'Recherche des passages',
   loading: 'Préparation du modèle',
   planning: 'Interprétation de la demande',
@@ -232,7 +233,7 @@ export function useChat(api: string) {
               !frame.request_id ||
               (request && frame.request_id !== request) ||
               sources ||
-              !['preparing', 'retrieving', 'loading', 'planning', 'generating'].includes(frame.phase)
+              !['preparing', 'retrieving', 'reranking', 'loading', 'planning', 'generating'].includes(frame.phase)
             )
               throw invalid();
             request = frame.request_id;

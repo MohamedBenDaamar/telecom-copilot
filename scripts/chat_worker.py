@@ -6,60 +6,11 @@ import os
 import sys
 import time
 from contextlib import suppress
-from pathlib import Path
 from uuid import UUID
-from itertools import zip_longest
+from app.services.rag_engine import retrieve, cross_encoder, rank, generate
 
 from functools import lru_cache
 from app.schemas.chat import Answer, WorkerRequest, tool_result
-
-
-async def retrieve(chat, http, vector, lexical, *, name=None, preferred=None, codes=None):
-    from app.generation import ERROR_CODE
-    from app.retrieval.hybrid import hybrid_search, preferred_sections
-
-    scope = {"name": name} if name else {}
-    if codes is None:
-        codes = list(dict.fromkeys(ERROR_CODE.findall(chat.prompt)))
-    # A single explicit code needs the same section coverage as a comparison.
-    # Never broaden a contradictory filter, even when the prompt names a code.
-    if chat.filters.code and codes and codes != [chat.filters.code]:
-        return []
-    if len(codes) > chat.top_k:
-        return []
-    if not codes:
-        ranked = await hybrid_search(
-            http, vector, chat.prompt, lexical, **scope, **chat.filters.model_dump()
-        )
-        return ranked["rrf"]
-
-    # Give each code a turn. Section openings precede escalation instructions.
-    groups = await asyncio.gather(
-        *(
-            hybrid_search(
-                http,
-                vector,
-                chat.prompt,
-                lexical,
-                category=chat.filters.category,
-                code=code,
-                **scope,
-            )
-            for code in codes
-        )
-    )
-    if preferred is None:
-        preferred = preferred_sections(chat.prompt)
-    ordered = []
-    for group in groups:
-        hits = group["rrf"]
-        leading = []
-        for section in reversed(preferred):
-            matches = [h for h in hits if h["payload"]["section"] == section]
-            if matches:
-                leading.append(min(matches, key=lambda h: h["payload"]["offset"]))
-        ordered.append(leading + [h for h in hits if h not in leading])
-    return [hit for batch in zip_longest(*ordered) for hit in batch if hit]
 
 
 @lru_cache(maxsize=1)
@@ -109,21 +60,10 @@ async def infer(chat: WorkerRequest) -> Answer:
     if route.tool != "diagnose":
         return tool_result(route, planning_ms)
 
-    from app.chat_generation import focused_evidence
-    from app.generation import Evidence, GroundedAnswerGenerator, complete_context
-    from app.retrieval.corpus import CACHE
-    from app.retrieval.hybrid import RRF_K
-    from app.retrieval.index import client, passages
-    from scripts.m4_grounded_eval import answer_trace
+    from app.retrieval.index import client
 
     print("retrieving", flush=True)
     started = time.perf_counter()
-    source = Path(os.environ.get("CHAT_SNAPSHOT", "deployment/twilio.json"))
-    snapshot = json.loads(source.read_text(encoding="utf-8"))["documents"]
-    sections = {
-        (doc["source"], s["section"]): s["content"] for doc in snapshot for s in doc["sections"]
-    }
-    expected = {p["id"]: p["payload"] for p in passages(snapshot, 256)}
     explicit, question, _ = numbers(chat.prompt)
     references = [c for c in route.codes if c not in explicit]
     if references:
@@ -131,6 +71,7 @@ async def infer(chat: WorkerRequest) -> Answer:
     # A reformulation is a search hint only. The question and identifiers stay user-owned.
     query = question + ("\n" + plan.query if plan.query else "")
     sections_by_topic = {
+        "meaning": ("Description",),
         "cause": ("Possible causes",),
         "check": ("Possible solutions",),
         "both": ("Possible solutions", "Description"),
@@ -148,59 +89,32 @@ async def infer(chat: WorkerRequest) -> Answer:
             preferred=sections_by_topic.get(plan.topic),
             codes=route.codes,
         )
-    evidence = []
-    for rank, hit in enumerate(hits[: chat.top_k], 1):
-        if expected.get(str(hit["id"])) != hit["payload"]:
-            raise ValueError("Unverified indexed passage")
-        evidence.append(Evidence.from_hit(complete_context(hit, sections), rank))
+    print("reranking", flush=True)
+    evidence, trace = await rank(
+        query, hits, route.codes, sections_by_topic[plan.topic], chat.top_k, cross_encoder()
+    )
     retrieval_ms = (time.perf_counter() - started) * 1000
     eligible = bool(evidence) and set(route.codes) <= {e.code for e in evidence}
     if eligible:
         print("generating", flush=True)
-        model.full_context = plan.topic in ("specific", "cause") or plan.reference != "none"
-    row = answer_trace(
-        str(chat.session_id),
-        question,
-        evidence,
-        model,
-        GroundedAnswerGenerator(model, require_check=plan.topic in ("both", "check")),
-        repair=True,
-        eligible=eligible,
+    model.full_context = True
+    result, first, generation, validation = generate(
+        question, evidence, model, plan.topic in ("both", "check"), eligible
     )
     model.raw_output = []
-    # Local diagnostic capture only for UUIDs explicitly armed by the browser test.
-    if os.getenv("CHAT_TEST_TRACES") == "1":
-        trace = CACHE / "starter-traces" / str(chat.session_id)
-        if trace.with_suffix(".armed").is_file():
-            from dataclasses import asdict
-
-            row["proposal_evidence"] = (
-                [
-                    asdict(item)
-                    for item in (
-                        evidence if model.full_context else focused_evidence(question, evidence)
-                    )
-                ]
-                if eligible
-                else []
-            )
-            with trace.with_suffix(".json").open("x", encoding="utf-8") as out:
-                json.dump(row, out, ensure_ascii=False, indent=2)
-    timing = row["timing_ms"]
-    # RRF has a maximum of two rank-one contributions.
-    citations = [{**item, "score": item["score"] / (2 / (RRF_K + 1))} for item in row["citations"]]
     return Answer(
-        status=row["status"],
+        status=result.status,
         route=route,
         planning_ms=planning_ms,
-        answer=row["answer"],
-        citations=citations,
-        abstention_reason=row["abstention_reason"],
+        answer=result.answer,
+        citations=list(result.citations),
+        ranking=trace,
+        abstention_reason=result.abstention_reason,
         retrieved=len(evidence),
         retrieval_ms=round(retrieval_ms, 3),
-        raw_first_token_ms=timing["first_token"],
-        generation_ms=timing["generation"],
-        validation_ms=timing["validation"],
+        raw_first_token_ms=first,
+        generation_ms=generation,
+        validation_ms=validation,
     )
 
 
@@ -239,7 +153,13 @@ async def run_job(request_id, payload, writer):
         if not warm:
             process.stdin.close()
         async for line in process.stdout:
-            if line.strip() in (b"loading", b"planning", b"retrieving", b"generating"):
+            if line.strip() in (
+                b"loading",
+                b"planning",
+                b"retrieving",
+                b"reranking",
+                b"generating",
+            ):
                 print(f"{request_id} {line.decode().strip()} pid={process.pid}", flush=True)
                 writer.write(line)
                 await writer.drain()

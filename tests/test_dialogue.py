@@ -144,7 +144,8 @@ def test_blind_diagnostic_keeps_routing_separate_from_generation(monkeypatch):
     model.retryable_output = False
     docs = json.loads(Path("deployment/twilio.json").read_text())["documents"]
     hit = next(h for h in passages(docs, 256) if h["payload"]["code"] == "30007")
-    hit["score"] = 0.01
+    hit.update(score=0.01, rrf_score=0.01, dense_score=0.5, bm25_score=2)
+    monkeypatch.setattr(worker, "cross_encoder", lambda: Mock(score=lambda *args: [1.0]))
     monkeypatch.setattr(worker, "instruct", lambda: model)
     monkeypatch.setattr(worker, "index_for_turn", AsyncMock(return_value=("local", None)))
     monkeypatch.setattr(worker, "encoder", lambda: Mock(encode=lambda *args: [[1]]))

@@ -151,7 +151,13 @@ async def chat_stream(chat: ChatRequest, request: Request):
             await writer.drain()
             while True:
                 line = await asyncio.wait_for(reader.readline(), timeout=185)
-                if line.strip() not in (b"loading", b"planning", b"generating", b"retrieving"):
+                if line.strip() not in (
+                    b"loading",
+                    b"planning",
+                    b"generating",
+                    b"reranking",
+                    b"retrieving",
+                ):
                     break
                 yield event("status", **ids, phase=line.decode().strip())
             result = Answer.model_validate_json(line)
