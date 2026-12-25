@@ -14,6 +14,8 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 demandes relues, le délai médian atteint 28,15 s. Les 13 réponses obtiennent une fidélité de 0,519, sous la cible de 0,85. Une seconde lecture par un modèle distinct, sans les notes ni les références, juge huit réponses entièrement utiles. Six de ces huit réponses ont pourtant obtenu zéro en pertinence. Le rejeu du nouveau filtre conserve les 33 extraits intacts sur 51 avec 82 passages au lieu de 124. Son effet sur les réponses reste à mesurer.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 questions relues, la couverture progresse de 48,1 % à 63,0 %. Le délai médian atteint 24,69 s. La fidélité mesurée de 0,353 reste sous la cible de 0,85.
+
+Deux lectures par des modèles distincts, sans les références ni les notes, jugent huit réponses entièrement utiles avant modification et douze après. Sur cinq classements enregistrés, un correctif ultérieur rétablit les passages de dépannage écartés. Son effet sur les réponses reste à mesurer.
 
 > Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Résultats Ragas, fiche_evaluation_ia.md. Audit, docs/testing/Dialogue-audit.md.

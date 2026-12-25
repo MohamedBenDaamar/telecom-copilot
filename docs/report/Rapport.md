@@ -129,18 +129,18 @@ Les 51 occurrences correspondent à 43 extraits distincts dans 16 fiches. Plusie
 
 ## Évaluation Ragas des 27 questions relues
 
-Qwen3-4B répond à 13 questions sur 27 (48,1 %). Sur les 13 abstentions, neuf résultent d’une citation manquante. Pour SMS-14, le moteur demande une précision sans interroger l’index. Cette demande compte parmi les échecs de couverture.
+Qwen3-4B répond à 17 demandes sur 27, contre 13 auparavant. Le juge Qwen2.5-3B évalue le contexte sur 26 puis 27 recherches, et la qualité sur les seules réponses produites.
 
-| Mesure du juge Qwen2.5-3B | Cas évalués | Moyenne |
+| Mesure | Avant | Après |
 | --- | ---: | ---: |
-| Précision du contexte | 26 | 0,335 |
-| Rappel du contexte | 26 | 0,879 |
-| Fidélité | 13 | 0,519 |
-| Pertinence de la réponse | 13 | 0,188 |
+| Précision du contexte | 0,335 | 0,322 |
+| Rappel du contexte | 0,879 | 0,909 |
+| Fidélité | 0,519 | 0,353 |
+| Pertinence de la réponse | 0,188 | 0,338 |
 
-Sur SMS-09, la réponse définit 30006 sans dire où suivre les incidents. Elle obtient 1 en fidélité et 0 en pertinence. Sur SMS-01, le juge attribue aussi 0 en pertinence à une définition qui répond à la demande. Ces écarts justifient une lecture des cas individuels.
+Sur les douze questions ayant reçu une réponse dans les deux versions, la pertinence reste proche de 0,20 et la fidélité passe de 0,479 à 0,417. Sur SMS-10, le juge passe de 1 à 0 en fidélité malgré une réponse et un passage cité identiques. Le reste du contexte a changé.
 
-> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Relecture, docs/review/M4-relecture-individuelle.md. Protocole et traces, docs/testing/Ragas-V2.md.
+> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Relecture, docs/review/M4-relecture-individuelle.md. Comparaison, docs/testing/Dialogue-audit.md.
 
 # 6. Livrer une réponse vérifiée
 
@@ -270,6 +270,8 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 demandes relues, le délai médian atteint 28,15 s. Les 13 réponses obtiennent une fidélité de 0,519, sous la cible de 0,85. Une seconde lecture par un modèle distinct, sans les notes ni les références, juge huit réponses entièrement utiles. Six de ces huit réponses ont pourtant obtenu zéro en pertinence. Le rejeu du nouveau filtre conserve les 33 extraits intacts sur 51 avec 82 passages au lieu de 124. Son effet sur les réponses reste à mesurer.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 questions relues, la couverture progresse de 48,1 % à 63,0 %. Le délai médian atteint 24,69 s. La fidélité mesurée de 0,353 reste sous la cible de 0,85.
+
+Deux lectures par des modèles distincts, sans les références ni les notes, jugent huit réponses entièrement utiles avant modification et douze après. Sur cinq classements enregistrés, un correctif ultérieur rétablit les passages de dépannage écartés. Son effet sur les réponses reste à mesurer.
 
 > Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Résultats Ragas, fiche_evaluation_ia.md. Audit, docs/testing/Dialogue-audit.md.

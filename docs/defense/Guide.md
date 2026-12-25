@@ -73,7 +73,7 @@ En cas de 503, consulter [la disponibilité](http://127.0.0.1:8000/ready) et [la
 
 **Les douze essais réussis prouvent-ils la fiabilité ?** Il s’agit de quatre formulations répétées trois fois. La suggestion isolée sur 30007 a une réponse partielle malgré des citations valides. Je ne généralise pas à de nouveaux incidents.
 
-**Quelle qualité avez-vous mesurée ?** Sur 27 questions relues, 13 réponses, 13 abstentions et une clarification. Le [juge local](../testing/Ragas-V2.md) donne 0,335 en précision du contexte et 0,879 en rappel sur les 26 recherches. Sur les 13 réponses, la fidélité atteint 0,519 et la pertinence 0,188. La cible de fidélité de 0,85 reste à atteindre. Sur SMS-09, le système définit le code au lieu d’expliquer où le surveiller. Sur SMS-01, le juge pénalise une réponse pourtant adaptée. Ces deux cas montrent pourquoi il faut lire les réponses en plus des moyennes.
+**Quelle qualité avez-vous mesurée ?** Sur les mêmes 27 questions, le nombre de réponses passe de 13 à 17. La [comparaison Ragas](../testing/Dialogue-audit.md) donne 0,322 en précision du contexte, 0,909 en rappel, 0,353 en fidélité et 0,338 en pertinence. La fidélité reste sous la cible de 0,85. Sur les douze questions communes, la pertinence reste proche de 0,20. Une lecture indépendante juge douze réponses entièrement utiles. Sur cinq classements, un correctif ultérieur rétablit les solutions écartées. La qualité après ce correctif reste à mesurer.
 
 **Pourquoi diffuser si le texte est retenu ?** Les événements SSE permettent de suivre les phases et d’interrompre le calcul. Le modèle peut proposer un mauvais code ou une comparaison incomplète. Je retiens donc le texte jusqu’au contrôle. Un essai de préchargement devra mesurer le gain et préserver l’annulation.
 

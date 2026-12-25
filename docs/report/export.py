@@ -137,7 +137,7 @@ y = block(
     740,
 )
 y = block(
-    "Sur 27 questions relues, la V2 a fourni 13 réponses. Leur fidélité moyenne atteint 0,519 selon Ragas, sous la cible de 0,85. Les captures de production illustrent la version antérieure.",
+    "Sur 27 questions relues, le nombre de réponses passe de 13 à 17. La fidélité moyenne selon Ragas recule de 0,519 à 0,353, sous la cible de 0,85. Les captures illustrent la version antérieure.",
     y - 12,
 )
 label(L, y - 49, "Sommaire", 19, navy, "Bold")

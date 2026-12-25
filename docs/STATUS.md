@@ -1,6 +1,8 @@
 # État de coordination
 
-[Audit des 27 tours et révision 4110e6b](testing/Dialogue-audit.md) · Seconde lecture indépendante par modèle, contrôle de la pertinence et rejeu de la sélection terminés. Les résultats Ragas ci-dessous décrivent la version initiale. Une nouvelle campagne locale reste à vérifier.
+[26 décembre · Campagne révisée et contrôle du correctif](testing/Dialogue-audit.md) · 17 réponses sur 27. Les 88 notes sont vérifiées. Fidélité 0,353 et pertinence 0,338. Le correctif 149d2d9 rétablit les solutions sur cinq classements rejoués. La génération après cette correction reste à mesurer. Les sections suivantes décrivent les révisions précédentes.
+
+[Audit des 27 tours et révision 4110e6b](testing/Dialogue-audit.md) · Seconde lecture indépendante par modèle, contrôle de la pertinence et rejeu de la sélection terminés. Les résultats Ragas ci-dessous décrivent la version initiale. La seconde campagne est documentée ci-dessus.
 
 [Évaluation Ragas V2](testing/Ragas-V2.md) · Les 27 tours de la collecte 95b496f ont été conservés et contrôlés. Sur 27 questions, 13 réponses, 13 abstentions et une clarification sans recherche. Le correctif 52596f4 permet de noter les seules données enregistrées. Les 78 notes ont été vérifiées. Fidélité 0,519 et pertinence 0,188 sur 13 réponses. Précision 0,335 et rappel 0,879 sur 26 recherches. M4-02 reste ouvert car la cible de fidélité de 0,85 et le repère de 800 ms ne sont pas atteints.
 

@@ -1,33 +1,35 @@
 # Fiche d’évaluation de TelecomCopilot
 
-Mohamed BEN DAAMAR · Projet fédérateur individuel · 25 décembre 2026
+Mohamed BEN DAAMAR · Projet fédérateur individuel · 26 décembre 2026
 
 ## Objet et protocole
 
 Le test porte sur l’aide au diagnostic des SMS sortants à partir de 34 fiches Twilio et de 239 passages. Le moteur reçoit seulement la question et les données de la session de test. Chaque question de référence démarre une nouvelle session. Les réponses de référence restent en dehors du moteur.
 
-| Indicateur | Population | Résultat V2 |
-|---|---|---:|
-| Fidélité | 13 réponses | 0,519 |
-| Pertinence de la réponse | 13 réponses | 0,188 |
-| Précision du contexte | 26 recherches | 0,335 |
-| Rappel du contexte | 26 recherches | 0,879 |
-| Couverture | 13 réponses sur 27 questions | 48,1 % |
-| Refus corrects | Aucun contrôle négatif dans ce jeu | Non mesuré |
+| Indicateur | Avant | Après | Population commune, avant → après |
+|---|---:|---:|---|
+| Couverture | 13/27 (48,1 %) | 17/27 (63,0 %) | 27 demandes |
+| Précision du contexte | 0,335 | 0,322 | 26 recherches · 0,335 → 0,335 |
+| Rappel du contexte | 0,879 | 0,909 | 26 recherches · 0,879 → 0,905 |
+| Fidélité | 0,519 | 0,353 | 12 réponses · 0,479 → 0,417 |
+| Pertinence de la réponse | 0,188 | 0,338 | 12 réponses · 0,203 → 0,201 |
+| Délai médian complet | 28,15 s | 24,69 s | 27 demandes |
 
-La fidélité reste sous la cible de 0,85. Les 13 abstentions et la demande de clarification comptent parmi les 14 échecs de couverture. Un score de fidélité de 0,519 ne signifie pas que 51,9 % des questions ont reçu une réponse correcte.
+La couverture progresse de 14,8 points. La pertinence moyenne augmente sur des ensembles de réponses différents. Elle reste presque stable sur les douze demandes traitées dans les deux versions. La fidélité recule également sur ces douze demandes. La cible de 0,85 reste hors d’atteinte et un gain de précision du contexte n’est pas établi.
 
-## Conditions de validation
+## Périmètre et contrôles
 
-La revue documentaire des 30 propositions reste distincte du jugement humain. Le jeu officiel doit comporter au moins 15 cas métier acceptés répartis sur six catégories, avec dates, sources, identifiants et références distinctes. Les contrôles négatifs ne comptent pas dans ce minimum. La [relecture individuelle](docs/review/M4-relecture-individuelle.md) compte 27 cas métier acceptés. Les trois autres décisions demandent une aide externe. Elles sont exclues du score SMS. Des références dépassent la portée des passages ou omettent des actions. La clarification SMS-14 a interrompu la première conversion. Le journal confirme que le moteur n’a demandé aucun passage. La notation reprend les 27 tours inchangés et signale explicitement cette absence de recherche.
+La [relecture individuelle](docs/review/M4-relecture-individuelle.md) fournit 27 références SMS sur six catégories. Les trois demandes générales sont exclues. Le jeu ne mesure donc pas les refus corrects hors périmètre. Quelques références dépassent les passages ou omettent un contrôle.
 
-La [campagne locale](docs/testing/Ragas-V2.md) utilise Ragas 0.2.15, Qwen2.5-3B comme juge et E5 multilingue. Un juge de la même famille que le générateur peut introduire un biais. Le contrôle des 78 valeurs confirme les moyennes du fichier de résultats. Les trois demandes Web restent hors périmètre.
+Avant modification, 26 recherches et 13 réponses étaient admissibles. La clarification SMS-14 comptait comme un échec de couverture. Après modification, 27 recherches et 17 réponses sont admissibles. Les dix autres demandes ont donné lieu à une abstention. Les 78 notes de départ et les 88 notes révisées ont été vérifiées. Les deux campagnes utilisent Ragas 0.2.15, le juge Qwen2.5-3B et E5 multilingue.
 
-[Jeu relu](data/benchmark_golden.json) · [Traces](docs/benchmarks/v2-reviewed-blind.json) · [Scores par question](docs/benchmarks/v2-reviewed-ragas.json)
+[Jeu relu](data/benchmark_golden.json) · [Campagne initiale](docs/testing/Ragas-V2.md) · [Traces révisées](docs/benchmarks/claims-blind.json) · [Scores révisés](docs/benchmarks/claims-ragas.json) · [Comparaison et limites](docs/testing/Dialogue-audit.md)
 
-## Seconde lecture des 27 demandes
+## Seconde lecture indépendante
 
-Un [agent indépendant](docs/testing/Dialogue-audit.md) a examiné les passages, questions et réponses sans les notes ni les références. Il juge huit réponses entièrement utiles, quatre partielles et une hors sujet. Six réponses jugées entièrement utiles ont reçu zéro en pertinence Ragas. Ce désaccord impose une lecture par cas. Les scores du tableau restent ceux du juge local de la campagne initiale.
+Les lecteurs distincts ont examiné les réponses et les passages sans les références ni les notes. Ils jugent huit réponses entièrement utiles au départ et douze après modification. Leurs appréciations ne remplacent pas les scores Ragas. Sur SMS-10, la même réponse appuyée par le même passage reçoit deux notes de fidélité différentes lorsque le contexte change.
+
+La campagne révisée mesure la version `4110e6b`. Le correctif ultérieur `149d2d9` a été vérifié sur cinq classements enregistrés. Son effet sur la qualité des réponses reste à mesurer.
 
 ## Contrôle technique distinct
 
