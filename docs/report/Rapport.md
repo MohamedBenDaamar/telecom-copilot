@@ -137,9 +137,9 @@ La priorité est de conserver la phrase qui répond à l’intention précise de
 
 La revue documentaire assistée par modèle a retrouvé les 51 extraits dans 16 fiches publiques Twilio. Elle retient 24 questions métier et les trois contrôles de refus. Les cas SMS-06, SMS-13 et SMS-15 demandent une reformulation. Ces décisions portent sur les questions et leurs références. Elles ne mesurent pas la qualité des réponses de Qwen.
 
-Le protocole exige au moins 15 références métier relues par une personne sur les six catégories. Aucun export de cette relecture n’est disponible. Les quatre scores Ragas restent à mesurer.
+Le 25 décembre, j’ai accepté 27 références SMS couvrant les six catégories. Les trois autres demandes concernent le Web. Certaines réponses dépassent les extraits ou omettent un contrôle. Ces écarts peuvent fausser les quatre scores Ragas, encore à mesurer.
 
-> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Revue des questions et sources, docs/review/Evaluer-Web.html. Formulaire de relecture, docs/review/Evaluer.html.
+> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Revue des questions et sources, docs/review/Evaluer-Web.html. Décisions, docs/review/M4-relecture-individuelle.md.
 
 # 6. Livrer une réponse vérifiée
 
@@ -200,6 +200,8 @@ Le premier fragment brut fait partie de la génération. Les valeurs de la colon
 Quatre formulations ont été répétées trois fois chacune. Les douze réponses contiennent 33 citations conformes à l’instantané. La médiane complète s’établit à 16,91 s. Aucun essai ne respecte 800 ms. La comparaison de production reprend l’une de ces formulations, sans ajouter une cinquième question distincte.
 
 La revue technique juge partielle la suggestion consacrée à 30007. Le conseil de conformité concerne la prévention, alors que la demande vise à confirmer le filtrage d’un message donné. Une prochaine version devrait distinguer le sens du code observé de la procédure permettant de le retrouver dans des journaux. Cette procédure exige une source adaptée.
+
+Une question hors périmètre peut déclencher une recherche Web après accord de l’utilisateur. Le modèle local synthétise les extraits et l’interface sépare ces liens des fiches Twilio. Les essais ont simulé le réseau et le modèle.
 
 > Durées de production, docs/benchmarks/m8/receipt.json. Trois séries de quatre suggestions, docs/testing/M6-starters.md. Analyse de leur portée, docs/testing/M4-evaluation.md.
 
@@ -267,6 +269,6 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Le français reste perfectible. Les quatre mesures Ragas exigent encore la validation humaine de 15 cas métier sur les six catégories. La cible de fidélité reste fixée à 0,85.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Le français reste perfectible. La relecture individuelle couvre 27 cas métier. Les quatre scores Ragas restent à mesurer. La cible de fidélité reste fixée à 0,85.
 
 > Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.

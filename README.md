@@ -6,9 +6,11 @@ Aide au diagnostic des échecs de livraison de SMS à partir de la documentation
 
 **Essai local du dialogue contextuel** — [État, limites et commandes](docs/testing/Dialogue-contextuel.md). Après préparation des caches E5, Qwen et BGE décrite dans le protocole V2, lancer `bash scripts/try_dialogue.sh` et ouvrir [le profil isolé](http://127.0.0.1:13000) après démarrage du moteur. Utiliser Ctrl+C puis `bash scripts/try_dialogue.sh --stop` pour arrêter cet essai. La version de soutenance reste celle des essais antérieurs.
 
+**Questions générales** — Avec `bash scripts/try_dialogue.sh --web`, une question classée hors périmètre propose une [recherche externe sur demande](docs/testing/Web.md). La recette réseau reste à faire.
+
 **Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/TelecomCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
 
-Le [rapport en français](docs/report/Rapport.md) distingue les essais historiques, le choix des passages et les observations dans le navigateur. La [revue technique](docs/testing/M4-evaluation.md) relève que les 27 demandes traitables conservent leurs codes, mais que seulement 17 conservent tous leurs extraits après réduction du contexte. Les 30 décisions de la [grille de relecture](docs/review/M4-saisie.csv) et les mesures Ragas officielles restent en attente. [Vérification des livrables et procédure d’export](docs/testing/M9.md)
+Le [rapport en français](docs/report/Rapport.md) distingue les essais historiques, le choix des passages et les observations dans le navigateur. La [revue technique](docs/testing/M4-evaluation.md) relève que les 27 demandes traitables conservent leurs codes, mais que seulement 17 conservent tous leurs extraits après réduction du contexte. Les [30 décisions individuelles](docs/review/M4-relecture-individuelle.md) donnent 27 références SMS sur six catégories. Les mesures Ragas restent à effectuer. [Vérification des livrables et procédure d’export](docs/testing/M9.md)
 
 **M8 · Déploiement local sur Mac Apple Silicon** — [Procédure de reproduction](#déployer-la-version-m8) · [Preuves](docs/testing/M8.md) · [Chapitre 9](docs/report/chapters/09-deploiement.md). La conversation nécessite le moteur MLX sur le Mac en plus de Docker.
 

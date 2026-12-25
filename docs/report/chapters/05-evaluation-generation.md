@@ -1,5 +1,7 @@
 # 5. Évaluation et génération fondée
 
+La [relecture individuelle](../../review/M4-relecture-individuelle.md) du 25 décembre 2026 est terminée. Elle donne 27 références SMS sur les six catégories. Les trois attentes générales sont séparées des mesures métier. Les décisions ont été conservées sans réécriture. Certaines références dépassent les preuves ou omettent des actions. Les mentions de relecture en attente ci-dessous décrivent les essais antérieurs.
+
 ## Analyse complémentaire après déploiement
 
 La [revue technique des 120 essais historiques](../../testing/M4-evaluation.md) distingue les réponses complètes des réponses partielles et des affirmations à corriger. Sur les 27 demandes traitables, A obtient 5 réponses jugées complètes, B et C en obtiennent chacun 8 et S en obtient 11. Cette appréciation assistée par modèle porte sur la campagne de développement antérieure aux corrections de la conversation. Elle ne constitue ni une décision humaine ni un score Ragas.

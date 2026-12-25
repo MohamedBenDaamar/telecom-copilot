@@ -2,6 +2,10 @@
 
 [Recette du dialogue en direct](testing/V2-live.md) · Catalogue, deux comparaisons et renvoi ordinal vérifiés en cours de correction. 248 tests réussis, trois ignorés. Le bilan ci-dessous décrit la révision antérieure.
 
+## Relecture et recherche externe du 25 décembre 2026
+
+La [révision 171](review/M4-relecture-individuelle.md) contient 30 décisions humaines. Les 27 références SMS sur six catégories passent le contrôle M4-01. Les trois autres demandes expriment un besoin de recherche externe. [Option Web et recette](testing/Web.md). Les essais simulés, les contrôles statiques et la compilation passent. La recette réseau et les mesures Ragas restent à faire. La matrice garde quatre critères ouverts, M4-02, M4-03, M9-01 et M9-02.
+
 ## V2 · révision locale du 25 décembre 2026
 
 Le [protocole](testing/V2.md) distingue les contrôles hors ligne du parcours réel. Les 72 essais avec codes explicites ont conservé les identifiants avant BGE. La conservation d’un code ne mesure pas la qualité d’une réponse. Le catalogue est extrait des 34 fiches. La génération et le reclassement natifs restent à qualifier. Le formulaire servi en local dispose d’un historique SQLite. Aucun résultat Ragas officiel ni décision humaine supplémentaire. Le statut des versions antérieures ne vaut pas acceptation de la V2.

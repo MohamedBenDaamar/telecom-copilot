@@ -14,6 +14,6 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Le français reste perfectible. Les quatre mesures Ragas exigent encore la validation humaine de 15 cas métier sur les six catégories. La cible de fidélité reste fixée à 0,85.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Le français reste perfectible. La relecture individuelle couvre 27 cas métier. Les quatre scores Ragas restent à mesurer. La cible de fidélité reste fixée à 0,85.
 
 > Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.

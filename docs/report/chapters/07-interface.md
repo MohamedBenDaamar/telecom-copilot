@@ -1,5 +1,7 @@
 # Chapitre 7 · Diagnostiquer un échec de livraison dans le navigateur
 
+Une question hors périmètre peut déclencher une recherche Web après accord de l’utilisateur. Le modèle local synthétise les extraits et l’interface sépare ces liens des fiches Twilio. Les essais ont simulé le réseau et le modèle. [Protocole](../../testing/Web.md)
+
 ## 7.1 Le parcours du technicien
 
 L’écran d’accueil propose quatre points de départ, dont la comparaison entre 30003 et 30007. Sélectionner une suggestion remplit la zone de saisie. Le technicien peut reformuler la question et choisir le nombre de passages, la catégorie ou le code avant l’envoi. Laisser le code vide permet de confronter les deux diagnostics. Le menu conserve aussi les quatre fiches synthétiques de la première séance, accessibles même lorsque le moteur de génération est arrêté.
