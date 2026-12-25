@@ -12,7 +12,7 @@ from uuid import uuid4
 import httpx
 
 from app.catalogue import catalogue, snapshot, verified_passages
-from app.chat_models import Answer, WorkerRequest
+from app.schemas.chat import Answer, WorkerRequest
 from app.retrieval.corpus import digest
 
 # Separate from the four demo prompts and from the human reference packet.

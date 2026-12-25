@@ -4,7 +4,7 @@ import json
 from argparse import ArgumentParser
 from pathlib import Path
 
-from app.chat_models import Answer
+from app.schemas.chat import Answer
 from app.generation import complete_context
 from app.retrieval.corpus import SNAPSHOT, digest, verify
 from app.retrieval.index import passages

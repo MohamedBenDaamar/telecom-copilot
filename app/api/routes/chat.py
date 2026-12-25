@@ -14,7 +14,8 @@ from pydantic import BaseModel
 from sse_starlette import EventSourceResponse, ServerSentEvent
 from starlette.background import BackgroundTask
 
-from app.chat_models import Answer, ChatRequest, WorkerRequest
+from app.schemas.chat import Answer, ChatRequest, WorkerRequest
+from app.core.config import worker_address
 from app.dialogue import redact
 from app.catalogue import catalogue
 
@@ -61,8 +62,7 @@ async def remove_session(session_id: UUID, request: Request):
 async def connect_worker():
     return await asyncio.wait_for(
         asyncio.open_connection(
-            os.getenv("CHAT_WORKER_HOST", "127.0.0.1"),
-            int(os.getenv("CHAT_WORKER_PORT", "8768")),
+            *worker_address(),
             limit=512 * 1024,
         ),
         timeout=3,

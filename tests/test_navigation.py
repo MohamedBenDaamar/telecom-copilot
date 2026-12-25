@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.chat_models import ChatRequest
+from app.schemas.chat import ChatRequest
 from app.dialogue import Memory, Plan, numbers, plan_turn, resolve
 from app.navigation import DESCRIPTIONS, navigation, operation_vectors
 from app.catalogue import catalogue

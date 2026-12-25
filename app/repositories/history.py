@@ -2,38 +2,12 @@
 
 from uuid import UUID
 
-from sqlalchemy import (
-    BigInteger,
-    Column,
-    DateTime,
-    Identity,
-    MetaData,
-    Table,
-    Text,
-    Uuid,
-    func,
-    delete,
-    insert,
-    select,
-)
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import delete, insert, select
+from app.models.turn import metadata, turns
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from app.chat_models import Answer, ChatRequest
+from app.schemas.chat import Answer, ChatRequest
 from app.dialogue import Memory, redact
-
-metadata = MetaData()
-turns = Table(
-    "chat_turns",
-    metadata,
-    Column("sequence", BigInteger, Identity(), primary_key=True),
-    Column("request_id", Uuid, unique=True, nullable=False),
-    Column("session_id", Uuid, index=True, nullable=False),
-    Column("created_at", DateTime(timezone=True), server_default=func.now(), nullable=False),
-    Column("prompt", Text, nullable=False),
-    Column("parameters", JSONB, nullable=False),
-    Column("result", JSONB, nullable=False),
-)
 
 
 class History:

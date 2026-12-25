@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from app.chat_generation import focused_evidence
-from app.chat_models import ChatRequest
+from app.schemas.chat import ChatRequest
 from app.generation import Evidence, complete_context, relevant
 from app.retrieval import hybrid, encoder
 from app.retrieval.corpus import digest, verify

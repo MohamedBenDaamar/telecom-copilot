@@ -66,7 +66,7 @@ const { cards, replies } = JSON.parse(
       `
 import json
 from app.catalogue import catalogue
-from app.chat_models import ChatRequest, tool_result
+from app.schemas.chat import ChatRequest, tool_result
 from app.dialogue import Plan, resolve, Memory
 page=resolve(ChatRequest(prompt="Fiches"),Plan(tool="catalogue"),[])
 next_page=resolve(ChatRequest(prompt="Suite"),Plan(tool="next"),[Memory(prompt="Fiches",codes=page.codes,cursor=page.cursor)])

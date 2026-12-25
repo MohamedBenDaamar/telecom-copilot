@@ -7,8 +7,9 @@ from typing import Literal
 
 from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
-from app.chat import router, worker_ready
-from app.history import History
+from app.api.exceptions import register_errors
+from app.api.routes.chat import router, worker_ready
+from app.repositories.history import History
 from app.catalogue import catalogue
 from pydantic import BaseModel, HttpUrl, TypeAdapter
 
@@ -61,7 +62,8 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             await api.state.history.initialize()
             yield
 
-    api = FastAPI(title="TelecomCopilot", version="0.1.0", lifespan=lifespan)
+    api = FastAPI(title="TelecomCopilot", version="0.2.0", lifespan=lifespan)
+    register_errors(api)
 
     web_port = int(os.getenv("WEB_PORT", "3000"))
     api.add_middleware(

@@ -11,9 +11,9 @@ import httpx
 import pytest
 from sqlalchemy.dialects import postgresql
 
-from app import chat
-from app.chat_models import ABSTENTION, Answer, ChatRequest
-from app.history import metadata
+from app.api.routes import chat
+from app.schemas.chat import ABSTENTION, Answer, ChatRequest
+from app.repositories.history import metadata
 from app.main import create_app
 
 pytestmark = pytest.mark.asyncio
@@ -120,7 +120,7 @@ async def test_all_limits_through_asgi_and_worker_boundary():
         api.router.lifespan_context(api),
         httpx.AsyncClient(transport=httpx.ASGITransport(app=api), base_url="http://test") as client,
     ):
-        with patch("app.chat.connect_worker") as connect:
+        with patch("app.api.routes.chat.connect_worker") as connect:
             path = "/api/v1/chat/stream"
             assert (await client.post(path, json={"prompt": "SMS"})).status_code == 500
             connect.assert_not_awaited()

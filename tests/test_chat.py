@@ -7,7 +7,7 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from app.chat_models import ABSTENTION, Answer, ChatRequest
+from app.schemas.chat import ABSTENTION, Answer, ChatRequest
 from app.main import create_app
 from app.retrieval.hybrid import BM25
 from app.retrieval.index import search
@@ -48,7 +48,7 @@ def service():
     writer.drain = AsyncMock()
     with (
         patch(
-            "app.chat.connect_worker", new_callable=AsyncMock, return_value=(reader, writer)
+            "app.api.routes.chat.connect_worker", new_callable=AsyncMock, return_value=(reader, writer)
         ) as connect,
         TestClient(api) as client,
     ):
@@ -361,7 +361,7 @@ def test_recorded_streams_match_restart_and_validation_boundaries():
 
 def test_scoped_history_masking_and_concurrent_guard(service):
     from app.dialogue import Memory, Route
-    from app.chat_models import tool_result
+    from app.schemas.chat import tool_result
 
     client, reader, writer, store, connect = service
     sid = uuid4()

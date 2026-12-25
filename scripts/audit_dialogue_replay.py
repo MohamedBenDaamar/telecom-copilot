@@ -7,7 +7,7 @@ from pathlib import Path
 from itertools import combinations
 from unittest.mock import AsyncMock, patch
 
-from app.chat_models import ChatRequest
+from app.schemas.chat import ChatRequest
 from app.generation import ERROR_CODE, CHECK_REQUEST, relevant, Evidence
 from app.retrieval import encoder, hybrid
 from app.retrieval.index import passages

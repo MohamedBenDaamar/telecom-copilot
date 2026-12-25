@@ -8,9 +8,9 @@ import pytest
 from pydantic import ValidationError
 
 from app.catalogue import catalogue
-from app.chat_models import Answer, ChatRequest, WorkerRequest, tool_result
+from app.schemas.chat import Answer, ChatRequest, WorkerRequest, tool_result
 from app.dialogue import Memory, Plan, numbers, plan_turn, redact, resolve
-from app.history import History
+from app.repositories.history import History
 from app.retrieval.index import passages
 from scripts import chat_worker as worker
 

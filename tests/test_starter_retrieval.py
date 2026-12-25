@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
-from app.chat_models import ChatRequest
+from app.schemas.chat import ChatRequest
 from app.generation import Evidence, relevant
 from scripts.chat_worker import retrieve
 

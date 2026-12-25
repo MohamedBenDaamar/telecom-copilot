@@ -5,7 +5,7 @@ import json
 from contextlib import redirect_stdout
 import sys
 from app.catalogue import catalogue
-from app.chat_models import WorkerRequest
+from app.schemas.chat import WorkerRequest
 from app.dialogue import Memory, resolve
 from app.navigation import navigation
 from app.retrieval.encoder import CACHE, REVISION

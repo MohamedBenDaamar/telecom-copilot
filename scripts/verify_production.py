@@ -7,7 +7,7 @@ from pathlib import Path
 
 import httpx
 
-from app.chat_models import Answer
+from app.schemas.chat import Answer
 from app.generation import complete_context
 from app.retrieval.corpus import digest
 from app.retrieval.index import ALIAS, inventory, passages

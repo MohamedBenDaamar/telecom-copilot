@@ -11,7 +11,7 @@ from uuid import UUID
 from itertools import zip_longest
 
 from functools import lru_cache
-from app.chat_models import Answer, WorkerRequest, tool_result
+from app.schemas.chat import Answer, WorkerRequest, tool_result
 
 
 async def retrieve(chat, http, vector, lexical, *, name=None, preferred=None, codes=None):
