@@ -1,6 +1,6 @@
 # État de coordination
 
-[Évaluation Ragas V2](testing/Ragas-V2.md) · Le lanceur local reprend les tours et les mesures interrompus. Le jeu de 27 questions relues et les 239 passages passent les contrôles préalables. Aucun score officiel disponible à ce stade.
+[Évaluation Ragas V2](testing/Ragas-V2.md) · Les 27 tours de la collecte 95b496f ont été conservés et contrôlés. Sur 27 questions, 13 réponses, 13 abstentions et une clarification sans recherche. Le correctif 52596f4 permet de noter les seules données enregistrées. Les quatre moyennes restent à mesurer.
 
 [Correction des demandes sur un seul code](testing/V2-live.md) · Sens et contrôle vérifiés dans le navigateur sur 30024. Sélection testée sur les 34 suggestions avec classement simulé. Suite locale de 271 réussites, trois tests ignorés, couverture de 92,64 %. Les bilans suivants sont antérieurs.
 

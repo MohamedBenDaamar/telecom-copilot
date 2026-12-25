@@ -133,13 +133,13 @@ Dans SMS-10, la phrase conservée mentionne toujours les deux acteurs susceptibl
 
 La priorité est de conserver la phrase qui répond à l’intention précise de la question, puis de vérifier les conditions qui l’accompagnent. Cette modification devra faire l’objet d’un nouvel essai sur des demandes distinctes.
 
-## Évaluation officielle en attente
+## Campagne sur les 27 questions relues
 
-La revue documentaire initiale a retrouvé 51 extraits dans 16 fiches Twilio. Elle a signalé trois questions à reformuler, SMS-06, SMS-13 et SMS-15. Cette étape portait sur les références avant ma relecture individuelle.
+Sur 27 questions réparties en six catégories, Qwen3-4B a fourni 13 réponses (48,1 %). Il s’est abstenu 13 fois, dont neuf fois pour une citation manquante. Sur SMS-14, il a demandé une précision sans lancer de recherche. Ce cas compte parmi les demandes sans réponse.
 
-J’ai validé 27 références SMS dans six catégories. Certaines dépassent les extraits ou omettent un contrôle. Le protocole prévoit de mesurer la précision et le rappel du contexte sur les 27 cas. Le juge local Qwen2.5-3B évaluera la fidélité et la pertinence des réponses produites par Qwen3-4B. La couverture inclura les abstentions.
+La notation Ragas reste à effectuer. Le juge local Qwen2.5-3B évaluera la précision et le rappel sur les 26 recherches, puis la fidélité et la pertinence sur les 13 réponses. Certaines références dépassent les extraits ou omettent un contrôle.
 
-> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Revue des questions et sources, docs/review/Evaluer-Web.html. Décisions, docs/review/M4-relecture-individuelle.md.
+> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Relecture, docs/review/M4-relecture-individuelle.md. Protocole et traces, docs/testing/Ragas-V2.md.
 
 # 6. Livrer une réponse vérifiée
 

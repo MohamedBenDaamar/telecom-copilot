@@ -2,7 +2,7 @@
 
 La [relecture individuelle](../../review/M4-relecture-individuelle.md) du 25 décembre 2026 est terminée. Elle donne 27 références SMS sur les six catégories. Les trois attentes générales sont séparées des mesures métier. Les décisions ont été conservées sans réécriture. Certaines références dépassent les preuves ou omettent des actions. Les mentions de relecture en attente ci-dessous décrivent les essais antérieurs.
 
-Le [protocole Ragas V2](../../testing/Ragas-V2.md) prévoit un juge local Qwen2.5-3B distinct du générateur Qwen3-4B. Les abstentions comptent dans la couverture et les mesures de contexte. La fidélité et la pertinence ne portent que sur les réponses produites. Les scores restent à mesurer.
+Le [protocole Ragas V2](../../testing/Ragas-V2.md) prévoit un juge local Qwen2.5-3B distinct du générateur Qwen3-4B. Sur les 27 questions relues, le moteur a répondu à 13 demandes (48,1 %), s’est abstenu 13 fois et a demandé une précision sans recherche pour SMS-14. Neuf abstentions résultent d’une citation manquante. La clarification compte comme un échec de couverture. Les 26 recherches sont admissibles pour la précision et le rappel du contexte. Les 13 réponses sont admissibles pour la fidélité et la pertinence. Les scores restent à mesurer.
 
 ## Analyse complémentaire après déploiement
 

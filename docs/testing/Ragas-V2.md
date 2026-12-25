@@ -8,7 +8,17 @@
 4. Évaluer hors ligne avec Ragas 0.2.15, Qwen2.5-3B comme juge distinct du générateur Qwen3-4B et E5 multilingue. Mesurer la précision et le rappel du contexte sur les cas métier, la fidélité et la pertinence sur les réponses produites. Conserver les abstentions dans le calcul de couverture. Afficher les dénominateurs, les valeurs absentes et la comparaison au seuil de fidélité de 0,85.
 5. Vérifier les reçus et les moyennes avant mise à jour de la matrice et du rapport. Un contrôle synthétique ou un essai sur les anciens candidats ne valide pas cette campagne.
 
-## Exécution sur le Mac
+## Reprise de la campagne du 25 décembre
+
+Pour noter uniquement les 27 tours conservés sur le Mac, exécuter la commande suivante à la racine du projet.
+
+```bash
+bash scripts/run_ragas_v2.sh --score-only 95b496f
+```
+
+La révision indiquée identifie les sources de la collecte. La notation utilise le correctif `52596f4`. Les empreintes désignent le dossier d’origine. Si un tour manque, la commande s’arrête sans appeler le service de conversation. Ajouter `--check-inputs` pour s’arrêter avant le lancement du juge.
+
+## Nouvelle collecte sur le Mac
 
 Laisser ouvert le terminal du moteur de dialogue. Si nécessaire, démarrer le profil avec `bash scripts/try_dialogue.sh` et attendre que le moteur écoute sur le port 18769. Le service API doit répondre sur le port 18000 et le port 8767 doit être libre. Le lanceur suppose que les dépendances de `requirements.m4.txt`, MLX LM 0.32.2 et les poids du juge sont en cache.
 
@@ -20,7 +30,7 @@ bash scripts/run_ragas_v2.sh
 
 Le lanceur utilise deux environnements Python 3.12 isolés, sans téléchargement. Il envoie les seules questions à l’API, qui crée une nouvelle session par question dans la base locale. Le juge est lancé sur la boucle locale après validation des traces et arrêté à la fin de la notation. Les passages sont en anglais et les réponses en français. Le juge est un autre modèle de la même famille que le générateur. Une vérification humaine reste utile pour les erreurs de traduction ou d’attribution.
 
-Le répertoire de reprise `data/cache/ragas-v2-*` dépend des empreintes des données, des sources et des modèles. Relancer la même commande sur la même révision après une interruption. Ne pas lancer deux campagnes simultanément dans ce répertoire. Les fichiers `turn-*.json` conservent les tours, `blind.json` réunit les traces admises et `ragas.json` contient les mesures et leurs dénominateurs. Un tour sans contexte mesuré bloque la notation. Un score non fini est signalé comme absent et conservé. Il ne faut pas présenter une campagne incomplète comme validée.
+Le répertoire de reprise `data/cache/ragas-v2-*` dépend des empreintes des données, des sources et des modèles. Relancer la même commande sur la même révision après une interruption. Ne pas lancer deux campagnes simultanément dans ce répertoire. Les fichiers `turn-*.json` conservent les tours, `blind.json` réunit les traces admises et `ragas.json` contient les mesures et leurs dénominateurs. Un diagnostic sans contexte mesuré bloque la notation. Seule une clarification explicite sans recherche ni citation peut être comptée comme un échec sans entrer dans les métriques de contexte. Un score non fini est signalé comme absent et conservé. Il ne faut pas présenter une campagne incomplète comme validée.
 
 ## Contrôles préalables
 
@@ -34,3 +44,25 @@ Sur la révision `95b496f`, les 27 tours ont été enregistrés. La conversion d
 2. Compter une clarification explicite sans recherche comme une question manquée. Vérifier l’absence de classement, de passages et de citations. Continuer à rejeter un diagnostic dont les preuves manquent.
 3. Conserver 27 cas au dénominateur de couverture. Évaluer le contexte pour les 26 recherches et la réponse pour les 13 réponses produites. Identifier séparément le cas sans recherche. Aucune note artificielle.
 4. Vérifier les 27 empreintes avant et après la conversion, tester les refus et la reprise, puis présenter les effectifs dans le rapport.
+
+
+## Résultats de la reprise avant notation
+
+Les 27 empreintes des fichiers de tours sont inchangées après la conversion. Les 27 sessions et les 27 identifiants de requête sont distincts. La [trace de la campagne](../benchmarks/v2-reviewed-blind.json) écarte ces identifiants et conserve les passages sélectionnés, les réponses, les citations et les temps.
+
+| Observation | Mesure |
+|---|---:|
+| Couverture des réponses | 13/27 (48,1 %) |
+| Abstentions | 13/27 |
+| Clarification sans recherche | 1/27 (SMS-14) |
+| Recherches avec passages | 26/27 |
+| Passages retenus, répétitions comprises | 124 |
+| Citations associées aux réponses | 21 |
+
+Neuf abstentions portent le motif `missing_citation`, trois `unsupported_claim` et une `generator_abstained`. Le lien entre chaque citation et le passage a été contrôlé. Ce contrôle ne mesure pas la fidélité sémantique.
+
+Sur les 27 tours, les médianes sont de 9,14 s pour la planification, 5,29 s pour la recherche avec reclassement, 7,96 s pour la génération et 0,83 s pour la validation. Le premier fragment public arrive à 16,47 s et le total médian atteint 28,15 s, au-dessus du repère de 800 ms. Les médianes des étapes ne s’additionnent pas.
+
+Le contrôle des entrées Ragas passe avec les 27 références relues. La suite locale compte 276 réussites, trois tests facultatifs ignorés et 92,64 % de couverture. Ruff et mypy passent également. Les quatre moyennes restent en attente de notation.
+
+Empreinte SHA-256 de la trace consolidée `09701d4df6e3ad509825689bfba8d4ec57f3db64f17a8b72e08b70c4220a0506`.
