@@ -4,6 +4,8 @@
 
 Sur les cinq premiers résultats, le classement par section S retrouve onze extraits supplémentaires sur les 51 extraits proposés par rapport à la fusion RRF seule B. Les deux modes retiennent chacun 18 réponses sur les 27 questions traitables. Quatre réponses gagnées avec S compensent quatre autres refus. Le délai médian de réponse complète de S dépasse celui de B de 669 ms sur cette exécution. Le choix par défaut reste B. Les quatre modes ont déclenché une abstention sur les trois demandes hors périmètre. Aucune des trente décisions humaines n’est acquise. [Fiche par question](../../testing/M4.md) · [Table de relecture](../../review/M4-golden-review.md)
 
+La [relecture technique des 30 cas](../../review/M4-relecture-technique.md) a retrouvé les 51 occurrences de passages dans les sections attendues de l’instantané Twilio du 24 décembre. Elles correspondent à 43 extraits distincts issus de 16 fiches. Le tableau mesure donc la présence des preuves demandées pour chaque question, y compris lorsqu’un même passage sert à plusieurs questions. Six ajustements sont proposés avant la relecture humaine. Par exemple, la fiche 30005 recommande de tester un message d’un segment sans attribuer l’échec à la segmentation. Les questions et les résultats présentés ici conservent leur version initiale de la campagne de confirmation.
+
 | Configuration Qwen3-4B | Rappel des codes à 5 | MRR à 5 | Sections retrouvées | Extraits exacts retrouvés | Questions avec tous les extraits | Réponses retenues | Médiane complète |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [A · dense](../../benchmarks/m4_confirm_A.json) | 0,926 | 0,787 | 27/44 | 23/51 | 12/27 | 16/27 | 7 609,8 ms |
