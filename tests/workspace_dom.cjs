@@ -116,10 +116,13 @@ window.fetch = async (url, init) => {
   const frame = (type, value) => 'event: ' + type + '\ndata: ' + JSON.stringify(value) + '\n\n';
   return new Response(
     frame('status', { ...ids, phase: requests.length > 3 ? 'planning' : 'retrieving' }) +
+      (requests.length===1 ? frame('status',{...ids,phase:'reranking'}) +
+        frame('token',{text:'Unverified draft',provisional:true}) : '') +
       frame('sources', { sources: result.citations }) +
-      frame('token', { text: result.answer }) +
+      frame(requests.length===1?'correction':'token', { text: result.answer }) +
       frame('done', {
         ...ids,
+        answer: result.answer,
         status: result.status,
         route: result.route,
         notice: result.notice,
@@ -196,6 +199,7 @@ async function test() {
   await click('.send');
   await waitFor(() => $('button.citation'));
   assert.equal(requests.length, 1);
+  assert.ok(!$(".shell").textContent.includes("Unverified draft"));
   assert.equal(requests[0].top_k, 5);
   snapshot();
   await click('button.citation');

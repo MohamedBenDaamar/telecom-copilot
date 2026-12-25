@@ -99,11 +99,12 @@ def check_reranker(prepare=False):
     return path
 
 
-def native(prepare):
+def native(prepare, *, models_only=False):
     if (sys.platform, platform.machine()) != ("darwin", "arm64"):
         raise RuntimeError("The production inference worker requires Apple Silicon and macOS")
     if prepare:
-        configure(ROOT / ".env")
+        if not models_only:
+            configure(ROOT / ".env")
     else:
         os.environ["HF_HUB_OFFLINE"] = "1"
     check_encoder(fetch=prepare)
@@ -137,10 +138,10 @@ def native(prepare):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["prepare", "serve", "index"])
+    parser.add_argument("action", choices=["prepare", "prepare-models", "serve", "index"])
     action = parser.parse_args().action
     documents = read_snapshot()
     if action == "index":
         asyncio.run(index(documents))
     else:
-        native(action == "prepare")
+        native(action in ("prepare", "prepare-models"), models_only=action == "prepare-models")
