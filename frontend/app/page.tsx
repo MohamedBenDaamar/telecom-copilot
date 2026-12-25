@@ -26,5 +26,5 @@ export default async function Home() {
     read<Incident[]>('/api/v1/catalogue'),
   ]);
   const api = process.env.API_PUBLIC_URL || 'http://127.0.0.1:8000';
-  return <Workspace api={api} health={health} incidents={incidents ?? []} />;
+  return <Workspace webEnabled={process.env.WEB_SEARCH_ENABLED === '1'} api={api} health={health} incidents={incidents ?? []} />;
 }

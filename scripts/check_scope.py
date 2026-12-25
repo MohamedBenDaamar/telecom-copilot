@@ -103,14 +103,16 @@ def main():
     if {code[:2] for code in ids} != {f"M{i}" for i in range(10)}:
         raise ValueError("Incomplete milestone mapping")
     print(f"{len(ids)} criteria, {len(sessions)} sessions, {len(pending)} pending")
+    print("Original candidates, before individual review")
     check_cases(ROOT / "data/benchmark_candidates.json", False)
-    if release:
-        golden = ROOT / "data/benchmark_golden.json"
-        if not golden.is_file():
-            raise ValueError("Missing human-reviewed benchmark")
+    golden = ROOT / "data/benchmark_golden.json"
+    if golden.is_file():
+        print("Individually reviewed SMS references")
         check_cases(golden, True)
-        if pending:
-            raise ValueError(f"Outstanding criteria: {', '.join(pending)}")
+    elif release:
+        raise ValueError("Missing human-reviewed benchmark")
+    if release and pending:
+        raise ValueError(f"Outstanding criteria: {', '.join(pending)}")
 
 
 if __name__ == "__main__":

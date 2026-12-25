@@ -26,11 +26,13 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import WebAnswer from './web-answer';
 import Explorer, { type Incident } from './explorer';
 import { useChat, phases, type Options, type Turn, type Citation } from './use-chat';
 import { Welcome, CitedText, Elapsed, Metrics, Evidence } from './diagnostic';
 
 type Props = {
+  webEnabled?: boolean;
   api: string;
   health: { postgres: boolean; qdrant: boolean; worker?: boolean; index?: boolean } | null;
   incidents: Incident[];
@@ -65,7 +67,7 @@ function reasonFor(turn: Turn) {
   }
 }
 
-export default function Workspace({ api, health: initialHealth, incidents }: Props) {
+export default function Workspace({ api, webEnabled, health: initialHealth, incidents }: Props) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
     try {
@@ -548,6 +550,9 @@ export default function Workspace({ api, health: initialHealth, incidents }: Pro
                     sources={turn.result.citations}
                     open={(source) => show(turn, source)}
                   />
+                  {webEnabled && turn.result.route?.tool === 'outside' && (
+                    <WebAnswer api={api} session={active} turn={turn} />
+                  )}
                   <div className="result-foot">
                     {turn.result.citations.length > 0 && (
                       <button onClick={() => show(turn)}>

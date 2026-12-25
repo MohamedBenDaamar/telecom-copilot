@@ -8,6 +8,11 @@ export QDRANT_URL=http://127.0.0.1:16334
 export HF_HUB_OFFLINE=1 CHAT_TEST_TRACES=0
 compose=(docker compose -f docker-compose.yml -p telecom-dialogue)
 native=(uv run --offline --isolated --python 3.12 --with-requirements requirements.prod-native.txt python)
+if [[ "${1:-}" == "--web" ]]; then
+  shift
+  export SEARXNG_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+  compose+=(-f docker-compose.web.yml)
+fi
 case "$*" in
   --check)
     POSTGRES_PASSWORD=check-only "${compose[@]}" config --quiet
@@ -16,7 +21,7 @@ case "$*" in
     "${compose[@]}" stop
     exit 0 ;;
   '') ;;
-  *) echo "Usage: bash scripts/try_dialogue.sh [--check|--stop]" >&2; exit 2 ;;
+  *) echo "Usage: bash scripts/try_dialogue.sh [--web] [--check|--stop]" >&2; exit 2 ;;
 esac
 docker info >/dev/null
 "${native[@]}" - <<'PY'

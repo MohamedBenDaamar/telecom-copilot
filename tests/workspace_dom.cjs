@@ -255,6 +255,25 @@ async function test() {
   await click('.filter-toggle');
   assert.equal($('.fields input').value, '30003');
   assert.deepEqual(all('.fields select').map((el) => el.value), ['7', 'destination']);
+  assert.equal($('.web-answer'), null);
+  const WebAnswer = app('./app/web-answer.tsx').default;
+  let outbound = 0;
+  const turn = { request_id: 'external-id', prompt: 'Une question générale' };
+  global.fetch = async (url, init) => {
+    outbound++;
+    assert.equal(url, '/api/v1/web');
+    assert.deepEqual(JSON.parse(init.body), { session_id: 'sample', request_id: turn.request_id, question: turn.prompt });
+    return Response.json({ answer: 'Réponse de test', searched_at: '2026-12-25T12:00:00Z',
+      sources: [{title: 'Site de test', url: 'https://example.org/', excerpt: 'Extrait'}] });
+  };
+  root.render(React.createElement(WebAnswer, {api: '', session: 'sample', turn}));
+  await waitFor(() => $('.web-answer button'));
+  assert.equal(outbound, 0);
+  await click('.web-answer button');
+  await waitFor(() => $('.web-answer a'));
+  assert.equal(outbound, 1);
+  assert.equal($('.web-answer a').href, 'https://example.org/');
+  assert.ok($('.web-answer').textContent.includes('Réponse de test'));
   root.unmount();
   if (views.length) require('../scripts/preview_workspace.cjs')(views);
   console.log(

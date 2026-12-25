@@ -1449,3 +1449,30 @@ dialog article blockquote {
     transition: none !important;
   }
 }
+
+.web-answer {
+  margin: 1rem 0;
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: .75rem;
+  border-inline-start: 3px solid var(--violet);
+  background: var(--canvas);
+  border-radius: 0 14px 14px 0;
+  overflow-wrap: anywhere;
+}
+.web-answer header, .web-answer button, .web-answer a {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 600;
+  font-size: .88rem;
+}
+.web-answer button {
+  justify-self: start;
+  padding: .45rem .8rem;
+  color: white;
+  background: #5934bf;
+  border-radius: .6rem;
+}
+.web-answer small { display: block; color: var(--muted); line-height: 1.5; }
+.web-answer a { text-decoration: underline; text-underline-offset: 3px; margin-bottom: .3rem; }

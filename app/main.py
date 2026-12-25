@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.exceptions import register_errors
 from app.api.routes.chat import router, worker_ready
 from app.repositories.history import History
+from app.api.routes.web import router as web_router
 from app.catalogue import catalogue
 from pydantic import BaseModel, HttpUrl, TypeAdapter
 
@@ -74,6 +75,7 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
     )
     api.state.active_sessions = set()
     api.include_router(router)
+    api.include_router(web_router)
 
     @api.get("/health")
     async def health() -> dict[str, str]:

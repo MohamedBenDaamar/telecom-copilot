@@ -12,6 +12,7 @@ from app.services.rag_engine import retrieve, cross_encoder, rank, generate
 from functools import lru_cache
 from app.services.streaming import PREFIX, Delta, publish
 from app.schemas.chat import Answer, WorkerRequest, tool_result
+from app.services.web import WebResult, WebTask, summarize
 
 
 @lru_cache(maxsize=1)
@@ -147,7 +148,7 @@ async def terminate(process):
     await process.wait()
 
 
-async def run_job(request_id, payload, writer):
+async def run_job(request_id, payload, writer, *, web=False):
     warm = os.getenv("CHAT_KEEP_WARM") == "1"
     recycle = False
     while warm and _idle and _idle[-1].returncode is not None:
@@ -172,6 +173,14 @@ async def run_job(request_id, payload, writer):
         if not warm:
             process.stdin.close()
         async for line in process.stdout:
+            if web:
+                result = WebResult.model_validate_json(line)
+                if not warm and await process.wait() != 0:
+                    raise RuntimeError("Web synthesis failed")
+                writer.write(result.model_dump_json().encode() + b"\n")
+                await writer.drain()
+                recycle = warm and process.returncode is None
+                return
             if line.startswith(PREFIX):
                 Delta.model_validate_json(line[len(PREFIX) :])
                 writer.write(line)
@@ -218,12 +227,20 @@ async def serve_client(reader, writer, slots):
             await writer.drain()
             return
         request_id = UUID(data["request_id"])
-        chat = WorkerRequest.model_validate(data["chat"])
+        web = "web" in data
+        chat = (
+            WebTask.model_validate(data["web"])
+            if web
+            else WorkerRequest.model_validate(data["chat"])
+        )
         payload = chat.model_dump_json().encode() + b"\n"
 
         async def scheduled():
             async with slots:
-                await run_job(request_id, payload, writer)
+                if web:
+                    await run_job(request_id, payload, writer, web=True)
+                else:
+                    await run_job(request_id, payload, writer)
 
         job = asyncio.create_task(scheduled())
         disconnect = asyncio.create_task(reader.read(1))
@@ -275,6 +292,14 @@ async def serve():
 
 def run_child(loop):
     while data := sys.stdin.buffer.readline():
+        if json.loads(data).get("kind") == "web":
+            print(
+                summarize(WebTask.model_validate_json(data), instruct()).model_dump_json(),
+                flush=True,
+            )
+            if not loop:
+                break
+            continue
         chat = WorkerRequest.model_validate_json(data)
         print(asyncio.run(infer(chat)).model_dump_json(), flush=True)
         del chat, data

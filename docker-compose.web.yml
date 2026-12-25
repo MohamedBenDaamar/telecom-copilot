@@ -1,0 +1,16 @@
+services:
+  websearch:
+    image: searxng/searxng:latest
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?Generate a temporary secret for the local search service}
+    volumes:
+      - ./deployment/searxng.yml:/etc/searxng/settings.yml:ro
+  backend:
+    environment:
+      WEB_SEARCH_ENABLED: "1"
+    depends_on:
+      websearch:
+        condition: service_started
+  frontend:
+    environment:
+      WEB_SEARCH_ENABLED: "1"
