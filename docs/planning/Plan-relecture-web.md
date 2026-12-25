@@ -1,0 +1,6 @@
+# Relecture et recherche externe du 25 décembre 2026
+
+1. Sauvegarder la révision 171 sans toucher à SQLite. Vérifier auteur, dates et décisions. Exporter sans réécriture les 27 cas métier dans le jeu de référence. Traiter les trois attentes générales comme demandes de recherche Web, séparées du calcul sur les SMS. Signaler les affirmations absentes des extraits et les réponses partielles.
+2. Préserver le comportement documentaire des essais hors ligne et des diagnostics Twilio. Proposer, après une demande hors périmètre, une action explicite qui communique uniquement la question visible à un moteur de recherche. Laisser cette fonction désactivable sans clé et sans incidence sur les essais.
+3. Isoler la recherche dans un profil local SearXNG. Synthétiser les extraits avec le moteur local et contrôler les renvois. Afficher les liens Web séparément des citations Twilio. Refuser les recherches sensibles et les synthèses invérifiables. Ne pas modifier les historiques SMS pour y introduire des résultats externes.
+4. Contrôler les erreurs réseau, les références, les entrées sensibles et le mode désactivé sur données simulées. Distinguer ces contrôles de la recette réseau et des mesures Ragas. Mettre à jour le rapport et la matrice.
