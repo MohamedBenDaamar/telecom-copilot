@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.retrieval.benchmark import timings
 from app.retrieval.corpus import DATA
 from scripts.m4_grounded_eval import evidence_hash
-from scripts.ragas_eval import load_traces, load_reviewed_golden
+from scripts.ragas_eval import ANSWER_METRICS, CONTEXT_METRICS, load_traces, load_reviewed_golden
 
 
 def quantiles(values):
@@ -23,7 +23,7 @@ def quantiles(values):
     return f"{stats['median_ms']:.1f} / {stats['p95_ms']:.1f}"
 
 
-METRICS = ("faithfulness", "answer_relevancy", "context_precision", "context_recall")
+METRICS = ANSWER_METRICS + CONTEXT_METRICS
 
 
 def quality_line(mode, receipt, scores, outcomes):
@@ -33,16 +33,20 @@ def quality_line(mode, receipt, scores, outcomes):
     if (
         report["trace_receipt_sha256"] != hashlib.sha256(receipt.read_bytes()).hexdigest()
         or report["outcomes"] != outcomes
-        or set(report["scores"]) != set(outcomes["answered"])
+        or set(report["scores"]) != set(outcomes["answered"] + outcomes["missed"])
     ):
         raise ValueError(f"Ragas report does not match configuration {mode}")
+    for identifier, row in report["scores"].items():
+        expected = CONTEXT_METRICS if identifier in outcomes["missed"] else METRICS
+        if set(row) != set(expected):
+            raise ValueError(f"Invalid metric population for {identifier}")
     cells = []
     for metric in METRICS:
         values = [row[metric] for row in report["scores"].values() if row.get(metric) is not None]
         if not all(math.isfinite(v) and 0 <= v <= 1 for v in values):
             raise ValueError(f"Invalid Ragas score for {mode}/{metric}")
         summary = report["metrics"][metric]
-        count = len(outcomes["answered"])
+        count = len(report["scores"]) if metric in CONTEXT_METRICS else len(outcomes["answered"])
         mean = sum(values) / len(values) if values else None
         if (
             summary["eligible"] != count
@@ -56,8 +60,11 @@ def quality_line(mode, receipt, scores, outcomes):
 
 
 def render(cases, paths, quality=None):
+    if quality and quality.get("S") and not paths.get("S"):
+        raise ValueError("Missing trace receipt for S")
+    modes = "ABCSD" if paths.get("S") else "ABCD"
     headers = [
-        "# Fiche d’évaluation M4 · Campagne A–D",
+        "# Fiche d’évaluation M4 · Comparaison des configurations",
         "",
         "Les dénominateurs utilisent les annotations du jeu de questions après l’inférence. "
         "Les comptages indiquent les réponses retenues par les contrôles automatiques. "
@@ -73,7 +80,7 @@ def render(cases, paths, quality=None):
     replay_durations = []
     quality_rows = []
     quality = quality or {}
-    for mode in "ABCD":
+    for mode in modes:
         path = paths.get(mode)
         if not path:
             if quality.get(mode):
@@ -113,8 +120,9 @@ def render(cases, paths, quality=None):
             measured = [clock[stage] for clock in clocks if stage in clock]
             breakdown.append(quantiles(measured) if any(measured) else "—")
         durations.append("| " + " | ".join([mode, *breakdown]) + " |")
+        scope = f"{correct}/{correct + false}" if correct + false else "—"
         headers.append(
-            f"| {mode} | {answered}/{answered + missed} | {missed + correct}/{len(traces)} | {correct}/{correct + false} | {quantiles(ttft)} (n={len(ttft)}) | {quantiles(total)} (n={len(total)}) |"
+            f"| {mode} | {answered}/{answered + missed} | {missed + correct}/{len(traces)} | {scope} | {quantiles(ttft)} (n={len(ttft)}) | {quantiles(total)} (n={len(total)}) |"
         )
         counts = Counter(t["abstention_reason"] for t in traces if t["status"] == "abstained")
         reasons.append(
@@ -131,7 +139,7 @@ def render(cases, paths, quality=None):
     headers.extend(
         [
             "",
-            "A utilise la recherche dense, B la fusion RRF et C la fusion suivie du réordonnancement BAAI. D rejoue les preuves figées de B avec OpenAI. "
+            "A utilise la recherche dense, B la fusion RRF et C la fusion suivie du réordonnancement BAAI. S privilégie la section adaptée dans les résultats de B. D rejoue les preuves figées de B avec OpenAI. "
             "Le premier jeton correspond au premier contenu brut du modèle, avant validation. La réponse complète inclut les nouvelles tentatives et les contrôles. "
             "Pour D, les chronomètres démarrent avec les preuves déjà disponibles. Les poids et l’index lexical sont chargés avant le chronométrage.",
             "",
@@ -157,7 +165,7 @@ def render(cases, paths, quality=None):
             "",
             "## Qualité Ragas",
             "",
-            "Chaque cellule mesurée indique la moyenne et le nombre de valeurs finies sur les réponses traitables retenues. Le tiret indique une mesure indisponible.",
+            "Chaque cellule indique la moyenne et le nombre de scores finis sur les cas admissibles. La précision et le rappel du contexte couvrent toutes les questions traitables, abstentions comprises. La fidélité et la pertinence couvrent les réponses aux questions traitables. Le tiret indique une mesure indisponible.",
             "",
             "| Configuration | Juge | Fidélité | Pertinence de la réponse | Précision du contexte | Rappel du contexte |",
             "|---|---|---:|---:|---:|---:|",
@@ -165,13 +173,13 @@ def render(cases, paths, quality=None):
             "",
             "## Décisions par question",
             "",
-            "| Question | A | B | C | D |",
-            "|---|---|---|---|---|",
+            "| Question | " + " | ".join(modes) + " |",
+            "|---|" + "---|" * len(modes),
         ]
     )
     for case in cases:
         cells = []
-        for mode in "ABCD":
+        for mode in modes:
             row = rows.get(mode, {}).get(case["id"])
             cells.append((row["abstention_reason"] or "Réponse") if row else "—")
         headers.append("| " + " | ".join([case["id"], *cells]) + " |")
@@ -179,18 +187,19 @@ def render(cases, paths, quality=None):
 
 
 if __name__ == "__main__":
+    modes = "ABCSD"
     parser = argparse.ArgumentParser(description=__doc__)
-    for mode in "ABCD":
-        parser.add_argument("--" + mode.lower(), type=Path, required=mode != "D")
+    for mode in modes:
+        parser.add_argument("--" + mode.lower(), type=Path, required=mode in "ABC")
         parser.add_argument("--ragas-" + mode.lower(), type=Path)
     parser.add_argument("--dataset", type=Path, default=DATA / "benchmark_candidates.json")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    quality = {m: getattr(args, "ragas_" + m.lower()) for m in "ABCD"}
+    quality = {m: getattr(args, "ragas_" + m.lower()) for m in modes}
     cases = (
         load_reviewed_golden(args.dataset)
         if any(quality.values())
         else json.loads(args.dataset.read_text())
     )
-    sheet = render(cases, {m: getattr(args, m.lower()) for m in "ABCD"}, quality)
+    sheet = render(cases, {m: getattr(args, m.lower()) for m in modes}, quality)
     args.output.write_text(sheet, encoding="utf-8")

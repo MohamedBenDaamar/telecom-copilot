@@ -73,7 +73,7 @@ def load_traces(path: Path, cases: list[dict]):
     traces = document["traces"]
     if not isinstance(traces, list) or len(traces) != len(cases):
         raise ValueError("Trace count does not match the golden question count")
-    if document.get("configuration") in ("A", "B", "C", "D"):
+    if document.get("configuration") in ("A", "B", "C", "D", "S"):
         from scripts.m4_grounded_eval import evidence_hash
 
         if evidence_hash(traces) != document.get("evidence_sha256"):
@@ -104,6 +104,35 @@ def load_traces(path: Path, cases: list[dict]):
             raise ValueError(f"Trace question mismatch for {case['id']}")
         if "expected_codes" in trace and trace["expected_codes"] != case.get("expected_codes", []):
             raise ValueError(f"Trace expected codes mismatch for {case['id']}")
+        contexts = trace.get("contexts")
+        if (
+            not isinstance(contexts, list)
+            or not contexts
+            or not all(isinstance(t, str) and t.strip() for t in contexts)
+        ):
+            raise ValueError(f"Missing contexts for {case['id']}")
+        evidence = trace.get("evidence")
+        if evidence is not None:
+            if [item["content"] for item in evidence] != contexts:
+                raise ValueError(f"Context differs from structured evidence for {case['id']}")
+            for index, item in enumerate(evidence, 1):
+                match = URL.fullmatch(item["source"])
+                if not match or item["citation_id"] != f"C{index}" or match["code"] != item["code"]:
+                    raise ValueError(f"Invalid retrieved evidence for {case['id']}")
+        if case["answerable"]:
+            rows.append(
+                {
+                    "user_input": case["question"],
+                    **({"response": trace["answer"]} if trace["status"] == "answered" else {}),
+                    "reference": case["reference"],
+                    "retrieved_contexts": [
+                        f"{item['citation_id']} | {item['title']} | {item['section']} | {item['content']}"
+                        for item in evidence
+                    ]
+                    if evidence is not None
+                    else contexts,
+                }
+            )
         if trace.get("status") == "abstained":
             if (
                 trace.get("citations") != []
@@ -116,17 +145,6 @@ def load_traces(path: Path, cases: list[dict]):
             continue
         if trace.get("status") != "answered":
             raise ValueError(f"Invalid status for {case['id']}")
-        contexts = trace.get("contexts")
-        if not isinstance(contexts, list) or not contexts:
-            raise ValueError(f"Missing contexts for {case['id']}")
-        evidence = trace.get("evidence")
-        if evidence is not None:
-            if [item["content"] for item in evidence] != contexts:
-                raise ValueError(f"Context differs from structured evidence for {case['id']}")
-            for index, item in enumerate(evidence, 1):
-                match = URL.fullmatch(item["source"])
-                if not match or item["citation_id"] != f"C{index}" or match["code"] != item["code"]:
-                    raise ValueError(f"Invalid retrieved evidence for {case['id']}")
         citations = trace.get("citations")
         if not isinstance(citations, list) or not citations:
             raise ValueError(f"Missing citations for {case['id']}")
@@ -158,21 +176,6 @@ def load_traces(path: Path, cases: list[dict]):
             }:
                 raise ValueError(f"Invalid claim citation for {case['id']}")
         outcomes["answered" if case["answerable"] else "false_answer"].append(case["id"])
-        if not case["answerable"]:
-            continue
-        rows.append(
-            {
-                "user_input": case["question"],
-                "response": trace["answer"],
-                "reference": case["reference"],
-                "retrieved_contexts": [
-                    f"{item['citation_id']} | {item['title']} | {item['section']} | {item['content']}"
-                    for item in evidence
-                ]
-                if evidence is not None
-                else contexts,
-            }
-        )
     return rows, outcomes
 
 
@@ -246,6 +249,34 @@ def build_judge(*, openai_model=None, allow_openai=False):
     return llm, LangchainEmbeddingsWrapper(LocalEmbeddings()), llm_name, MODEL
 
 
+ANSWER_METRICS = ("faithfulness", "answer_relevancy")
+CONTEXT_METRICS = ("context_precision", "context_recall")
+
+
+def evaluate_populations(rows, score_batch):
+    """Keep every retrieval, omitting abstention text from all judge inputs."""
+    answered = [i for i, row in enumerate(rows) if "response" in row]
+    scores = [{} for _ in rows]
+    summaries = {}
+    for names, indices in ((CONTEXT_METRICS, range(len(rows))), (ANSWER_METRICS, answered)):
+        batch = [rows[i] for i in indices]
+        if names == CONTEXT_METRICS:
+            batch = [{k: v for k, v in row.items() if k != "response"} for row in batch]
+        result = score_batch(batch, names) if batch else []
+        for index, record in zip(indices, result, strict=True):
+            for name in names:
+                value = record.get(name)
+                scores[index][name] = value if value is not None and math.isfinite(value) else None
+        for name in names:
+            values = [scores[i][name] for i in indices if scores[i][name] is not None]
+            summaries[name] = {
+                "scored": len(values),
+                "eligible": len(indices),
+                "mean": sum(values) / len(values) if values else None,
+            }
+    return scores, summaries
+
+
 def measure_rows(rows, *, openai_model=None, allow_openai=False):
     if openai_model is not None:
         require_openai(allow_openai, openai_model)
@@ -271,31 +302,20 @@ def measure_rows(rows, *, openai_model=None, allow_openai=False):
         if openai_model is None
         else build_judge(openai_model=openai_model, allow_openai=allow_openai)
     )
-    metrics = [faithfulness, answer_relevancy, context_precision, context_recall]
-    result = evaluate(
-        EvaluationDataset.from_list(rows),
-        metrics=metrics,
-        llm=llm,
-        embeddings=embeddings,
-        run_config=RunConfig(max_workers=1, max_retries=1, timeout=180),
-    ).scores
-    scores = [
-        {
-            metric.name: value
-            if (value := row.get(metric.name)) is not None and math.isfinite(value)
-            else None
-            for metric in metrics
-        }
-        for row in result
-    ]
-    summaries = {}
-    for metric in metrics:
-        values = [row[metric.name] for row in scores if row.get(metric.name) is not None]
-        summaries[metric.name] = {
-            "scored": len(values),
-            "eligible": len(rows),
-            "mean": sum(values) / len(values) if values else None,
-        }
+    available = {
+        m.name: m for m in (faithfulness, answer_relevancy, context_precision, context_recall)
+    }
+
+    def score_batch(batch, names):
+        return evaluate(
+            EvaluationDataset.from_list(batch),
+            metrics=[available[name] for name in names],
+            llm=llm,
+            embeddings=embeddings,
+            run_config=RunConfig(max_workers=1, max_retries=1, timeout=180),
+        ).scores
+
+    scores, summaries = evaluate_populations(rows, score_batch)
     return scores, summaries, llm_name, embedding_name
 
 
@@ -309,20 +329,21 @@ def evaluate_file(
     scores, summaries, llm_name, embedding_name = measure_rows(
         rows, openai_model=openai_model, allow_openai=allow_openai
     )
+    eligible_ids = [case["id"] for case in cases if case["answerable"]]
     result = {
         "ragas_version": "0.2.15",
         "llm_model": llm_name,
         "embedding_model": embedding_name,
         "inference": "openai_judge_local_embeddings" if openai_model is not None else "local_only",
         "trace_receipt_sha256": hashlib.sha256(traces.read_bytes()).hexdigest(),
-        "scores": dict(zip(outcomes["answered"], scores, strict=True)),
+        "scores": dict(zip(eligible_ids, scores, strict=True)),
         "metrics": summaries,
         "outcomes": outcomes,
         "answerable_count": len(outcomes["answered"]) + len(outcomes["missed"]),
-        "answerable_coverage": len(rows) / (len(rows) + len(outcomes["missed"])),
+        "answerable_coverage": len(outcomes["answered"]) / len(eligible_ids),
         "missing_scores": {
             name: [key for key, value in row.items() if value is None]
-            for name, row in zip(outcomes["answered"], scores, strict=True)
+            for name, row in zip(eligible_ids, scores, strict=True)
             if any(value is None for value in row.values())
         },
     }

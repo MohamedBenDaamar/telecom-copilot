@@ -9,6 +9,9 @@ from unittest.mock import patch
 from scripts.ragas_eval import (
     build_local_models,
     evaluate_file,
+    evaluate_populations,
+    CONTEXT_METRICS,
+    ANSWER_METRICS,
     fingerprint,
     load_reviewed_golden,
     load_traces,
@@ -117,7 +120,9 @@ class RagasGuardTests(unittest.TestCase):
             )
         with tempfile.TemporaryDirectory() as directory:
             rows, outcomes = load_traces(self.write_json(directory, "receipt", document), cases)
-        self.assertEqual(len(rows), 12)
+        self.assertEqual(len(rows), 13)
+        self.assertNotIn("response", rows[0])
+        self.assertEqual(sum("response" in row for row in rows), 12)
         self.assertEqual(outcomes["correct_abstention"], ["G-00"])
         self.assertEqual(outcomes["false_answer"], ["G-01"])
         self.assertEqual(outcomes["missed"], ["G-02"])
@@ -166,7 +171,7 @@ class RagasGuardTests(unittest.TestCase):
         ):
             load_traces(self.write_json(directory, "receipt", document), cases)
 
-    def test_zero_answer_coverage_writes_empty_quality_results(self):
+    def test_zero_answer_coverage_still_evaluates_context(self):
         cases = golden_cases()
         document = trace_document(cases)
         for row in document["traces"]:
@@ -176,16 +181,55 @@ class RagasGuardTests(unittest.TestCase):
                 citations=[],
                 abstention_reason="no_evidence",
             )
-        with tempfile.TemporaryDirectory() as directory:
+
+        def measure(rows, **kwargs):
+            def batch(inputs, metrics):
+                self.assertEqual(metrics, CONTEXT_METRICS)
+                self.assertEqual(len(inputs), 15)
+                self.assertTrue(all("response" not in row for row in inputs))
+                return [dict.fromkeys(metrics, 0.25) for row in inputs]
+
+            return (*evaluate_populations(rows, batch), "mock", "mock")
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch("scripts.ragas_eval.measure_rows", measure),
+        ):
             result = evaluate_file(
                 self.write_json(directory, "golden", cases),
                 self.write_json(directory, "predictions", document),
                 Path(directory) / "result",
             )
         self.assertEqual(result["answerable_coverage"], 0)
-        self.assertEqual(result["scores"], {})
+        self.assertEqual(len(result["scores"]), 15)
         self.assertEqual(len(result["outcomes"]["missed"]), 15)
-        self.assertTrue(all(metric["mean"] is None for metric in result["metrics"].values()))
+        for name in ANSWER_METRICS:
+            self.assertEqual(result["metrics"][name]["eligible"], 0)
+            self.assertIsNone(result["metrics"][name]["mean"])
+        for name in CONTEXT_METRICS:
+            self.assertEqual(result["metrics"][name]["eligible"], 15)
+            self.assertEqual(result["metrics"][name]["scored"], 15)
+        self.assertEqual(result["missing_scores"], {})
+
+    def test_interleaved_misses_and_nonfinite_metric_keep_original_positions(self):
+        inputs = [
+            {"user_input": "a", "response": "r1"},
+            {"user_input": "b"},
+            {"user_input": "c", "response": "r3"},
+        ]
+
+        def batch(rows, names):
+            if names == CONTEXT_METRICS:
+                self.assertEqual(rows, [{"user_input": k} for k in "abc"])
+                return [dict.fromkeys(names, x) for x in [0, 0.5, 1]]
+            self.assertEqual([row["response"] for row in rows], ["r1", "r3"])
+            return [dict.fromkeys(names, x) for x in [1, float("nan")]]
+
+        scores, summary = evaluate_populations(inputs, batch)
+        self.assertEqual(scores[1], dict.fromkeys(CONTEXT_METRICS, 0.5))
+        self.assertIsNone(scores[2]["faithfulness"])
+        self.assertEqual(summary["context_recall"], {"scored": 3, "eligible": 3, "mean": 0.5})
+        self.assertEqual(summary["answer_relevancy"], {"scored": 1, "eligible": 2, "mean": 1})
 
     def test_external_evaluator_is_rejected_before_model_initialization(self):
         with patch.dict(os.environ, {"RAGAS_EXTERNAL_INFERENCE": "1"}):

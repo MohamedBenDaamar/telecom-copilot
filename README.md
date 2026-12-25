@@ -68,9 +68,9 @@ Le résultat imprimé sous `M3_RESULT=` est à reporter dans `docs/benchmarks/m3
 
 ## M4 · Génération et évaluation aveugle
 
-Le banc M4 prend les cinq premiers passages RRF par défaut. L’option `--rerank` active le réordonnancement. L’inférence reçoit uniquement la question et les passages. La table de relecture propose 30 questions avec références françaises et sources complètes. Les décisions humaines sont en attente. [Table de relecture](docs/review/M4-golden-review.md)
+Le banc M4 prend les cinq premiers passages RRF par défaut. L’option `--rerank` active le réordonnancement BAAI. La variante `--section-aware` privilégie les descriptions pour les définitions et les solutions pour le dépannage. L’inférence reçoit uniquement la question et les passages. La table de relecture propose 30 questions avec références françaises et sources complètes. Les décisions humaines sont en attente. [Table de relecture](docs/review/M4-golden-review.md) · [Audit des 30 cas](docs/review/M4-audit.md)
 
-La [fiche A–D](docs/testing/M4.md) rassemble les mesures par configuration. Le [protocole](docs/planning/Plan-M4.md) précise les conditions de rejeu des preuves figées et d’activation du juge indépendant.
+La [fiche comparative](docs/testing/M4.md) rassemble les mesures par configuration. Le [protocole](docs/planning/Plan-M4.md) précise les conditions de rejeu des preuves figées et d’activation du juge indépendant.
 
 Le chapitre 5 donne les commandes de rejeu Docker, de génération native sur Mac et d’évaluation locale avec Ragas, ainsi que les mesures et les refus enregistrés. [Chapitre 5](docs/report/chapters/05-evaluation-generation.md) · [État de coordination](docs/STATUS.md)
 

@@ -1,0 +1,3950 @@
+[
+  {
+    "id": "SMS-01",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 458,
+        "S_ns": 443083
+      },
+      {
+        "B_ns": 458,
+        "S_ns": 20875
+      },
+      {
+        "B_ns": 250,
+        "S_ns": 15417
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -3807.074,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -305.006,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": -598.651,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 1626.696,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-02",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 208,
+        "S_ns": 42292
+      },
+      {
+        "B_ns": 291,
+        "S_ns": 32542
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 31125
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": -1525.496,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": -233.685,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": 3568.604,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 239.845,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-03",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 125,
+        "S_ns": 31667
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 26292
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 23792
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": 565.203,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 5
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": -319.991,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "unsupported_claim",
+        "changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -38.592,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 394.176,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-04",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 250,
+        "S_ns": 22375
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 18917
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 17458
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": -1277.318,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": 3,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -39.86,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": -27.362,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 1310.557,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-05",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 83,
+        "S_ns": 19125
+      },
+      {
+        "B_ns": 209,
+        "S_ns": 16875
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 16125
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 401.037,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 239.023,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 71.656,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer"
+        ],
+        "complete_delta_ms": 190.759,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-06",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 167,
+        "S_ns": 15208
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 13500
+      },
+      {
+        "B_ns": 83,
+        "S_ns": 12917
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "abstention_reason"
+        ],
+        "before": "answered",
+        "after": "unsupported_claim",
+        "changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -128.94,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": 47.279,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": -670.409,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": -684.219,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-07",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 125,
+        "S_ns": 22417
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 19625
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 18167
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -136.732,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -1927.226,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -257.512,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -2305.707,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-08",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 166,
+        "S_ns": 29875
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 26000
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 24375
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -61.617,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -1021.226,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "answer"
+        ],
+        "complete_delta_ms": 40.25,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 79.304,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-09",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 167,
+        "S_ns": 17250
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 15833
+      },
+      {
+        "B_ns": 166,
+        "S_ns": 15209
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -161.416,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -784.706,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -117.383,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 3584.385,
+        "support": [
+          {
+            "code": "30006",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-10",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 125,
+        "S_ns": 14334
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 12625
+      },
+      {
+        "B_ns": 84,
+        "S_ns": 11875
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -566.171,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -294.844,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 3,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -158.056,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 3296.371,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-11",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 167,
+        "S_ns": 41583
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 37500
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 36500
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -275.204,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -657.413,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 4,
+            "exact": 4
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -12.589,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 1836.266,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-12",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 84,
+        "S_ns": 24625
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 22500
+      },
+      {
+        "B_ns": 166,
+        "S_ns": 22167
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -300.069,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -445.032,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -396.12,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": -4630.114,
+        "support": [
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-13",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 125,
+        "S_ns": 17000
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 13333
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 12166
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_initial_check",
+        "after": "missing_initial_check",
+        "changes": [],
+        "complete_delta_ms": -339.525,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_initial_check",
+        "after": "missing_initial_check",
+        "changes": [],
+        "complete_delta_ms": -692.952,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 4,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [
+          "abstention_reason"
+        ],
+        "exploratory_changes": [],
+        "before": "wrong_citation_mapping",
+        "after": "missing_initial_check",
+        "changes": [
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 3481.113,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 4,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_initial_check",
+        "after": "missing_initial_check",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 5400.697,
+        "support": [
+          {
+            "code": "30003",
+            "name": "Description",
+            "section": 3,
+            "exact": 3
+          },
+          {
+            "code": "30003",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Description",
+            "section": 4,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-14",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 83,
+        "S_ns": 33750
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 29500
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 27708
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -320.109,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 85.404,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -130.065,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer"
+        ],
+        "complete_delta_ms": -989.267,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30006",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-15",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 166,
+        "S_ns": 38542
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 39208
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 38458
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "generator_abstained",
+        "after": "generator_abstained",
+        "changes": [],
+        "complete_delta_ms": -53.187,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 3,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "incomplete_comparison",
+        "after": "incomplete_comparison",
+        "changes": [],
+        "complete_delta_ms": -1517.081,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -9.217,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 0.5,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "incomplete_comparison",
+        "after": "incomplete_comparison",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 6182.994,
+        "support": [
+          {
+            "code": "30005",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 4
+          },
+          {
+            "code": "30007",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-16",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 208,
+        "S_ns": 20875
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 18167
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 17292
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -267.492,
+        "support": [
+          {
+            "code": "30008",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30008",
+            "name": "Possible solutions",
+            "section": 3,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 109.937,
+        "support": [
+          {
+            "code": "30008",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30008",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 4
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -148.828,
+        "support": [
+          {
+            "code": "30008",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30008",
+            "name": "Possible solutions",
+            "section": 3,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "answer"
+        ],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 3782.301,
+        "support": [
+          {
+            "code": "30008",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30008",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 4
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-17",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 166,
+        "S_ns": 26042
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 24084
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 23667
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 11128.59,
+        "support": [
+          {
+            "code": "30017",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 3790.664,
+        "support": [
+          {
+            "code": "30017",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_supported_check",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -2752.833,
+        "support": [
+          {
+            "code": "30017",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 1544.03,
+        "support": [
+          {
+            "code": "30017",
+            "name": "Description",
+            "section": 4,
+            "exact": 4
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30017",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-18",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 167,
+        "S_ns": 23791
+      },
+      {
+        "B_ns": 166,
+        "S_ns": 21084
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 26750
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -3794.327,
+        "support": [
+          {
+            "code": "30004",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30004",
+            "name": "Possible solutions",
+            "section": 4,
+            "exact": 4
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_supported_check",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -8531.042,
+        "support": [
+          {
+            "code": "30004",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30004",
+            "name": "Possible solutions",
+            "section": 4,
+            "exact": 4
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_supported_check",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": -4989.916,
+        "support": [
+          {
+            "code": "30004",
+            "name": "Description",
+            "section": 5,
+            "exact": 5
+          },
+          {
+            "code": "30004",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -1096.596,
+        "support": [
+          {
+            "code": "30004",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30004",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-19",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 167,
+        "S_ns": 24916
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 22417
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 21500
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 1.329,
+        "support": [
+          {
+            "code": "30038",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 0.0,
+          "rank": null,
+          "rr": 0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": -2214.038,
+        "support": [
+          {
+            "code": "30038",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -1672.33,
+        "support": [
+          {
+            "code": "30038",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": 3,
+            "exact": 3
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": 3,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 2804.875,
+        "support": [
+          {
+            "code": "30038",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30038",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-20",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 209,
+        "S_ns": 18791
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 16375
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 15375
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -91.569,
+        "support": [
+          {
+            "code": "30018",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": 191.542,
+        "support": [
+          {
+            "code": "30018",
+            "name": "Description",
+            "section": 3,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 3,
+          "rr": 0.3333333333333333
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -140.905,
+        "support": [
+          {
+            "code": "30018",
+            "name": "Description",
+            "section": 2,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 1530.697,
+        "support": [
+          {
+            "code": "30018",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-21",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 125,
+        "S_ns": 25416
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 24083
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 23084
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -215.507,
+        "support": [
+          {
+            "code": "30024",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 4
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 4
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 2,
+          "rr": 0.5
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -95.354,
+        "support": [
+          {
+            "code": "30024",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [],
+        "complete_delta_ms": -85.872,
+        "support": [
+          {
+            "code": "30024",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": null
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 5
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -1157.383,
+        "support": [
+          {
+            "code": "30024",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30024",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-22",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 166,
+        "S_ns": 26000
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 24084
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 23292
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": -2.643,
+        "support": [
+          {
+            "code": "30001",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30001",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30001",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 0.0,
+          "rank": null,
+          "rr": 0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "code_not_in_evidence",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -5109.972,
+        "support": [
+          {
+            "code": "30001",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30001",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30001",
+            "name": "Possible solutions",
+            "section": 5,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 5,
+          "rr": 0.2
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "code_not_in_evidence",
+        "changes": [
+          "evidence",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 3223.34,
+        "support": [
+          {
+            "code": "30001",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30001",
+            "name": "Description",
+            "section": 2,
+            "exact": 5
+          },
+          {
+            "code": "30001",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "code_not_in_evidence",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 3705.094,
+        "support": [
+          {
+            "code": "30001",
+            "name": "Possible causes",
+            "section": 5,
+            "exact": null
+          },
+          {
+            "code": "30001",
+            "name": "Description",
+            "section": 4,
+            "exact": 4
+          },
+          {
+            "code": "30001",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-23",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 84,
+        "S_ns": 25875
+      },
+      {
+        "B_ns": 166,
+        "S_ns": 23959
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 23458
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "incomplete_comparison",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 1151.403,
+        "support": [
+          {
+            "code": "30022",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -195.68,
+        "support": [
+          {
+            "code": "30022",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": -2667.935,
+        "support": [
+          {
+            "code": "30022",
+            "name": "Description",
+            "section": 4,
+            "exact": 5
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 1403.198,
+        "support": [
+          {
+            "code": "30022",
+            "name": "Description",
+            "section": 1,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-24",
+    "question_changed": false,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 167,
+        "S_ns": 17958
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 15625
+      },
+      {
+        "B_ns": 83,
+        "S_ns": 15292
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -601.696,
+        "support": [
+          {
+            "code": "30002",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 4,
+          "rr": 0.25
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -346.497,
+        "support": [
+          {
+            "code": "30002",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [],
+        "complete_delta_ms": -541.181,
+        "support": [
+          {
+            "code": "30002",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -2976.475,
+        "support": [
+          {
+            "code": "30002",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-25",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 84,
+        "S_ns": 19750
+      },
+      {
+        "B_ns": 166,
+        "S_ns": 16709
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 17500
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 7548.3,
+        "support": [
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30010",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "before": "missing_supported_check",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 823.981,
+        "support": [
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30010",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_supported_check",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -624.733,
+        "support": [
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": 4
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": 4
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30010",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 603.507,
+        "support": [
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 2,
+            "exact": 4
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 2,
+            "exact": 4
+          },
+          {
+            "code": "30010",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30010",
+            "name": "Possible causes",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30010",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-26",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 84,
+        "S_ns": 23958
+      },
+      {
+        "B_ns": 84,
+        "S_ns": 22500
+      },
+      {
+        "B_ns": 84,
+        "S_ns": 22250
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 7208.322,
+        "support": [
+          {
+            "code": "30019",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30019",
+            "name": "Possible causes",
+            "section": 5,
+            "exact": 5
+          },
+          {
+            "code": "30019",
+            "name": "Possible solutions",
+            "section": null,
+            "exact": null
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "missing_supported_check",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 3048.109,
+        "support": [
+          {
+            "code": "30019",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30019",
+            "name": "Possible causes",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30019",
+            "name": "Possible solutions",
+            "section": 3,
+            "exact": 3
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "abstention_reason"
+        ],
+        "before": "missing_supported_check",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": 253.448,
+        "support": [
+          {
+            "code": "30019",
+            "name": "Description",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30019",
+            "name": "Possible causes",
+            "section": 3,
+            "exact": 3
+          },
+          {
+            "code": "30019",
+            "name": "Possible solutions",
+            "section": 2,
+            "exact": 2
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [
+          "abstention_reason"
+        ],
+        "before": "unsupported_claim",
+        "after": "missing_supported_check",
+        "changes": [
+          "evidence",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": -298.319,
+        "support": [
+          {
+            "code": "30019",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30019",
+            "name": "Possible causes",
+            "section": 3,
+            "exact": 3
+          },
+          {
+            "code": "30019",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-27",
+    "question_changed": true,
+    "reference_changed": true,
+    "selection_trials": [
+      {
+        "B_ns": 166,
+        "S_ns": 21667
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 20042
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 19417
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations",
+          "abstention_reason"
+        ],
+        "complete_delta_ms": 5699.697,
+        "support": [
+          {
+            "code": "30020",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": -1010.363,
+        "support": [
+          {
+            "code": "30020",
+            "name": "Description",
+            "section": null,
+            "exact": null
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "unsupported_claim",
+        "after": "unsupported_claim",
+        "changes": [
+          "evidence"
+        ],
+        "complete_delta_ms": -542.377,
+        "support": [
+          {
+            "code": "30020",
+            "name": "Description",
+            "section": 3,
+            "exact": 3
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "answered",
+        "after": "answered",
+        "changes": [
+          "evidence",
+          "answer",
+          "citations"
+        ],
+        "complete_delta_ms": 1736.698,
+        "support": [
+          {
+            "code": "30020",
+            "name": "Description",
+            "section": 2,
+            "exact": 2
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          },
+          {
+            "code": "30020",
+            "name": "Possible solutions",
+            "section": 1,
+            "exact": 1
+          }
+        ],
+        "codes": {
+          "recall": 1.0,
+          "rank": 1,
+          "rr": 1.0
+        }
+      }
+    }
+  },
+  {
+    "id": "SMS-28",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 84,
+        "S_ns": 19791
+      },
+      {
+        "B_ns": 208,
+        "S_ns": 18583
+      },
+      {
+        "B_ns": 167,
+        "S_ns": 18875
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": 0.305
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -4.019
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -275.645
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -0.382
+      }
+    }
+  },
+  {
+    "id": "SMS-29",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 125,
+        "S_ns": 13666
+      },
+      {
+        "B_ns": 125,
+        "S_ns": 12791
+      },
+      {
+        "B_ns": 166,
+        "S_ns": 12792
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -0.933
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -0.305
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -90.529
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": 0.53
+      }
+    }
+  },
+  {
+    "id": "SMS-30",
+    "question_changed": false,
+    "reference_changed": false,
+    "selection_trials": [
+      {
+        "B_ns": 83,
+        "S_ns": 23042
+      },
+      {
+        "B_ns": 83,
+        "S_ns": 19500
+      },
+      {
+        "B_ns": 84,
+        "S_ns": 18500
+      }
+    ],
+    "modes": {
+      "A": {
+        "from": "initial_A",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": 0.151
+      },
+      "B": {
+        "from": "initial_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -0.474
+      },
+      "C": {
+        "from": "initial_C",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": -64.164
+      },
+      "S": {
+        "from": "confirm_B",
+        "section_trial_changes": [],
+        "exploratory_changes": [],
+        "before": "insufficient_relevance",
+        "after": "insufficient_relevance",
+        "changes": [],
+        "complete_delta_ms": 2.966
+      }
+    }
+  }
+]

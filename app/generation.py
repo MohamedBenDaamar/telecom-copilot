@@ -41,6 +41,51 @@ ANSWER_ACTION = re.compile(
     r"assur|compar|inspect|surveill|utilis|ouvr|relev|rédui|envoy|valid)\w*",
     re.I,
 )
+# A short test message does not establish a delivery failure mechanism.
+SHORT_TRIAL = re.compile(r"(?:one|single)[-‑ ]segment|shorter (?:message|body)", re.I)
+TRIAL_INFERENCE = re.compile(
+    r"hypothèse|écart|élimin|exclu|isol[ée]|problème|caus[ée]|origine|traitement|"
+    r"structure|format du message|confirmer que|prouv|déduire|diagnosti|résou|"
+    r"plus facilement|mieux (?:reçu|livré)|(?:lié|dû|liée) .{0,30}longueur",
+    re.I,
+)
+SEGMENT_DIAGNOSIS = re.compile(
+    r"segmentati|concatén|découpage|fractionnement|découper|segmenter|"
+    r"taille des segments|plusieurs segments|multi[- ]?segments?",
+    re.I,
+)
+SEGMENT_SUPPORT = re.compile(
+    r"segment(?:ing|ation)|concatenat|(?:multiple|additional) segments|"
+    r"plusieurs segments|segments supplémentaires",
+    re.I,
+)
+
+
+def unsupported_segment_claim(question, claim, cited):
+    text = " ".join(item.content for item in cited)
+    if re.search(r"encodage|encodé", claim, re.I) and not re.search(
+        r"encod(?:ed|ing|age|é)", text, re.I
+    ):
+        return True
+    if SEGMENT_SUPPORT.search(text):
+        return False
+    if SEGMENT_DIAGNOSIS.search(claim):
+        return True
+    trial = re.search(r"court|un seul segment|un segment|raccourci", question + " " + claim, re.I)
+    if not trial or not SHORT_TRIAL.search(text):
+        return False
+    # A passage may explicitly license isolating the sender type or content.
+    # Remove only that supported clause so any added diagnosis is still checked.
+    if re.search(r"isolate sender type or content.related delivery issues", text, re.I):
+        claim = re.sub(
+            r"isoler les problèmes (?:de livraison )?liés au type d[’'](?:expéditeur|envoyeur) ou au contenu",
+            "",
+            claim,
+            flags=re.I,
+        )
+    return bool(TRIAL_INFERENCE.search(claim))
+
+
 # Symptom vocabulary for French questions over English source passages.
 # Generic channel words (e.g. "SMS") alone do not establish diagnostic intent.
 SYMPTOMS = (
@@ -304,6 +349,17 @@ class NativeInstruct:
                 "soutenue par cet extrait). Utilise au plus deux éléments, sans répétition. "
                 "Si les preuves sont insuffisantes, retourne une liste claims vide."
             )
+            if any(SHORT_TRIAL.search(item.content) for item in choices.values()):
+                instruction += (
+                    " Si la source propose un essai avec un message court, décris le test de "
+                    "réception. Ne déduis aucune cause technique de ce seul essai."
+                )
+                if re.search(r"SMS court|message (?:plus )?court|un seul segment", question, re.I):
+                    instruction += (
+                        " Réponds par une seule consigne à l’impératif commençant par "
+                        "« Vérifiez si ». Traduis la consigne de test et termine la phrase "
+                        "après le résultat à observer. Omets toute interprétation de la cause."
+                    )
             if repair_reason:
                 instruction += (
                     " La proposition précédente a échoué au contrôle " + repair_reason + ". "
@@ -550,6 +606,8 @@ class GroundedAnswerGenerator:
                 initial_checks.update(cited_codes)
             claim = re.sub(r"^Le code \d{5}\s*:\s*", "", CITATION.sub("", sentence)).strip()
             cited = [by_marker[m] for m in sentence_markers]
+            if unsupported_segment_claim(question, claim, cited):
+                return self._abstain("unsupported_segment_diagnosis")
             if requested_check and (ANSWER_ACTION.search(claim) or SOURCE_ACTION.search(claim)):
                 supported_checks.update(
                     item.code

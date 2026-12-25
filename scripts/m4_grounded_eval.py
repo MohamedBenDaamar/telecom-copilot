@@ -20,7 +20,7 @@ from app.generation import (
 )
 from app.retrieval.corpus import CACHE, DATA, digest
 from app.retrieval.encoder import Encoder
-from app.retrieval.hybrid import BM25, CANDIDATE_LIMIT, CrossEncoder, rerank, rrf
+from app.retrieval.hybrid import BM25, CANDIDATE_LIMIT, CrossEncoder, rerank, rrf, section_rank
 from app.retrieval.index import ALIAS, client, inventory, search
 
 
@@ -47,13 +47,14 @@ async def run(
     native=False,
     native_model=NativeInstruct.qwen_4b,
     dense_only=False,
+    section_aware=False,
 ):
     if output.exists():
         raise FileExistsError(output)
     cases = json.loads(dataset.read_text(encoding="utf-8"))
     queries = [(case["id"], case["question"]) for case in cases]
     document = await predict(
-        queries, use_transformer, use_reranker, native, native_model, dense_only
+        queries, use_transformer, use_reranker, native, native_model, dense_only, section_aware
     )
     document["questions_sha256"] = digest(cases)
     traces = document["traces"]
@@ -122,8 +123,18 @@ def evidence_hash(traces):
     return digest([{k: row[k] for k in ("id", "question", "evidence")} for row in traces])
 
 
-async def predict(queries, use_transformer, use_reranker, native, native_model, dense_only=False):
+async def predict(
+    queries,
+    use_transformer,
+    use_reranker,
+    native,
+    native_model,
+    dense_only=False,
+    section_aware=False,
+):
     """Inference accepts (id, question) pairs and has no dataset or reference argument."""
+    if section_aware and (dense_only or use_reranker):
+        raise ValueError("Section-aware retrieval requires hybrid RRF alone")
     if dense_only and use_reranker:
         raise ValueError("Dense-only mode cannot rerank")
     snapshot = json.loads((CACHE / "twilio.json").read_text())["documents"]
@@ -173,6 +184,10 @@ async def predict(queries, use_transformer, use_reranker, native, native_model, 
                 fused = rrf(dense[0], lexical[0], limit=CANDIDATE_LIMIT)
                 fusion_ms = (time.perf_counter_ns() - fused_started) / 1e6
                 final_hits = fused[:5]
+            if section_aware:
+                ranking_started = time.perf_counter_ns()
+                final_hits = section_rank(question, fused)[:5]
+                reranking_ms = (time.perf_counter_ns() - ranking_started) / 1e6
             if reranker:
                 reranking_started = time.perf_counter_ns()
                 final_hits = await asyncio.to_thread(rerank, question, fused, reranker)
@@ -197,12 +212,31 @@ async def predict(queries, use_transformer, use_reranker, native, native_model, 
                     "complete_response": round((time.perf_counter_ns() - started) / 1e6, 3),
                 }
             )
+            if section_aware:
+                row["rrf_candidates"] = [
+                    {
+                        "id": h["id"],
+                        "code": h["payload"]["code"],
+                        "section": h["payload"]["section"],
+                        "dense_rank": h["dense_rank"],
+                        "bm25_rank": h["bm25_rank"],
+                        "score": h["score"],
+                    }
+                    for h in fused
+                ]
             traces.append(row)
+    mode, retrieval = "B", "rrf"
+    if dense_only:
+        mode, retrieval = "A", "dense"
+    elif section_aware:
+        mode, retrieval = "S", "rrf_sections"
+    elif use_reranker:
+        mode, retrieval = "C", "rrf_reranked"
     return {
         "evidence_status": "blind_predictions",
         "retry_policy": RETRY_POLICY if native else "none",
-        "configuration": ("A" if dense_only else "C" if use_reranker else "B") if native else None,
-        "retrieval": "dense" if dense_only else "rrf_reranked" if use_reranker else "rrf",
+        "configuration": mode if native else None,
+        "retrieval": retrieval,
         "evidence_sha256": evidence_hash(traces),
         "generator": type(raw_generator).__name__,
         "generation_model": getattr(raw_generator, "model_name", None),
@@ -224,6 +258,7 @@ if __name__ == "__main__":
     retrieval = parser.add_mutually_exclusive_group()
     retrieval.add_argument("--rerank", action="store_true")
     retrieval.add_argument("--dense-only", action="store_true")
+    retrieval.add_argument("--section-aware", action="store_true")
     models.add_argument("--native", action="store_true")
     parser.add_argument(
         "--native-model", choices=NativeInstruct.revisions, default=NativeInstruct.qwen_4b
@@ -239,5 +274,6 @@ if __name__ == "__main__":
             arguments.native,
             arguments.native_model,
             arguments.dense_only,
+            arguments.section_aware,
         )
     )

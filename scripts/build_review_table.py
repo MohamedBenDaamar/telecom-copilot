@@ -25,6 +25,19 @@ def build(candidates: Path, snapshot: Path, output: Path):
     for case in cases:
         sources = [documents[url] for url in case["sources"]]
         used.update({doc["code"]: doc for doc in sources})
+        citations = []
+        proofs = case["supporting_passages"]
+        if {item["code"] for item in proofs} != {doc["code"] for doc in sources}:
+            raise ValueError(f"Incomplete evidence for {case['id']}")
+        for item in proofs:
+            code = item["code"]
+            section = item["section"]
+            if not item["content"] or not any(
+                s["section"] == section and item["content"] in s["content"]
+                for s in used[code]["sections"]
+            ):
+                raise ValueError(f"Passage absent from source for {case['id']}")
+            citations.append(f"[{code} · {section}](#annexe-{code}) — {cell(item['content'])}")
         lines.append(
             "| "
             + " | ".join(
@@ -32,8 +45,7 @@ def build(candidates: Path, snapshot: Path, output: Path):
                     cell(case["id"]),
                     cell(case["question"]),
                     cell(case["reference"]),
-                    ", ".join(f"[{doc['code']}](#annexe-{doc['code']})" for doc in sources)
-                    or "Hors périmètre",
+                    "<br>".join(citations) or "Hors périmètre",
                     "<br>".join(doc["source"] for doc in sources) or "—",
                     case["review_decision"],
                 ]

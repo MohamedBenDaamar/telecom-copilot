@@ -9,7 +9,7 @@ RECEIPTS = ROOT / "docs/benchmarks"
 
 
 def test_removing_all_targets_preserves_predictions():
-    cases = json.loads((ROOT / "data/benchmark_candidates.json").read_text())
+    cases = json.loads((ROOT / "docs/review/M4-candidates-1be2886.json").read_text())
     candidate_path = RECEIPTS / "m4_extractive_verified.json"
     full = json.loads(candidate_path.read_text())
     blind = json.loads((RECEIPTS / "m4_questions_only_verified.json").read_text())
@@ -23,7 +23,8 @@ def test_removing_all_targets_preserves_predictions():
             k: v for k, v in right.items() if k != "timing_ms"
         }
     rows, outcomes = load_traces(candidate_path, cases)
-    assert len(rows) == 23
+    assert len(rows) == 27
+    assert sum("response" in row for row in rows) == 23
     assert set(outcomes["missed"]) == {"SMS-11", "SMS-13", "SMS-14", "SMS-26"}
     assert len(outcomes["correct_abstention"]) == 3
     assert not outcomes["false_answer"]
@@ -38,6 +39,14 @@ def test_review_packet_uses_independent_reference_and_every_source():
     for case in cases:
         (row,) = [line for line in packet.splitlines() if line.startswith(f"| {case['id']} |")]
         assert case["reference"] in row
+        assert not case["human_reviewed"] and case["reviewed_on"] is None
+        assert {e["code"] for e in case["supporting_passages"]} == set(case["expected_codes"])
+        for excerpt in case["supporting_passages"]:
+            section = packet.split("## Annexe " + excerpt["code"] + "\n", 1)[1].split(
+                "## Annexe ", 1
+            )[0]
+            content = section.split("### " + excerpt["section"] + "\n", 1)[1].split("### ", 1)[0]
+            assert excerpt["content"] in row and excerpt["content"] in content
         assert case["review_decision"] == "PENDING_HUMAN_REVIEW"
         assert case["review_decision"] in row
         for url in case["sources"]:

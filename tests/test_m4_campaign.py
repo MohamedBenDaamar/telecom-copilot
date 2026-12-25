@@ -271,7 +271,7 @@ def test_optional_sdks_use_mock_http_transport(monkeypatch):
 def test_quality_sheet_recalculates_denominators_and_rejects_unmatched_report(tmp_path):
     import hashlib
 
-    from scripts.m4_evaluation_sheet import METRICS, quality_line
+    from scripts.m4_evaluation_sheet import CONTEXT_METRICS, METRICS, quality_line
 
     receipt = tmp_path / "trace"
     receipt.write_text("synthetic receipt")
@@ -280,12 +280,20 @@ def test_quality_sheet_recalculates_denominators_and_rejects_unmatched_report(tm
     records = {
         "trace_receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest(),
         "outcomes": outcomes,
-        "scores": {"one": dict.fromkeys(METRICS, 0.5), "two": dict.fromkeys(METRICS)},
+        "scores": {
+            "one": dict.fromkeys(METRICS, 0.5),
+            "two": dict.fromkeys(METRICS),
+            "three": dict.fromkeys(CONTEXT_METRICS),
+        },
         "llm_model": "mock judge",
-        "metrics": {m: {"scored": 1, "eligible": 2, "mean": 0.5} for m in METRICS},
+        "metrics": {
+            m: {"scored": 1, "eligible": 3 if m in CONTEXT_METRICS else 2, "mean": 0.5}
+            for m in METRICS
+        },
     }
     report.write_text(json.dumps(records))
-    assert quality_line("A", receipt, report, outcomes).count("0.500 (1/2)") == 4
+    line = quality_line("A", receipt, report, outcomes)
+    assert line.count("0.500 (1/2)") == line.count("0.500 (1/3)") == 2
     records["metrics"]["context_recall"]["mean"] = 1.0
     report.write_text(json.dumps(records))
     with pytest.raises(ValueError, match="summary mismatch"):
@@ -314,7 +322,7 @@ def test_saved_local_configurations_reproduce_evaluation_sheet():
     from scripts.m4_evaluation_sheet import render
 
     docs = Path(__file__).resolve().parents[1] / "docs"
-    paths = {m: docs / "benchmarks" / f"m4_campaign_final_{m}.json" for m in "ABC"}
+    paths = {m: docs / "benchmarks" / f"m4_confirm_{m}.json" for m in "ABCS"}
     cases = json.loads((DATA / "benchmark_candidates.json").read_text())
     assert render(cases, paths) == (docs / "testing/M4.md").read_text()
     for mode, path in paths.items():
@@ -324,7 +332,7 @@ def test_saved_local_configurations_reproduce_evaluation_sheet():
         for row in doc["traces"]:
             clocks = row["timing_ms"]
             assert bool(clocks["bm25"]) == (mode != "A")
-            assert bool(clocks["reranking"]) == (mode == "C")
+            assert bool(clocks["reranking"]) == (mode in "CS")
             first = clocks["request_first_token"]
             assert first is None or 0 <= first <= clocks["complete_response"]
     inputs, _, frozen = comparison.load_frozen(paths["B"], cases)

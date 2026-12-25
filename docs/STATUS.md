@@ -2,9 +2,19 @@
 
 25 décembre 2026 · Reprise M4 sur `feat/m4-grounded-generation`
 
-## Campagne comparative M4 · résultats et blocages
+## Dernière itération M4 · confirmation locale
 
-Les trois configurations Qwen3-4B ont exécuté 90 requêtes sur les 239 passages existants. Le validateur a retenu 14/27 réponses traitables en dense (A), 15/27 en hybride RRF (B) et 15/27 avec réordonnancement (C). Chacune s’est abstenue sur les trois questions hors périmètre. Les médianes de réponse complète sont respectivement 7 850,3, 8 465,6 et 9 094,9 ms. Les quatre services Docker sont sains. [Fiche par question et par configuration](testing/M4.md)
+L’audit des trente propositions a modifié huit questions et 23 références. Les 51 passages justificatifs ont été contrôlés dans les fiches Twilio. La table de relecture est reproductible à l’identique dans Docker. Les 30 décisions restent en attente. [Audit documentaire](review/M4-audit.md) · [Table à relire](review/M4-golden-review.md)
+
+La confirmation sur 239 passages et 120 requêtes Qwen3-4B donne 16/27 réponses pour A, 18/27 pour B, 15/27 pour C et 18/27 pour S. Les trois hors périmètre sont refusées partout. S retrouve 38/51 extraits exacts contre 27/51 pour B. Les médianes complètes de S et B atteignent respectivement 8 779,0 et 8 109,7 ms. B reste le choix par défaut. Sur SMS-06, C décrit un essai de réception et les trois autres modes s’abstiennent. [Fiche de confirmation](testing/M4.md) · [Comparaison détaillée](benchmarks/m4_confirm_differences.json) · [Chapitre 5](report/chapters/05-evaluation-generation.md)
+
+La suite standard a réussi 98 tests. Les trois tests optionnels ont réussi dans leurs environnements dédiés, dont la vérification native MLX. Les 50 tests du lot de campagne avec les bibliothèques Ragas et les transports hébergés simulés sont passés. Docker a reproduit la fiche, vérifié l’empreinte des entrées de D et confirmé les 60 prédictions extractives. Le contrôle synthétique avec juge local a mesuré les deux contextes et la seule réponse présente. [Reçu synthétique](benchmarks/m4_sections_ragas_synthetic.json)
+
+**M4-01, M4-02 et M4-03 restent ouverts.** La prochaine étape consiste à faire relire les propositions, constituer un jeu accepté comprenant au moins 15 cas traitables et régénérer les traces sur ce jeu. Les scores Ragas du projet restent à mesurer. Le français, la fidélité et la latence de 800 ms restent à vérifier ou à améliorer. L’évaluation hébergée et D nécessitent une autorisation de dépense. Les essais précédents sont retracés ci-dessous dans leur contexte historique.
+
+## Campagne initiale M4 avant audit
+
+Les trois configurations Qwen3-4B ont exécuté 90 requêtes sur les 239 passages existants. Le validateur a retenu 14/27 réponses traitables en dense (A), 15/27 en hybride RRF (B) et 15/27 avec réordonnancement (C). Chacune s’est abstenue sur les trois questions hors périmètre. Les médianes de réponse complète sont respectivement 7 850,3, 8 465,6 et 9 094,9 ms. Les quatre services Docker sont sains. [Fiche initiale](testing/M4-1be2886.md)
 
 B reste le mode par défaut. Deux des douze abstentions historiques ont donné une réponse citée et deux réponses antérieures sont maintenant refusées. La reprise d’une sortie inutilisable conserve les preuves initiales. Le rejet d’une affirmation ou une abstention explicite clôt la requête. Le chapitre 5 documente les défauts encore visibles sur C. [Analyse française](report/chapters/05-evaluation-generation.md)
 
@@ -85,3 +95,25 @@ Trois paires d’essais sur preuves figées ont donné 3/3 réponses sur SMS-03 
 Avec la règle finale, B donne 15 réponses sur 27, trois abstentions hors périmètre sur trois et une médiane complète de 8 465,6 ms. Les 30 listes de preuves sont identiques au témoin historique. SMS-03 et SMS-12 sont récupérées. SMS-25 et SMS-26 déclenchent désormais une abstention faute d’action explicitement étayée. Le total reste à 15. Le contrôle hors ligne de D a vérifié les 150 passages de B. [Reçu B final](benchmarks/m4_campaign_final_B.json)
 
 Le reçu C final donne 15/27 et 3/3 abstentions hors périmètre. Les médianes de premier jeton et de réponse complète sont respectivement 2 893,7 et 9 094,9 ms. L’analyse des réponses propres à C signale une citation insuffisante sur SMS-01, une interprétation de la segmentation sur SMS-06 et une attribution excessive sur SMS-10. Ces limites du juge local sont consignées au chapitre 5. [Reçu C final](benchmarks/m4_campaign_final_C.json)
+
+## Itération corrective · audit des références
+
+L’audit documentaire des 30 entrées a précédé le dépouillement des prédictions. Les 27 cas traitables renvoient à 51 extraits vérifiés dans 16 fiches du corpus. Huit formulations de questions et 23 réponses proposées ont été révisées. Les trois demandes hors périmètre conservent des sources vides. Toutes les décisions restent en attente. Les 30 tests ciblés de génération et de classement ont réussi. Prochaine étape, rejouer A, B, C et S à l’aveugle. [Dossier corrigé](review/M4-golden-review.md)
+
+Le rejeu Docker après reconstruction a donné 17 réponses extractives pour B et 19 pour S sur 30 entrées. Les deux relectures avec les seuls identifiants et questions ont reproduit les 60 décisions, textes et preuves hors chronométrage. Les tests Ragas couvrent les abstentions intercalées, les scores manquants et le cas où toutes les questions traitables déclenchent une abstention. Les mesures Qwen et le rapprochement des reçus restent en cours. [B extractif](benchmarks/m4_audit_docker_B.json) · [S extractif](benchmarks/m4_audit_docker_S.json)
+
+Le premier essai natif sur les références corrigées a révélé une nouvelle extrapolation sur SMS-06. Le texte évoquait une hypothèse de format ou de traitement à écarter à partir d’un simple essai de réception. Le premier reçu B est conservé. La vérification distingue désormais cette inférence d’une consigne documentée et des segments supplémentaires explicitement décrits pour certains caractères Unicode. Les 33 tests ciblés de génération et de classement passent. Les résultats définitifs de l’itération porteront le préfixe `m4_sections_`.
+
+Les validateurs de schéma installés de Ragas 0.2.15 ont accepté les deux lots synthétiques, dont un contexte sans réponse. Le rejeu des rangs RRF et du classement par section correspond aux 30 listes ordonnées des reçus exploratoires B et S. Le contrôle Docker retrouve 28/51 extraits exacts pour B et 39/51 pour S. Dans le premier essai natif, ces comptes sont respectivement 27 et 38. Les passages proviennent des mêmes fiches, avec des classements variables selon l’environnement. La vérification distingue également une mention explicite d’encodage UCS-2 ou GSM d’une hypothèse de segmentation.
+
+L’image finale a rejoué les 30 requêtes pour B et pour S. Les 60 prédictions extractives et leurs preuves ordonnées sont identiques aux essais Docker exploratoires, hors durées. Les trois anciens reçus natifs passent les contrôles avec les candidats archivés. [B Docker final](benchmarks/m4_sections_docker_B.json) · [S Docker final](benchmarks/m4_sections_docker_S.json)
+
+B corrigé a retenu 17 réponses sur les 27 questions traitables. SMS-06 est une abstention après rejet d’une comparaison avec un message long absente de l’extrait cité. Le rejeu hors ligne de D a vérifié les 30 entrées B. Le contrôle Ragas refuse toujours les décisions en attente. [B corrigé](benchmarks/m4_sections_B.json)
+
+S et B corrigés ont chacun retenu 17/27 et refusé les trois demandes hors périmètre. Les 30 listes RRF de départ concordent dans leurs cinq premiers rangs. S retrouve 38/51 extraits exacts contre 27/51 pour B. Les quatre gains de réponse de S s’accompagnent de quatre pertes. B reste le mode par défaut. [S corrigé](benchmarks/m4_sections_S.json)
+
+C corrigé a retenu 15 réponses sur les 27 cas traitables. Sur SMS-06, C cite le test de réception d’un message d’un segment et le changement de numéro Twilio. La formulation française reste lourde. Le contrôle rejette les deux extrapolations historiques dans les tests de régression. [C corrigé](benchmarks/m4_sections_C.json)
+
+La première campagne de sections a révélé un refus excessif lorsque la fiche permet explicitement d’isoler le type d’expéditeur ou le contenu. Le correctif conserve le contrôle des affirmations supplémentaires. La confirmation des quatre modes utilise des reçus distincts `m4_confirm_`. Le contrôle Ragas synthétique avec le juge local a produit deux résultats finis pour chacune des métriques de contexte et un pour chacune des métriques de réponse sur deux exemples dont une abstention. [Dénominateurs synthétiques](benchmarks/m4_sections_ragas_synthetic.json)
+
+Confirmation B et S avec le correctif ciblé. Chaque variante a retenu 18/27 réponses et s’est abstenue sur les trois demandes hors périmètre. Les preuves ordonnées coïncident intégralement avec les essais précédents de chaque mode. Dans les deux modes, seule SMS-02 passe d’une abstention à une réponse. SMS-06 demeure une abstention. [B de confirmation](benchmarks/m4_confirm_B.json) · [S de confirmation](benchmarks/m4_confirm_S.json)

@@ -1,8 +1,34 @@
 # 5. Évaluation et génération fondée
 
-## Résultats de la campagne locale
+## Résultats de confirmation après audit des références
 
-Sur les 27 questions candidates proposées comme traitables, Qwen3-4B obtient 14 réponses retenues en recherche dense, 15 en hybride RRF et 15 avec réordonnancement. Les trois demandes hors périmètre ont entraîné une abstention dans chaque mode. La latence complète médiane sur les 30 questions atteint respectivement 7,85 s, 8,47 s et 9,09 s. Aucun mode n’atteint le repère de 800 ms. En mode B, l’encodage et la recherche prennent chacun moins de 10 ms en médiane, contre 6,81 s pour la génération et 1,66 s pour la validation. La fiche précise les populations, les p95 et les décisions individuelles. [Fiche d’évaluation](../../testing/M4.md) · [Reçu dense](../../benchmarks/m4_campaign_final_A.json)
+Sur les cinq premiers résultats, le classement par section S retrouve onze extraits supplémentaires sur les 51 extraits proposés par rapport à la fusion RRF seule B. Les deux modes retiennent chacun 18 réponses sur les 27 questions traitables. Quatre réponses gagnées avec S compensent quatre autres refus. Le délai médian de réponse complète de S dépasse celui de B de 669 ms sur cette exécution. Le choix par défaut reste B. Les quatre modes ont déclenché une abstention sur les trois demandes hors périmètre. Aucune des trente décisions humaines n’est acquise. [Fiche par question](../../testing/M4.md) · [Table de relecture](../../review/M4-golden-review.md)
+
+| Configuration Qwen3-4B | Rappel des codes à 5 | MRR à 5 | Sections retrouvées | Extraits exacts retrouvés | Questions avec tous les extraits | Réponses retenues | Médiane complète |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [A · dense](../../benchmarks/m4_confirm_A.json) | 0,926 | 0,787 | 27/44 | 23/51 | 12/27 | 16/27 | 7 609,8 ms |
+| [B · RRF](../../benchmarks/m4_confirm_B.json) | 1,000 | 0,927 | 33/44 | 27/51 | 13/27 | 18/27 | 8 109,7 ms |
+| [C · RRF avec BAAI](../../benchmarks/m4_confirm_C.json) | 0,981 | 0,981 | 37/44 | 36/51 | 18/27 | 15/27 | 8 751,4 ms |
+| [S · RRF par section](../../benchmarks/m4_confirm_S.json) | 1,000 | 0,981 | 39/44 | 38/51 | 18/27 | 18/27 | 8 779,0 ms |
+
+Le rappel est la moyenne, sur les 27 questions traitables, de la fraction des codes attendus présents dans les cinq premiers passages. Le MRR est la moyenne de l’inverse du premier rang pertinent, avec zéro pour une absence. Les 44 sections correspondent aux couples code et section dédoublonnés par question. Les 51 extraits sont comptés individuellement. Les trois répétitions de sélection sur chacun des trente classements figés donnent une médiane de 0,166 µs pour la simple prise des cinq premiers et de 21,584 µs pour le classement S. Cet écart de sélection est trop faible pour expliquer à lui seul les écarts de durée complète. Le repère de 800 ms reste hors d’atteinte sur ces mesures.
+
+### Changements de décision
+
+Les trois premières lignes comparent les prédictions de confirmation à celles de la version `1be2886`. Huit questions ont changé de formulation et le contrôle de support a évolué. La dernière ligne compare S au nouveau B sur les mêmes entrées. Le fichier détaillé conserve les écarts par question de texte, de citation, de preuve, de motif et de durée, avec les rangs des extraits et les changements par rapport aux essais intermédiaires. [Écarts par question](../../benchmarks/m4_confirm_differences.json)
+
+| Comparaison | Abstention devenue réponse | Réponse devenue abstention |
+|---|---|---|
+| A avant et après correction | SMS-23, SMS-25, SMS-27 | SMS-06 |
+| B avant et après correction | SMS-17, SMS-18, SMS-23, SMS-25 | SMS-22 |
+| C avant et après correction | SMS-17, SMS-25 | SMS-03, SMS-19 |
+| De B à S après correction | SMS-01, SMS-10, SMS-21, SMS-22 | SMS-07, SMS-17, SMS-18, SMS-24 |
+
+Pour SMS-06, seul C a donné une réponse. Elle reprend le test de réception d’un message limité à un segment et la possibilité d’essayer un autre numéro Twilio. La formulation reste maladroite, mais la cause de segmentation avancée lors de la première campagne a disparu. A, B et S s’abstiennent. Entre l’essai par section et la confirmation, le contrôle plus précis du type d’expéditeur et du contenu récupère SMS-02 pour A, B et S. Sur C, le motif du refus de SMS-13 devient l’absence de première vérification. Les preuves de chaque mode coïncident sur ses 30 questions entre ces deux exécutions. Les limites de français et l’omission du caractère obsolète de 30010 dans S restent à examiner lors de la relecture.
+
+## Campagne initiale avant audit des références
+
+Sur les 27 questions candidates proposées comme traitables, Qwen3-4B obtient 14 réponses retenues en recherche dense, 15 en hybride RRF et 15 avec réordonnancement. Les trois demandes hors périmètre ont entraîné une abstention dans chaque mode. La latence complète médiane sur les 30 questions atteint respectivement 7,85 s, 8,47 s et 9,09 s. Aucun mode n’atteint le repère de 800 ms. En mode B, l’encodage et la recherche prennent chacun moins de 10 ms en médiane, contre 6,81 s pour la génération et 1,66 s pour la validation. La fiche précise les populations, les p95 et les décisions individuelles. [Fiche initiale](../../testing/M4-1be2886.md) · [Reçu dense](../../benchmarks/m4_campaign_final_A.json)
 
 Les quatre métriques Ragas du projet attendent la relecture des références. Le générateur hébergé D et le juge indépendant ont été testés avec des réponses de transport simulées. Seule la vérification hors ligne des preuves figées de D a été effectuée sur les 30 questions. Les observations ci-dessous retracent les essais qui ont conduit à la politique finale.
 
@@ -63,7 +89,7 @@ Le premier jeton est mesuré à partir de l’appel de génération et peut êtr
 
 Le jeu candidat comprend 27 questions traitables dans six catégories et trois questions hors périmètre. Le tableau de relecture présente les propositions françaises saisies indépendamment des prédictions. Chaque source renvoie au texte complet de ses sections. SMS-15 présente les deux fiches 30005 et 30007. Les 30 décisions sont en attente. [Table de relecture](../../review/M4-golden-review.md)
 
-Le lecteur Ragas vérifie l’empreinte du jeu relu, les identifiants, les questions, les codes, les marqueurs et les passages cités. Il sépare les réponses traitables effectivement produites, les abstentions sur questions traitables, les abstentions correctes hors périmètre et les réponses indues. Seules les premières alimentent les métriques de contenu. Le compte des cas exclus accompagne ces métriques. Le seuil de fidélité de 0,85 reste un objectif en attente de références relues.
+Le lecteur Ragas vérifie l’empreinte du jeu relu, les identifiants, les questions, les codes, les marqueurs et les passages cités. Il sépare les réponses traitables effectivement produites, les abstentions sur questions traitables, les abstentions correctes hors périmètre et les réponses indues. La fidélité et la pertinence de la réponse portent sur les questions traitables ayant reçu une réponse. La précision et le rappel du contexte portent sur toutes les questions traitables, y compris celles ayant déclenché une abstention. Le juge de contexte reçoit la question, la référence et les passages récupérés. La réponse et le texte d’abstention sont exclus de ce lot. Chaque moyenne est accompagnée du nombre de scores finis et du nombre de cas admissibles. Les échecs de mesure sont consignés par identifiant. Le seuil de fidélité de 0,85 reste un objectif en attente de références relues.
 
 Le test synthétique utilise les véritables schémas de Ragas 0.2.15 pour décomposer une réponse et juger ses affirmations. En décodage glouton, le serveur Qwen sur la boucle locale a renvoyé un objet JSON analysable pour chaque étape. Il a attribué le verdict 1 au colis situé à Paris et le verdict 0 au colis situé à Londres. Le premier essai avec la température par défaut de Ragas a atteint la limite de génération. Cette vérification porte sur le format et sur cet exemple simple. Un deuxième contrôle a exercé toute la chaîne sur une question synthétique française avec un contexte anglais. Les quatre métriques ont chacune retourné une valeur finie, embeddings compris. Les métriques sur les questions télécoms attendent le jeu relu. [Contrôle des quatre métriques](../../benchmarks/m4_ragas_pipeline_smoke.json) [Sorties structurées du contrôle](../../benchmarks/m4_ragas_smoke.json)
 
@@ -133,3 +159,29 @@ Sur les 30 questions communes, le reçu B final contient les mêmes passages ord
 ### Effet du réordonnancement
 
 B et C donnent chacun 15 réponses sur les 27 cas proposés comme traitables. B seul répond à SMS-12, SMS-22 et SMS-27. C seul répond à SMS-01, SMS-06 et SMS-10. Sur C, l’inspection technique des premières propositions acceptées révèle trois limites de la vérification automatique. Dans SMS-01, C1 est une consigne d’escalade et ne justifie pas à lui seul la précision sur le téléphone éteint. Dans SMS-06, les passages prescrivent un essai avec un message court, mais ne démontrent pas le problème de segmentation avancé. Dans SMS-10, la première phrase attribue le filtrage à l’opérateur avant que la seconde n’évoque aussi Twilio. Le comptage des réponses retenues surestime donc la qualité pour ces exemples. Le juge indépendant et la relecture restent nécessaires. [Reçu C final](../../benchmarks/m4_campaign_final_C.json)
+
+## Audit documentaire et classement par section
+
+Les références ont été relues techniquement à partir des sections du corpus Twilio indexé. La révision conserve les trente identifiants, les six catégories, les seize fiches sources et les trois demandes étrangères au corpus. Les 27 questions traitables sont accompagnées de 51 extraits vérifiés et des URL correspondantes. Les décisions humaines sont en attente. La version antérieure permet de contrôler les empreintes des premières campagnes. [Table de relecture](../../review/M4-golden-review.md) · [Candidats antérieurs](../../review/M4-candidates-1be2886.json)
+
+Pour les diagnostics, S recherche en priorité la description. Pour une vérification ou un dépannage, il privilégie les solutions. Si la question comporte les deux intentions, la sélection réserve une place pour chaque section disponible et chaque code demandé. La sélection reste limitée aux vingt résultats de la fusion RRF. Les demandes sans code conservent la succession des codes de B. Une section absente des vingt candidats ne peut donc pas être récupérée par cette méthode.
+
+Le contrôle Docker avec l’extracteur a reproduit les 60 prédictions B et S après retrait de toutes les annotations. B a donné 17 réponses et S en a donné 19. La comparaison générative utilise séparément Qwen3-4B sur le Mac. [Contrôle B](../../benchmarks/m4_audit_docker_B.json) · [Contrôle S](../../benchmarks/m4_audit_docker_S.json)
+
+### Contrôle de l’explication du test de réception
+
+La fiche 30005 décrit un test avec un message plus court d’un segment, un autre numéro Twilio et un service tiers. Le premier essai de correction a encore accepté une interprétation sur le format ou le traitement du message. La nouvelle consigne demande de décrire le résultat à observer. Le validateur vérifie séparément les indices de segmentation et les indices d’encodage dans les passages effectivement cités. Les tests rejettent les deux anciennes formulations erronées et acceptent une consigne de réception. Une fiche qui mentionne explicitement des segments supplémentaires ou des limites propres à un encodage permet de conserver ces précisions. Ce contrôle linguistique peut manquer une paraphrase. [Essai exploratoire B](../../benchmarks/m4_audit_B.json) · [Audit par question](../../review/M4-audit.md)
+
+### Essai du classement S avec B avant vérification des refus
+
+La présence d’un extrait exige que le texte anglais complet sélectionné pendant l’audit figure dans un même passage restitué, avec le bon code et la bonne section. Cet indicateur est sensible aux limites de découpage et aux preuves équivalentes formulées autrement. Il complète le suivi des codes avant la mesure sémantique Ragas.
+
+Avec les 30 mêmes questions corrigées, B retrouve 27 des 51 extraits dans les cinq premiers passages. S en retrouve 38. Toutes les preuves demandées sont présentes pour 13 questions sur 27 avec B et 18 sur 27 avec S. Les 30 listes de cinq résultats de B ont été reproduites depuis les candidats RRF conservés pour S. Les contrôles Docker séparés donnent respectivement 28 et 39 extraits retrouvés. Ces écarts entre environnements justifient le rejeu des passages figés pour la future comparaison hébergée.
+
+Chaque variante retient 17 réponses sur 27 et s’abstient sur les trois questions étrangères au corpus. S répond à SMS-01, SMS-10, SMS-21 et SMS-22 lorsque B s’abstient. La situation inverse concerne SMS-07, SMS-17, SMS-18 et SMS-24. Sur SMS-22, le texte de S associe bien Queue Insights à la répartition entre plusieurs expéditeurs. Il emploie toutefois « envoyeurs » et SMS-01 contient encore un mot anglais. Dans SMS-25, le modèle omet que le code est obsolète. La médiane de réponse complète passe de 8 091,912 ms pour B à 8 384,234 ms pour S. B reste le mode par défaut. [B corrigé](../../benchmarks/m4_sections_B.json) · [S corrigé](../../benchmarks/m4_sections_S.json)
+
+L’analyse des abstentions de ce premier essai a mis en évidence un rejet excessif. Dans la fiche 30003, le passage sur le SMS court précise que le test peut isoler un problème lié au type d’expéditeur ou au contenu. La fiche 30005 donne une consigne de test plus limitée. Le contrôle distingue maintenant ces deux situations à partir du texte cité. Il maintient le refus de toute extrapolation sur la segmentation. [Première comparaison](../../testing/M4-sections.md) · [Écarts avant confirmation](../../benchmarks/m4_sections_differences.json)
+
+### Contrôle des populations de mesure
+
+Deux exemples synthétiques ont été soumis à Ragas 0.2.15 avec le juge local Qwen2.5-3B et les embeddings E5. Le premier comportait une réponse, le second une abstention. Le calcul a produit deux valeurs finies pour chacune des métriques de contexte et une pour chacune des métriques de réponse. Ce contrôle confirme le traitement des dénominateurs. Les scores télécoms attendent des références relues. [Reçu du contrôle synthétique](../../benchmarks/m4_sections_ragas_synthetic.json)
