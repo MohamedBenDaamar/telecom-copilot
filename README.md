@@ -137,18 +137,26 @@ La confirmation locale initiale a donné un premier fragment après **31,67 s** 
 
 [Accueil bureau](docs/benchmarks/m6-final/accueil.png) · [Génération et arrêt](docs/benchmarks/m6-final/generation.png) · [Conversation terminée](docs/benchmarks/m6-final/conversation.png)
 
-## Vérifications du socle
+## M7 · Qualité et intégration continue
+
+Sur l’archive Git de `900d81f`, la suite isolée a réussi **173 tests en 1,71 s** avec **90,02 %** de couverture des lignes de `app/`. Le processus complet a duré 2,313 s. Trois tests facultatifs sont ignorés dans cet environnement. Les deux essais des SDK avec transport simulé ont réussi séparément. Le test d’inférence MLX reste volontairement désactivé pour M7.
+
+Utiliser Python 3.12 comme en CI et Node 22 pour le frontend. Les tests Python standard bloquent les sockets réseau. Les services Docker, les poids des modèles et les clés de fournisseurs sont inutiles pour cette suite.
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt pytest==8.4.1 ruff==0.12.5
+python -m pip install -r requirements.dev.txt
 ruff check .
 ruff format --check .
-python -m pytest -v
+mypy app
+python -m pytest -v -rs --cov=app --cov-report=term-missing
 python scripts/check_scope.py
 python scripts/check_catalog.py
+(cd frontend && npm ci --no-audit --no-fund && npm run typecheck && npm run build)
 ```
+
+Le [workflow GitHub Actions](.github/workflows/ci.yml) s’exécute sur chaque push et pull request. Il exige une couverture globale d’au moins 80 % et une durée de session Pytest strictement inférieure à 3 s. Les vérifications du stockage, de l’interface sous Docker et de la recherche restent séparées. Les exécutions sur PR et main restent à constater. [Recette et sorties](docs/testing/M7.md) · [Chapitre 8](docs/report/chapters/08-qualite.md)
 
 Le [protocole de recette](docs/testing/M1.md) décrit les contrôles de panne et de reprise. Le [chapitre 2](docs/report/chapters/02-infrastructure.md) distingue les mesures du socle des objectifs de recherche.
 

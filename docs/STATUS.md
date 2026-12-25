@@ -1,8 +1,18 @@
 # État de coordination
 
+## M7 · Contrôles locaux terminés, validation distante ouverte
+
+25 décembre 2026 · Branche `feat/m7-quality-ci` depuis le correctif du volet Sources `c05f987`. La révision `900d81f` intègre le [plan](planning/Plan-M7.md), les tests asynchrones isolés, le contrôle du réseau, la couverture, mypy et la construction frontend en CI. [Recette](testing/M7.md) · [Chapitre 8](report/chapters/08-qualite.md)
+
+**M7-01 validé localement.** L’archive Git propre donne 173 réussites, zéro échec et trois tests facultatifs ignorés en 1,71 s, soit 2,313 s pour le processus. La couverture atteint 90,02 % sur les 15 fichiers de l’application. Les deux essais facultatifs des SDK avec transport simulé réussissent séparément. Le test MLX réel reste désactivé. Un avertissement de dépréciation Starlette subsiste.
+
+Ruff, le format, mypy, TypeScript, la construction Next.js, trois parcours Playwright et le test de persistance dans une pile Docker jetable ont réussi. Les 12 réponses et les 33 citations archivées concordent avec le corpus. Aucune modification des reçus, des décisions humaines ni des règles de validation factuelle.
+
+**M7-02 ouvert.** Lorsque la publication sera autorisée, relever les liens et les révisions des exécutions sur PR et main. Le workflow conserve les contrôles Docker de panne et de réindexation. **M4 reste ouvert**, avec zéro décision humaine sur 30. Aucun appel payant, envoi distant ou fusion.
+
 ## Reprise après revue de 82fcdca
 
-La revue indépendante des douze réponses a réussi. Le test Playwright de deux tours reproduisait quatre sources obsolètes après une abstention. Après correction et reconstruction de production, le volet affiche zéro source pendant la nouvelle requête et après le refus. Les citations du premier tour restent accessibles. TypeScript et le rejeu Chrome de deux réponses M6 ont réussi. Prochaine étape, les contrôles de la séance 6.
+La revue indépendante des douze réponses a réussi. Le test Playwright de deux tours reproduisait quatre sources obsolètes après une abstention. Après correction et reconstruction de production, le volet affiche zéro source pendant la nouvelle requête et après le refus. Les citations du premier tour restent accessibles. TypeScript et le rejeu Chrome de deux réponses M6 ont réussi.
 
 ## Régression des suggestions · historique de la pause
 
@@ -14,7 +24,7 @@ Le contexte de génération cible désormais les définitions et contrôles dema
 
 La construction frontend de production, TypeScript, Ruff, les 156 tests standard et les trois tests facultatifs hors ligne ont réussi. Les quatre services Docker sont sains. Le moteur MLX a été relancé sans traces de diagnostic. Aucun appel payant, aucune publication ni fusion. Les preuves antérieures et les 30 décisions en attente sont inchangées.
 
-M7 reste en pause pour la revue de la correction. Les limites de latence et de formulation persistent. Cette vérification technique ne clôt aucun critère M4.
+La pause de M7 a pris fin après la revue de la correction. Les limites de latence et de formulation persistent. Cette vérification technique ne clôt aucun critère M4.
 
 25 décembre 2026 · M6 sur `feat/m6-chat-interface` depuis `620e605`
 
