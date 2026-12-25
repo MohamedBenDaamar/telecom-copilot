@@ -135,9 +135,9 @@ La priorité est de conserver la phrase qui répond à l’intention précise de
 
 ## Évaluation officielle en attente
 
-La revue documentaire assistée par modèle a retrouvé les 51 extraits dans 16 fiches publiques Twilio. Elle retient 24 questions métier et les trois contrôles de refus. Les cas SMS-06, SMS-13 et SMS-15 demandent une reformulation. Ces décisions portent sur les questions et leurs références. Elles ne mesurent pas la qualité des réponses de Qwen.
+La revue documentaire initiale a retrouvé 51 extraits dans 16 fiches Twilio. Elle a signalé trois questions à reformuler, SMS-06, SMS-13 et SMS-15. Cette étape portait sur les références avant ma relecture individuelle.
 
-Le 25 décembre, j’ai accepté 27 références SMS couvrant les six catégories. Les trois autres demandes concernent le Web. Certaines réponses dépassent les extraits ou omettent un contrôle. Ces écarts peuvent fausser les quatre scores Ragas, encore à mesurer.
+J’ai validé 27 références SMS dans six catégories. Certaines dépassent les extraits ou omettent un contrôle. Le protocole prévoit de mesurer la précision et le rappel du contexte sur les 27 cas. Le juge local Qwen2.5-3B évaluera la fidélité et la pertinence des réponses produites par Qwen3-4B. La couverture inclura les abstentions.
 
 > Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Revue des questions et sources, docs/review/Evaluer-Web.html. Décisions, docs/review/M4-relecture-individuelle.md.
 

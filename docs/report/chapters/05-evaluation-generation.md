@@ -2,6 +2,8 @@
 
 La [relecture individuelle](../../review/M4-relecture-individuelle.md) du 25 décembre 2026 est terminée. Elle donne 27 références SMS sur les six catégories. Les trois attentes générales sont séparées des mesures métier. Les décisions ont été conservées sans réécriture. Certaines références dépassent les preuves ou omettent des actions. Les mentions de relecture en attente ci-dessous décrivent les essais antérieurs.
 
+Le [protocole Ragas V2](../../testing/Ragas-V2.md) prévoit un juge local Qwen2.5-3B distinct du générateur Qwen3-4B. Les abstentions comptent dans la couverture et les mesures de contexte. La fidélité et la pertinence ne portent que sur les réponses produites. Les scores restent à mesurer.
+
 ## Analyse complémentaire après déploiement
 
 La [revue technique des 120 essais historiques](../../testing/M4-evaluation.md) distingue les réponses complètes des réponses partielles et des affirmations à corriger. Sur les 27 demandes traitables, A obtient 5 réponses jugées complètes, B et C en obtiennent chacun 8 et S en obtient 11. Cette appréciation assistée par modèle porte sur la campagne de développement antérieure aux corrections de la conversation. Elle ne constitue ni une décision humaine ni un score Ragas.
