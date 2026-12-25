@@ -5,6 +5,8 @@ from uuid import UUID, uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from app.catalogue import catalogue, verified_passages
+from app.dialogue import Memory, Route, definitions, guidance, page_entries
 from app.generation import CITATION, ERROR_CODE, sentences
 
 
@@ -24,6 +26,10 @@ class ChatRequest(BaseModel):
     filters: Filters = Field(default_factory=Filters)
 
 
+class WorkerRequest(ChatRequest):
+    history: list[Memory] = Field(default_factory=list, max_length=3)
+
+
 class Citation(BaseModel):
     citation_id: str = Field(pattern=r"^C([1-9]|1[0-9]|20)$")
     passage_id: UUID
@@ -32,12 +38,15 @@ class Citation(BaseModel):
     title: str
     section: str
     content: str = Field(min_length=1)
-    score: float = Field(ge=0, le=1)
+    score: float | None = Field(ge=0, le=1)
 
 
 class Answer(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    status: Literal["answered", "abstained"]
+    status: Literal["answered", "abstained", "guidance", "partial"]
+    route: Route | None = None
+    notice: str | None = None
+    planning_ms: float = Field(default=0, ge=0)
     answer: str = Field(min_length=1)
     citations: list[Citation]
     abstention_reason: str | None
@@ -50,13 +59,70 @@ class Answer(BaseModel):
     @model_validator(mode="after")
     def verify_binding(self):
         cited = {c.citation_id: c for c in self.citations}
+        route = self.route
+        if route and (
+            any(code in catalogue() for code in route.missing)
+            or (
+                route.tool in ("catalogue", "lookup", "diagnose")
+                and any(code not in catalogue() for code in route.codes)
+            )
+        ):
+            raise ValueError("Incorrect catalogue membership")
+        if self.status == "guidance":
+            if (
+                not route
+                or route.tool not in ("help", "clarify", "unavailable")
+                or self.citations
+                or self.abstention_reason
+                or self.notice
+                or self.retrieved
+                or self.answer != guidance(route)
+            ):
+                raise ValueError("Invalid service guidance")
+            return self
+        if self.status == "partial":
+            if (
+                not route
+                or route.tool != "lookup"
+                or not route.missing
+                or self.notice != guidance(route)
+            ):
+                raise ValueError("Missing scope notice")
+        elif self.notice is not None or (route and route.missing):
+            raise ValueError("Unexpected scope notice")
         if self.status == "abstained":
             if cited or not self.abstention_reason or self.answer != ABSTENTION:
                 raise ValueError("Invalid abstention")
             return self
         if not cited or len(cited) != len(self.citations) or self.abstention_reason is not None:
             raise ValueError("Invalid citations")
+        if route and route.tool in ("catalogue", "lookup"):
+            cards = page_entries(route)
+            if self.answer != definitions(route) or len(cards) != len(cited):
+                raise ValueError("Invalid catalogue text")
+            for i, (card, c) in enumerate(zip(cards, self.citations, strict=True), 1):
+                if (
+                    c.citation_id != f"C{i}"
+                    or c.code != card["code"]
+                    or c.score is not None
+                    or str(c.passage_id) != card["passage_id"]
+                    or c.content != card["excerpt"]
+                    or c.title != card["original_title"]
+                    or c.section != "Description"
+                ):
+                    raise ValueError("Invalid catalogue evidence")
+        elif any(c.score is None for c in self.citations) or (route and route.tool != "diagnose"):
+            raise ValueError("Invalid diagnostic route")
+        if route and route.codes and not set(route.codes) <= {c.code for c in self.citations}:
+            raise ValueError("Incomplete diagnostic")
         for marker, citation in cited.items():
+            if route and route.tool == "diagnose":
+                stored = verified_passages().get(str(citation.passage_id))
+                if not stored or any(
+                    stored[k] != getattr(citation, k)
+                    for k in ("title", "code", "section", "source", "content")
+                ):
+                    raise ValueError("Unknown diagnostic evidence")
             if (
                 int(marker[1:]) > self.retrieved
                 or citation.source != f"https://www.twilio.com/docs/api/errors/{citation.code}"
@@ -75,6 +141,55 @@ class Answer(BaseModel):
         if used != cited.keys():
             raise ValueError("Unreferenced source")
         return self
+
+
+def tool_result(route: Route, planning_ms: float) -> Answer:
+    if route.tool == "outside":
+        return Answer(
+            status="abstained",
+            route=route,
+            answer=ABSTENTION,
+            citations=[],
+            abstention_reason="outside_scope",
+            retrieved=0,
+            planning_ms=planning_ms,
+            retrieval_ms=0,
+            raw_first_token_ms=None,
+            generation_ms=0,
+            validation_ms=0,
+        )
+    direct = route.tool in ("catalogue", "lookup")
+    citations = (
+        [
+            Citation(
+                citation_id=f"C{i}",
+                passage_id=d["passage_id"],
+                code=d["code"],
+                title=d["original_title"],
+                section="Description",
+                source=d["source"],
+                content=d["excerpt"],
+                score=None,
+            )
+            for i, d in enumerate(page_entries(route), 1)
+        ]
+        if direct
+        else []
+    )
+    return Answer(
+        status=("partial" if route.missing else "answered") if direct else "guidance",
+        route=route,
+        answer=definitions(route) if direct else guidance(route),
+        notice=guidance(route) if direct and route.missing else None,
+        citations=citations,
+        abstention_reason=None,
+        retrieved=len(citations),
+        planning_ms=planning_ms,
+        retrieval_ms=0,
+        raw_first_token_ms=None,
+        generation_ms=0,
+        validation_ms=0,
+    )
 
 
 ABSTENTION = "Je ne peux pas répondre de façon fiable avec les preuves disponibles."

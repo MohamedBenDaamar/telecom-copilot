@@ -64,7 +64,12 @@ class ChatInstruct(NativeInstruct):
         return NativeInstruct.cite_phrase(phrase, item, code)
 
     def generate_with_timings(self, question, evidence, *, repair_reason=None, guidance=""):
-        focus = focused_evidence(question, evidence)
+        focus = (
+            evidence
+            if getattr(self, "full_context", False)
+            else focused_evidence(question, evidence)
+        )
+        guidance += " Vouvoyez votre interlocuteur. Ne prétendez pas avoir consulté son compte ou ses journaux. Ne déduisez pas qui a bloqué un envoi si le passage cite plusieurs acteurs possibles."
         if focus is not evidence:
             if len({item.code for item in focus}) == 2 and re.search(
                 r"\b(?:distinguer|différencier)\b", question, re.I

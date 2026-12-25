@@ -69,14 +69,18 @@ async def run(
     return document
 
 
-def answer_trace(identifier, question, evidence, proposer, validator, *, repair=False):
+def answer_trace(
+    identifier, question, evidence, proposer, validator, *, repair=False, eligible=None
+):
     """Keep every proposal and require the complete grounding check after each attempt."""
     attempts = []
     first_token = None
     generation_ms = validation_ms = 0.0
     result = validator._abstain("insufficient_relevance")
     started = time.perf_counter_ns()
-    if relevant(question, evidence):
+    if eligible is None:
+        eligible = relevant(question, evidence)
+    if eligible and evidence:
         for attempt in range(2 if repair else 1):
             options = {"repair_reason": result.abstention_reason} if attempt else {}
             before = (time.perf_counter_ns() - started) / 1e6

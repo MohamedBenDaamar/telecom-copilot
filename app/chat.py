@@ -14,7 +14,9 @@ from pydantic import BaseModel
 from sse_starlette import EventSourceResponse, ServerSentEvent
 from starlette.background import BackgroundTask
 
-from app.chat_models import Answer, ChatRequest
+from app.chat_models import Answer, ChatRequest, WorkerRequest
+from app.dialogue import redact
+from app.catalogue import catalogue
 
 router = APIRouter(prefix="/api/v1", tags=["Conversation"])
 logger = logging.getLogger("uvicorn.error")
@@ -42,6 +44,20 @@ async def history(session_id: UUID, request: Request) -> list[Turn]:
         raise HTTPException(500, FAILURE) from None
 
 
+@router.delete("/sessions/{session_id}", status_code=204)
+async def remove_session(session_id: UUID, request: Request):
+    active = request.app.state.active_sessions
+    if session_id in active:
+        raise HTTPException(409, "Une réponse est en cours.")
+    active.add(session_id)
+    try:
+        await request.app.state.history.remove(session_id)
+    except Exception:  # noqa: BLE001 — avoid exposing driver details
+        raise HTTPException(500, FAILURE) from None
+    finally:
+        active.discard(session_id)
+
+
 async def connect_worker():
     return await asyncio.wait_for(
         asyncio.open_connection(
@@ -58,7 +74,7 @@ async def worker_ready() -> bool:
     try:
         writer.write(b'{"probe":"ready"}\n')
         await writer.drain()
-        expected = os.environ["CHAT_COLLECTION"].encode()
+        expected = os.getenv("CHAT_COLLECTION", "development").encode()
         return bool(expected) and (await reader.readline()).strip() == expected
     finally:
         writer.close()
@@ -79,6 +95,7 @@ def event(name, **payload):
             "description": "Flux SSE de réponse validée",
             "content": {"text/event-stream": {"schema": {"type": "string"}}},
         },
+        409: {"description": "Une autre opération est en cours dans la session"},
         500: {"description": "Stockage ou moteur indisponible avant ouverture du flux"},
     },
 )
@@ -93,33 +110,58 @@ async def chat_stream(chat: ChatRequest, request: Request):
     started = time.perf_counter()
     request_id = uuid4()
     ids = {"session_id": str(chat.session_id), "request_id": str(request_id)}
+    active = request.app.state.active_sessions
+    if chat.session_id in active:
+        raise HTTPException(409, "Une réponse est déjà en cours dans cette conversation.")
+    chat = chat.model_copy(update={"prompt": redact(chat.prompt)})
+    active.add(chat.session_id)
     try:
         store = request.app.state.history
         postgres, _ = request.app.state.checks
         if not await asyncio.wait_for(postgres(), timeout=2):
             raise ConnectionError
+        recent = await asyncio.wait_for(store.recent(chat.session_id), timeout=3)
+        internal = WorkerRequest(**chat.model_dump(), history=list(recent))
         reader, writer = await connect_worker()
+    except asyncio.CancelledError:
+        active.discard(chat.session_id)
+        raise
     except Exception as exc:  # noqa: BLE001 — sanitize pre-stream failures
+        active.discard(chat.session_id)
         logger.error("Chat %s unavailable %s", request_id, type(exc).__name__)
         raise HTTPException(500, FAILURE) from None
 
     def elapsed():
         return round((time.perf_counter() - started) * 1000, 3)
 
+    closed = False
+
+    def release():
+        nonlocal closed
+        if not closed:
+            closed = True
+            active.discard(chat.session_id)
+            writer.close()
+
     async def events():
         try:
             yield event("status", **ids, phase="retrieving")
-            payload = {"request_id": str(request_id), "chat": chat.model_dump(mode="json")}
+            payload = {"request_id": str(request_id), "chat": internal.model_dump(mode="json")}
             writer.write(json.dumps(payload).encode() + b"\n")
             await writer.drain()
             while True:
                 line = await asyncio.wait_for(reader.readline(), timeout=185)
-                if line.strip() not in (b"loading", b"generating"):
+                if line.strip() not in (b"loading", b"planning", b"generating", b"retrieving"):
                     break
                 yield event("status", **ids, phase=line.decode().strip())
             result = Answer.model_validate_json(line)
             if result.retrieved > chat.top_k or any(
-                chat.filters.code and c.code != chat.filters.code for c in result.citations
+                (chat.filters.code and c.code != chat.filters.code)
+                or (
+                    chat.filters.category
+                    and catalogue().get(c.code, {}).get("category") != chat.filters.category
+                )
+                for c in result.citations
             ):
                 raise ValueError("Evidence outside requested scope")
             validated_ms = elapsed()
@@ -138,7 +180,12 @@ async def chat_stream(chat: ChatRequest, request: Request):
                 status=result.status,
                 abstention_reason=result.abstention_reason,
                 retrieved=result.retrieved,
+                route=result.route.model_dump() if result.route else None,
+                notice=result.notice,
+                prompt=chat.prompt,
+                parameters=chat.model_dump(include={"filters", "top_k"}),
                 timing_ms={
+                    "planning": result.planning_ms,
                     "retrieval": result.retrieval_ms,
                     "model_first_raw_token": result.raw_first_token_ms,
                     "generation": result.generation_ms,
@@ -155,9 +202,9 @@ async def chat_stream(chat: ChatRequest, request: Request):
             logger.error("Chat %s failed %s", request_id, type(exc).__name__)
             yield event("error", **ids, code=500, detail=FAILURE)
         finally:
-            writer.close()
+            release()
 
     async def close_worker():
-        writer.close()
+        release()
 
     return EventSourceResponse(events(), send_timeout=10, background=BackgroundTask(close_worker))

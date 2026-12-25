@@ -66,9 +66,10 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
     api.add_middleware(
         CORSMiddleware,
         allow_origins=[f"http://{host}:{web_port}" for host in ("127.0.0.1", "localhost")],
-        allow_methods=["GET", "POST"],
+        allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["Content-Type"],
     )
+    api.state.active_sessions = set()
     api.include_router(router)
 
     @api.get("/health")
@@ -89,6 +90,18 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             postgres=states[0],
             qdrant=states[1],
             worker=states[2] if len(states) > 2 else None,
+        )
+
+    @api.get("/api/v1/services")
+    async def services() -> Readiness:
+        pg, db, worker = await asyncio.gather(
+            *(probe(check, timeout) for check in (*api.state.checks, worker_ready))
+        )
+        return Readiness(
+            status="ready" if pg and db and worker else "degraded",
+            postgres=pg,
+            qdrant=db,
+            worker=worker,
         )
 
     @api.get("/api/v1/catalogue")

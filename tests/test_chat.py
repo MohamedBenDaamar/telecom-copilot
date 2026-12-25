@@ -357,3 +357,46 @@ def test_recorded_streams_match_restart_and_validation_boundaries():
             )
         else:
             assert result.status == "abstained" and result.raw_first_token_ms is None
+
+
+def test_scoped_history_masking_and_concurrent_guard(service):
+    from app.dialogue import Memory, Route
+    from app.chat_models import tool_result
+
+    client, reader, writer, store, connect = service
+    sid = uuid4()
+    active = client.app.state.active_sessions
+    active.add(sid)
+    path = f"/api/v1/sessions/{sid}"
+    body = {"session_id": str(sid), "prompt": "test a@example.com"}
+    assert client.post(PATH, json=body).status_code == 409
+    assert client.delete(path).status_code == 409
+    connect.assert_not_called()
+    assert client.delete(f"/api/v1/sessions/{uuid4()}").status_code == 204
+    active.remove(sid)
+    store.recent.return_value = [Memory(prompt="30003", codes=["30003"])]
+    reader.readline.side_effect = [
+        b"planning\n",
+        tool_result(Route(tool="help"), 4).model_dump_json().encode(),
+    ]
+    frames = parse(client.post(PATH, json=body))
+    assert frames[-1][1]["status"] == "guidance"
+    assert frames[-1][1]["timing_ms"]["planning"] == 4
+    assert "@" not in frames[-1][1]["prompt"]
+    data = json.loads(writer.write.call_args.args[0])["chat"]
+    assert data["history"][0]["codes"] == ["30003"] and "@" not in data["prompt"]
+    assert "@" not in store.save.await_args.args[1].prompt
+    assert client.delete(path).status_code == 204
+    assert not active
+    store.remove.assert_awaited_with(sid)
+
+
+def test_service_panel_distinguishes_worker_outage(service):
+    client, _, _, _, _ = service
+    with patch("app.main.worker_ready", new=AsyncMock(return_value=False)):
+        assert client.get("/api/v1/services").json() == {
+            "status": "degraded",
+            "postgres": True,
+            "qdrant": True,
+            "worker": False,
+        }
