@@ -196,3 +196,9 @@ L’analyse des abstentions de ce premier essai a mis en évidence un rejet exce
 ### Contrôle des populations de mesure
 
 Deux exemples synthétiques ont été soumis à Ragas 0.2.15 avec le juge local Qwen2.5-3B et les embeddings E5. Le premier comportait une réponse, le second une abstention. Le calcul a produit deux valeurs finies pour chacune des métriques de contexte et une pour chacune des métriques de réponse. Ce contrôle confirme le traitement des dénominateurs. Les scores télécoms attendent des références relues. [Reçu du contrôle synthétique](../../benchmarks/m4_sections_ragas_synthetic.json)
+
+### Relecture individuelle hors ligne
+
+Le [formulaire de relecture](../../review/Evaluer.html) s’ouvre directement dans un navigateur. Il présente les passages du corpus sans les réponses proposées. Le relecteur rédige sa référence puis choisit une décision. Une modification du texte annule la décision précédente. Les brouillons restent dans le navigateur. « Sauvegarder mes décisions » conserve aussi les refus et les demandes de révision.
+
+« Exporter le jeu de référence » devient disponible à partir de 15 cas métier acceptés couvrant les six catégories. Les contrôles hors périmètre restent hors du décompte. Le fichier téléchargé doit être vérifié avant son intégration. Le test DOM avec des valeurs fictives a contrôlé la reprise après rechargement, le seuil et les exclusions. Les contrôles d’entrée du projet ont accepté le format de cet export temporaire. Aucune décision réelle ni mesure Ragas n’en découle.
