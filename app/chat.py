@@ -44,9 +44,25 @@ async def history(session_id: UUID, request: Request) -> list[Turn]:
 
 async def connect_worker():
     return await asyncio.wait_for(
-        asyncio.open_connection(os.getenv("CHAT_WORKER_HOST", "127.0.0.1"), 8768, limit=512 * 1024),
+        asyncio.open_connection(
+            os.getenv("CHAT_WORKER_HOST", "127.0.0.1"),
+            int(os.getenv("CHAT_WORKER_PORT", "8768")),
+            limit=512 * 1024,
+        ),
         timeout=3,
     )
+
+
+async def worker_ready() -> bool:
+    reader, writer = await connect_worker()
+    try:
+        writer.write(b'{"probe":"ready"}\n')
+        await writer.drain()
+        expected = os.environ["CHAT_COLLECTION"].encode()
+        return bool(expected) and (await reader.readline()).strip() == expected
+    finally:
+        writer.close()
+        await writer.wait_closed()
 
 
 def event(name, **payload):

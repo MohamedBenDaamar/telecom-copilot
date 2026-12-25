@@ -1,0 +1,25 @@
+# Storage services have their own writable paths, copied into fresh named volumes.
+FROM postgres:16-alpine AS postgres
+RUN addgroup -g 10001 telecom && adduser -D -u 10001 -G telecom telecom
+ENV PGDATA=/var/lib/postgresql/data/db
+USER 10001:10001
+
+FROM qdrant/qdrant:v1.15.4 AS qdrant
+RUN mkdir -p /qdrant/storage /qdrant/snapshots && chown 10001:10001 /qdrant/storage /qdrant/snapshots
+USER 10001:10001
+
+FROM python:3.12-slim AS packages
+COPY requirements.prod-index.txt /tmp/
+RUN pip install --no-cache-dir --prefix=/install -r /tmp/requirements.prod-index.txt
+
+FROM python:3.12-slim AS index
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /srv
+COPY --from=packages /install /usr/local
+COPY app/__init__.py app/
+COPY app/retrieval/ app/retrieval/
+COPY scripts/production.py scripts/
+COPY data/sources.csv data/
+COPY deployment/twilio.json deployment/
+USER 10001:10001
+CMD ["python", "-m", "scripts.production", "index"]

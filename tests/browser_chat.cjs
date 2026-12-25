@@ -6,7 +6,7 @@ const path = require('node:path');
 const output = process.argv[2];
 if (!output || fs.existsSync(output)) throw new Error('Choose a new evidence directory');
 fs.mkdirSync(output);
-const log = 'data/cache/m5-worker.log';
+const log = process.env.CHAT_WORKER_LOG || 'data/cache/m5-worker.log';
 const desktop = { width: 1440, height: 900 };
 const mobile = { width: 390, height: 844 };
 const report = { started: new Date().toISOString(), desktop, mobile, posts: [], phases: [], errors: [] };

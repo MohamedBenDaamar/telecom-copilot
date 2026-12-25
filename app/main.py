@@ -7,7 +7,7 @@ from typing import Literal
 
 from fastapi import FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
-from app.chat import router
+from app.chat import router, worker_ready
 from app.history import History
 from pydantic import BaseModel, HttpUrl, TypeAdapter
 
@@ -31,6 +31,7 @@ class Readiness(BaseModel):
     status: Literal["ready", "degraded"]
     postgres: bool
     qdrant: bool
+    worker: bool | None = None
 
 
 async def probe(check: Check, timeout: float) -> bool:
@@ -73,15 +74,21 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @api.get("/ready", responses={503: {"model": Readiness}})
+    @api.get("/ready", responses={503: {"model": Readiness}}, response_model_exclude_none=True)
     async def ready(response: Response) -> Readiness:
-        postgres, qdrant = await asyncio.gather(
-            *(probe(check, timeout) for check in api.state.checks)
-        )
-        ok = postgres and qdrant
+        probes = list(api.state.checks)
+        if os.getenv("CHAT_COLLECTION"):
+            probes.append(worker_ready)
+        states = await asyncio.gather(*(probe(check, timeout) for check in probes))
+        ok = all(states)
         if not ok:
             response.status_code = 503
-        return Readiness(status="ready" if ok else "degraded", postgres=postgres, qdrant=qdrant)
+        return Readiness(
+            status="ready" if ok else "degraded",
+            postgres=states[0],
+            qdrant=states[1],
+            worker=states[2] if len(states) > 2 else None,
+        )
 
     @api.get("/api/v1/examples")
     async def get_examples() -> list[Incident]:

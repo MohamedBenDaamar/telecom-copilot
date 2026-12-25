@@ -2,7 +2,7 @@ import Workspace from './workspace';
 import type { Incident } from './explorer';
 
 export const dynamic = 'force-dynamic';
-type Status = { postgres: boolean; qdrant: boolean };
+type Status = { postgres: boolean; qdrant: boolean; worker?: boolean };
 
 async function read<T>(route: string, acceptDegraded = false): Promise<T | null> {
   const base = process.env.API_INTERNAL_URL || 'http://127.0.0.1:8000';

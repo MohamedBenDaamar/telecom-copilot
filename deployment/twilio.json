@@ -1,0 +1,720 @@
+{
+  "collected_at": "2026-12-24T19:50:28.832248+00:00",
+  "digest": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "documents": [
+    {
+      "doc_id": "twilio-30003",
+      "code": "30003",
+      "title": "30003: Unreachable destination handset",
+      "category": "destination",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The recipient device is powered off or otherwise unavailable.\nThe device has insufficient signal or is roaming off-network, so the carrier cannot reach it.\nThe destination number cannot receive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you send from a long code or toll-free number, repeated failures can also indicate carrier-side filtering or blocking."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again.\nConfirm that the device is connected to its home carrier network. Twilio cannot guarantee delivery to devices roaming off-network or internationally.\nAsk the recipient to test whether the device can receive non-Twilio SMS. This helps confirm whether the handset can receive messages from other senders.\nAsk the recipient to test messages from another Twilio number or with a shorter one-segment body. This can help isolate sender type or content-related delivery issues.\nVerify that the destination number is SMS-capable before sending. Use Lookup Line Type Intelligence to filter out landlines and other unsupported line types.\nFor repeated short code failures, confirm that the recipient's wireless plan supports short code messaging. If it does not, the recipient may need to contact their carrier.\nFor repeated long code or toll-free failures, review your sender type, use case, and content for filtering risk. Approved sender types and compliant traffic can improve delivery in supported markets.\nIf the issue continues, collect at least three recent Message SIDs that failed with 30003 and contact support for investigation."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30005",
+      "code": "30005",
+      "title": "30005: Unknown destination handset",
+      "category": "destination",
+      "source": "https://www.twilio.com/docs/api/errors/30005",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The destination number is unknown and may no longer exist.\nThe device is powered off or has insufficient signal.\nThe destination number cannot receive SMS messages, such as when the number is a landline.\nAn issue at the mobile carrier is preventing delivery."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Send another test message with a REST API request to confirm whether the error persists.\nVerify the destination number is in proper E.164 format with the correct country code and subscriber number.\nCheck the recipient's device and network conditions, such as power, signal strength, and whether the device is on its home network (not roaming).\nTest whether the recipient can receive non‑Twilio SMS and whether another Twilio number or a shorter one‑segment message is received.\nIf the issue persists, collect at least three recent Message SIDs that show error 30005, then open a support ticket with Twilio."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30006",
+      "code": "30006",
+      "title": "30006: Landline or unreachable carrier",
+      "category": "destination",
+      "source": "https://www.twilio.com/docs/api/errors/30006",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The destination number is a landline number, which generally cannot receive SMS messages.\nYou sent the message with a short code and the destination carrier could not be reached with that sender.\nThe destination number is valid, but its line type is not appropriate for your SMS use case. Lookup can return line types such as landline, mobile, fixedVoip, and nonFixedVoip."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Use Lookup Line Type Intelligence before sending. Make a GET /v2/PhoneNumbers/{PhoneNumber} request with Fields=line_type_intelligence and inspect line_type_intelligence.type.\nIf Lookup returns landline, do not retry the same SMS to that destination. Send to a mobile number instead.\nIf you send with a short code, add alternative senders to a Messaging Service so Twilio can fall back to a long code when the short code cannot be used to reach the user.\nReview the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30008",
+      "code": "30008",
+      "title": "30008: Unknown error",
+      "category": "destination",
+      "source": "https://www.twilio.com/docs/api/errors/30008",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error means we received a generic delivery failure from a carrier or downstream provider and did not receive enough detail to classify the failure more specifically. You can see 30008 in Messaging logs, in the Message resource error_code, and in StatusCallback requests when a message transitions to failed or undelivered."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The destination handset is off, unavailable, or otherwise unable to receive SMS at the time of delivery.\nThe destination device is roaming or temporarily off network.\nThe issue is isolated to a specific handset or carrier path, even if other destinations continue to receive messages successfully.\nThe destination network does not accept the sender you used, especially when you send with an alphanumeric sender ID. Some countries require supported or registered sender IDs, and some networks may still block them.\nMessage length, concatenation, or character encoding contributes to the carrier failure."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Review the message in Messaging logs and inspect the delivery events, ErrorCode, and request details so you can confirm whether the message ended in failed or undelivered.\nConfirm that the destination phone is powered on and can receive SMS from non-Twilio senders.\nAsk the recipient to disable roaming or reconnect to their home network, then retry the message.\nSend test messages to other mobile numbers on the same carrier. If those messages succeed, restart the destination device or ask the recipient to contact their mobile carrier. Use Lookup to identify the carrier if you need to confirm the destination network.\nIf you are using an alphanumeric sender ID, retry with a Twilio phone number or confirm that the destination country supports that sender type and any required registration has been completed.\nRetry with a shorter message body and simple characters to help rule out segmenting or encoding issues.\nIf the problem persists, open a support request and include at least 3 recent Message SIDs that returned 30008. Provide examples that are no older than 48 hours."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30017",
+      "code": "30017",
+      "title": "30017: Carrier network congestion",
+      "category": "destination",
+      "source": "https://www.twilio.com/docs/api/errors/30017",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error indicates that the downstream carrier is experiencing high MMS traffic and isn't accepting the message request. The request is retried during temporary carrier congestion and 30017 is returned if the carrier still doesn't accept it."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The downstream carrier is experiencing congestion in MMS traffic.\nYour application is sending MMS traffic in bursts during a period when carrier MMS capacity is constrained."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Send messages over a longer period of time instead of sending large bursts.\nIf the traffic isn't time-sensitive, schedule messages with ScheduleType and SendAt to spread delivery more evenly.\nReview your MMS throughput and queueing strategy for the account and sender types you use so peak traffic doesn't add avoidable burst pressure.\nIf you send high-volume messaging traffic, consider Traffic Shaping to prioritize critical messages and reduce sender-level congestion inside your messaging flow."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30004",
+      "code": "30004",
+      "title": "30004: Message blocked",
+      "category": "filtrage",
+      "source": "https://www.twilio.com/docs/api/errors/30004",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Error 30004 indicates the destination number is blocked from receiving the message. You see an ErrorCode value of 30004 when a message transitions to a failed or undelivered state in the Programmable Messaging logs or status callbacks."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The destination number is blocked from receiving messages, resulting in a Message blocked status.\nThe recipient's device is turned off or out of coverage, which can cause the message to return 30004.\nThe destination number cannot receive SMS (for example, a landline). For India, Do Not Disturb (DND) and domestic Distributed Ledger Technology (DLT) regulations can also block delivery.\nCarrier or compliance filtering blocked the content or sender, or Twilio applied internal filtering aligned with industry norms. These scenarios can result in repeated messages that fail with 30004."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Reproduce and baseline the issue by sending a fresh test via the API. Check the recipient device for power and coverage, try a shorter single‑segment body, and test from a different Twilio sender instead of an Alphanumeric Sender ID.\nIf the recipient previously opted out, ask them to opt back in by sending START or UNSTOP to your sender, and then retry. Attempts to message an unsubscribed recipient from your account fail with error 21610 until they opt back in.\nIf filtering is suspected, adjust content to comply with Twilio's Messaging Policy and avoid prohibited or high‑risk content patterns.\nFor delivery to India, make sure your approach follows the India SMS guidelines. International traffic may bypass DND, whereas domestic routes require DLT registration and are subject to DND. Select the appropriate route and confirm that the required registrations are complete.\nIf the issue persists, collect recent Message SIDs that return 30004 and contact Twilio Support for further investigation."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30007",
+      "code": "30007",
+      "title": "30007: Message filtered",
+      "category": "filtrage",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that would be blocked by Twilio are spam, phishing, and fraud. Twilio's filtering system is in place to protect mobile subscribers from spam or other forms of malicious or unwanted messages.\nWireless carriers have filtering systems in place as well. These carrier filters are used to block abusive traffic, as well as to enforce rules or regulations about what types of messaging are allowed to that country or mobile network.\nLearn more about how message filtering works and how to avoid it: How Does Message Filtering Work?\nFor a detailed explanation of carrier filtering in the United States and Canada, please see SMS Carrier Filtering in the United States and Canada."
+        },
+        {
+          "section": "Possible causes",
+          "content": "Your message was identified as spam or unwanted messaging by Twilio's message filtering system\nYour message was flagged as objectionable and blocked by a wireless carrier"
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered (blocked)? for specific tips on avoiding message filtering.\nIf you believe your messages are compliant with Twilio and carrier policies, please collect 3 or more examples of Message SIDs that have the \"undelivered\" status with error 30007, and then contact our Support team. We can help review your messaging and determine if an error was made, and put you in touch with our Compliance team if needed."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30038",
+      "code": "30038",
+      "title": "30038: OTP Message Body Filtered",
+      "category": "filtrage",
+      "source": "https://www.twilio.com/docs/api/errors/30038",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Twilio detected an OTP in the inbound message body. Twilio redacts the passcode and marks the message failed to help prevent abuse of Twilio numbers."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The incoming message contains a one-time passcode or similar verification code."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "If you are using a Trial account and need to receive inbound OTP messages, upgrade your account.\nUse a different message template while you stay on Trial.\nContact Support if you need additional help."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30039",
+      "code": "30039",
+      "title": "30039: Filtered to Prevent Message Loops",
+      "category": "filtrage",
+      "source": "https://www.twilio.com/docs/api/errors/30039",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This warning means an inbound message appears to be machine generated. To prevent endless messaging loops, Twilio marks the message as failed with this error code and does not POST the inbound request to your number's configured TwiML URLs."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The inbound message appears to be machine generated.\nThe message likely came from an automated sender or autoresponder, and replying programmatically could create a loop.\nYour application is set up to automatically react to inbound messages with TwiML or another automated reply path."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Do not rely on your incoming message webhook for this traffic. When Twilio applies this warning, Twilio does not send the inbound request to your configured TwiML URLs.\nConfigure a StatusCallback URL and monitor failed message callbacks so you can detect this error code in your application.\nIf you need to respond to these messages programmatically, handle the failed callback for this error and send the reply with the Messages resource through the REST API.\nReview any webhook or autoresponder logic that replies to every inbound message. Limit automatic replies to expected end-user traffic only."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30018",
+      "code": "30018",
+      "title": "30018: Destination carrier requires sender ID pre-registration",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30018",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "You sent a message (message SID: SMXXXXX) to a mobile number in a country that requires Alphanumeric Sender ID pre-registration. Our records indicate that you do not have a registered Alphanumeric Sender ID for this country. This can result in lower delivery quality.\nIf you are sending transactional SMS (like OTP/auth codes, account-related alerts) you should pre-register for the best possible delivery quality."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The recipient you are sending a message to is on a network that requires alphanumeric sender ID pre-registration, and our records indicate that your sender ID is not registered."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "If your message is marked \"undelivered,\" your message was likely rejected by the mobile network and you will need to register an Alpha Sender ID to improve delivery to that network.\nIf your message is marked \"delivered,\" it may have been delivered successfully. However, it is still strongly recommended to register an Alpha Sender ID for the destination country if possible.\nLearn more about Alpha Sender ID registration requirements here.\nUse this form to register a Sender ID for the destination country.\nIf you are sending OTP/2FA codes consider using Twilio Verify which will automatically take care of all applicable registrations."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30024",
+      "code": "30024",
+      "title": "30024: Numeric Sender ID Not Provisioned on Carrier",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30024",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error means the destination carrier requires a pre-registered numeric sender and the sender you used isn't provisioned on that carrier. You can also see this error while a newly registered sender is still being provisioned for production traffic."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The numeric sender hasn't finished carrier provisioning.\nYou recently registered a US A2P 10DLC number and carrier provisioning for the associated Campaign is still in progress.\nYour short code isn't fully provisioned for production traffic, or the carrier disabled it because of cancellation or compliance issues.\nThe destination number recently ported to a new carrier and routing updates haven't fully completed.\nYour toll-free number isn't fully provisioned for production traffic, or toll-free verification hasn't been completed and approved for US or Canada messaging.\nThe destination number isn't provisioned to receive SMS messages."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Confirm which sender type you are using for that destination and complete any required registration or verification before sending production traffic.\nIf you are sending with a US 10DLC number, verify that your Brand and Campaign registration are complete and allow time for carrier provisioning to finish.\nIf you are sending with a toll-free number to the United States or Canada, complete toll-free verification and wait until the number shows Verified before sending production traffic.\nIf you are sending with a short code, confirm that the short code is fully provisioned and approved for your intended use case. See Short Code Setup and Provisioning for details.\nIf you send to destinations that require registered senders, configure a default Sender ID so Twilio can replace a non-matching From value with a compliant registered sender.\nIf the destination number recently ported to a new carrier, retry after the port completes and carrier routing updates settle.\nIf you continue to see 30024, collect at least three Message SIDs with undelivered status and contact Support for a provisioning review."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30032",
+      "code": "30032",
+      "title": "30032: Toll-Free Number Has Not Been Verified",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30032",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error is returned when you send a message from a Toll-Free number to a mobile subscriber in the United States or Canada before Toll-Free Verification is approved. As of January 31, 2024, traffic from unverified Toll-Free numbers in Restricted or Pending status is blocked and returns 30032. (help.twilio.com)"
+        },
+        {
+          "section": "Possible causes",
+          "content": "The Toll-Free number has not been submitted for verification and remains Restricted or Not verified. (help.twilio.com)\nThe verification request is still in review, so the number is Pending or Verification in progress. Pending Toll-Free traffic to the United States and Canada is blocked until approval. (help.twilio.com)\nThe verification request was rejected, so the number is not approved for messaging traffic."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Open Console, go to Phone Numbers > Manage > Active numbers, select the Toll-Free number, and review the status in the Regulatory Information tab. (help.twilio.com)\nIf the number is not verified, submit a Toll-Free Verification request in Console or through the Messaging Compliance API. Do not send traffic from the number until the verification status is approved.\nIf the verification was rejected and the request is eligible for edits, correct the rejected information and resubmit it before the edit_expiration deadline. Twilio sets this edit window to seven days from the initial request.\nIf the rejected request is not eligible for resubmission, review the rejection details, correct the underlying business or use case information, and submit a new verification request for the number."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30033",
+      "code": "30033",
+      "title": "30033: US A2P 10DLC - Campaign Suspended",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30033",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Your message could not be sent because the sending campaign is suspended. A campaign can be suspended on its own or because the associated Brand is suspended."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The campaign was suspended after a carrier or ecosystem review found a campaign-to-traffic mismatch, spam, controlled substances, phishing, excessive complaints, illicit content, fraudulent messages, affiliate marketing, promotional gambling, missing age gating, illegal sweepstakes, or another policy violation.\nThe associated Brand is suspended, which also suspends every campaign attached to that Brand."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Check your email and the Twilio Support Center for the suspension notice and the next steps to resolve it. Twilio Support should contact you with guidance on how to fix the suspended campaign.\nFix the underlying compliance issue before sending again. If the Brand is suspended, resolve the Brand suspension first because all associated campaigns remain suspended until the Brand issue is addressed.\nDo not try to send similar traffic through another existing or new campaign while the suspension is under review. That can create a serious violation and may lead to account suspension or termination."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30034",
+      "code": "30034",
+      "title": "30034: US A2P 10DLC - Message from an Unregistered Number",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30034",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Twilio blocks messages to U.S. numbers when you send from a +1 10DLC number that is not associated with an approved A2P 10DLC Campaign. To send application-to-person traffic over a U.S. long code, complete A2P 10DLC registration and make sure the number is attached to the Messaging Service associated with your approved Campaign."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You sent a message to a U.S. number from a +1 10DLC number that is not associated with an approved A2P 10DLC Campaign.\nYour Brand or Campaign registration is not complete, so the number is still unregistered for U.S.-bound 10DLC traffic.\nThe phone number is not in the Sender Pool of the Messaging Service linked to your approved Campaign.\nYou added multiple +1 10DLC numbers to a Sole Proprietor Campaign. Only one 10DLC number can be registered for that Campaign. Additional numbers remain unregistered."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Complete A2P 10DLC registration for your Brand and Campaign before sending messages to U.S. numbers from a +1 10DLC number.\nAdd the phone number to the Sender Pool of the Messaging Service associated with your approved Campaign.\nVerify the number's A2P registration status. If the number is still unregistered, update the Messaging Service and Campaign association so the number is linked to a verified Campaign.\nIf you use a Sole Proprietor Campaign, keep only the single +1 10DLC number you want to use in that Messaging Service.\nIf you need to send before 10DLC registration is complete, use a sender type that is not part of A2P 10DLC, such as a Toll-Free number, short code, or Twilio Verify for verification use cases."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30035",
+      "code": "30035",
+      "title": "30035: US A2P 10DLC - Message from a number still being configured",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30035",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Twilio could not send your message because the sending number is still being configured for US A2P 10DLC. This happens when Twilio has received a request to register or deregister the number for an approved campaign, but the required Number Registration steps with ecosystem partners have not finished yet. You can send on A2P routes only after the number reaches the REGISTERED status."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The number is in PENDING_REGISTRATION while Twilio completes Number Registration with ecosystem partners.\nThe number is in PENDING_DEREGISTRATION after you removed it from a Messaging Service, moved it between campaigns, or made another change that triggered deregistration.\nYou recently added, removed, or reassigned the number in a Messaging Service associated with a US A2P 10DLC campaign.\nYou sent traffic before the number finished registration after campaign approval.\nYou made repeated number assignment changes, which restarted Number Registration and extended processing time."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Check the number's A2P registration status in Console and wait until the status is REGISTERED.\nAllow up to 24 hours for Number Registration or deregistration to complete. Processing time can vary based on registration volume across ecosystem partners.\nDo not remove and re-add the number to the Messaging Service in response to this error. That starts the registration process again and can delay activation further.\nAvoid moving numbers between Messaging Services, campaigns, or accounts unless the change is required. Each change can trigger a new deregistration or registration workflow.\nIf the number has remained in a pending state for more than 24 hours, contact Support."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30040",
+      "code": "30040",
+      "title": "30040: Destination carrier requires Sender ID pre-registration",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30040",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "You sent a message (message SID: SMXXXXX) to a mobile number in a country that requires Alphanumeric Sender ID pre-registration, and the Sender ID you used is not registered to your account."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The recipient you are sending a message to is on a network that requires Alphanumeric Sender ID pre-registration, and our records indicate that your Sender ID is not registered.\nYou may have previously received a WARNING 30018 \"Destination carrier requires Sender ID pre-registration\" code. This is the corresponding ERROR version of that code when a block is indeed happening."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Learn more about Alpha Sender ID registration requirements here.\nUse this form to register a Sender ID for the destination country."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30041",
+      "code": "30041",
+      "title": "30041: Sender is restricted or unregistered in a country requiring registration",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30041",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error occurs when you send a message to a destination that requires Alphanumeric Sender ID registration and the sender you provided is not registered or authorized for your account in that country."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The destination country requires Alphanumeric Sender ID registration or authorization before you can send traffic.\nThe From value does not match a Sender ID that is registered for your account in the destination country.\nThe Sender ID is restricted in that country and your account is not yet authorized to use it there.\nYou are sending to a country that requires registration and you have not configured a Default Sender ID for that destination, so a non-matching From value cannot be replaced with a compliant registered sender."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Confirm that the destination country supports Alphanumeric Sender ID and whether registration is required before you send messages.\nRegister or request authorization for the Alphanumeric Sender ID in Twilio Console before sending to that country.\nMake sure the From value exactly matches one of your registered Sender IDs for the destination country. Matching is case sensitive.\nIf you use multiple senders, configure a Default Sender ID for the destination country so Twilio can apply a compliant registered sender when the provided From value does not match."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30042",
+      "code": "30042",
+      "title": "30042: Alphanumeric Sender ID is generic or unauthorized for this account",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30042",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error occurs when you send a message with an Alphanumeric Sender ID that is blocked for the destination because it is generic, suspicious, or not approved for use on your account. In countries where Sender ID registration is required, Twilio checks whether the sender is allowed before the message is sent."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The From value uses a generic Alphanumeric Sender ID that operators or local rules block for that destination.\nThe Alphanumeric Sender ID has not been registered or authorized for the destination country on this account.\nThe From value does not exactly match one of your registered Sender IDs for that country, which can leave you sending with a sender that is not authorized there."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Use an Alphanumeric Sender ID that is specific to your brand instead of a generic term.\nRegister the Sender ID or request authorization for the destination country before you send traffic there.\nSet a default Sender ID for countries that require registration so Twilio can replace a non-matching From value with a compliant registered sender.\nReview the destination SMS guidelines and confirm that your Sender ID follows the local registration and compliance requirements."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30043",
+      "code": "30043",
+      "title": "30043: International SMS via Domestic Gateway",
+      "category": "expediteur",
+      "source": "https://www.twilio.com/docs/api/errors/30043",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error means the destination mobile operator flagged the SMS as international traffic that was sent through a domestic gateway. The message was misrouted as domestic."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The destination mobile operator identified the message as international SMS traffic sent through a domestic gateway.\nThe message was routed over a domestic route when the destination required an international route."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Review the SMS Guidelines for the destination country and check for restrictions on domestic or international traffic.\nIf the message is genuinely domestic, open a support request and provide evidence to clarify the routing.\nIf the message is international, open a support ticket and request that the messages be moved to the appropriate international gateways.\nMake sure your sender has global SMS capability and that international messaging is enabled for the countries you want to reach. (help.twilio.com)"
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30001",
+      "code": "30001",
+      "title": "30001: Queue overflow",
+      "category": "capacite",
+      "source": "https://www.twilio.com/docs/api/errors/30001",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Twilio queues messages based on the sending rate of a sender or an account. For example a US long code number can send one message segment per second, and a short code may send over 100 message segments per second.\nMessages can only be queued for 10 hours and then they automatically fail. This queue length limit can be reduced by setting a lower Validity Period within your Messaging Service settings or in your API requests to send messages.\nYou can monitor the length on your queue via the Queue Insights dashboard.\nFor more information please view this FAQ."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You tried to send too many messages too quickly and your message queue overflowed.\nYou tried sending all your messages from a single Sender with an insufficient send rate limit (Message Segments per Second) for that volume, and you need additional throughput to handle the volume.\nThere are Messages Per Second (MPS) limits applied for your Senders, Messaging Services, and Accounts that you may be encountering."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Recommended Try using a Messaging Service with multiple senders and it will load balance for you.\nTry adding more senders into your Messaging Service.\nIf you are messaging in the US or Canada, talk to Twilio Sales about getting a Toll Free or Short Code number that allows you to send more messages per second.\nTry sending your message again after waiting for some time.\nIf you have set a lower Validity Period than the default and maximum value of 36000 seconds (10 hours), try setting a higher Validity Period for your messages."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30022",
+      "code": "30022",
+      "title": "30022: US A2P 10DLC - Rate Limits Exceeded",
+      "category": "capacite",
+      "source": "https://www.twilio.com/docs/api/errors/30022",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error occurs when a downstream carrier rejects your US A2P 10DLC message because your traffic exceeded the rate allowed for your registered campaign. In rare cases, you can also receive this error when you send too many messages to the same destination number in a short period."
+        },
+        {
+          "section": "Possible causes",
+          "content": "Your application is sending messages faster than the carrier allows for your campaign type.\nCombined traffic across the phone numbers assigned to the same campaign exceeded the campaign's allowed throughput.\nYou sent too many messages to the same phone number in a short timeframe."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Reduce your sending rate so it stays within the throughput assigned to your campaign.\nQueue or spread message bursts over time instead of sending them all at once.\nReduce rapid repeat sends to the same recipient.\nReview your approved campaign type and throughput if your use case needs more MPS than your current campaign allows."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30023",
+      "code": "30023",
+      "title": "30023: US A2P 10DLC - Daily Message Cap Reached",
+      "category": "capacite",
+      "source": "https://www.twilio.com/docs/api/errors/30023",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "You have sent the maximum allowable daily messages for your Brand to the carrier.\nDaily limits are based on your Brand Trust Score. You can check both your Trust Score and your daily Limit in the console.\nNote: That the daily limit applies to the Brand (per EIN) and is based on the total number of outbound SMS segments and MMS messages sent to T-Mobile (including Sprint and MetroPCS) across any messaging platform you have registered your Brand with.\nPlease refer to our documentation on T-Mobile daily message limits for long code messaging with A2P 10DLC. For more info about A2P 10DLC, refer to our US A2P 10DLC Documentation."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You have sent the maximum amount of message segments for the day on a given Brand.\nYou have sent the maximum amount of message segments for the day across multiple Brands associated with your EIN, which could include Brands associated with other Twilio accounts or providers."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "You must wait till the next calendar day to resume message sending. The day resets at 00:00 Pacific Time (US). Pacific time is affected by Daylight Savings Time and Standard Time switches.\nTo avoid exceeding your daily limit, monitor your daily T-Mobile usage using the Messaging Insights tool.\nError codes 30025, 30026, and 30027 ('Daily Traffic Used' and 'Daily Traffic Exceeded' warnings) have been deprecated and are no longer generated. To monitor your daily T-Mobile usage, use the Messaging Insights tool.\nFor A2P registered customers, view your daily T-Mobile message limit by visiting Trust Hub - A2P Messaging, selecting your US A2P brand and viewing the details of your TCR trust score."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30025",
+      "code": "30025",
+      "title": "30025: US A2P 10DLC - 50% T-Mobile Daily Message Limit Consumed",
+      "category": "capacite",
+      "source": "https://www.twilio.com/docs/api/errors/30025",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Please note that this daily limit is based on the sum of SMS segments and MMS messages you send to T-Mobile subscribers on a 24-hour basis, and is reset daily at midnight PT. When you hit 100% of your daily message limit, you will start to receive error code 30023 for each subsequent message you send to T-Mobile. Those messages will not be delivered, and you must wait until midnight PT to resume message sending.\nFor more information on T-Mobile daily limit, please refer to T-Mobile daily message limits for long code messaging with A2P 10DLC. For more information on US A2P 10DLC, please refer to US A2P 10DLC Documentation.\nPlease disregard this warning if you have been approved for the unlimited tier via the T-Mobile Special Business Review process.\nPlease note that if you have multiple providers sending registered SMS or MMS to T-Mobile on your behalf, this warning might not be accurate."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You have consumed 50% of your T-Mobile daily message limit for the day."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "No action is required from you.\nTo view the warning and errors in the debugger, please visit the Debugger.\nTo view your daily T-Mobile message limit, please visit Trust Hub - A2P Messaging, select your US A2P brand, and view the details of your TCR trust score (registered customers only).\nTo view your daily T-Mobile usage, please use the Messaging Insights tool."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30026",
+      "code": "30026",
+      "title": "30026: US A2P 10DLC - 70% T-Mobile Daily Message Limit Consumed",
+      "category": "capacite",
+      "source": "https://www.twilio.com/docs/api/errors/30026",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Please note that this daily limit is based on the sum of SMS segments and MMS messages you send to T-Mobile subscribers on a 24-hour basis, and is reset daily at midnight PT. When you hit 100% of your daily message limit, you will start to receive error code 30023 for each subsequent message you send to T-Mobile. Those messages will not be delivered, and you must wait until midnight PT to resume message sending.\nFor more information on T-Mobile daily limit, please refer to T-Mobile daily message limits for long code messaging with A2P 10DLC. For more information on US A2P 10DLC, please refer to US A2P 10DLC Documentation.\nPlease disregard this warning if you have been approved for the unlimited tier via the T-Mobile Special Business Review process.\nPlease note that if you have multiple providers sending registered SMS or MMS to T-Mobile on your behalf, this warning might not be accurate."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You have consumed 70% of your T-Mobile daily message limit for the day."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "No action is required from you.\nTo view the warning and errors in the debugger, please visit here.\nTo view your daily T-Mobile message limit, please visit Trust Hub - A2P Messaging, select your US A2P brand, and view the details of your TCR trust score (registered customers only).\nTo view your daily T-Mobile usage, please use the Messaging Insights tool."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30027",
+      "code": "30027",
+      "title": "30027: US A2P 10DLC - T-Mobile Daily Message Limit Reached",
+      "category": "capacite",
+      "source": "https://www.twilio.com/docs/api/errors/30027",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Please note that this daily limit is based on the sum of SMS segments and MMS messages you send to T-Mobile subscribers on a 24-hour basis, and is reset daily at midnight PT. As you have consumed 100% of your limit, subsequent messages you send to T-Mobile are likely to be filtered. When filtering happens, you will start to receive 30023 error codes and must wait until midnight PT to resume message sending.\nFor more information on T-Mobile daily limit, please refer to T-Mobile daily message limits for long code messaging with A2P 10DLC. For more information on US A2P 10DLC, please refer to US A2P 10DLC Documentation.\nNote: this error may not be accurate for certain customers such as those who have been approved of the unlimited tier via the T-Mobile Special Business Review process, those who run non-profit campaigns, and others."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You have consumed 100% of your T-Mobile daily message limit for the day."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "If you infrequently exceed your T-Mobile daily message limit, you can consider prioritizing messages (e.g., OTP codes over marketing materials).\nIf you frequently exceed your T-Mobile daily message limit, you may be able to increase your daily limit:\nFor unregistered customers, please consider registering in the Twilio Console - Trust Hub.\nFor registered customers, if you need to send more than 200,000 message segments to T-Mobile per day, please consider submitting a Special Business Review.\nOther useful links:\nTo view the warning and errors, please visit the debugger.\nTo view your daily T-Mobile message limit, please visit Trust Hub - A2P Messaging.\nTo view your daily T-Mobile usage, please use the Messaging Insights tool."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30002",
+      "code": "30002",
+      "title": "30002: Account suspended",
+      "category": "compte",
+      "source": "https://www.twilio.com/docs/api/errors/30002",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error means Twilio accepted the message for queueing, but your account was suspended before Twilio could send it. You can also see this error in Messaging status callbacks, the Message resource ErrorCode, and Twilio Console error logs."
+        },
+        {
+          "section": "Possible causes",
+          "content": "Your account balance became negative, you had overdue payments, or auto-recharge wasn't available, which caused the account to be suspended before delivery.\nTwilio suspended the account after detecting activity that violates the Acceptable Use Policy, such as spam, fraudulent traffic, or other prohibited use.\nTwilio suspended the account because it detected suspected fraud, abuse, unusual traffic spikes, or a possible account compromise."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Check recent email notices from Twilio and follow any remediation steps in the suspension notice before retrying messages. If you received a Support notification email, reply directly to that email to speed up review and reactivation.\nReview your billing status. If the account has a negative balance or failed recharge, add funds, resolve overdue payments, or enable or update auto-recharge so the account can return to an active state.\nIf the suspension is related to policy, fraud, or abuse review, stop any traffic that could violate the Acceptable Use Policy, and prepare details about your use case and recent traffic for Support.\nContact Support and include the affected Message SID values so Twilio can review the suspension and confirm next steps for reactivation."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30010",
+      "code": "30010",
+      "title": "30010: Message price exceeds max price",
+      "category": "compte",
+      "source": "https://www.twilio.com/docs/api/errors/30010",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "The error code is obsolete. Find more information in the changelog.\nYou provided the MaxPrice parameter in your API request. MaxPrice will prevent a message from sending if it exceeds the price you specified.\nPlease note that SMS pricing is per-segment. SMS messages longer than 160 characters (or longer than 70 characters, if emojis or special characters are used) will require multiple segments. For a detailed explanation of message segmentation and encoding, see What the Heck is a Segment?."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The message price exceeded the MaxPrice you specified in your API request."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Increase the MaxPrice parameter value in your API requests.\nRemove the MaxPrice parameter from your API requests.\nCheck your message body for any Unicode-only characters such as emojis, glyphs, or curly apostrophes or quotation marks which could cause the message to require additional segments.\nConsider using the Smart Encoding feature of Messaging Services to automatically replace certain Unicode-only characters with standard GSM equivalents."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30037",
+      "code": "30037",
+      "title": "30037: Outbound Messaging Disabled",
+      "category": "compte",
+      "source": "https://www.twilio.com/docs/api/errors/30037",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "You receive this error when the account that submitted the message request is not allowed to send outbound messages. Review the account or subaccount that owns the request before you retry."
+        },
+        {
+          "section": "Possible causes",
+          "content": "Outbound messaging is disabled for the account that submitted the request.\nYou sent the request with credentials for a different account or subaccount than the one you intended to use.\nA suspended account or subaccount is blocking outbound SMS. Suspended main accounts also suspend their subaccounts."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Verify which account or subaccount is making the request. If you send from a subaccount, use that subaccount's Account SID and Auth Token.\nCheck the status of the affected account or subaccount. If you suspended a subaccount, update its Status to active to restore service.\nIf you did not intend to disable outbound messaging, or if the main account is suspended, contact Twilio Support from the affected account to review the restriction and restore service.\nReview the failed message in Messaging Logs or Error Logs so you can confirm which account generated the error before you retry the request or open a support ticket."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30019",
+      "code": "30019",
+      "title": "30019: Content size exceeds carrier limit",
+      "category": "message",
+      "source": "https://www.twilio.com/docs/api/errors/30019",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Message failed because the size of the content associated with the message exceeded carrier limit"
+        },
+        {
+          "section": "Possible causes",
+          "content": "Content size exceeded carrier limit could be caused by too many characters or bytes in the message. UCS-2 encoded messages could have different limitations than GSM encoded messages."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Content size should be within carrier limits.\nMessage size should be within the carrier limits."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30020",
+      "code": "30020",
+      "title": "30020: Internal Failure with Message Scheduling",
+      "category": "message",
+      "source": "https://www.twilio.com/docs/api/errors/30020",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "An internal error has occurred with Message Scheduling that prevented Twilio from processing your request."
+        },
+        {
+          "section": "Possible causes",
+          "content": "Twilio experienced an internal failure while processing the scheduled message."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "If the error persists, contact Twilio Support to help figure out what happened and how to fix it.\nNote the time of the error and what you were trying to do when it occurred."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30021",
+      "code": "30021",
+      "title": "30021: Internal Failure with messaging service orchestrator",
+      "category": "message",
+      "source": "https://www.twilio.com/docs/api/errors/30021",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error indicates that an internal failure occurred in the messaging service orchestrator while Twilio was processing your response."
+        },
+        {
+          "section": "Possible causes",
+          "content": "Twilio's messaging service orchestrator encountered an internal error while processing the message."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Contact support if the error persists so the issue can be investigated further."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30036",
+      "code": "30036",
+      "title": "30036: Validity Period Expired",
+      "category": "message",
+      "source": "https://www.twilio.com/docs/api/errors/30036",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "This error occurs when your outbound message stays in Twilio's queue longer than the configured ValidityPeriod. When the time elapsed since the message was submitted exceeds ValidityPeriod, Twilio does not send the message."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You set ValidityPeriod too low for the message use case.\nThe message waited in the queue longer than expected because you submitted a high volume of messages in a short period of time.\nYour sender throughput or messaging rate limits caused messages to queue longer than the configured ValidityPeriod.\nA ValidityPeriod configured on the message or on the Messaging Service was shorter than the time required for the message to leave Twilio's platform."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Retry the message with a longer ValidityPeriod.\nSet ValidityPeriod to a value that matches how time-sensitive the message is and allows enough time for normal queueing.\nIf you send with a Messaging Service, review the Messaging Service validity period setting in the Console and increase it if needed.\nIf you set ValidityPeriod on individual API requests, confirm the value is appropriate for your traffic pattern and sender throughput.\nReduce queue buildup by sending smaller batches or pacing traffic so your send rate is closer to your available throughput."
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30044",
+      "code": "30044",
+      "title": "30044: Trial Message Length Exceeded",
+      "category": "message",
+      "source": "https://www.twilio.com/docs/api/errors/30044",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "You see this error when you send a message from a Trial account and the message exceeds the segment limit enforced for Trial accounts. SMS messages longer than 160 GSM-7 characters or 70 UCS-2 characters are split into multiple segments, and Trial accounts are subject to a limited number of message segments per message."
+        },
+        {
+          "section": "Possible causes",
+          "content": "The message Body is long enough to be split into multiple SMS segments.\nThe message includes non-GSM-7 characters, which causes UCS-2 encoding and reduces the number of characters available in each segment.\nYou are sending from a Trial account, which has stricter message segment limits than an upgraded account. (help.twilio.com)"
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Shorten the message so it uses fewer SMS segments while you are on a Trial account.\nRemove or replace non-GSM-7 characters when possible so the message can stay within GSM-7 segment limits.\nIf you send through a Messaging Service, turn on Smart Encoding to replace certain hidden Unicode characters with similar GSM-encoded characters.\nUpgrade your account if you need to send longer messages or remove Trial messaging restrictions. (help.twilio.com)"
+        }
+      ]
+    },
+    {
+      "doc_id": "twilio-30045",
+      "code": "30045",
+      "title": "30045: Validity Period is less than zero or greater than maximum allowed",
+      "category": "message",
+      "source": "https://www.twilio.com/docs/api/errors/30045",
+      "sections": [
+        {
+          "section": "Description",
+          "content": "Set the Validity Period to a supported value before you send the message. This warning appears when the value provided in your API request or inherited from a Messaging Service is outside the allowed range. the maximum Validity Period for outbound messages as 36,000 seconds, or 10 hours."
+        },
+        {
+          "section": "Possible causes",
+          "content": "You set ValidityPeriod on the message request to a value outside the supported range for outbound messages. Twilio accepts integer values in seconds and documents a maximum of 36,000 seconds.\nYou send the message with a Messaging Service, and the service-level validityPeriod is configured outside the supported range.\nYou provided the value in a format other than an integer number of seconds."
+        },
+        {
+          "section": "Possible solutions",
+          "content": "Update ValidityPeriod in your API request to an integer number of seconds within the supported range and no higher than 36,000 seconds.\nIf you send through a Messaging Service, review the service configuration and set validityPeriod to an integer from 1 to 36,000 seconds.\nRemove the custom value to use the default Validity Period of 36,000 seconds when that fits your use case."
+        }
+      ]
+    }
+  ]
+}

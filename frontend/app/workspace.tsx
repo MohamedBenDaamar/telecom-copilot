@@ -26,7 +26,7 @@ import { Welcome, CitedText, Elapsed, Metrics, Evidence } from './diagnostic';
 
 type Props = {
   api: string;
-  health: { postgres: boolean; qdrant: boolean } | null;
+  health: { postgres: boolean; qdrant: boolean; worker?: boolean } | null;
   incidents: Incident[];
 };
 const defaults: Options = { top_k: 5, category: '', code: '' };
@@ -75,6 +75,7 @@ export default function Workspace({ api, health, incidents }: Props) {
     ['API', !!health],
     ['PostgreSQL', health?.postgres],
     ['Qdrant', health?.qdrant],
+    ...(health?.worker === undefined ? [] : [['MLX', health.worker] as const]),
   ] as const;
   const ready = states.every(([, ok]) => ok);
   function openSession(id: string) {
@@ -226,7 +227,7 @@ export default function Workspace({ api, health, incidents }: Props) {
           </div>
           <button aria-expanded={services} onClick={() => setServices(!services)}>
             <i className={ready ? 'ok' : ''} />
-            {ready ? 'API et bases en ligne' : 'Services dégradés'}
+            {ready ? (health?.worker ? 'Services en ligne' : 'API et bases en ligne') : 'Services dégradés'}
             <ChevronDown className="ml-auto" size={16} />
           </button>
         </div>

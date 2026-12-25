@@ -6,6 +6,7 @@ import os
 import sys
 import time
 from contextlib import suppress
+from pathlib import Path
 from uuid import UUID
 from itertools import zip_longest
 
@@ -66,7 +67,8 @@ async def infer(chat: ChatRequest) -> Answer:
     from scripts.m4_grounded_eval import answer_trace
 
     started = time.perf_counter()
-    snapshot = json.loads((CACHE / "twilio.json").read_text())["documents"]
+    source = Path(os.environ.get("CHAT_SNAPSHOT", CACHE / "twilio.json"))
+    snapshot = json.loads(source.read_text(encoding="utf-8"))["documents"]
     sections = {
         (doc["source"], s["section"]): s["content"] for doc in snapshot for s in doc["sections"]
     }
@@ -165,6 +167,10 @@ async def serve_client(reader, writer, slots):
     request_id = None
     try:
         data = json.loads(await asyncio.wait_for(reader.readline(), timeout=10))
+        if data == {"probe": "ready"}:
+            writer.write(os.getenv("CHAT_COLLECTION", "").encode() + b"\n")
+            await writer.drain()
+            return
         request_id = UUID(data["request_id"])
         chat = ChatRequest.model_validate(data["chat"])
         payload = chat.model_dump_json().encode() + b"\n"
@@ -198,10 +204,11 @@ async def serve_client(reader, writer, slots):
 
 async def serve():
     slots = asyncio.Semaphore(2)
+    port = int(os.getenv("CHAT_WORKER_PORT", "8768"))
     server = await asyncio.start_server(
-        lambda reader, writer: serve_client(reader, writer, slots), "127.0.0.1", 8768
+        lambda reader, writer: serve_client(reader, writer, slots), "127.0.0.1", port
     )
-    print("Chat worker listening on 127.0.0.1:8768", flush=True)
+    print(f"Chat worker listening on 127.0.0.1:{port}", flush=True)
     async with server:
         await server.serve_forever()
 

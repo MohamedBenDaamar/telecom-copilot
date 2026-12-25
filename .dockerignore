@@ -23,3 +23,8 @@
 !data/retrieval_eval.json
 !requirements.ingest.txt
 !Dockerfile.ingest
+!Dockerfile.production
+!requirements.prod-index.txt
+!scripts/production.py
+!deployment/
+!deployment/twilio.json
