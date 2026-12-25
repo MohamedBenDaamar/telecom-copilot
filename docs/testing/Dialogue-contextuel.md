@@ -56,3 +56,13 @@ Sur un Mac avec Docker Desktop, uv, Python 3.12, les dépendances natives en cac
 Dans un second terminal, avec les dépendances de développement, lancer `python -m scripts.check_dialogue --port 18000 --live data/cache/dialogue-01.jsonl`. Choisir un nom neuf pour chaque campagne. Les 46 demandes d’audit ont chacune une session. Douze conversations réservées ajoutent trois tours chacune. Les 82 demandes peuvent prendre plusieurs dizaines de minutes. Seuls les textes et les UUID sont envoyés. Le contrôle de restauration compare les identifiants, le texte et les citations après chaque requête. Une restauration réussie ne démontre pas la qualité du contenu.
 
 Examiner les refus, les formulations inconnues, les corrections de sujet, la conservation des conditions, les preuves manquantes, les temps à froid et à chaud. Vérifier séparément les quatre suggestions, l’arrêt effectif, le redémarrage, les deux largeurs d’écran et les pannes. Les 632 contrôles structurels ne permettent de conclure ni sur les seuils de compréhension du plan, ni sur la fidélité Ragas, ni sur le délai de 800 ms. Le jeu humain, la répétition et la remise restent ouverts. Maintenir les supports de soutenance sur la version précédemment démontrée jusqu’à validation native.
+
+## Régression constatée pendant le premier essai utilisateur
+
+Le 25 décembre, trois demandes libres de catalogue ont reçu une demande de précision identique après 12 à 16 secondes. La comparaison suivie de contrôles a été interprétée comme un volume. Les tests de consultation exacte à eux seuls ne couvraient aucun de ces chemins.
+
+Plan de correction avant modification du moteur
+
+1. Séparer la navigation documentaire de la génération de diagnostics. Mesurer une sélection sémantique avec E5 local sur les demandes de catalogue, les relances et des contre-exemples. N’enregistrer aucun texte de réponse par question.
+2. Déduire les quantités de leurs unités ou du contexte numérique explicite. Empêcher une annotation erronée du modèle de faire disparaître des codes de comparaison. Conserver le contrôle des actions et des filtres.
+3. Rejouer les saisies utilisateur par le véritable point d’entrée du moteur, puis contrôler la sélection hybride des deux codes et des deux vérifications. Distinguer les décisions, les preuves retrouvées et la qualité de la génération native.
