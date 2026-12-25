@@ -1,5 +1,9 @@
 # État de coordination
 
+## Évaluation technique sur la base de M8
+
+[Revue et mesures](testing/M4-evaluation.md) · [Annotations](review/M4-diagnostic.csv) · [Grille vierge de relecture humaine](review/M4-saisie.csv). Le rejeu hors ligne de la sélection ne déclenche aucune nouvelle inférence Qwen. Les 30 décisions humaines restent en attente, aucun score officiel Ragas n’est publié. Les critères M4 restent ouverts. Conserver les traces de confirmation et les reçus M6 et M8.
+
 ## M8 · Déploiement hybride vérifié sur Mac Apple Silicon
 
 25 décembre 2026 · La revue indépendante locale de M7 a réussi. Branche `feat/m8-production-deployment` issue de `3f99bdf`. [Plan](planning/Plan-M8.md) · [Recette](testing/M8.md) · [Chapitre 9](report/chapters/09-deploiement.md)

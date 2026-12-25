@@ -1,5 +1,14 @@
 # 5. Évaluation et génération fondée
 
+## Analyse complémentaire après déploiement
+
+La [revue technique des 120 essais historiques](../../testing/M4-evaluation.md) distingue les réponses complètes des réponses partielles et des affirmations à corriger. Sur les 27 demandes traitables, A obtient 5 réponses jugées complètes, B et C en obtiennent chacun 8 et S en obtient 11. Cette appréciation assistée par modèle porte sur la campagne de développement antérieure aux corrections de la conversation. Elle ne constitue ni une décision humaine ni un score Ragas.
+
+Le rejeu sur CPU du sélecteur de production retrouve tous les codes attendus pour les 27 questions. Les cinq premiers passages contiennent 46 des 51 extraits de référence. Après réduction du contexte, il reste 36 extraits intacts. Une phrase courte peut rester suffisante. En revanche, pour SMS-09, le modèle reçoit une consigne sur Lookup à la place du contrôle demandé dans les journaux. Ce cas justifie de mesurer séparément la récupération et la préparation du contexte.
+
+La [confirmation des quatre suggestions](../../testing/M6-starters.md) comporte 12 envois et 33 citations vérifiées. La suggestion sur 30007 reçoit une explication exacte du filtrage, mais le contrôle de conformité proposé ne répond que partiellement à la demande de confirmation pour un SMS précis. Le délai médian de 16,91 s dépasse le repère de 800 ms. La [recette M8](../../testing/M8.md) reproduit la comparaison entre 30003 et 30007 en 15,80 s avec quatre citations.
+
+
 ## Résultats de confirmation après audit des références
 
 Sur les cinq premiers résultats, le classement par section S retrouve onze extraits supplémentaires sur les 51 extraits proposés par rapport à la fusion RRF seule B. Les deux modes retiennent chacun 18 réponses sur les 27 questions traitables. Quatre réponses gagnées avec S compensent quatre autres refus. Le délai médian de réponse complète de S dépasse celui de B de 669 ms sur cette exécution. Le choix par défaut reste B. Les quatre modes ont déclenché une abstention sur les trois demandes hors périmètre. Aucune des trente décisions humaines n’est acquise. [Fiche par question](../../testing/M4.md) · [Table de relecture](../../review/M4-golden-review.md)

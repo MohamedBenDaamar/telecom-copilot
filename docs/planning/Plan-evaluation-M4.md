@@ -1,0 +1,6 @@
+# Évaluation documentaire de TelecomCopilot
+
+1. Figer les références candidates de la campagne de confirmation et les résultats des modes A, B, C et S. Contrôler les citations et les passages dans l’instantané livré avec M8. Conserver les abstentions au dénominateur.
+2. Examiner chaque réponse distincte sans sélectionner les meilleurs essais. Distinguer trois issues dans cette revue technique assistée par modèle. Une réponse complète traite chaque partie demandée et respecte les conditions de ses citations. Une réponse partielle laisse une partie sans réponse ou reste trop vague. Une réponse à corriger présente au moins une affirmation sans appui suffisant, modifie une condition ou contredit la fiche. La forme française seule ne déclasse pas le contenu. Une abstention reste une catégorie distincte.
+3. Séparer les mesures des quatre suggestions répétées de M6 et l’essai de production M8 des résultats historiques. Mesurer les différences entre présence du bon code, présence de l’extrait et réponse utile.
+4. Produire les résultats détaillés et les joindre au chapitre 5. Refaire les tests isolés et vérifier les limites de publication. Les décisions de relecture humaine et les mesures Ragas officielles restent distinctes de ce diagnostic.
