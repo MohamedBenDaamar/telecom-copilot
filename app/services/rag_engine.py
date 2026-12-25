@@ -52,7 +52,7 @@ async def rank(query, hits, codes, preferred, limit, model):
                 continue
             # Prefer the beginning of a section for broad definitions and first checks.
             candidates = ordered
-            if section and (len(codes) > 1 or preferred == ("Description",)):
+            if section and (len(codes) > 1 or "Description" in preferred):
                 candidates = sorted(ordered, key=lambda hit: hit["payload"]["offset"] != 0)
             match = next(
                 (

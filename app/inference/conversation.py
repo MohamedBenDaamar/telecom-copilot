@@ -8,6 +8,32 @@ from app.generation import NativeInstruct, ERROR_CODE, CITATION, sentences
 from app.prompts.conversation import DIAGNOSIS
 
 
+# Translation terminology is independent of the incident and the reference dataset.
+FRENCH_TERMS = {
+    "sender type": "type d’expéditeur",
+    "sender": "expéditeur",
+    "recipient": "destinataire",
+    "carrier": "opérateur",
+    "handset": "téléphone du destinataire",
+}
+
+
+def reversed_role(claim, cited):
+    source = " ".join(item.content for item in cited)
+    sender = re.search(r"\bsenders?\b", source, re.I)
+    recipient = re.search(r"\b(?:recipients?|handsets?)\b", source, re.I)
+    says_sender = re.search(r"\b(?:senders?|exp[ée]diteurs?|[ée]metteurs?)\b", claim, re.I)
+    says_recipient = re.search(r"\b(?:recipients?|destinataires?)\b", claim, re.I)
+    if re.search(r"\bsender type\b", source, re.I) and re.search(
+        r"\b(?:recipient type|type (?:de |du |d[’'])destinataire)\b", claim, re.I
+    ):
+        return True
+    return bool(
+        (sender and not recipient and says_recipient and not says_sender)
+        or (recipient and not sender and says_sender and not says_recipient)
+    )
+
+
 class ConversationalModel(NativeInstruct):
     history: tuple = ()
     topic = "specific"
@@ -15,8 +41,8 @@ class ConversationalModel(NativeInstruct):
 
     def generate_with_timings(self, question, evidence, *, repair_reason=None, guidance=""):
         codes = list(dict.fromkeys(ERROR_CODE.findall(question)))
-        if (codes and self.topic == "meaning") or (
-            len(codes) > 1 and self.topic in ("both", "check")
+        if (codes and self.topic in ("meaning", "both")) or (
+            len(codes) > 1 and self.topic == "check"
         ):
             return self.from_sections(question, evidence, codes, repair_reason)
         data = dict(
@@ -43,6 +69,11 @@ class ConversationalModel(NativeInstruct):
             return "English" if detect(question) == "en" else "French"
         except LangDetectException:
             return "French"
+
+    def supports(self, question, claim, cited):
+        if reversed_role(claim, cited):
+            return False
+        return super().supports(question, claim, cited)
 
     def complete_comparison(self, question, answer):
         """Judge all requested facets together after individual entailment checks."""
@@ -125,12 +156,18 @@ class ConversationalModel(NativeInstruct):
                     "Output ONE sentence. Preserve alternatives, conditions and exact product names. "
                     "No extra facts, headings, codes, citations or commentary."
                 )
+                data = {"code": code, "excerpt": excerpt}
                 if language == "French":
+                    terms = {
+                        key: value for key, value in FRENCH_TERMS.items() if key in excerpt.lower()
+                    }
+                    if terms:
+                        data["terminologie"] = terms
                     instruction += (
                         " Rédigez en français naturel et soigné. Vérifiez le genre des noms, "
                         "les accords et les infinitifs. Pour les consignes, employez directement "
                         "l’impératif à la deuxième personne du pluriel, sans formule de politesse. "
-                        "Traduisez carrier par opérateur et handset par téléphone du destinataire."
+                        "Respectez la terminologie fournie. Ne confondez jamais la personne qui envoie et celle qui reçoit."
                     )
                 if repair_reason:
                     instruction += " Use a concise literal translation."
@@ -139,7 +176,7 @@ class ConversationalModel(NativeInstruct):
                 if emit:
                     emit(("\n" if parts else "") + f"{code} — ")
                 raw, token, _ = self.complete(
-                    json.dumps(dict(code=code, excerpt=excerpt), ensure_ascii=False),
+                    json.dumps(data, ensure_ascii=False),
                     112,
                     instruction,
                     emit=emit,
@@ -154,5 +191,15 @@ class ConversationalModel(NativeInstruct):
                     or "[ABSTAIN]" in raw.upper()
                 ):
                     return "[ABSTAIN]", first, (time.perf_counter() - start) * 1000
+                if language == "French":
+                    raw = re.sub(r"\b([Cc])et erreur\b", r"\1ette erreur", raw)
+                    if "numeric sender" in excerpt.lower():
+                        raw = re.sub(
+                            r"\b(expéditeurs?) numérisé(s?)\b", r"\1 numérique\2", raw, flags=re.I
+                        )
+                    if "carrier" in excerpt.lower():
+                        raw = re.sub(r"\bce carrier\b", "cet opérateur", raw)
+                        raw = re.sub(r"\ble carrier\b", "l’opérateur", raw)
+                        raw = re.sub(r"\bcarrier(s?)\b", r"opérateur\1", raw)
                 parts.append(self.cite_phrase(f"{code} — {raw.strip()}", item, code))
         return "\n".join(parts), first, (time.perf_counter() - start) * 1000

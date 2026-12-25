@@ -45,9 +45,9 @@ def select_tool(chat: WorkerRequest, model) -> tuple[Plan, Route]:
         and plan.topic == "specific"
     ):
         plan = plan.model_copy(update={"topic": "meaning"})
-    if route.tool == "diagnose" and len(route.codes) > 1:
+    if route.tool == "diagnose" and route.codes:
         facets = preferred_sections(chat.prompt)
         if len(facets) == 2:
-            plan = plan.model_copy(update={"topic": "both"})
-            route = resolve(chat, plan.model_copy(update={"tool": "diagnose"}), chat.history)
+            plan = plan.model_copy(update={"tool": "diagnose", "topic": "both"})
+            route = resolve(chat, plan, chat.history)
     return plan, route

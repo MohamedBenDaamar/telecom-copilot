@@ -214,3 +214,92 @@ def test_ordinal_is_bound_to_visible_page_when_model_omits_it():
     )
     assert list_position("Quelle est la première vérification ?") is None
     assert list_position("Compare the first and the second.") is None
+
+
+@pytest.mark.asyncio
+async def test_catalogue_questions_reserve_meaning_and_checks_under_adverse_ranking():
+    from app.catalogue import catalogue
+    from app.services.orchestrator import select_tool
+    from app.services.rag_engine import rank
+
+    model = Mock(last_finish_reason="stop")
+    model.complete.return_value = ('{"tool":"lookup","topic":"meaning"}', 1, 1)
+    registry = verified_passages()
+    for code in catalogue():
+        prompt = f"Que signifie le code {code} et quelles vérifications sont documentées ?"
+        plan, route = select_tool(WorkerRequest(prompt=prompt), model)
+        assert route.codes == [code] and route.tool == "diagnose"
+        assert plan.topic == "both"
+        assert select_tool(WorkerRequest(prompt=prompt, top_k=1), model)[1].reason == "budget"
+        hits = [
+            dict(id=pid, payload=p, dense_score=0.5, bm25_score=1, rrf_score=0.02)
+            for pid, p in registry.items()
+            if p["code"] == code
+        ]
+        scorer = Mock()
+        scorer.score.return_value = [h["payload"]["offset"] for h in hits[:20]]
+        sections = ("Possible solutions", "Description")
+        evidence, trace = await rank(prompt, hits, [code], sections, 2, scorer)
+        assert {e.section for e in evidence} == set(sections)
+        assert all(e.offset == 0 for e in evidence), code
+        assert sum(bool(r["selected"]) for r in trace) == 2
+
+
+@pytest.mark.parametrize("accept", [True, False])
+def test_single_code_check_is_cited_and_still_needs_support(accept):
+    import json
+    from app.generation import Evidence
+    from app.services.rag_engine import generate
+
+    question = "Que signifie le code 30024 et quelles vérifications sont documentées ?"
+    evidence = []
+    for pid, p in verified_passages().items():
+        if p["code"] == "30024" and p["section"] != "Possible causes" and p["offset"] == 0:
+            evidence.append(Evidence.from_hit(dict(id=pid, payload=p), len(evidence) + 1))
+    model = object.__new__(ConversationalModel)
+    model.topic = "both"
+    model.last_finish_reason = "stop"
+    excerpts = []
+
+    def complete(data, limit, system=None, *, emit=None):
+        if system is None:
+            return ("YES" if accept else "NO"), 1, 2
+        item = json.loads(data)
+        excerpts.append(item["excerpt"])
+        if "direct instruction" in system:
+            assert item["excerpt"].startswith("Confirm which sender type")
+            assert item["excerpt"].endswith("production traffic.")
+            return "Vérifiez le type d’expéditeur et terminez son enregistrement.", 1, 2
+        assert "pre-registered numeric sender" in item["excerpt"]
+        return "Cet erreur indique que l’expéditeur numérisé est inactif chez ce carrier.", 1, 2
+
+    model.complete = complete
+    result, *_ = generate(question, evidence, model, True, True)
+    if accept:
+        assert result.status == "answered" and len(excerpts) == 2
+        assert "Cette erreur" in result.answer and "expéditeur numérique" in result.answer
+        assert "ce opérateur" not in result.answer
+        assert {c["section"] for c in result.citations} == {"Description", "Possible solutions"}
+    else:
+        assert result.abstention_reason == "unsupported_claim" and not result.citations
+
+
+@pytest.mark.parametrize(
+    "source,claim",
+    [
+        (
+            "Confirm which sender type you use for this destination.",
+            "Vérifiez le type de destinataire.",
+        ),
+        ("Verify the recipient.", "Vérifiez l’expéditeur."),
+        (
+            "Confirm the sender type and contact the recipient.",
+            "Vérifiez le type du destinataire et contactez l’expéditeur.",
+        ),
+    ],
+)
+def test_sender_recipient_reversal_is_rejected_before_model_grading(source, claim):
+    model = object.__new__(ConversationalModel)
+    model.complete = Mock()
+    assert not model.supports("Quel contrôle ?", claim, [Mock(content=source)])
+    model.complete.assert_not_called()
