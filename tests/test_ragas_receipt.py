@@ -15,14 +15,22 @@ BLIND = ROOT / "docs/benchmarks/v2-reviewed-blind.json"
 SCORES = ROOT / "docs/benchmarks/v2-reviewed-ragas.json"
 
 
-def test_blind_dialogue_population_and_evidence():
+@pytest.mark.parametrize(
+    "prefix, answered, gaps, passages, citations",
+    [
+        ("v2-reviewed", 13, ["SMS-14"], 124, 21),
+        ("claims", 17, [], 78, 29),
+    ],
+)
+def test_blind_dialogue_population_and_evidence(prefix, answered, gaps, passages, citations):
+    blind = BLIND.with_name(f"{prefix}-blind.json")
     cases = load_reviewed_golden(ROOT / "data/benchmark_golden.json")
-    rows, outcomes = load_traces(BLIND, cases)
+    rows, outcomes = load_traces(blind, cases)
     assert len(cases) == len(rows) == 27
-    assert len(outcomes["answered"]) == 13 and len(outcomes["missed"]) == 14
-    assert outcomes["no_retrieval"] == ["SMS-14"]
+    assert len(outcomes["answered"]) == answered and len(outcomes["missed"]) == 27 - answered
+    assert outcomes.get("no_retrieval", []) == gaps
     registry = verified_passages()
-    traces = json.loads(BLIND.read_text())["traces"]
+    traces = json.loads(blind.read_text())["traces"]
     for source in traces:
         assert len(source["contexts"]) == len(source["evidence"]) == source["retrieved"]
         assert bool(source["retrieved"]) == (source["status"] != "guidance")
@@ -30,25 +38,27 @@ def test_blind_dialogue_population_and_evidence():
             registered = registry[item["passage_id"]]
             for field in ("code", "source", "title", "section", "content"):
                 assert item[field] == registered[field]
-    assert sum(len(t["evidence"]) for t in traces) == 124
-    assert sum(len(t["citations"]) for t in traces) == 21
+    assert sum(len(t["evidence"]) for t in traces) == passages
+    assert sum(len(t["citations"]) for t in traces) == citations
 
 
-def test_local_scores_binding_and_denominators():
-    doc = json.loads(SCORES.read_text())
-    assert doc["trace_receipt_sha256"] == hashlib.sha256(BLIND.read_bytes()).hexdigest()
+@pytest.mark.parametrize("prefix", ["v2-reviewed", "claims"])
+def test_local_scores_binding_and_denominators(prefix):
+    blind = BLIND.with_name(f"{prefix}-blind.json")
+    doc = json.loads(SCORES.with_name(f"{prefix}-ragas.json").read_text())
+    assert doc["trace_receipt_sha256"] == hashlib.sha256(blind.read_bytes()).hexdigest()
     assert doc["ragas_version"] == "0.2.15"
     assert doc["inference"] == "local_only"
     assert doc["llm_model"] == "mlx-community/Qwen2.5-3B-Instruct-4bit"
     assert doc["embedding_model"] == "Xenova/multilingual-e5-small"
-    traces = json.loads(BLIND.read_text())["traces"]
+    traces = json.loads(blind.read_text())["traces"]
     ids = {t["id"] for t in traces}
     responses = {t["id"] for t in traces if t["status"] == "answered"}
     retrievals = {t["id"] for t in traces if t["retrieved"] > 0}
     assert set(doc["scores"]) == ids
     assert set(doc["outcomes"]["answered"]) == responses
     assert set(doc["outcomes"]["missed"]) == ids - responses
-    assert set(doc["outcomes"]["no_retrieval"]) == ids - retrievals
+    assert set(doc["outcomes"].get("no_retrieval", [])) == ids - retrievals
     assert doc["answerable_count"] == len(ids)
     assert doc["answerable_coverage"] == pytest.approx(len(responses) / len(ids))
     populations = {

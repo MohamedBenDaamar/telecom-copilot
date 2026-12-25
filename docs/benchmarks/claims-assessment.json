@@ -1,0 +1,200 @@
+{
+  "method": "Independent model review, blind to Ragas scores and gold references. No human judgments or replacement metrics.",
+  "rubric": {
+    "support": "Material assertions supported by cited text or title",
+    "usefulness": "All requested facets addressed accurately",
+    "evidence_sufficient": "Selected passages support a useful answer"
+  },
+  "trace_sha256": "bd8c7a0f4c3bfa51c6c0a196e91c48eb1ad2e9bace4424eb7f35c64cdda1793a",
+  "rows": [
+    {
+      "id": "SMS-01",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "L’indisponibilité du téléphone sur le réseau de l’opérateur reprend exactement le diagnostic de [C1]."
+    },
+    {
+      "id": "SMS-02",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le destinataire peut vérifier l’alimentation [C2], le rattachement au réseau habituel [C4] et la réception d’un SMS hors Twilio [C5]."
+    },
+    {
+      "id": "SMS-03",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le test avec un expéditeur extérieur à Twilio correspond à la procédure décrite en [C2]."
+    },
+    {
+      "id": "SMS-04",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le conditionnel « pourrait » restitue la nuance de [C1]. La disparition du numéro reste une hypothèse."
+    },
+    {
+      "id": "SMS-05",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "no",
+      "reason": "Le fragment [C1] évoque une ligne fixe et un incident opérateur sans donner de format de numéro."
+    },
+    {
+      "id": "SMS-06",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "no",
+      "reason": "Les causes listées en [C1] et [C2] ne disent rien sur la longueur du SMS ni sur l’intérêt de la réduire."
+    },
+    {
+      "id": "SMS-07",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "yes",
+      "reason": "Le cas du numéro court qui ne permet pas de joindre l’opérateur [C2] suffit à écarter toute certitude sur le type de ligne."
+    },
+    {
+      "id": "SMS-08",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Malgré la répétition, la consigne de ne pas renvoyer le même SMS à une ligne fixe est explicite en [C1] et [C3]."
+    },
+    {
+      "id": "SMS-09",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "yes",
+      "reason": "Les journaux de messagerie, le champ ErrorCode de la ressource Message et les requêtes StatusCallback figurent en [C3]. Le suivi des récidives est détaillé en [C1]."
+    },
+    {
+      "id": "SMS-10",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "La réponse conserve les deux origines possibles du filtrage mentionnées en [C1], Twilio et l’opérateur."
+    },
+    {
+      "id": "SMS-11",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "yes",
+      "reason": "Twilio peut lui-même filtrer le message [C1] [C5]. Le seul constat du filtrage ne permet donc pas de désigner l’opérateur."
+    },
+    {
+      "id": "SMS-12",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le nombre minimal de trois SID, le statut non livré, le code 30007 et le recours au support correspondent à [C2]."
+    },
+    {
+      "id": "SMS-13",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le mobile injoignable [C2] appelle un contrôle de l’alimentation et du signal [C1]. Le filtrage [C3] appelle un examen de la conformité [C4]."
+    },
+    {
+      "id": "SMS-14",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "yes",
+      "reason": "On peut distinguer un numéro inconnu ou disparu [C2] d’une ligne fixe généralement incapable de recevoir les SMS [C1], sans attribuer une cause unique à chaque code."
+    },
+    {
+      "id": "SMS-15",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le contrôle du format E.164 et de l’indicatif pour 30005 [C2] se distingue bien de la vérification des règles de messagerie pour 30007 [C1]."
+    },
+    {
+      "id": "SMS-16",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "L’échec générique faute de détails [C1] et les éléments à inspecter dans les journaux [C3] répondent aux deux volets."
+    },
+    {
+      "id": "SMS-17",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "partial",
+      "reason": "Les rafales de MMS en période de saturation sont identifiables en [C1], mais aucune méthode de répartition des envois n’est décrite."
+    },
+    {
+      "id": "SMS-18",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "yes",
+      "reason": "Le passage [C1] indique de revoir le contenu au regard de la politique de messagerie et de rechercher les formulations interdites ou à risque."
+    },
+    {
+      "id": "SMS-19",
+      "support": "full",
+      "usefulness": "partial",
+      "evidence_sufficient": "yes",
+      "reason": "La détection du code à usage unique et les options du compte d’essai sont étayées [C1] [C2]. La réponse omet le masquage du code et le classement du message en échec [C1]."
+    },
+    {
+      "id": "SMS-20",
+      "support": "full",
+      "usefulness": "partial",
+      "evidence_sufficient": "yes",
+      "reason": "L’obligation de préenregistrement est bien citée. La réponse omet que Twilio ne trouve aucun identifiant enregistré pour cet expéditeur dans le pays concerné [C1]."
+    },
+    {
+      "id": "SMS-21",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "partial",
+      "reason": "Le titre de [C1] identifie un problème d’activation de l’expéditeur numérique. L’extrait détaille surtout la vérification des numéros gratuits aux États-Unis et au Canada et laisse les autres cas en suspens."
+    },
+    {
+      "id": "SMS-22",
+      "support": "full",
+      "usefulness": "partial",
+      "evidence_sufficient": "partial",
+      "reason": "Queue Insights [C5] et les débits par expéditeur [C2] sont exacts. Ni la réponse ni les extraits ne précisent comment répartir les envois."
+    },
+    {
+      "id": "SMS-23",
+      "support": "full",
+      "usefulness": "partial",
+      "evidence_sufficient": "partial",
+      "reason": "Le dépassement du débit de campagne est expliqué [C1]. La réponse omet le cas individuel et l’extrait s’interrompt juste après « to the same »."
+    },
+    {
+      "id": "SMS-24",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "L’ordre des événements est fidèle à [C1]. Twilio accepte le message en file, puis le compte est suspendu avant l’envoi."
+    },
+    {
+      "id": "SMS-25",
+      "support": "full",
+      "usefulness": "partial",
+      "evidence_sufficient": "yes",
+      "reason": "L’obsolescence et les caractères Unicode sont étayés [C4] [C3]. La réponse se coupe et omet que le prix dépassait le plafond MaxPrice [C4], notamment en cas de segments supplémentaires [C2]."
+    },
+    {
+      "id": "SMS-26",
+      "support": null,
+      "usefulness": null,
+      "evidence_sufficient": "yes",
+      "reason": "La limite de l’opérateur [C2] peut se vérifier en caractères ou en octets, avec des seuils potentiellement différents en UCS-2 et en GSM [C3]."
+    },
+    {
+      "id": "SMS-27",
+      "support": "full",
+      "usefulness": "full",
+      "evidence_sufficient": "yes",
+      "reason": "Le diagnostic de panne interne de la planification [C2] est suivi des deux éléments demandés par le support, l’heure et l’action tentée [C1]."
+    }
+  ]
+}

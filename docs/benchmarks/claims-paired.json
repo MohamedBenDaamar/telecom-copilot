@@ -1,0 +1,43 @@
+{
+  "questions": 27,
+  "answered": [
+    13,
+    17
+  ],
+  "recovered": [
+    "SMS-02",
+    "SMS-03",
+    "SMS-08",
+    "SMS-12",
+    "SMS-22"
+  ],
+  "lost": [
+    "SMS-09"
+  ],
+  "paired": {
+    "context_precision": {
+      "n": 26,
+      "before": 0.3346153845957452,
+      "after": 0.3346153845857692,
+      "difference": -9.975966633964854e-12
+    },
+    "context_recall": {
+      "n": 26,
+      "before": 0.8794871794871795,
+      "after": 0.9051282051282052,
+      "difference": 0.025641025641025644
+    },
+    "faithfulness": {
+      "n": 12,
+      "before": 0.4791666666666667,
+      "after": 0.4166666666666667,
+      "difference": -0.0625
+    },
+    "answer_relevancy": {
+      "n": 12,
+      "before": 0.20343553639582612,
+      "after": 0.2009492140319098,
+      "difference": -0.0024863223639163268
+    }
+  }
+}

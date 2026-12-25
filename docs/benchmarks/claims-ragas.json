@@ -1,0 +1,211 @@
+{
+  "ragas_version": "0.2.15",
+  "llm_model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "embedding_model": "Xenova/multilingual-e5-small",
+  "inference": "local_only",
+  "trace_receipt_sha256": "bd8c7a0f4c3bfa51c6c0a196e91c48eb1ad2e9bace4424eb7f35c64cdda1793a",
+  "scores": {
+    "SMS-01": {
+      "context_precision": 0.9999999999,
+      "context_recall": 0.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-02": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.8449157263344763
+    },
+    "SMS-03": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-04": {
+      "context_precision": 0.0,
+      "context_recall": 0.5,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-05": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-06": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-07": {
+      "context_precision": 0.49999999995,
+      "context_recall": 0.8333333333333334
+    },
+    "SMS-08": {
+      "context_precision": 0.0,
+      "context_recall": 0.2,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.8514804069193315
+    },
+    "SMS-09": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-10": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-11": {
+      "context_precision": 0.19999999998,
+      "context_recall": 1.0
+    },
+    "SMS-12": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8473576978488792
+    },
+    "SMS-13": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.8301334363045304
+    },
+    "SMS-14": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-15": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.7875779920181962
+    },
+    "SMS-16": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-17": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    "SMS-18": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    "SMS-19": {
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-20": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.793679140060191
+    },
+    "SMS-21": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-22": {
+      "context_precision": 0.0,
+      "context_recall": 0.5,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.7948822762071851
+    },
+    "SMS-23": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-24": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-25": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-26": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-27": {
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    }
+  },
+  "metrics": {
+    "context_precision": {
+      "scored": 27,
+      "eligible": 27,
+      "mean": 0.3222222221937037
+    },
+    "context_recall": {
+      "scored": 27,
+      "eligible": 27,
+      "mean": 0.908641975308642
+    },
+    "faithfulness": {
+      "scored": 17,
+      "eligible": 17,
+      "mean": 0.35294117647058826
+    },
+    "answer_relevancy": {
+      "scored": 17,
+      "eligible": 17,
+      "mean": 0.33823686327604646
+    }
+  },
+  "outcomes": {
+    "answered": [
+      "SMS-01",
+      "SMS-02",
+      "SMS-03",
+      "SMS-04",
+      "SMS-08",
+      "SMS-10",
+      "SMS-12",
+      "SMS-13",
+      "SMS-15",
+      "SMS-16",
+      "SMS-19",
+      "SMS-20",
+      "SMS-22",
+      "SMS-23",
+      "SMS-24",
+      "SMS-25",
+      "SMS-27"
+    ],
+    "missed": [
+      "SMS-05",
+      "SMS-06",
+      "SMS-07",
+      "SMS-09",
+      "SMS-11",
+      "SMS-14",
+      "SMS-17",
+      "SMS-18",
+      "SMS-21",
+      "SMS-26"
+    ],
+    "correct_abstention": [],
+    "false_answer": []
+  },
+  "answerable_count": 27,
+  "answerable_coverage": 0.6296296296296297,
+  "missing_scores": {}
+}
