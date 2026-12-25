@@ -3,7 +3,7 @@
 import json
 import sqlite3
 from contextlib import closing
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,9 @@ def snapshot(path, expected=None, body=None):
 
 
 class Review(BaseHTTPRequestHandler):
+    # Browsers may open a spare connection before requesting the page.
+    timeout = 10
+
     def respond(self, status, body, content_type="text/plain"):
         data = str(body).encode()
         self.send_response(status)
@@ -78,6 +81,15 @@ class Review(BaseHTTPRequestHandler):
             self.respond(409, "")
 
 
+def review_server(*, bind_and_activate=True):
+    return ThreadingHTTPServer(("127.0.0.1", 18771), Review, bind_and_activate=bind_and_activate)
+
+
 if __name__ == "__main__":
-    print(f"http://{HOST}/", flush=True)
-    HTTPServer(("127.0.0.1", 18771), Review).serve_forever()
+    with review_server() as server:
+        snapshot(DB)
+        print(f"Relecture prête sur http://{HOST}/", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
