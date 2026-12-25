@@ -1,9 +1,13 @@
 import unittest
 
+from unittest.mock import patch
+
 from app.generation import (
     ExtractiveGenerator,
     GroundedAnswerGenerator,
+    NativeInstruct,
     build_prompt,
+    complete_context,
     evidence_from_hits,
 )
 
@@ -26,8 +30,8 @@ class GroundedGenerationTests(unittest.TestCase):
     def setUp(self):
         self.evidence = evidence_from_hits(
             [
-                hit("p1", "30003", "Le téléphone destinataire est injoignable."),
-                hit("p2", "30007", "Le message a été filtré par Twilio ou un opérateur."),
+                hit("p1", "30003", "Le mobile est injoignable. The mobile is unreachable."),
+                hit("p2", "30007", "Le message peut être filtré."),
             ]
         )
 
@@ -39,8 +43,10 @@ class GroundedGenerationTests(unittest.TestCase):
 
     def test_answer_returns_citations_for_multiple_sources(self):
         answer = GroundedAnswerGenerator(
-            lambda prompt: "Le mobile est injoignable [C1]. Le message peut être filtré [C2]."
-        ).answer("Comparer les incidents", self.evidence)
+            lambda prompt: (
+                "Le code 30003 : Le mobile est injoignable [C1]. Le code 30007 : Le message peut être filtré [C2]."
+            )
+        ).answer("Comparer les incidents 30003 et 30007", self.evidence)
         self.assertEqual(answer.status, "answered")
         self.assertEqual([citation["citation_id"] for citation in answer.citations], ["C1", "C2"])
 
@@ -55,13 +61,13 @@ class GroundedGenerationTests(unittest.TestCase):
 
     def test_citation_after_sentence_punctuation_is_valid(self):
         answer = GroundedAnswerGenerator(lambda prompt: "Le mobile est injoignable. [C1]").answer(
-            "Question", self.evidence
+            "Pourquoi le mobile est hors réseau ?", self.evidence
         )
         self.assertEqual(answer.status, "answered")
 
     def test_unknown_citation_abstains(self):
         answer = GroundedAnswerGenerator(lambda prompt: "Réponse [C3].").answer(
-            "Question", self.evidence
+            "Pourquoi le mobile est hors réseau ?", self.evidence
         )
         self.assertEqual(
             (answer.status, answer.abstention_reason), ("abstained", "unknown_citation:C3")
@@ -70,13 +76,13 @@ class GroundedGenerationTests(unittest.TestCase):
     def test_uncited_claim_abstains(self):
         answer = GroundedAnswerGenerator(
             lambda prompt: "Le mobile est injoignable [C1]. Vérifiez le compte."
-        ).answer("Question", self.evidence)
+        ).answer("Pourquoi le mobile est hors réseau ?", self.evidence)
         self.assertEqual(answer.abstention_reason, "uncited_sentence")
 
     def test_code_not_in_evidence_abstains(self):
         answer = GroundedAnswerGenerator(
             lambda prompt: "Le code 30005 est une destination inconnue [C1]."
-        ).answer("Question", self.evidence)
+        ).answer("Pourquoi le mobile est hors réseau ?", self.evidence)
         self.assertEqual(answer.abstention_reason, "code_not_in_evidence")
 
     def test_question_echo_abstains(self):
@@ -88,7 +94,7 @@ class GroundedGenerationTests(unittest.TestCase):
     def test_context_metadata_echo_abstains(self):
         answer = GroundedAnswerGenerator(
             lambda prompt: "[C1] code=30003 titre=Erreur section=Causes"
-        ).answer("Quel est le diagnostic ?", self.evidence)
+        ).answer("Quel est le diagnostic pour 30003 ?", self.evidence)
         self.assertEqual(answer.abstention_reason, "context_echo")
 
     def test_wrong_citation_to_code_mapping_abstains(self):
@@ -107,11 +113,11 @@ class GroundedGenerationTests(unittest.TestCase):
         answer = GroundedAnswerGenerator(
             lambda prompt: "La météo à Tunis sera ensoleillée [C1]."
         ).answer("Quelle météo fera-t-il à Tunis ?", self.evidence)
-        self.assertEqual(answer.abstention_reason, "unsupported_claim")
+        self.assertEqual(answer.abstention_reason, "insufficient_relevance")
 
     def test_unsupported_claim_with_valid_citation_abstains(self):
         answer = GroundedAnswerGenerator(lambda prompt: "Le compte est suspendu [C1].").answer(
-            "Pourquoi le SMS échoue ?", self.evidence
+            "Pourquoi le mobile est hors réseau ?", self.evidence
         )
         self.assertEqual(answer.abstention_reason, "unsupported_claim")
 
@@ -123,3 +129,72 @@ class GroundedGenerationTests(unittest.TestCase):
         self.assertEqual(answer.status, "abstained")
         self.assertEqual(answer.abstention_reason, "no_evidence")
         self.assertEqual(called, [])
+
+    def test_overlapping_but_contradictory_claim(self):
+        result = GroundedAnswerGenerator(lambda _: "Le mobile est joignable [C1].").answer(
+            "Pourquoi le mobile est hors réseau ?", self.evidence
+        )
+        self.assertEqual(result.abstention_reason, "unsupported_claim")
+
+    def test_internal_period_and_partial_chunk(self):
+        row = hit("p", "30005", "umber. Vérifiez le format E.164. The next")
+        row["payload"]["offset"] = 64
+        result = GroundedAnswerGenerator(ExtractiveGenerator()).answer(
+            "Que vérifier pour 30005 ?", evidence_from_hits([row])
+        )
+        self.assertEqual(result.status, "answered")
+        self.assertIn("Vérifiez le format E.164.", result.answer)
+        self.assertNotIn("umber", result.answer)
+
+    def test_blind_unrelated_query_with_telecom_evidence(self):
+        for question in [
+            "Qui a remporté le match ?",
+            "Quelle température à Tunis ?",
+            "Où réserver un vol pour Paris ?",
+            "Ma carte bancaire est bloquée, comment la remplacer ?",
+            "Quelle météo à 30003 ?",
+            "Quel temps fera-t-il demain pour le code 30003 ?",
+            "À quelle gare descend le train portant le code 30003 ?",
+        ]:
+            result = GroundedAnswerGenerator(ExtractiveGenerator()).answer(question, self.evidence)
+            self.assertEqual(result.status, "abstained")
+
+    def test_context_window_expands_only_against_matching_source(self):
+        source = "First complete sentence. Check E.164 before retrying. Then stop."
+        row = hit("p", "30005", source[32:42])
+        row["payload"]["offset"] = 32
+        key = (row["payload"]["source"], "Causes")
+        aligned = complete_context(row, {key: source})["payload"]
+        self.assertEqual(aligned["content"], "Check E.164 before retrying.")
+        self.assertEqual(aligned["offset"], source.index("Check"))
+        with self.assertRaisesRegex(ValueError, "snapshot"):
+            complete_context(row, {key: "changed " + source})
+
+    @patch.object(NativeInstruct, "french_claim", return_value=True)
+    def test_native_claim_binding_uses_only_source_selected_by_model(self, _language_check):
+        model = NativeInstruct.__new__(NativeInstruct)
+        replies = iter(
+            [
+                '{"claims":[{"source":"C1","phrase":"Le mobile est injoignable."}]}',
+                '{"claims":[{"source":"C2","phrase":"Le message peut être filtré."}]}',
+            ]
+        )
+        model.complete = lambda *_: (next(replies), 1.0, 2.0)
+        answer = model.generate("Comparer 30003 et 30007", self.evidence)
+        self.assertIn("30003, le mobile est injoignable [C1].", answer)
+        self.assertIn("30007, le message peut être filtré [C2].", answer)
+        model.complete = lambda *_: ('{"claims":[{"source":"C99","phrase":"Faux."}]}', 1.0, 2.0)
+        self.assertEqual(model.generate("30003", self.evidence), "[ABSTAIN]")
+        self.assertEqual(
+            model.cite_phrase("Injoignable [C2].", self.evidence[0], "30003"), "[ABSTAIN]"
+        )
+
+    def test_bare_code_can_be_answered(self):
+        answer = GroundedAnswerGenerator(ExtractiveGenerator()).answer("30003", self.evidence)
+        self.assertEqual(answer.status, "answered")
+
+    def test_native_unknown_quantity_rejected_before_judge(self):
+        model = NativeInstruct.__new__(NativeInstruct)
+        self.assertFalse(
+            model.supports("Quelle durée ?", "Le délai est de 72 heures.", self.evidence)
+        )

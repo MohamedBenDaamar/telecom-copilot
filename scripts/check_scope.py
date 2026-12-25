@@ -65,6 +65,14 @@ def main():
     for doc in [ROOT / "README.md", *ROOT.glob("docs/**/*.md")]:
         links = re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8"))
         for link in links:
+            if link.startswith("#"):
+                anchors = {
+                    heading.lower().replace(" ", "-")
+                    for heading in re.findall(r"^#+ (.+)$", doc.read_text(encoding="utf-8"), re.M)
+                }
+                if link[1:] not in anchors:
+                    raise ValueError(f"Missing heading in {doc.name}: {link}")
+                continue
             if "://" not in link and not (doc.parent / link).is_file():
                 raise ValueError(f"Broken link in {doc.name}: {link}")
     rows = [

@@ -1,9 +1,10 @@
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
-from scripts.ragas_eval import fingerprint, load_reviewed_golden, load_traces
+from scripts.ragas_eval import evaluate_file, fingerprint, load_reviewed_golden, load_traces
 
 
 def golden_cases():
@@ -16,7 +17,7 @@ def golden_cases():
             "expected_codes": ["30003"],
             "sources": ["https://www.twilio.com/docs/api/errors/30003"],
             "human_reviewed": True,
-            "reviewed_on": "2026-12-25",
+            "reviewed_on": date.today().isoformat(),
             "review_decision": "ACCEPTED",
         }
         for index in range(15)
@@ -25,6 +26,7 @@ def golden_cases():
 
 def trace_document(cases):
     return {
+        "evidence_status": "blind_predictions",
         "questions_sha256": fingerprint(cases),
         "traces": [
             {
@@ -92,3 +94,87 @@ class RagasGuardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(ValueError):
                 load_traces(self.write_json(directory, "traces.json", traces), cases)
+
+    def test_quality_and_abstention_populations(self):
+        cases = golden_cases()
+        for case in cases[:2]:
+            case.update(answerable=False, sources=[], expected_codes=[])
+        document = trace_document(cases)
+        for i in (0, 2):
+            document["traces"][i].update(
+                status="abstained",
+                answer="Preuves insuffisantes.",
+                citations=[],
+                abstention_reason="insufficient_relevance",
+            )
+        with tempfile.TemporaryDirectory() as directory:
+            rows, outcomes = load_traces(self.write_json(directory, "receipt", document), cases)
+        self.assertEqual(len(rows), 12)
+        self.assertEqual(outcomes["correct_abstention"], ["G-00"])
+        self.assertEqual(outcomes["false_answer"], ["G-01"])
+        self.assertEqual(outcomes["missed"], ["G-02"])
+
+    def test_answer_trace_cannot_swap_retrieved_code(self):
+        cases = golden_cases()
+        document = trace_document(cases)
+        document["traces"][0]["retrieved_codes"] = ["30007"]
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            self.assertRaisesRegex(ValueError, "retrieved code"),
+        ):
+            load_traces(self.write_json(directory, "receipt", document), cases)
+
+    def test_claim_cannot_name_different_code_from_its_marker(self):
+        cases = golden_cases()
+        document = trace_document(cases)
+        document["traces"][0]["answer"] = "Le code 30007 concerne le filtrage [C1]."
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            self.assertRaisesRegex(ValueError, "claim citation"),
+        ):
+            load_traces(self.write_json(directory, "receipt", document), cases)
+
+    def test_structured_context_reaches_quality_evaluator(self):
+        cases = golden_cases()
+        document = trace_document(cases)
+        trace = document["traces"][0]
+        citation = trace["citations"][0]
+        citation.update(title="30003: Unreachable destination handset", section="Causes")
+        trace["evidence"] = [dict(citation)]
+        with tempfile.TemporaryDirectory() as directory:
+            rows, _ = load_traces(self.write_json(directory, "receipt", document), cases)
+            self.assertIn(citation["title"], rows[0]["retrieved_contexts"][0])
+            citation["title"] = "Different title"
+            with self.assertRaisesRegex(ValueError, "differs from retrieved evidence"):
+                load_traces(self.write_json(directory, "receipt", document), cases)
+
+    def test_legacy_label_conditioned_receipt_rejected_even_with_matching_digest(self):
+        cases = golden_cases()
+        document = trace_document(cases)
+        document["evidence_status"] = "candidate_draft_not_human_reviewed"
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            self.assertRaisesRegex(ValueError, "blind inference"),
+        ):
+            load_traces(self.write_json(directory, "receipt", document), cases)
+
+    def test_zero_answer_coverage_writes_empty_quality_results(self):
+        cases = golden_cases()
+        document = trace_document(cases)
+        for row in document["traces"]:
+            row.update(
+                status="abstained",
+                answer="Preuves insuffisantes.",
+                citations=[],
+                abstention_reason="no_evidence",
+            )
+        with tempfile.TemporaryDirectory() as directory:
+            result = evaluate_file(
+                self.write_json(directory, "golden", cases),
+                self.write_json(directory, "predictions", document),
+                Path(directory) / "result",
+            )
+        self.assertEqual(result["answerable_coverage"], 0)
+        self.assertEqual(result["scores"], {})
+        self.assertEqual(len(result["outcomes"]["missed"]), 15)
+        self.assertTrue(all(metric["mean"] is None for metric in result["metrics"].values()))

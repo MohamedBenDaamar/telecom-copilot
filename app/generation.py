@@ -8,6 +8,7 @@ evidence.  This module has no network fallback and never invents a citation.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -19,38 +20,75 @@ from .retrieval.corpus import CACHE
 CITATION = re.compile(r"\[C(?P<number>[1-9][0-9]*)\]")
 ERROR_CODE = re.compile(r"\b3[0-9]{4}\b")
 CONTEXT_FIELD = re.compile(r"\b(?:code|titre|section)\s*=")
-SENTENCE = re.compile(r"[^.!?]+[.!?](?:\s*\[C[1-9][0-9]*\])*|[^.!?]+$")
-STOPWORDS = {
-    "avec",
-    "alors",
-    "dans",
-    "deux",
-    "elle",
-    "est",
-    "être",
-    "pour",
-    "sans",
-    "sur",
-    "une",
-    "vous",
-    "les",
-    "des",
-    "que",
-    "qui",
-    "code",
-}
+COMPARISON = re.compile(r"\b(différence entre|distinguer|comparer)\b", re.I)
+# Symptom vocabulary for French questions over English source passages.
+# Generic channel words (e.g. "SMS") alone do not establish diagnostic intent.
+SYMPTOMS = (
+    (r"injoignable|hors réseau|sans réseau|hors ligne", r"unreachable|network|signal|offline"),
+    (r"filtr|bloqu", r"filter|block"),
+    (r"ligne fixe", r"landline"),
+    (r"destination inconnue|mal format", r"unknown|format"),
+    (r"file d.attente|débit|satur", r"queue|rate|limit|throughput"),
+    (r"compte suspendu", r"suspend"),
+    (r"non (livré|reçu)|échec de livraison", r"deliver|undelivered"),
+)
+
+
+def relevant(question, evidence):
+    codes = set(ERROR_CODE.findall(question))
+    if codes:
+        diagnostic = re.search(
+            r"signifi|signal|vérifi|diagnosti|disting|compar|tester|examin|résou|"
+            r"corrig|surveill|retrouv|document|prouv|prépar|échec|échou|rejet|filtr|livraison|que faire|retourn|traiter",
+            question,
+            re.I,
+        )
+        code_lookup = re.fullmatch(r"\s*(?:(?:code|erreur)\s+)?3\d{4}\s*\??\s*", question, re.I)
+        return bool(diagnostic or code_lookup) and codes <= {item.code for item in evidence}
+    if not re.search(
+        r"\b(sms|message|mobile|téléphone|numéro|destination|destinataire|expéditeur|twilio)\b"
+        r"|ligne fixe",
+        question,
+        re.I,
+    ):
+        return False
+    text = " ".join(f"{item.title} {item.content}" for item in evidence)
+    return any(
+        re.search(intent, question, re.I) and re.search(support, text, re.I)
+        for intent, support in SYMPTOMS
+    )
+
+
+def sentences(value):
+    # Decimal points, E.164 and abbreviations within tokens stay intact.
+    value = re.sub(r"([.!?])\s+(\[C\d+\](?:\s*\[C\d+\])*)", r" \2\1", value)
+    return re.split(r"(?<=[.!?])\s+|\n+", value.strip())
+
+
+def complete_context(hit, sections):
+    """Extend a retrieved chunk to sentence boundaries in its verified source section."""
+    payload = hit["payload"]
+    source = sections[(payload["source"], payload["section"])]
+    start = payload["offset"]
+    end = start + len(payload["content"])
+    if source[start:end] != payload["content"]:
+        raise ValueError("Source snapshot differs from indexed passage")
+    boundaries = [0, *(m.end() for m in re.finditer(r"(?<=[.!?])\s+|\n+", source)), len(source)]
+    left = max(boundary for boundary in boundaries if boundary <= start)
+    right = min(boundary for boundary in boundaries if boundary >= end)
+    return {
+        **hit,
+        "payload": {
+            **payload,
+            "content": source[left:right].strip(),
+            "offset": left,
+            "sentence_aligned": True,
+        },
+    }
 
 
 def _normalise(value: str) -> str:
     return " ".join(re.findall(r"\w+", value.casefold()))
-
-
-def _terms(value: str) -> set[str]:
-    return {
-        token
-        for token in re.findall(r"\w+", value.casefold())
-        if len(token) >= 4 and token not in STOPWORDS
-    }
 
 
 @dataclass(frozen=True)
@@ -65,6 +103,8 @@ class Evidence:
     section: str
     content: str
     score: float | None = None
+    offset: int = 0
+    sentence_aligned: bool = False
 
     @classmethod
     def from_hit(cls, hit: dict, citation_number: int) -> "Evidence":
@@ -76,6 +116,8 @@ class Evidence:
             source=payload["source"],
             title=payload["title"],
             section=payload["section"],
+            offset=payload.get("offset", 0),
+            sentence_aligned=payload.get("sentence_aligned", False),
             content=payload["content"],
             score=float(hit["score"]) if hit.get("score") is not None else None,
         )
@@ -181,23 +223,165 @@ class LocalTransformersGenerator:
         return "".join(chunks).strip(), first_token_ms, (time.perf_counter_ns() - started) / 1e6
 
 
+class NativeInstruct:
+    qwen_3b = "mlx-community/Qwen2.5-3B-Instruct-4bit"
+    qwen_4b = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+    revisions = {
+        qwen_3b: "4f83f8f146fdf28b512a06562b671d7af4fab457",
+        qwen_4b: "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    }
+
+    def __init__(self, model_name=qwen_3b):
+        from mlx_lm import load
+        from langdetect import DetectorFactory
+
+        DetectorFactory.seed = 0
+
+        self.model_name = model_name
+        self.revision = self.revisions[model_name]
+        self.model, self.tokenizer = load(model_name, revision=self.revision)
+
+    def complete(self, prompt, limit, instruction=None):
+        from mlx_lm import stream_generate
+
+        start = time.perf_counter()
+        messages = [{"role": "system", "content": instruction}] if instruction else []
+        messages.append({"role": "user", "content": prompt})
+        tokens = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True)
+        first = None
+        pieces = []
+        self.last_finish_reason = None
+        for response in stream_generate(self.model, self.tokenizer, tokens, max_tokens=limit):
+            if first is None and response.text:
+                first = (time.perf_counter() - start) * 1000
+            pieces.append(response.text)
+            self.last_finish_reason = response.finish_reason
+        return "".join(pieces).strip(), first, (time.perf_counter() - start) * 1000
+
+    def generate_with_timings(self, question, evidence):
+        start = time.perf_counter()
+        first = None
+        self.raw_output = []
+        answer = []
+        for code in list(dict.fromkeys(ERROR_CODE.findall(question))) or [None]:
+            choices = {item.citation_id: item for item in evidence if not code or item.code == code}
+            context = "\n\n".join(
+                f"{item.citation_id} | {item.title} | {item.section}\n{item.content}"
+                for item in choices.values()
+            )
+            focus = f"Traite uniquement la partie sur le code {code}." if code else ""
+            instruction = (
+                "Tu rédiges une réponse de support SMS. Utilise seulement les extraits fournis. "
+                "Réponds en français naturel à la question précise. Conserve les réserves, "
+                "conditions et négations. Handset = téléphone du destinataire, carrier = opérateur, "
+                "short code = numéro court, landline = ligne fixe. Donne la vérification si elle "
+                "est demandée. Retourne seulement un objet JSON avec une liste claims. Chaque "
+                "élément contient source (identifiant de l’extrait) et phrase (une phrase complète "
+                "soutenue par cet extrait). Utilise au plus deux éléments, sans répétition. "
+                "Si les preuves sont insuffisantes, retourne une liste claims vide."
+            )
+            before = (time.perf_counter() - start) * 1000
+            raw, token_ms, _ = self.complete(
+                f"{context}\n\nQuestion : {question}\n{focus}", 240, instruction
+            )
+            finished = getattr(self, "last_finish_reason", "stop")
+            self.raw_output.append({"code": code, "completion": raw, "finish_reason": finished})
+            if first is None and token_ms is not None:
+                first = before + token_ms
+            claims = self.parse_claims(raw, choices, code) if finished == "stop" else []
+            if not claims:
+                answer = []
+                break
+            answer.extend(claims)
+        unique = {}
+        for sentence in answer:
+            unique.setdefault(_normalise(CITATION.sub("", sentence)), sentence)
+        return " ".join(unique.values()) or "[ABSTAIN]", first, (time.perf_counter() - start) * 1000
+
+    @classmethod
+    def parse_claims(cls, raw, choices, code):
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+        try:
+            response = json.loads(text)
+        except ValueError:
+            return []
+        claims = response.get("claims") if isinstance(response, dict) else response
+        if not isinstance(claims, list) or not 1 <= len(claims) <= 5:
+            return []
+        answer = []
+        for claim in claims:
+            if not isinstance(claim, dict):
+                return []
+            source = claim.get("source")
+            phrase = claim.get("phrase")
+            if not isinstance(source, str) or source not in choices or not isinstance(phrase, str):
+                return []
+            if not cls.french_claim(phrase):
+                return []
+            answer.append(cls.cite_phrase(phrase, choices[source], code))
+        return answer
+
+    @staticmethod
+    def french_claim(phrase):
+        from langdetect import LangDetectException, detect
+
+        try:
+            return all(detect(part) == "fr" for part in sentences(phrase) if part.strip()) and bool(
+                phrase.strip()
+            )
+        except LangDetectException:
+            return False
+
+    @staticmethod
+    def cite_phrase(phrase, item, code):
+        if not phrase.strip() or CITATION.search(phrase):
+            return "[ABSTAIN]"
+        if code and code not in ERROR_CODE.findall(phrase):
+            phrase = f"Pour le code {code}, {phrase[:1].lower()}{phrase[1:]}"
+        return " ".join(
+            f"{part.strip().rstrip('.!?')} [{item.citation_id}]."
+            for part in sentences(phrase)
+            if part.strip()
+        )
+
+    def generate(self, question, evidence):
+        return self.generate_with_timings(question, evidence)[0]
+
+    def supports(self, question, claim, cited):
+        sources = "\n".join(f"{item.title}: {item.content}" for item in cited)
+        # Reject invented numbers before asking the semantic verifier.
+        if set(re.findall(r"\b\d+\b", claim)) - set(re.findall(r"\b\d+\b", sources)):
+            return False
+        verdict, _, _ = self.complete(
+            f"Question: {question}\nSources: {sources}\nClaim: {claim}\n"
+            "Is this a complete French answer sentence whose every assertion follows directly "
+            "from the cited sources and addresses the question? Reject unsupported causes, "
+            "missing qualifiers, changed negations, advice or quantities. "
+            "Reply only YES or NO.",
+            5,
+        )
+        return self.last_finish_reason == "stop" and verdict.rstrip(".!").upper() == "YES"
+
+
 class ExtractiveGenerator:
     """Deterministic structured fallback; it never parses the complete prompt."""
 
     def generate(self, question: str, evidence: list[Evidence]) -> str:
-        required_codes = list(dict.fromkeys(ERROR_CODE.findall(question)))
-        selected = []
-        for code in required_codes:
-            item = next((candidate for candidate in evidence if candidate.code == code), None)
-            if item:
-                selected.append(item)
-        if required_codes and len(selected) < len(required_codes):
+        if not relevant(question, evidence):
             return "[ABSTAIN]"
-        if not selected:
-            selected = evidence[:1]
+        usable = {}
+        for item in evidence:
+            parts = sentences(item.content)
+            for part in parts[int(item.offset > 0 and not item.sentence_aligned) :]:
+                if re.match(r"[A-ZÀ-Þ]", part) and part.endswith((".", "!", "?")):
+                    usable.setdefault(item.code, (item, part))
+                    break
+        required_codes = list(dict.fromkeys(ERROR_CODE.findall(question)))
+        if not usable or set(required_codes) - usable.keys():
+            return "[ABSTAIN]"
         answers = []
-        for item in selected:
-            sentence = re.split(r"(?<=[.!?])\s+", item.content.strip(), maxsplit=1)[0]
+        for code in required_codes or [next(iter(usable))]:
+            item, sentence = usable[code]
             if item.code in required_codes:
                 sentence = f"Le code {item.code} : {sentence}"
             answers.append(f"{sentence} [{item.citation_id}]")
@@ -219,6 +403,8 @@ class GroundedAnswerGenerator:
     def answer(self, question: str, evidence: list[Evidence]) -> GroundedAnswer:
         if not evidence:
             return self._abstain("no_evidence")
+        if not relevant(question, evidence):
+            return self._abstain("insufficient_relevance")
         if hasattr(self.generator, "generate"):
             raw = self.generator.generate(question, evidence).strip()
         else:
@@ -231,7 +417,11 @@ class GroundedAnswerGenerator:
             return self._abstain("empty_generation")
         if "[ABSTAIN]" in raw.upper():
             return self._abstain("generator_abstained")
-        if _normalise(question) in _normalise(raw):
+        query_text = _normalise(question)
+        answer_text = _normalise(CITATION.sub("", raw))
+        if query_text == answer_text or (
+            len(query_text.split()) >= 3 and query_text in answer_text
+        ):
             return self._abstain("question_echo")
         if CONTEXT_FIELD.search(raw):
             return self._abstain("context_echo")
@@ -246,12 +436,15 @@ class GroundedAnswerGenerator:
 
         required_codes = set(ERROR_CODE.findall(question))
         mentioned_codes = set(ERROR_CODE.findall(raw))
+        if not required_codes and COMPARISON.search(question):
+            if len({by_marker[marker].code for marker in markers}) < 2:
+                return self._abstain("incomplete_comparison")
         if not required_codes <= mentioned_codes:
             return self._abstain("incomplete_codes")
         allowed_codes = {item.code for item in evidence}
         if not mentioned_codes <= allowed_codes:
             return self._abstain("code_not_in_evidence")
-        for sentence in SENTENCE.findall(raw):
+        for sentence in sentences(raw):
             if not sentence.strip():
                 continue
             sentence_markers = [
@@ -263,11 +456,19 @@ class GroundedAnswerGenerator:
             cited_codes = {by_marker[marker].code for marker in sentence_markers}
             if not sentence_codes <= cited_codes:
                 return self._abstain("wrong_citation_mapping")
-            claim_terms = _terms(CITATION.sub("", sentence))
-            support_terms = set()
-            for marker in sentence_markers:
-                support_terms.update(_terms(by_marker[marker].content))
-            if claim_terms and not claim_terms.intersection(support_terms):
+            if len(sentence_codes) > 1 and len(cited_codes) > 1:
+                return self._abstain("ambiguous_code_mapping")
+            claim = re.sub(r"^Le code \d{5}\s*:\s*", "", CITATION.sub("", sentence)).strip()
+            cited = [by_marker[m] for m in sentence_markers]
+            if hasattr(self.generator, "supports"):
+                supported = self.generator.supports(question, claim, cited)
+            else:
+                supported = any(
+                    _normalise(claim) == _normalise(part)
+                    for item in cited
+                    for part in sentences(item.content)
+                )
+            if not supported:
                 return self._abstain("unsupported_claim")
 
         citations = tuple(asdict(by_marker[marker]) for marker in dict.fromkeys(markers))

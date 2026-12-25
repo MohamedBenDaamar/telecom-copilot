@@ -1,0 +1,38 @@
+"""Opt-in generation guard integration on Apple Silicon with the pinned MLX model."""
+
+import os
+import unittest
+
+from app.generation import Evidence, GroundedAnswerGenerator, NativeInstruct
+
+
+@unittest.skipUnless(os.getenv("M4_NATIVE_TEST") == "1", "requires local MLX model")
+class NativeEntailmentTests(unittest.TestCase):
+    def test_french_translation_and_reversed_advice(self):
+        judge = GroundedAnswerGenerator(NativeInstruct())
+        self.assertTrue(judge.generator.french_claim("Le message a été filtré."))
+        self.assertFalse(
+            judge.generator.french_claim("The destination number may no longer exist.")
+        )
+        self.assertFalse(
+            judge.generator.french_claim("Le code indique une erreur. The message was filtered.")
+        )
+        evidence = [
+            Evidence(
+                "C1",
+                "control",
+                "30006",
+                "https://www.twilio.com/docs/api/errors/30006",
+                "Landline or unreachable carrier",
+                "Possible solutions",
+                "If Lookup returns landline, do not retry the same SMS to that destination.",
+            )
+        ]
+        question = "Faut-il renvoyer le même SMS si Lookup indique une ligne fixe ?"
+        for claim, expected in (
+            ("Si Lookup indique une ligne fixe, ne renvoyez pas le même SMS [C1].", "answered"),
+            ("Si Lookup indique une ligne fixe, renvoyez le même SMS [C1].", "abstained"),
+            ("Si Lookup indique une ligne fixe, attendez 72 heures [C1].", "abstained"),
+        ):
+            with self.subTest(claim=claim):
+                self.assertEqual(judge.validate(question, evidence, claim).status, expected)

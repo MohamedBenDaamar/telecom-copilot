@@ -1,0 +1,39 @@
+{
+  "purpose": "synthetic parser smoke",
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "context": "The parcel is in Paris.",
+  "statements": {
+    "statements": [
+      "The parcel is located in Paris."
+    ]
+  },
+  "verdicts": {
+    "statements": [
+      {
+        "statement": "The parcel is located in Paris.",
+        "reason": "The context 'The parcel is in Paris.' directly implies that the parcel is located in Paris.",
+        "verdict": 1
+      },
+      {
+        "statement": "The parcel is in London.",
+        "reason": "The context clearly states that the parcel is in Paris, not London.",
+        "verdict": 0
+      }
+    ]
+  },
+  "synthetic_input": {
+    "user_input": "Où est le colis ?",
+    "response": "Le colis se trouve à Paris [C1].",
+    "reference": "Le colis est à Paris.",
+    "retrieved_contexts": [
+      "The parcel is in Paris."
+    ]
+  },
+  "embedding_model": "Xenova/multilingual-e5-small",
+  "finite_metric_outputs": {
+    "faithfulness": true,
+    "answer_relevancy": true,
+    "context_precision": true,
+    "context_recall": true
+  }
+}

@@ -1,6 +1,14 @@
 # État de coordination
 
-Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécutées, M4 toujours non fusionné, branche `feat/m4-grounded-generation`
+25 décembre 2026 · Reprise M4 sur `feat/m4-grounded-generation`
+
+Le banc précédent consultait la cible `answerable` avant la génération. Ses trois abstentions hors périmètre sont invalides comme mesure de détection. Les fichiers historiques restent disponibles pour reproduire ce défaut.
+
+Le contrôle Docker final a rejoué 30 questions avec le fichier candidat puis 31 avec uniquement les identifiants et les questions. Les 30 prédictions communes sont identiques, passages et citations compris. Sur les 27 cas proposés comme traitables, 24 ont reçu un extrait et trois ont déclenché une abstention. Les trois hors périmètre ainsi que le témoin météo par SMS ont reçu cinq passages et déclenché une abstention. Les résultats sont conservés dans `docs/benchmarks/m4_checked_extractive.json` et `m4_checked_questions_only.json`.
+
+La table française reprend les références proposées et toutes les URL, avec accès aux sections complètes. Les 30 décisions de relecture sont en attente. Les tests de régression vérifient la table et l’indépendance des prédictions. La suite locale compte 55 tests réussis, avec un test MLX exécuté séparément sur le Mac. Le contrôle de périmètre et le catalogue passent.
+
+Le Mac dispose d’une puce Apple M4 et de 16 Gio de mémoire unifiée. Le premier essai MLX de Qwen2.5-3B-Instruct quantifié sur quatre bits a accepté une réponse sur 30. Le texte libre a notamment inversé une réserve sur SMS-04, puis le contrôle a rejeté la réponse. Le parcours contrôlé rattache chaque phrase au passage choisi par le modèle. La comparaison de Qwen2.5-3B et Qwen3-4B sur le même fichier sans étiquettes est en cours. Le contrôle natif sur une ligne fixe a accepté la traduction étayée et rejeté le conseil inversé ainsi que le délai inventé de 72 heures. Ragas 0.2.15 a produit et relu deux structures valides sur un exemple synthétique, avec verdicts 1 et 0 pour un fait étayé et sa contradiction. Le contrôle synthétique français des quatre métriques a également rendu quatre valeurs finies avec le juge local et les embeddings E5. La recherche utilise RRF sans réordonnancement par défaut.
 
 ## M3 — publié et fusionné
 
@@ -10,7 +18,7 @@ Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécuté
 - `docs/benchmarks/m3.json` est inchangé par M4 et reste la preuve M3.
 - Le build Docker M3 et le benchmark réel ont utilisé les 34 documents et 239 passages existants sans supprimer de volume.
 
-## M4 — corrections exécutées, validation encore ouverte
+## M4 — historique des essais antérieurs au test aveugle
 
 - M4 n’est ni publié ni fusionné.
 - Le défaut P0 est corrigé : `ExtractiveGenerator` reçoit maintenant `question` et `list[Evidence]` structurés et ne parse plus le prompt complet, ce qui supprimait le premier marqueur `[C1]` de l’instruction et capturait la question.
@@ -36,7 +44,7 @@ Dernière mise à jour : 25 décembre 2026 — corrections P0/P1/P2 M4 exécuté
 - Extractif : génération `0,014 ms` médiane, réponse complète `848,440 ms` médiane.
 - Transformers local : premier jeton `94,510 ms` médiane sur 27 sorties, génération `12 188,390 ms`, réponse complète `13 070,726 ms`. Le repère de 800 ms n’est pas atteint pour une réponse complète.
 
-## Blocages
+## Blocages consignés avant la reprise aveugle
 
 - `M4-01` reste ouvert : les 30 lignes attendent la relecture humaine et aucune réponse de référence n’est considérée validée.
 - `M4-02` reste ouvert : Ragas n’a pas été lancé et aucun score n’est publié. Il sera lancé seulement après `data/benchmark_golden.json` accepté et traces cohérentes.

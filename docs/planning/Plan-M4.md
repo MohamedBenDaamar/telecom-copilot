@@ -6,6 +6,8 @@ M4 est en cours d’implémentation indépendante. Les 30 candidats sont prépar
 
 La tranche corrigée fournit `app/generation.py`, les scripts `m4_grounded_eval.py`, `m4_retrieval_compare.py`, `build_review_table.py` et `ragas_eval.py`. Les receipts brouillons `docs/benchmarks/m4_grounded_draft.json` et `docs/benchmarks/m4_retrieval_draft.json` sont conservés comme échecs ; les receipts corrigés portent le suffixe `_corrected`. Les runs Docker utilisent 34 documents et 239 passages, mais leurs sources attendues restent celles des candidats non relus.
 
+La reprise aveugle utilise RRF par défaut et sépare la génération des étiquettes attendues. Le paquet de relecture reprend les références françaises et le texte du corpus. Les résultats actuels, les échecs historiques et le protocole de génération depuis le futur jeu relu figurent dans le [chapitre 5](../report/chapters/05-evaluation-generation.md).
+
 ## 1. Jeu d’or de 15 questions
 
 Créer `data/benchmark_golden.json` à partir des 30 candidats, sans copier les réponses dans l’index. Le paquet préparatoire contient 27 cas answerable répartis entre les six catégories, trois cas hors périmètre, des questions symptomatiques et explicites, et trois cas multi-sources. Au moins 15 cas answerable doivent être acceptés par la relecture humaine. Chaque cas doit séparer :

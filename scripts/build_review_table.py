@@ -1,4 +1,4 @@
-"""Build a French human-review table from candidates and a grounded receipt."""
+"""Build the French review packet from proposed references and the corpus snapshot."""
 
 import argparse
 import json
@@ -9,10 +9,10 @@ def cell(value) -> str:
     return str(value or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
-def build(candidates: Path, traces: Path, output: Path):
+def build(candidates: Path, snapshot: Path, output: Path):
     cases = json.loads(candidates.read_text(encoding="utf-8"))
-    document = json.loads(traces.read_text(encoding="utf-8"))
-    by_id = {trace["id"]: trace for trace in document["traces"]}
+    documents = {doc["source"]: doc for doc in json.loads(snapshot.read_text())["documents"]}
+    used = {}
     lines = [
         "# Relecture humaine M4 — questions candidates",
         "",
@@ -23,24 +23,27 @@ def build(candidates: Path, traces: Path, output: Path):
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for case in cases:
-        trace = by_id[case["id"]]
-        citations = trace.get("citations", [])
-        citation = citations[0] if citations else {}
-        answer = trace["answer"] if trace["status"] == "answered" else case["reference"]
+        sources = [documents[url] for url in case["sources"]]
+        used.update({doc["code"]: doc for doc in sources})
         lines.append(
             "| "
             + " | ".join(
                 [
                     cell(case["id"]),
                     cell(case["question"]),
-                    cell(answer),
-                    cell(citation.get("content", "Aucune preuve citée — abstention attendue.")),
-                    cell(citation.get("source", "Aucune — hors périmètre")),
-                    "PENDING_HUMAN_REVIEW",
+                    cell(case["reference"]),
+                    ", ".join(f"[{doc['code']}](#annexe-{doc['code']})" for doc in sources)
+                    or "Hors périmètre",
+                    "<br>".join(doc["source"] for doc in sources) or "—",
+                    case["review_decision"],
                 ]
             )
             + " |"
         )
+    for code, doc in sorted(used.items()):
+        lines.extend(["", f"## Annexe {code}", "", doc["title"], "", doc["source"]])
+        for section in doc["sections"]:
+            lines.extend(["", f"### {section['section']}", "", section["content"]])
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -48,7 +51,7 @@ def build(candidates: Path, traces: Path, output: Path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidates", type=Path, default=Path("data/benchmark_candidates.json"))
-    parser.add_argument("--traces", type=Path, required=True)
+    parser.add_argument("--snapshot", type=Path, default=Path("data/cache/twilio.json"))
     parser.add_argument("--output", type=Path, default=Path("docs/review/M4-golden-review.md"))
     arguments = parser.parse_args()
-    build(arguments.candidates, arguments.traces, arguments.output)
+    build(arguments.candidates, arguments.snapshot, arguments.output)
