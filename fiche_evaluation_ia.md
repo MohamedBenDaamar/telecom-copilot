@@ -25,6 +25,10 @@ La [campagne locale](docs/testing/Ragas-V2.md) utilise Ragas 0.2.15, Qwen2.5-3B 
 
 [Jeu relu](data/benchmark_golden.json) · [Traces](docs/benchmarks/v2-reviewed-blind.json) · [Scores par question](docs/benchmarks/v2-reviewed-ragas.json)
 
+## Seconde lecture des 27 demandes
+
+Un [agent indépendant](docs/testing/Dialogue-audit.md) a examiné les passages, questions et réponses sans les notes ni les références. Il juge huit réponses entièrement utiles, quatre partielles et une hors sujet. Six réponses jugées entièrement utiles ont reçu zéro en pertinence Ragas. Ce désaccord impose une lecture par cas. Les scores du tableau restent ceux du juge local de la campagne initiale.
+
 ## Contrôle technique distinct
 
 Le test de conservation des numéros porte sur 72 demandes explicites et applique des filtres par code. Il ne permet de conclure ni à la pertinence du diagnostic ni à la qualité de la formulation. Les essais comparatifs A, B et C du chapitre 5 concernent la version antérieure. Pour comparer les quatre configurations sur le jeu définitif, reproduire les trois variantes avec les mêmes références et joindre la trace du parcours V2.

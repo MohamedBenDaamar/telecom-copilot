@@ -4,6 +4,8 @@ Aide au diagnostic des échecs de livraison de SMS à partir de la documentation
 
 **V2 · branche locale en cours de validation** — [Protocole et limites](docs/testing/V2.md) · [Plan](docs/planning/Plan-V2.md) · [Fiche d’évaluation](fiche_evaluation_ia.md). Les fiches proviennent de l’instantané Twilio. Un plan de lecture typé pilote le diagnostic. Le worker reclasse les candidats avec BGE et diffuse un brouillon provisoire avant validation. Les mesures et diapositives M3–M9 documentent les versions antérieures.
 
+[Audit des citations et du juge](docs/testing/Dialogue-audit.md) · [Seconde lecture par question](docs/benchmarks/v2-blind-assessment.json) · [Rejeu du filtre](docs/benchmarks/claims-focus.json)
+
 **Essai local du dialogue contextuel** — [État, limites et commandes](docs/testing/Dialogue-contextuel.md). Après préparation des caches E5, Qwen et BGE décrite dans le protocole V2, lancer `bash scripts/try_dialogue.sh` et ouvrir [le profil isolé](http://127.0.0.1:13000) après démarrage du moteur. Utiliser Ctrl+C puis `bash scripts/try_dialogue.sh --stop` pour arrêter cet essai. La version de soutenance reste celle des essais antérieurs.
 
 **Questions générales** — Avec `bash scripts/try_dialogue.sh --web`, une question classée hors périmètre propose une [recherche externe sur demande](docs/testing/Web.md). La recette réseau reste à faire.
