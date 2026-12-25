@@ -1,5 +1,9 @@
 # État de coordination
 
+## M4 · Revue documentaire du 25 décembre 2026
+
+La [revue des 30 références](review/Evaluer-Web.html) contient les réponses françaises, les décisions, les justifications et les liens vers les fiches. Sur les 27 questions métier, 24 sont retenues et trois sont à reformuler. Les trois contrôles négatifs sont retenus pour évaluer le refus. Le [fichier JSON](review/M4-revue-web.json) conserve la provenance documentaire. Aucun export des décisions humaines n’a pu être récupéré. Les critères M4 restent ouverts.
+
 ## M9 · Rapport individuel et soutenance préparés
 
 25 décembre 2026 · Mohamed BEN DAAMAR · [Plan](planning/Plan-M9.md) · [Vérifications](testing/M9.md) · [Chapitre 10](report/chapters/10-bilan.md)

@@ -68,3 +68,17 @@ python -m pytest -q tests/test_evaluation_review.py
 Le [protocole officiel](../planning/Plan-M4.md) exige au moins 15 réponses de référence rédigées et relues par une personne. La [relecture des 30 propositions](../review/M4-relecture-technique.md) conserve les six corrections suggérées. Les décisions sont toujours en attente. Le calcul final devra reprendre les questions figées dans la version relue et distinguer qualité des réponses, couverture et abstentions.
 
 La [grille de saisie](../review/M4-saisie.csv) présente les 30 questions et leurs passages sans les prédictions du modèle. Les quatre dernières colonnes sont réservées à la personne qui relit les cas. Renseigner la réponse, la décision (`ACCEPTED`, `REVISE` ou `REJECTED`), le nom et la date. Les cas à réviser restent en dehors du jeu accepté jusqu’à une nouvelle relecture. Couvrir les six catégories avec au moins 15 cas traitables.
+
+## Revue documentaire complémentaire du 25 décembre
+
+La [page préremplie](../review/Evaluer-Web.html) est autonome et en lecture seule. Les 30 lignes du [fichier JSON](../review/M4-revue-web.json) ont été vérifiées contre les questions et les liens du jeu candidat. Les passages sont repris du corpus de travail. Le contrôle en ligne a trouvé les 51 occurrences sur les 16 fiches Twilio après normalisation typographique. La vérification hors ligne contrôle le texte original par section et ne répète pas la consultation en ligne.
+
+Avec les dépendances de développement installées et jsdom 25 disponible pour Node, exécuter depuis la racine du dépôt les commandes suivantes.
+
+```bash
+python scripts/build_web_review.py
+python -m pytest -q tests/test_web_review.py
+node tests/web_review_dom.cjs
+```
+
+Les deux tests Python et le contrôle DOM ont réussi. Le contrôle DOM parcourt les 30 champs de référence, décisions, motifs, liens et reformulations, puis vérifie les filtres. Le chargeur Ragas refuse ces références sans relecture humaine. La suite isolée a produit 189 réussites, trois tests facultatifs ignorés, un avertissement et 90,12 % de couverture. Les résultats de génération, le formulaire de saisie initial et les données candidates restent inchangés.

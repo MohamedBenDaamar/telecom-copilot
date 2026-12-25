@@ -135,9 +135,11 @@ La priorité est de conserver la phrase qui répond à l’intention précise de
 
 ## Évaluation officielle en attente
 
-Le formulaire hors ligne présente les passages sans les prédictions. L’export exige au moins 15 cas métier acceptés couvrant les six catégories. Les 30 décisions restent en attente. La précision et le rappel du contexte porteront sur les cas traitables, la fidélité et la pertinence sur les réponses produites. La couverture et les refus seront publiés séparément. Aucun score Ragas officiel n’est disponible.
+La revue documentaire assistée par modèle a retrouvé les 51 extraits dans 16 fiches publiques Twilio. Elle retient 24 questions métier et les trois contrôles de refus. Les cas SMS-06, SMS-13 et SMS-15 demandent une reformulation. Ces décisions portent sur les questions et leurs références. Elles ne mesurent pas la qualité des réponses de Qwen.
 
-> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Six propositions de correction, docs/review/M4-relecture-technique.md. Formulaire, docs/review/Evaluer.html.
+Le protocole exige au moins 15 références métier relues par une personne sur les six catégories. Aucun export de cette relecture n’est disponible. Les quatre scores Ragas restent à mesurer.
+
+> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Revue des questions et sources, docs/review/Evaluer-Web.html. Formulaire de relecture, docs/review/Evaluer.html.
 
 # 6. Livrer une réponse vérifiée
 

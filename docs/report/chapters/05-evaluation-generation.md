@@ -202,3 +202,17 @@ Deux exemples synthétiques ont été soumis à Ragas 0.2.15 avec le juge local 
 Le [formulaire de relecture](../../review/Evaluer.html) s’ouvre directement dans un navigateur. Il présente les passages du corpus sans les réponses proposées. Le relecteur rédige sa référence puis choisit une décision. Une modification du texte annule la décision précédente. Les brouillons restent dans le navigateur. « Sauvegarder mes décisions » conserve aussi les refus et les demandes de révision.
 
 « Exporter le jeu de référence » devient disponible à partir de 15 cas métier acceptés couvrant les six catégories. Les contrôles hors périmètre restent hors du décompte. Le fichier téléchargé doit être vérifié avant son intégration. Le test DOM avec des valeurs fictives a contrôlé la reprise après rechargement, le seuil et les exclusions. Les contrôles d’entrée du projet ont accepté le format de cet export temporaire. Aucune décision réelle ni mesure Ragas n’en découle.
+
+### Revue des références à partir de la documentation publique
+
+Le 25 décembre 2026, la [revue documentaire assistée par modèle](../../review/Evaluer-Web.html) a confronté les 27 questions métier à 16 fiches publiques Twilio. La comparaison a retrouvé les 51 occurrences après suppression du balisage, de la ponctuation et des espaces, sans tenir compte de la casse. Un contrôle distinct vérifie les passages à l’identique dans leur section de l’instantané local. Les réponses françaises restent limitées aux extraits de la question. Le [dictionnaire des erreurs Twilio](https://www.twilio.com/docs/api/errors) sert à délimiter le domaine des trois contrôles négatifs.
+
+La décision porte sur la possibilité de répondre correctement à la question à partir des passages indiqués. La revue retient 24 cas métier répartis entre les six catégories, ainsi que trois contrôles de refus. Aucun cas n’est rejeté. Les trois questions suivantes appellent une révision.
+
+- **SMS-06**. La [fiche 30005](https://www.twilio.com/docs/api/errors/30005) propose un test de réception sur un seul segment. Elle ne démontre pas que la segmentation a provoqué l’échec.
+- **SMS-13**. Les fiches [30003](https://www.twilio.com/docs/api/errors/30003) et [30007](https://www.twilio.com/docs/api/errors/30007) permettent de distinguer les deux incidents. Les extraits retenus ne fixent pas un ordre impératif de contrôle.
+- **SMS-15**. Vérifier le format E.164 est une action de diagnostic. Le code 30005 seul ne confirme pas un mauvais format.
+
+Parmi les six ajustements suggérés lors de la première relecture, les réponses actuelles traitent les cas SMS-08 et SMS-19 en précisant leurs conditions. Pour SMS-21, la réponse distingue le contrôle général du cas particulier des numéros américains 10DLC. La question peut donc rester générale. Les formulations d’origine restent disponibles pour reproduire les mesures antérieures.
+
+Le [jeu documentaire](../../review/M4-revue-web.json) ne contient aucune décision attribuée à une personne. Les contrôles hors périmètre appellent une abstention et restent hors du minimum de 15 références métier. La proportion de cas retenus ne mesure pas la qualité de Qwen. Aucun score officiel n’a été déduit de ces décisions.

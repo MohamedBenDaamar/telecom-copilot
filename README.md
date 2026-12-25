@@ -124,6 +124,8 @@ Le résultat imprimé sous `M3_RESULT=` est à reporter dans `docs/benchmarks/m3
 
 ## M4 · Génération et évaluation aveugle
 
+**Revue documentaire du 25 décembre** — [Ouvrir les 30 réponses et décisions](docs/review/Evaluer-Web.html) · [Données JSON](docs/review/M4-revue-web.json). Les références et les décisions sont intégrées au fichier HTML. Le filtre « À revoir » isole les trois formulations à corriger. La revue assistée par modèle reste distincte de la saisie humaine et des scores Ragas.
+
 Ouvrir le [formulaire de relecture](docs/review/Evaluer.html) dans un navigateur. Rédiger chaque référence à partir des passages affichés, puis choisir une décision. Télécharger la sauvegarde JSON pour reprendre ailleurs. Le jeu de référence s’exporte séparément dès que 15 cas métier au moins sont acceptés et que les six catégories sont représentées. Vérifier le fichier avant de l’intégrer au dépôt.
 
 Le banc M4 prend les cinq premiers passages RRF par défaut. L’option `--rerank` active le réordonnancement BAAI. La variante `--section-aware` privilégie les descriptions pour les définitions et les solutions pour le dépannage. L’inférence reçoit uniquement la question et les passages. La table de relecture propose 30 questions avec références françaises et sources complètes. Les décisions humaines sont en attente. [Table de relecture](docs/review/M4-golden-review.md) · [Audit des 30 cas](docs/review/M4-audit.md)
