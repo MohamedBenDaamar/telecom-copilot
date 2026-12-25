@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import json
+import unicodedata
 import re
 from typing import Annotated, Literal
 
@@ -76,7 +77,7 @@ Réponds par un seul objet JSON. Champ obligatoire "tool" parmi :
 Champs facultatifs, à omettre si inutiles :
 "topic" parmi "meaning", "cause", "check", "both" (sens et contrôles), "specific" ;
 "reference" parmi "one", "first", "second", "last", "all", "other" (l’autre), "ordinal" (avec "position" entière à partir de 1) uniquement pour un renvoi aux sujets précédents ;
-"category" pour catalogue ciblé parmi "destination", "filtrage", "expediteur", "capacite", "compte", "message" ;
+"category" seulement si la demande nomme explicitement une famille. Pour une liste générale de codes ou erreurs, omets category. Familles disponibles parmi "destination", "filtrage", "expediteur", "capacite", "compte", "message" ;
 "query" reformulation du besoin sans réponse ni donnée personnelle pour la recherche.
 Une comparaison avec des vérifications demande diagnose et both. Un nombre isolé désigne une fiche à consulter. Des codes au pluriel sans numéro ni symptôme demandent le catalogue, même dans un message abrégé ou une correction. Ne redemande pas le code pour une liste.
 Le serveur extrait tous les nombres. N’invente aucun code. N’écris aucun numéro dans query. Aucun commentaire hors JSON."""
@@ -107,6 +108,17 @@ def numbers(text: str) -> tuple[list[str], str, bool]:
     return list(dict.fromkeys(codes)), cleaned, quantity
 
 
+# A machine-predicted filter must be grounded in the request. UI filters are independent.
+CATEGORY_TERMS = {
+    "destination": r"destinat\w*|recipient|handset|phone|telephone",
+    "filtrage": r"filtr\w*|filter\w*|bloqu\w*|block\w*|spam",
+    "expediteur": r"expediteur\w*|sender\w*|emetteur\w*",
+    "compte": r"comptes?|accounts?",
+    "capacite": r"capacite|capacity|throughput|debit|queue|file|volume|limites?",
+    "message": r"messages?|contenu|content|body|longueur|length",
+}
+
+
 def plan_turn(prompt: str, history: list[Memory], model) -> Plan:
     data = json.dumps(
         {"history": [h.model_dump() for h in history[-6:]], "request": prompt}, ensure_ascii=False
@@ -126,6 +138,14 @@ def plan_turn(prompt: str, history: list[Memory], model) -> Plan:
             continue
         if re.search(r"\d", plan.query) or redact(plan.query) != plan.query:
             plan.query = ""
+        if plan.category and plan.tool in ("catalogue", "clarify"):
+            words = "".join(
+                ch
+                for ch in unicodedata.normalize("NFKD", prompt.casefold())
+                if not unicodedata.combining(ch)
+            )
+            if not re.search(r"\b(?:" + CATEGORY_TERMS[plan.category] + r")\b", words):
+                plan.category = None
         return plan
     if SIMPLE.fullmatch(prompt):
         return Plan(tool="lookup", topic="meaning")

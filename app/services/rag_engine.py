@@ -50,10 +50,14 @@ async def rank(query, hits, codes, preferred, limit, model):
                 for h in chosen
             ):
                 continue
+            # Prefer the beginning of a section for broad definitions and first checks.
+            candidates = ordered
+            if section and (len(codes) > 1 or preferred == ("Description",)):
+                candidates = sorted(ordered, key=lambda hit: hit["payload"]["offset"] != 0)
             match = next(
                 (
                     h
-                    for h in ordered
+                    for h in candidates
                     if h["payload"]["code"] == code
                     and (section is None or h["payload"]["section"] == section)
                 ),

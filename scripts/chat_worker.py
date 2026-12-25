@@ -112,12 +112,14 @@ async def infer(chat: WorkerRequest) -> Answer:
     eligible = bool(evidence) and set(route.codes) <= {e.code for e in evidence}
     if eligible:
         print("generating", flush=True)
+    model.topic = plan.topic
     model.history = (
         tuple(h.model_dump() for h in chat.history[-2:]) if plan.reference != "none" else ()
     )
     result, first, generation, validation = generate(
         question, evidence, model, plan.topic in ("both", "check"), eligible
     )
+    model.topic = "specific"
     model.history = ()
     return Answer(
         status=result.status,
