@@ -14,6 +14,6 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. La relecture individuelle couvre 27 cas métier. Les quatre scores Ragas restent à mesurer. La cible de fidélité reste fixée à 0,85.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 demandes relues, le délai médian atteint 28,15 s. Les 13 réponses obtiennent une fidélité de 0,519, sous la cible de 0,85. La priorité est de comprendre les neuf rejets pour citation manquante et de vérifier que les réponses couvrent l’action demandée.
 
-> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.
+> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Résultats Ragas, fiche_evaluation_ia.md.

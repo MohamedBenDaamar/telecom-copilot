@@ -73,7 +73,7 @@ En cas de 503, consulter [la disponibilité](http://127.0.0.1:8000/ready) et [la
 
 **Les douze essais réussis prouvent-ils la fiabilité ?** Il s’agit de quatre formulations répétées trois fois. La suggestion isolée sur 30007 a une réponse partielle malgré des citations valides. Je ne généralise pas à de nouveaux incidents.
 
-**Comment établir la qualité officielle ?** Faire relire la [grille sans prédictions](../review/M4-saisie.csv), en examinant les [six propositions](../review/M4-relecture-technique.md). Figer au moins 15 cas traitables acceptés sur les six catégories. Mesurer la précision et le rappel du contexte sur tous les cas traitables, la fidélité et la pertinence sur ceux qui ont reçu une réponse. Publier couverture et refus séparément. Le seuil de 0,85 reste une cible.
+**Quelle qualité avez-vous mesurée ?** Sur 27 questions relues, 13 réponses, 13 abstentions et une clarification. Le [juge local](../testing/Ragas-V2.md) donne 0,335 en précision du contexte et 0,879 en rappel sur les 26 recherches. Sur les 13 réponses, la fidélité atteint 0,519 et la pertinence 0,188. La cible de fidélité de 0,85 reste à atteindre. Sur SMS-09, le système définit le code au lieu d’expliquer où le surveiller. Sur SMS-01, le juge pénalise une réponse pourtant adaptée. Ces deux cas montrent pourquoi il faut lire les réponses en plus des moyennes.
 
 **Pourquoi diffuser si le texte est retenu ?** Les événements SSE permettent de suivre les phases et d’interrompre le calcul. Le modèle peut proposer un mauvais code ou une comparaison incomplète. Je retiens donc le texte jusqu’au contrôle. Un essai de préchargement devra mesurer le gain et préserver l’annulation.
 

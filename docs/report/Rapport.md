@@ -127,17 +127,18 @@ Une deuxième expérience isole la préparation des preuves dans la version de p
 
 Les 51 occurrences correspondent à 43 extraits distincts dans 16 fiches. Plusieurs questions utilisent le même passage. Le contrôle vérifie la présence du texte intégral dans la bonne section. Il peut donc signaler une perte alors qu’une phrase plus courte suffit encore.
 
-## Deux exemples expliquent la différence
+## Évaluation Ragas des 27 questions relues
 
-Dans SMS-10, la phrase conservée mentionne toujours les deux acteurs susceptibles de filtrer un message. Dans SMS-09, en revanche, la sélection remplace le passage sur les journaux et StatusCallback par une consigne sur Lookup. Le code reste correct, mais le modèle perd l’action nécessaire pour suivre l’événement.
+Qwen3-4B répond à 13 questions sur 27 (48,1 %). Sur les 13 abstentions, neuf résultent d’une citation manquante. Pour SMS-14, le moteur demande une précision sans interroger l’index. Cette demande compte parmi les échecs de couverture.
 
-La priorité est de conserver la phrase qui répond à l’intention précise de la question, puis de vérifier les conditions qui l’accompagnent. Cette modification devra faire l’objet d’un nouvel essai sur des demandes distinctes.
+| Mesure du juge Qwen2.5-3B | Cas évalués | Moyenne |
+| --- | ---: | ---: |
+| Précision du contexte | 26 | 0,335 |
+| Rappel du contexte | 26 | 0,879 |
+| Fidélité | 13 | 0,519 |
+| Pertinence de la réponse | 13 | 0,188 |
 
-## Campagne sur les 27 questions relues
-
-Sur 27 questions réparties en six catégories, Qwen3-4B a fourni 13 réponses (48,1 %). Il s’est abstenu 13 fois, dont neuf fois pour une citation manquante. Sur SMS-14, il a demandé une précision sans lancer de recherche. Ce cas compte parmi les demandes sans réponse.
-
-La notation Ragas reste à effectuer. Le juge local Qwen2.5-3B évaluera la précision et le rappel sur les 26 recherches, puis la fidélité et la pertinence sur les 13 réponses. Certaines références dépassent les extraits ou omettent un contrôle.
+Sur SMS-09, la réponse définit 30006 sans dire où suivre les incidents. Elle obtient 1 en fidélité et 0 en pertinence. Sur SMS-01, le juge attribue aussi 0 en pertinence à une définition qui répond à la demande. Ces écarts justifient une lecture des cas individuels.
 
 > Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Relecture, docs/review/M4-relecture-individuelle.md. Protocole et traces, docs/testing/Ragas-V2.md.
 
@@ -269,6 +270,6 @@ Sur 72 questions contenant des codes explicites, les filtres et la fusion ont co
 
 ## Conditions de validation
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. La relecture individuelle couvre 27 cas métier. Les quatre scores Ragas restent à mesurer. La cible de fidélité reste fixée à 0,85.
+Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 demandes relues, le délai médian atteint 28,15 s. Les 13 réponses obtiennent une fidélité de 0,519, sous la cible de 0,85. La priorité est de comprendre les neuf rejets pour citation manquante et de vérifier que les réponses couvrent l’action demandée.
 
-> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Mesures en attente, fiche_evaluation_ia.md.
+> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Résultats Ragas, fiche_evaluation_ia.md.

@@ -137,7 +137,7 @@ y = block(
     740,
 )
 y = block(
-    "Les essais de production et les captures concernent la version antérieure. La V2 introduit un plan de lecture, un reclassement systématique des diagnostics et un flux provisoire. Sa validation en conditions réelles, la relecture humaine et les mesures Ragas restent ouvertes.",
+    "Sur 27 questions relues, la V2 a fourni 13 réponses. Leur fidélité moyenne atteint 0,519 selon Ragas, sous la cible de 0,85. Les captures de production illustrent la version antérieure.",
     y - 12,
 )
 label(L, y - 49, "Sommaire", 19, navy, "Bold")
