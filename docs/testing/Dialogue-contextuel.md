@@ -7,3 +7,52 @@ Le [plan](../planning/Plan-dialogue-contextuel.md) est figé à `e30df1d`. La br
 ## Réserve pour la validation ultérieure
 
 Préparer douze conversations inédites sans les inclure dans les exemples de développement. Couvrir les six catégories, une relance ordinale, une correction, deux langues, un mélange de codes connus et inconnus, une ambiguïté numérique, un filtre contradictoire, le refus d’une action externe et l’isolation entre sessions. Les exemples de l’audit sont des tests de régression. Enregistrer chaque tour, y compris les refus, et distinguer essais avec doublures, rejeu hors ligne et essai du moteur réel.
+
+## Candidat du 25 décembre 2026
+
+Le code mesuré correspond à `3669582`. Cette version reste isolée de la démonstration publiée. Les quinze critères obligatoires validés sur la révision antérieure demeurent des résultats historiques. Le contrôle de remise signale toujours l’absence du jeu humain.
+
+### Contrat et choix de conception
+
+- Les quatre suggestions restent disponibles. Les 34 fiches du catalogue associent un résumé français maintenu avec le corpus à l’extrait anglais qui ouvre la description. Les identifiants de passage sont recalculés depuis la copie versionnée. Une consultation directe n’a pas de rang de recherche.
+- Pour une saisie de codes seuls ou séparés par « vs », le moteur consulte les fiches en lot dans l’ordre de la demande. Pour une question libre, Qwen3-4B propose une opération, un sujet, une référence éventuelle, une catégorie, les quantités et une reformulation. Pydantic refuse les champs non prévus. Une seconde tentative est permise en cas de sortie invalide, puis le serveur demande une précision. Il n’existe pas de correspondance entre une question de démonstration et une réponse stockée.
+- Le serveur résout les références avec les trois derniers tours de la session, les filtres et les codes présents. Il présente les limites et les capacités à partir des métadonnées du service. Les indications de format concernent uniquement les fiches locales. Une demande d’accès au compte n’ouvre aucune connexion au fournisseur.
+- Le diagnostic conserve E5 et BM25 en parallèle pour le classement, la fusion RRF et la vérification de chaque affirmation. Une reformulation ne sert qu’à la recherche. La question transmise à la génération précise les références résolues. Une comparaison réserve des places aux codes demandés. Pour une question ciblée, le modèle reçoit les passages sans réduction supplémentaire. L’API recoupe l’identifiant, l’URL, le code, le titre, la section et le texte de chaque nouvelle citation technique avec la copie de référence.
+- Le flux ouvre par `preparing`. Selon le chemin il peut annoncer `loading`, `planning`, `retrieving` et `generating`. Les sources et fragments publics suivent la validation. Le statut final distingue réponse documentée, définition partielle avec code absent, aide et abstention. Une proposition factuelle refusée ne devient pas une réponse partielle. Les anciens tours restent lisibles.
+- Une opération simultanée sur le même UUID reçoit 409. Ce verrou est local au processus FastAPI unique du déploiement. Le client peut supprimer la conversation après confirmation. Le serveur masque certains numéros, adresses, jetons et identifiants usuels avant stockage. Le masquage reste heuristique. Conserver un usage local, sans données client, sans exposition publique du service.
+- Le mode par défaut conserve un processus par demande. `CHAT_KEEP_WARM=1` autorise la réutilisation d’un processus disponible et de l’encodeur. BM25 suit la collection courante, vérifiée à chaque recherche. Une interruption ou une sortie invalide retire le processus. L’essai de ce mode avec MLX reste à faire.
+
+### Vérifications reproductibles
+
+| Épreuve | Observation | Limite |
+|---|---|---|
+| Archive Git, Python 3.12.13 | 205 tests réussis en 2,58 s, 3 facultatifs ignorés, couverture applicative 91,19 % | Avertissement de dépréciation Starlette. Services simulés |
+| Ruff, formatage, mypy, typage TypeScript, compilation Next.js | Réussite, 17 fichiers contrôlés par mypy | Dépendances locales déjà installées |
+| Rejeu des scripts historiques | Les deux fichiers JSON d’audit sont identiques octet pour octet, y compris le rejeu E5 sur processeur | L’ancien filtre reste le témoin de départ |
+| [Sous-processus de consultation](../benchmarks/dialogue-lookup.json) | 34 codes seuls, 561 paires « vs », 3 absences et 34 paires mixtes. Les 632 sorties ont le statut et les citations attendus | Aucun test de compréhension libre ni de qualité du français dans ce décompte |
+| Composants React sous jsdom 25 | Recherche parmi 34 fiches, 4 suggestions, flux, pagination, message partiel, suppression confirmée, restauration des filtres, arrêt simulé | Transport simulé et données du catalogue réel |
+| Configuration du profil isolé | Syntaxe Bash et résolution de Compose réussies | Socket Docker refusé, réseau local indisponible, lancement de Chromium impossible et aucun périphérique Metal accessible |
+
+Depuis la racine, avec les dépendances de développement Python et frontend installées, utiliser les commandes suivantes. Le test des composants attend jsdom 25 sur le chemin des modules Node et le même environnement Python actif.
+
+```bash
+python -m pytest -q --cov=app
+ruff check .
+ruff format --check .
+mypy app
+python scripts/check_scope.py
+python scripts/check_catalog.py
+python -m scripts.check_dialogue | cmp - docs/benchmarks/dialogue-lookup.json
+node tests/workspace_dom.cjs
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
+bash scripts/try_dialogue.sh --check
+```
+
+### Essai réel à effectuer avant bascule
+
+Sur un Mac avec Docker Desktop, uv, Python 3.12, les dépendances natives en cache, les poids Qwen et le répertoire E5 de M8, lancer `bash scripts/try_dialogue.sh`. Le script vérifie E5 et teste le chargement de Qwen avant le démarrage de la pile isolée. Le projet Compose `telecom-dialogue` utilise ses propres volumes. L’interface écoute sur [13000](http://127.0.0.1:13000), l’API sur 18000, PostgreSQL sur 15435, Qdrant sur 16334 et le moteur sur 18769. Conserver le terminal ouvert. Après l’essai, interrompre le moteur puis utiliser `bash scripts/try_dialogue.sh --stop`. Les volumes sont conservés.
+
+Dans un second terminal, avec les dépendances de développement, lancer `python -m scripts.check_dialogue --port 18000 --live data/cache/dialogue-01.jsonl`. Choisir un nom neuf pour chaque campagne. Les 46 demandes d’audit ont chacune une session. Douze conversations réservées ajoutent trois tours chacune. Les 82 demandes peuvent prendre plusieurs dizaines de minutes. Seuls les textes et les UUID sont envoyés. Le contrôle de restauration compare les identifiants, le texte et les citations après chaque requête. Une restauration réussie ne démontre pas la qualité du contenu.
+
+Examiner les refus, les formulations inconnues, les corrections de sujet, la conservation des conditions, les preuves manquantes, les temps à froid et à chaud. Vérifier séparément les quatre suggestions, l’arrêt effectif, le redémarrage, les deux largeurs d’écran et les pannes. Les 632 contrôles structurels ne permettent de conclure ni sur les seuils de compréhension du plan, ni sur la fidélité Ragas, ni sur le délai de 800 ms. Le jeu humain, la répétition et la remise restent ouverts. Maintenir les supports de soutenance sur la version précédemment démontrée jusqu’à validation native.

@@ -2,6 +2,8 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur individuel · BI-AI-3 · **Mohamed BEN DAAMAR**
 
+**Essai local du dialogue contextuel** — [État, limites et commandes](docs/testing/Dialogue-contextuel.md). Avec les caches du Mac préparés pour M8, lancer `bash scripts/try_dialogue.sh` et ouvrir [le profil isolé](http://127.0.0.1:13000) après démarrage du moteur. Utiliser Ctrl+C puis `bash scripts/try_dialogue.sh --stop` pour arrêter cet essai. La version de soutenance reste celle des essais antérieurs.
+
 **Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/TelecomCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
 
 Le [rapport en français](docs/report/Rapport.md) distingue les essais historiques, le choix des passages et les observations dans le navigateur. La [revue technique](docs/testing/M4-evaluation.md) relève que les 27 demandes traitables conservent leurs codes, mais que seulement 17 conservent tous leurs extraits après réduction du contexte. Les 30 décisions de la [grille de relecture](docs/review/M4-saisie.csv) et les mesures Ragas officielles restent en attente. [Vérification des livrables et procédure d’export](docs/testing/M9.md)
@@ -14,7 +16,7 @@ Le [rapport en français](docs/report/Rapport.md) distingue les essais historiqu
 
 **M2 · Recherche vectorielle en console** — 34 fiches et 239 passages dans l’[essai de référence](docs/report/chapters/03-ingestion.md). Le découpage par défaut limite chaque extrait à 256 caractères.
 
-**M1 · Consultation locale** — Rechercher un code ou un symptôme parmi quatre fiches Twilio résumées en français. Ce filtre textuel sert à valider le parcours entre le navigateur et l’API. Les chapitres 4 et 5 présentent les essais de recherche et de génération.
+**M1 · Consultation locale** — La première version utilisait quatre fiches. La route `/api/v1/catalogue` fournit maintenant les 34 fiches avec résumé français et extrait original. Ce filtre textuel sert à valider le parcours entre le navigateur et l’API. Les chapitres 4 et 5 présentent les essais de recherche et de génération.
 
 - [Plan de réalisation et critères de recette](docs/planning/Plan-TelecomCopilot.md)
 - [Introduction du rapport](docs/report/chapters/01-cadrage.md)
@@ -160,22 +162,22 @@ read -r SESSION_ID
 curl "http://127.0.0.1:8000/api/v1/sessions/$SESSION_ID/history"
 ```
 
-Le serveur accepte un `prompt` de 1 à 2 000 caractères après retrait des espaces périphériques, un UUID `session_id` facultatif et un `top_k` entier de 1 à 20 (5 par défaut). Les filtres facultatifs `filters.code` et `filters.category` se cumulent. Le code est une chaîne de cinq chiffres commençant par 3. [Swagger](http://127.0.0.1:8000/docs) indique les six catégories. L’UUID regroupe les tours sans injecter l’historique dans la question. Cet accès local sans authentification est réservé aux exemples publics.
+Le serveur accepte un `prompt` de 1 à 2 000 caractères après retrait des espaces périphériques, un UUID `session_id` facultatif et un `top_k` entier de 1 à 20 (5 par défaut). Les filtres facultatifs `filters.code` et `filters.category` se cumulent. Le champ de filtre accepte cinq chiffres commençant par 3, conformément à la sélection locale. La saisie libre accepte aussi des codes absents de cette sélection. [Swagger](http://127.0.0.1:8000/docs) indique les six catégories. L’UUID délimite la mémoire des trois derniers tours. Une opération concurrente sur le même UUID renvoie 409. Cet accès local sans authentification est réservé aux exemples publics.
 
-Les événements `status` signalent la progression. Le serveur attend la validation intégrale avant `sources` et les fragments `token`. Concaténer `text` sans ajouter d’espace. Une abstention fournit une liste vide et un texte fixe. `done` confirme l’écriture en base. Le temps `model_first_raw_token` part de la génération, `first_public_token` du début du traitement API. En concurrence, curl a reçu le premier fragment de la comparaison en 42,302 s. Interrompre curl avec Ctrl+C pendant la génération arrête le processus associé.
+Les événements `status` signalent la progression. Le serveur attend la validation intégrale avant `sources` et les fragments `token`. Concaténer `text` sans ajouter d’espace. Les statuts `answered` et `partial` comportent des citations. Une réponse partielle possède aussi une indication de périmètre dans `notice`. Les statuts `guidance` et `abstained` ont une liste de sources vide. `done` confirme l’écriture en base. Le temps `model_first_raw_token` part de la génération, `first_public_token` du début du traitement API. En concurrence, curl a reçu le premier fragment de la comparaison en 42,302 s. Interrompre curl avec Ctrl+C pendant la génération arrête le processus associé.
 
 Le contrôle `/ready` vérifie les bases. Le service natif écoute séparément sur la boucle locale au port 8768. Un corps invalide renvoie HTTP 422, un moteur inaccessible avant l’ouverture renvoie HTTP 500. En cours de flux, traiter `error` comme un échec terminal. [Recette reproductible](docs/testing/M5.md) · [Chapitre 6](docs/report/chapters/06-api-conversation.md)
 
 ## M6 · Résoudre un incident dans le navigateur
 
-Un [aperçu hors ligne](output/preview/TelecomCopilot.html) présente les vues de la nouvelle interface. Il reproduit la comparaison de M6 sur des données archivées. Pour actualiser uniquement le frontend d’une installation de développement active, exécuter `docker compose up -d --build --no-deps frontend`. La recherche dans l’historique porte sur les titres conservés dans le navigateur.
+Un [aperçu hors ligne](output/preview/TelecomCopilot.html) présente les vues de la nouvelle interface. Il reproduit la comparaison de M6 sur des données archivées. La version contextuelle nécessite de redémarrer ensemble le moteur, le backend et le frontend depuis la même révision. La recherche dans l’historique porte sur les titres conservés dans le navigateur.
 
-Après le démarrage de M5, ouvrir [Diagnostic SMS](http://127.0.0.1:3000). L’API autorise le navigateur sur `http://127.0.0.1` et `http://localhost` avec le port `WEB_PORT` de Compose (3000 par défaut). L’état en bas de la navigation concerne l’API et les deux bases. Il ne garantit pas que le moteur MLX est lancé.
+Après le démarrage de M5, ouvrir [Diagnostic SMS](http://127.0.0.1:3000). L’API autorise le navigateur sur `http://127.0.0.1` et `http://localhost` avec le port `WEB_PORT` de Compose (3000 par défaut). Le panneau des services vérifie aussi la taille de l’index et la connexion au moteur toutes les trente secondes lorsque la page est visible. La sonde ne lance aucune inférence.
 
 1. Sélectionner **Comparer deux codes** pour remplir la zone de saisie. Ajuster **Filtres** si nécessaire. Le nombre de passages va de 1 à 20. Une catégorie et un code peuvent être combinés. Pour comparer plusieurs codes, laisser le filtre de code vide.
 2. Appuyer sur Entrée ou sur la flèche. Maj + Entrée insère une ligne. La recherche, le chargement et la génération suivent les événements de M5. **Arrêter** coupe la connexion et le processus de calcul associé.
 3. Ouvrir une citation dans la réponse. Le volet présente le passage exact, son score de recherche et le lien Twilio. Le premier jeton est mesuré à la réception du premier fragment public validé. Le temps total se termine à la réception de `done`. La moyenne porte sur les passages cités, sans recompter un marqueur répété.
-4. Actualiser la page ou sélectionner un titre de l’historique pour relire les tours de PostgreSQL. **Nouvelle conversation** démarre une autre session. Les questions restent autonomes. Le navigateur conserve localement les UUID, le début de la première question et les chronométrages. Effacer le stockage local supprime cet accès depuis ce profil sans effacer les lignes en base. Utiliser des exemples sans données client.
+4. Actualiser la page ou sélectionner un titre de l’historique pour relire les tours de PostgreSQL. **Nouvelle conversation** démarre une autre session. Une relance peut se rapporter aux codes déjà affichés. **Supprimer la conversation** retire les tours de PostgreSQL et l’entrée locale après confirmation. Le navigateur conserve localement les UUID, le début de la première question et les chronométrages. Effacer le stockage local supprime cet accès depuis ce profil sans effacer les lignes en base. Utiliser des exemples sans données client.
 
 ### Captures de la recette
 

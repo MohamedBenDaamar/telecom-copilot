@@ -1,5 +1,9 @@
 # État de coordination
 
+## Dialogue contextuel · candidat local du 25 décembre 2026
+
+La [recette locale](testing/Dialogue-contextuel.md) documente la révision de code `3669582` sur `feat/contextual-dialogue`. Les 632 consultations de contrôle ont réussi. L’archive compte 205 tests réussis et 91,19 % de couverture. Les 46 demandes libres et les douze conversations avec Qwen, le rendu réel, Docker et les temps de cette version restent à vérifier. Les PDF, les résultats historiques et les cinq critères ouverts restent inchangés.
+
 ## M7-02 · Intégration continue validée le 25 décembre 2026
 
 La [demande de fusion n° 2](https://github.com/MohamedBenDaamar/telecom-copilot/pull/2) a intégré `5c5eb33` dans `main` à la révision `54d97c5`. Les six tâches ont réussi sur la branche publiée, la [PR n° 2](https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51801243775) et [main](https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51801960792). Sur la branche principale, 189 tests ont réussi en 2,445 s avec 90,12 % de couverture, trois tests facultatifs ignorés et un avertissement. Voir les [journaux et le protocole](testing/M7.md).
