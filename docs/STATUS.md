@@ -1,5 +1,17 @@
 # État de coordination
 
+## M9 · Rapport individuel et soutenance préparés
+
+25 décembre 2026 · Mohamed BEN DAAMAR · [Plan](planning/Plan-M9.md) · [Vérifications](testing/M9.md) · [Chapitre 10](report/chapters/10-bilan.md)
+
+La branche locale `feat/m9-report-defense` reprend directement `25da9c6`, après `471ffa9` et `f13b8e6`. Les deux commits d’évaluation, les annotations, les reçus et les champs de relecture sont conservés. Aucune nouvelle campagne de mesure, aucun appel payant, envoi distant ou fusion.
+
+**Supports disponibles** — [Rapport de 14 pages](../output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Dix diapositives](../output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation avec notes](defense/TelecomCopilot.pptx) · [Démonstration et questions du jury](defense/Guide.md). Les supports distinguent la présence des codes sur 27 cas sur 27 de la conservation intégrale des extraits sur 17 cas. Le cas 30007 et le délai supérieur à 800 ms restent des limites explicites.
+
+**Contrôles locaux** — 187 tests réussis en 0,99 s, couverture de 90,12 %, trois tests facultatifs ignorés et un avertissement. Ruff, format, mypy, catalogue et liens conformes. Les deux PDF ont été rendus et vérifiés. Une archive propre confirme les 187 réussites en 1,16 s et reproduit le texte du rapport. Les notes prévoient dix minutes d’exposé. La répétition orale reste à faire.
+
+**Suite** — M4-01 à M4-03 ouverts, aucune décision humaine sur 30, mesures Ragas officielles en attente. M7-02 attend les exécutions distantes. M9-01 et M9-02 attendent la répétition chronométrée, la vérification de l’accès du jury et la remise. La démonstration dépend toujours du moteur MLX natif.
+
 ## Évaluation technique sur la base de M8
 
 [Revue et mesures](testing/M4-evaluation.md) · [Annotations](review/M4-diagnostic.csv) · [Grille vierge de relecture humaine](review/M4-saisie.csv). Le rejeu hors ligne de la sélection ne déclenche aucune nouvelle inférence Qwen. Les 30 décisions humaines restent en attente, aucun score officiel Ragas n’est publié. Les critères M4 restent ouverts. Conserver les traces de confirmation et les reçus M6 et M8.
@@ -14,7 +26,7 @@ La comparaison réelle a livré quatre citations en 15,80 s. Le processus suivan
 
 184 tests réussis, 3 facultatifs ignorés, 90,12 % de couverture. Ruff, format, mypy, TypeScript et construction de production réussis. Les 12 reçus de suggestions et les 33 citations restent intacts. Aucun appel payant, envoi distant ni fusion.
 
-**Suite.** Revue indépendante de la recette et répétition sur la machine de soutenance. Le temps de préparation sur un Mac sans cache Qwen reste inconnu. M4 demeure ouvert avec 30 décisions humaines en attente, M7-02 attend les exécutions distantes. Kubernetes reste optionnel. M9 n’a pas commencé.
+**Suite.** Revue indépendante de la recette et répétition sur la machine de soutenance. Le temps de préparation sur un Mac sans cache Qwen reste inconnu. M4 demeure ouvert avec 30 décisions humaines en attente, M7-02 attend les exécutions distantes. Kubernetes reste optionnel.
 
 ## M7 · Contrôles locaux terminés, validation distante ouverte
 

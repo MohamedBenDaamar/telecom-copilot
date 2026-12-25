@@ -52,8 +52,8 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | docs/testing/M8.md | 09 | VALIDÉ |
 | M8-02 | S7 | docker compose -f docker-compose.prod.yml up --build -d depuis un état vierge, contrôles de santé, interface 3000, API 8000 et parcours complet | docs/testing/M8.md | 09 | VALIDÉ |
 | M8-03 | S7 | Deployment, Services, Ingress et HPA Kubernetes si le temps le permet | Manifests et contrôle du cluster | 09 | OPTION |
-| M9-01 | S7 | Soutenance chronométrée, deux erreurs comparées, citation, arrêt, tests en direct, CI, limites et compromis | Répétition et support PDF | 10 | OUVERT |
-| M9-02 | S7 | Vérifier que le dépôt partagé, le rapport PDF et les diapositives sont lisibles et prêts pour le portail | Contrôle des fichiers finaux et des accès | 10 | OUVERT |
+| M9-01 | S7 | Soutenance chronométrée, deux erreurs comparées, citation, arrêt, tests en direct, CI, limites et compromis | [Support et scénario](../defense/Guide.md), répétition chronométrée attendue | 10 | OUVERT |
+| M9-02 | S7 | Vérifier que le dépôt partagé, le rapport PDF et les diapositives sont lisibles et prêts pour le portail | [Contrôles locaux des deux PDF](../testing/M9.md), accès du jury et remise à vérifier | 10 | OUVERT |
 
 ## Mesures et évaluation
 
@@ -66,6 +66,6 @@ La note se répartit entre les audits S1–S6 (30 %), la soutenance (40 %) et le
 - **Exposé de 10 min** — incident, corpus, architecture, compromis précision et latence, mesures et limites.
 - **Démonstration de 10 min** — comparer 30003 et 30007, ouvrir les deux citations, interrompre une seconde question, montrer les tests et la CI.
 - **Questions de 10 min** — justifier la fusion des rangs, le coût du réordonnancement, le comportement en panne et la concurrence.
-- **Avant minuit le jour de S7** — déposer le lien GitHub accessible, le rapport Rapport_Projet_AI_BD_BI_Equipe_XX.pdf avec le numéro attribué et le PDF de présentation. Aucun envoi automatique.
+- **Avant minuit le jour de S7** — déposer le lien GitHub accessible, le rapport individuel Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf et le PDF de présentation. Aucun envoi automatique.
 
 Références pédagogiques — Guide étudiant, syllabus du projet, grille du jury et consignes de la séance 7.

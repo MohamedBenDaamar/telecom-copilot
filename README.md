@@ -1,6 +1,10 @@
 # TelecomCopilot
 
-Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur BI-AI-3. Développement individuel.
+Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur individuel · BI-AI-3 · **Mohamed BEN DAAMAR**
+
+**Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/TelecomCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
+
+Le [rapport en français](docs/report/Rapport.md) distingue les essais historiques, le choix des passages et les observations dans le navigateur. La [revue technique](docs/testing/M4-evaluation.md) relève que les 27 demandes traitables conservent leurs codes, mais que seulement 17 conservent tous leurs extraits après réduction du contexte. Les 30 décisions de la [grille de relecture](docs/review/M4-saisie.csv) et les mesures Ragas officielles restent en attente. [Vérification des livrables et procédure d’export](docs/testing/M9.md)
 
 **M8 · Déploiement local sur Mac Apple Silicon** — [Procédure de reproduction](#déployer-la-version-m8) · [Preuves](docs/testing/M8.md) · [Chapitre 9](docs/report/chapters/09-deploiement.md). La conversation nécessite le moteur MLX sur le Mac en plus de Docker.
 
