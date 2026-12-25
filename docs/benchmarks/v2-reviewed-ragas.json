@@ -1,0 +1,203 @@
+{
+  "ragas_version": "0.2.15",
+  "llm_model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "embedding_model": "Xenova/multilingual-e5-small",
+  "inference": "local_only",
+  "trace_receipt_sha256": "09701d4df6e3ad509825689bfba8d4ec57f3db64f17a8b72e08b70c4220a0506",
+  "scores": {
+    "SMS-01": {
+      "context_precision": 0.6999999999766667,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-02": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-03": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-04": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-05": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0
+    },
+    "SMS-06": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-07": {
+      "context_precision": 0.32499999998375,
+      "context_recall": 0.16666666666666666
+    },
+    "SMS-08": {
+      "context_precision": 0.0,
+      "context_recall": 0.2
+    },
+    "SMS-09": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-10": {
+      "context_precision": 0.8874999999778125,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-11": {
+      "context_precision": 0.19999999998,
+      "context_recall": 1.0
+    },
+    "SMS-12": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-13": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8551386773639784
+    },
+    "SMS-14": {},
+    "SMS-15": {
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.7924086193257441
+    },
+    "SMS-16": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-17": {
+      "context_precision": 0.8874999999778125,
+      "context_recall": 1.0
+    },
+    "SMS-18": {
+      "context_precision": 0.99999999995,
+      "context_recall": 1.0
+    },
+    "SMS-19": {
+      "context_precision": 0.9999999999666667,
+      "context_recall": 1.0,
+      "faithfulness": 0.25,
+      "answer_relevancy": 0.0
+    },
+    "SMS-20": {
+      "context_precision": 0.6999999999766667,
+      "context_recall": 1.0,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.793679140060191
+    },
+    "SMS-21": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-22": {
+      "context_precision": 0.0,
+      "context_recall": 0.5
+    },
+    "SMS-23": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-24": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-25": {
+      "context_precision": 0.0,
+      "context_recall": 1.0,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.0
+    },
+    "SMS-26": {
+      "context_precision": 0.0,
+      "context_recall": 1.0
+    },
+    "SMS-27": {
+      "context_precision": 0.9999999999,
+      "context_recall": 1.0,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.0
+    }
+  },
+  "metrics": {
+    "context_precision": {
+      "scored": 26,
+      "eligible": 26,
+      "mean": 0.3346153845957452
+    },
+    "context_recall": {
+      "scored": 26,
+      "eligible": 26,
+      "mean": 0.8794871794871795
+    },
+    "faithfulness": {
+      "scored": 13,
+      "eligible": 13,
+      "mean": 0.5192307692307693
+    },
+    "answer_relevancy": {
+      "scored": 13,
+      "eligible": 13,
+      "mean": 0.18778664898076258
+    }
+  },
+  "outcomes": {
+    "answered": [
+      "SMS-01",
+      "SMS-04",
+      "SMS-09",
+      "SMS-10",
+      "SMS-13",
+      "SMS-15",
+      "SMS-16",
+      "SMS-19",
+      "SMS-20",
+      "SMS-23",
+      "SMS-24",
+      "SMS-25",
+      "SMS-27"
+    ],
+    "missed": [
+      "SMS-02",
+      "SMS-03",
+      "SMS-05",
+      "SMS-06",
+      "SMS-07",
+      "SMS-08",
+      "SMS-11",
+      "SMS-12",
+      "SMS-14",
+      "SMS-17",
+      "SMS-18",
+      "SMS-21",
+      "SMS-22",
+      "SMS-26"
+    ],
+    "correct_abstention": [],
+    "false_answer": [],
+    "no_retrieval": [
+      "SMS-14"
+    ]
+  },
+  "answerable_count": 27,
+  "answerable_coverage": 0.48148148148148145,
+  "missing_scores": {}
+}

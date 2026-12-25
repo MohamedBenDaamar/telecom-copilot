@@ -63,6 +63,63 @@ Neuf abstentions portent le motif `missing_citation`, trois `unsupported_claim` 
 
 Sur les 27 tours, les médianes sont de 9,14 s pour la planification, 5,29 s pour la recherche avec reclassement, 7,96 s pour la génération et 0,83 s pour la validation. Le premier fragment public arrive à 16,47 s et le total médian atteint 28,15 s, au-dessus du repère de 800 ms. Les médianes des étapes ne s’additionnent pas.
 
-Le contrôle des entrées Ragas passe avec les 27 références relues. La suite locale compte 276 réussites, trois tests facultatifs ignorés et 92,64 % de couverture. Ruff et mypy passent également. Les quatre moyennes restent en attente de notation.
+Le contrôle des entrées Ragas passe avec les 27 références relues. La suite locale compte 276 réussites, trois tests facultatifs ignorés et 92,64 % de couverture. Ruff et mypy passent également. Les mesures définitives suivent.
 
 Empreinte SHA-256 de la trace consolidée `09701d4df6e3ad509825689bfba8d4ec57f3db64f17a8b72e08b70c4220a0506`.
+
+## Résultats du juge local
+
+Une seule campagne de notation sur les [27 tours](../benchmarks/v2-reviewed-blind.json) a produit les [résultats détaillés](../benchmarks/v2-reviewed-ragas.json). La reprise a relu les réponses sur disque sans réinterroger le moteur. Les 39 fichiers intermédiaires correspondent à 26 paires de mesures de contexte et 13 paires de mesures de réponse. Les 78 valeurs sont finies. Après ajout des deux tests sur les reçus, 278 tests passent et trois sont ignorés. La couverture est de 92,64 %. Le [test de contrôle](../../tests/test_ragas_receipt.py) recalcule les moyennes, contrôle les populations et vérifie l’empreinte des traces.
+
+| Indicateur | Population | Résultat V2 |
+|---|---|---:|
+| Fidélité | 13 réponses | 0,519 |
+| Pertinence de la réponse | 13 réponses | 0,188 |
+| Précision du contexte | 26 recherches | 0,335 |
+| Rappel du contexte | 26 recherches | 0,879 |
+| Couverture | 13 réponses sur 27 questions | 48,1 % |
+| Refus corrects | Aucun contrôle négatif dans ce jeu | Non mesuré |
+
+La fidélité reste sous la cible de 0,85. Les 13 abstentions et la demande de clarification comptent parmi les 14 échecs de couverture. Un score de fidélité de 0,519 ne signifie pas que 51,9 % des questions ont reçu une réponse correcte.
+
+Le juge reçoit les passages sélectionnés, y compris ceux qui ne sont pas cités. Le rappel compare les passages à la référence humaine. La précision tient compte du rang des passages utiles. Une bonne couverture des informations de référence peut donc coexister avec des passages peu utiles en tête de liste.
+
+### Limites d’interprétation
+
+- SMS-09 obtient 1 en fidélité et 0 en pertinence. Le système explique la signification du code 30006, mais la question demande où surveiller les incidents. La réponse omet cette information et contient une erreur de français.
+- SMS-01 obtient également 1 et 0, alors que la réponse explique directement le code 30003 à partir de C5. Dix réponses sur treize obtiennent 0 en pertinence. Ragas 0.2.15 génère trois questions inverses et peut annuler la similarité si le juge signale une réponse évasive. Les sorties intermédiaires du juge ne permettent pas de déterminer ici la cause de chaque zéro. Les notes originales sont conservées.
+- Le petit échantillon, les extraits anglais face aux réponses françaises et les incohérences de certaines références limitent la portée de ces mesures. La campagne porte sur la V2 seule. Les configurations historiques ne sont pas comparables sur ce jeu sans nouvelle collecte.
+
+### Détail par question
+
+Un tiret indique une mesure hors population. Les résultats s’affichent à trois décimales. Les moyennes utilisent les valeurs non arrondies.
+
+| Cas | Décision | Précision | Rappel | Fidélité | Pertinence |
+|---|---|---:|---:|---:|---:|
+| SMS-01 | Réponse | 0,700 | 1,000 | 1,000 | 0,000 |
+| SMS-02 | Affirmation non étayée | 0,000 | 1,000 | — | — |
+| SMS-03 | Citation absente | 0,000 | 1,000 | — | — |
+| SMS-04 | Réponse | 0,000 | 1,000 | 0,000 | 0,000 |
+| SMS-05 | Citation absente | 1,000 | 1,000 | — | — |
+| SMS-06 | Citation absente | 0,000 | 1,000 | — | — |
+| SMS-07 | Citation absente | 0,325 | 0,167 | — | — |
+| SMS-08 | Abstention du modèle | 0,000 | 0,200 | — | — |
+| SMS-09 | Réponse | 0,000 | 1,000 | 1,000 | 0,000 |
+| SMS-10 | Réponse | 0,887 | 1,000 | 1,000 | 0,000 |
+| SMS-11 | Citation absente | 0,200 | 1,000 | — | — |
+| SMS-12 | Citation absente | 0,000 | 1,000 | — | — |
+| SMS-13 | Réponse | 0,000 | 1,000 | 1,000 | 0,855 |
+| SMS-14 | Clarification | — | — | — | — |
+| SMS-15 | Réponse | 0,000 | 0,000 | 0,000 | 0,792 |
+| SMS-16 | Réponse | 0,000 | 1,000 | 0,000 | 0,000 |
+| SMS-17 | Citation absente | 0,887 | 1,000 | — | — |
+| SMS-18 | Citation absente | 1,000 | 1,000 | — | — |
+| SMS-19 | Réponse | 1,000 | 1,000 | 0,250 | 0,000 |
+| SMS-20 | Réponse | 0,700 | 1,000 | 0,500 | 0,794 |
+| SMS-21 | Citation absente | 0,000 | 1,000 | — | — |
+| SMS-22 | Affirmation non étayée | 0,000 | 0,500 | — | — |
+| SMS-23 | Réponse | 0,000 | 1,000 | 0,000 | 0,000 |
+| SMS-24 | Réponse | 1,000 | 1,000 | 1,000 | 0,000 |
+| SMS-25 | Réponse | 0,000 | 1,000 | 0,000 | 0,000 |
+| SMS-26 | Affirmation non étayée | 0,000 | 1,000 | — | — |
+| SMS-27 | Réponse | 1,000 | 1,000 | 1,000 | 0,000 |
