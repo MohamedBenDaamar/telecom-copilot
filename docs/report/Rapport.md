@@ -135,9 +135,9 @@ La priorité est de conserver la phrase qui répond à l’intention précise de
 
 ## Évaluation officielle en attente
 
-Les 30 décisions humaines restent vierges. Six formulations nécessitent une attention particulière. Le protocole prévoit au moins 15 références traitables relues. La précision et le rappel du contexte porteront sur les cas traitables, la fidélité et la pertinence sur les réponses produites. La couverture et les refus seront publiés séparément. Aucun score Ragas officiel n’est disponible.
+Le formulaire hors ligne présente les passages sans les prédictions. L’export exige au moins 15 cas métier acceptés couvrant les six catégories. Les 30 décisions restent en attente. La précision et le rappel du contexte porteront sur les cas traitables, la fidélité et la pertinence sur les réponses produites. La couverture et les refus seront publiés séparément. Aucun score Ragas officiel n’est disponible.
 
-> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Six propositions de correction, docs/review/M4-relecture-technique.md. Grille sans prédictions, docs/review/M4-saisie.csv.
+> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Six propositions de correction, docs/review/M4-relecture-technique.md. Formulaire, docs/review/Evaluer.html.
 
 # 6. Livrer une réponse vérifiée
 
@@ -164,10 +164,10 @@ Le bouton Arrêter ferme la connexion. Le moteur retire une requête en attente 
 
 # 7. Vérifier une réponse dans l’interface
 
-Le technicien peut saisir une question ou choisir une suggestion. Des filtres limitent la recherche à une catégorie ou à un code. La progression distingue la recherche, le chargement et la génération. Un chronomètre continue de tourner pendant le contrôle des affirmations.
+Le technicien peut saisir une question, choisir une suggestion ou filtrer les passages par catégorie ou par code. Le chronomètre couvre la recherche, la génération et la vérification. Depuis l’essai M8, la saisie précède les suggestions et un champ permet de rechercher une conversation par titre.
 
 ![Comparaison des deux codes dans le navigateur](../benchmarks/m8/sources.png)
-Figure 1. Comparaison de 30003 et 30007 dans Chrome. Le volet de droite ouvre la solution citée pour 30007 et donne accès à sa source Twilio.
+Figure 1. Comparaison de 30003 et 30007 dans Chrome lors de l’essai M8. Le volet de droite ouvre la solution citée pour 30007 et donne accès à sa source Twilio.
 
 ## Ce que garantit le volet Sources
 

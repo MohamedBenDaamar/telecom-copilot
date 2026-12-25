@@ -124,6 +124,8 @@ Le résultat imprimé sous `M3_RESULT=` est à reporter dans `docs/benchmarks/m3
 
 ## M4 · Génération et évaluation aveugle
 
+Ouvrir le [formulaire de relecture](docs/review/Evaluer.html) dans un navigateur. Rédiger chaque référence à partir des passages affichés, puis choisir une décision. Télécharger la sauvegarde JSON pour reprendre ailleurs. Le jeu de référence s’exporte séparément dès que 15 cas métier au moins sont acceptés et que les six catégories sont représentées. Vérifier le fichier avant de l’intégrer au dépôt.
+
 Le banc M4 prend les cinq premiers passages RRF par défaut. L’option `--rerank` active le réordonnancement BAAI. La variante `--section-aware` privilégie les descriptions pour les définitions et les solutions pour le dépannage. L’inférence reçoit uniquement la question et les passages. La table de relecture propose 30 questions avec références françaises et sources complètes. Les décisions humaines sont en attente. [Table de relecture](docs/review/M4-golden-review.md) · [Audit des 30 cas](docs/review/M4-audit.md)
 
 La [fiche comparative](docs/testing/M4.md) rassemble les mesures par configuration. Le [protocole](docs/planning/Plan-M4.md) précise les conditions de rejeu des preuves figées et d’activation du juge indépendant.
@@ -163,6 +165,8 @@ Les événements `status` signalent la progression. Le serveur attend la validat
 Le contrôle `/ready` vérifie les bases. Le service natif écoute séparément sur la boucle locale au port 8768. Un corps invalide renvoie HTTP 422, un moteur inaccessible avant l’ouverture renvoie HTTP 500. En cours de flux, traiter `error` comme un échec terminal. [Recette reproductible](docs/testing/M5.md) · [Chapitre 6](docs/report/chapters/06-api-conversation.md)
 
 ## M6 · Résoudre un incident dans le navigateur
+
+Un [aperçu hors ligne](output/preview/TelecomCopilot.html) présente les vues de la nouvelle interface. Il reproduit la comparaison de M6 sur des données archivées. Pour actualiser uniquement le frontend d’une installation de développement active, exécuter `docker compose up -d --build --no-deps frontend`. La recherche dans l’historique porte sur les titres conservés dans le navigateur.
 
 Après le démarrage de M5, ouvrir [Diagnostic SMS](http://127.0.0.1:3000). L’API autorise le navigateur sur `http://127.0.0.1` et `http://localhost` avec le port `WEB_PORT` de Compose (3000 par défaut). L’état en bas de la navigation concerne l’API et les deux bases. Il ne garantit pas que le moteur MLX est lancé.
 

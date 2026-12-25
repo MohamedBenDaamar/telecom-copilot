@@ -77,3 +77,9 @@ Les douze demandes ont produit douze réponses, sans abstention ni second envoi.
 Pour 30007, le message a été filtré par Twilio ou par l’opérateur. Le modèle conserve cette incertitude et recommande de vérifier la conformité de l’usage. Pour 30005, il indique que le numéro est inconnu et peut ne plus exister. Pour 30006, il distingue la ligne fixe du cas où le numéro court ne peut pas atteindre l’opérateur de destination. Les contrôles portent respectivement sur le format E.164 et le type de ligne.
 
 Les délais restent supérieurs au repère de 800 ms. Le français conserve des lourdeurs et une alternance de registre. Les trois répétitions de quatre questions ciblées mesurent la stabilité de ce parcours. Elles ne permettent pas d’estimer la qualité générale et ne remplacent ni les décisions humaines ni les mesures Ragas du chapitre 5.
+
+### Évolution de l’interface après M9
+
+La nouvelle page place la saisie avant les quatre suggestions. Le champ de recherche restreint la liste des conversations aux titres enregistrés dans ce navigateur. Il n’envoie pas la requête de recherche à PostgreSQL. Les citations, le flux et les paramètres conservent le contrat de M5. L’[aperçu local](../../../output/preview/TelecomCopilot.html) propose trois vues statiques issues des composants React, avec la réponse et les temps archivés de M6. Le bouton Mobile réduit la largeur à 390 pixels.
+
+La compilation Next.js et le contrôle TypeScript ont réussi. Le [test du composant](../../../tests/workspace_dom.cjs) a vérifié la recherche dans les titres, les quatre suggestions, le rejet d’un filtre invalide, l’ouverture des citations, le passage à une abstention et l’arrêt d’une requête simulée. Le test ne mesure ni le rendu physique ni l’arrêt du processus MLX. Les captures de M6 et M8 restent les témoins des versions testées à ces étapes. Une nouvelle vérification visuelle en navigateur reste à faire.
