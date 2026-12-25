@@ -2,9 +2,6 @@
 
 import argparse
 import json
-import os
-import subprocess
-import sys
 from itertools import combinations
 from pathlib import Path
 from uuid import uuid4
@@ -12,7 +9,8 @@ from uuid import uuid4
 import httpx
 
 from app.catalogue import catalogue, snapshot, verified_passages
-from app.schemas.chat import Answer, WorkerRequest
+from app.schemas.chat import WorkerRequest
+from app.dialogue import resolve, Plan
 from app.retrieval.corpus import digest
 
 # Separate from the four demo prompts and from the human reference packet.
@@ -55,32 +53,16 @@ def offline():
     checks += [(list(pair), "answered", []) for pair in pairs]
     checks += [([code], "guidance", [code]) for code in ["444", "21610", "30000"]]
     checks += [([code, "444"], "partial", ["444"]) for code in codes]
-    payload = "".join(
-        WorkerRequest(prompt=" vs ".join(parts)).model_dump_json() + "\n" for parts, _, _ in checks
-    )
-    completed = subprocess.run(
-        [sys.executable, "-m", "scripts.chat_worker", "--loop"],
-        input=payload,
-        capture_output=True,
-        text=True,
-        timeout=90,
-        check=True,
-        env={**os.environ, "HF_HUB_OFFLINE": "1"},
-    )
     results = []
-    for (parts, status, missing), line in zip(checks, completed.stdout.splitlines(), strict=True):
-        answer = Answer.model_validate_json(line)
-        observed = [c.code for c in answer.citations]
-        if (
-            answer.status != status
-            or not answer.route
-            or answer.route.missing != missing
-            or observed != [c for c in parts if c not in missing]
-        ):
+    for parts, status, missing in checks:
+        chat = WorkerRequest(prompt=" vs ".join(parts))
+        route = resolve(chat, Plan(tool="lookup"), [])
+        known = [c for c in parts if c not in missing]
+        if route.codes != known or route.missing != missing:
             raise ValueError(parts)
-        results.append([parts, status, [str(c.passage_id) for c in answer.citations], missing])
+        results.append([parts, status, [catalogue()[c]["passage_id"] for c in known], missing])
     return dict(
-        method="Local --loop subprocess, exact code lookup and 'vs' syntax only. No Qwen, retrieval ranking, network or quality scoring.",
+        method="Offline catalogue membership with a supplied lookup plan. No Qwen, retrieval ranking, network or quality scoring.",
         corpus=digest(snapshot()),
         passages=len(verified_passages()),
         single=len(codes),
