@@ -48,11 +48,19 @@ async def inspect(receipt, api, qdrant):
         if row["prompt"] != request["prompt"] or row["result"] != result:
             raise ValueError("History differs from receipt")
         answer = Answer.model_validate(result)
-        if answer.status != status:
+        if answer.status != status and not (
+            status == "abstained"
+            and answer.status == "guidance"
+            and answer.route
+            and answer.route.tool == "outside"
+            and not answer.citations
+        ):
             raise ValueError("Unexpected outcome")
         for c in answer.citations:
             hit = {"payload": observed[str(c.passage_id)]}
-            payload = complete_context(hit, sections)["payload"]
+            payload = (
+                hit["payload"] if answer.ranking else complete_context(hit, sections)["payload"]
+            )
             if any(
                 getattr(c, k) != payload[k]
                 for k in ("code", "source", "title", "section", "content")

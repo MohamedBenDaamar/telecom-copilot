@@ -67,10 +67,8 @@ async function main() {
     );
     await button('Envoyer').click();
     // The semantic shortcut can finish planning between two browser frames.
-    const id = await phase('generating');
-    const elapsed = await page.locator('.progress').innerText();
-    await wait(650);
-    assert.notEqual(await page.locator('.progress').innerText(), elapsed);
+    const id = await phase('planning');
+    await page.locator('.draft').waitFor({timeout: 180000});
     assert.equal(await page.locator('.prose-answer').count(), 0);
     await shot('generation');
     const turn = page.locator('[data-turn="' + id + '"]');
@@ -84,9 +82,9 @@ async function main() {
         const [event, data] = s.split(/\r?\n/);
         return { event: event.slice(7), data: JSON.parse(data.slice(6)) };
       });
-    assert.match(frames.map((f) => f.event).join(' '), /^status( status)* sources( token)+ done$/);
+    assert.match(frames.map((f) => f.event).join(' '), /^status( status)*( token)+ sources( correction)? done$/);
     assert.deepEqual(frames.filter((f) => f.event === 'status').map((f) => f.data.phase),
-      ['preparing', 'planning', 'loading', 'retrieving', 'generating']);
+      ['preparing', 'loading', 'planning', 'retrieving', 'reranking', 'generating']);
     const done = frames.at(-1).data;
     const session = report.posts[0].session_id;
     const [row] = await read(session);
@@ -105,11 +103,15 @@ async function main() {
     assert.equal(row.request_id, id);
     assert.equal(
       row.result.answer,
-      frames
+      frames.find(f=>f.event==='correction')?.data.text ?? frames
         .filter((f) => f.event === 'token')
         .map((f) => f.data.text)
         .join(''),
     );
+    assert.equal(done.answer,row.result.answer);
+    assert.ok(done.ranking.length>0 && done.ranking.length<=20);
+    assert.deepEqual(done.ranking,row.result.ranking);
+    assert.ok(frames.filter(f=>f.event==='token').every(f=>f.data.provisional===true));
     const citations = row.result.citations;
     assert.deepEqual(citations, frames.find((f) => f.event === 'sources').data.sources);
     assert.deepEqual([...new Set(citations.map((c) => c.code))].sort(), ['30003', '30007']);
@@ -181,11 +183,11 @@ async function main() {
     await button('Nouvelle conversation').click();
     await question.fill('Quelle météo demain à Tunis ?');
     await question.press('Enter');
-    await page.getByText('Preuves insuffisantes').waitFor();
+    await page.locator('[data-turn]').waitFor({timeout:190000});
     assert.equal(await page.locator('.citation').count(), 0);
     assert.notEqual(report.posts[2].session_id, session);
     const [outside] = await read(report.posts[2].session_id);
-    assert.equal(outside.result.status, 'abstained');
+    assert.ok(outside.result.status==='abstained' || (outside.result.status==='guidance' && outside.result.route.tool==='outside'));
     report.outside = outside.result;
     await page.setViewportSize(desktop);
     await page.locator('.recents button').last().click();

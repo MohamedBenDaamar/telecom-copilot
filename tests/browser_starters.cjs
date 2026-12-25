@@ -71,7 +71,7 @@ async function check() {
         row.server_ms = frames.at(-1).data.timing_ms;
         assert.deepEqual(frames.find((f) => f.event === 'sources').data.sources, result.citations);
         assert.equal(
-          frames
+          frames.find(f=>f.event==='correction')?.data.text ?? frames
             .filter((f) => f.event === 'token')
             .map((f) => f.data.text)
             .join(''),

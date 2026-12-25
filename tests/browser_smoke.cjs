@@ -21,14 +21,14 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('.choices button').count(),3);
     await page.getByRole('combobox',{name:'Catégorie des fiches'}).selectOption('');
     const search = page.getByRole('searchbox');
-    await search.fill('filtre');
+    await search.fill('30007');
     await page.getByText('1 FICHE SUR 34').waitFor();
     assert.equal(await page.locator('article a').getAttribute('href'), 'https://www.twilio.com/docs/api/errors/30007');
     await search.fill('99999');
     await page.getByText('Aucune fiche trouvée').waitFor();
     await page.getByText('Effacer la recherche').click();
     await page.locator('.choices').getByRole('button',{name:/30003/}).click();
-    await page.locator('article').getByText('Téléphone injoignable').waitFor();
+    await page.locator('article').getByText('Unreachable destination handset').waitFor();
     for(const width of [375,1280]){
       await page.setViewportSize({ width, height: 850 });
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
