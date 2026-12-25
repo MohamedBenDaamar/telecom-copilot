@@ -1,0 +1,30 @@
+{
+  "purpose": "Synthetic sensitivity control only. The original judge flags were not logged.",
+  "ragas": "0.2.15",
+  "embeddings": "Xenova/multilingual-e5-small",
+  "strictness": 3,
+  "input": "Quel est le statut du message ?",
+  "synthetic_questions": [
+    "Quel est le statut du message ?",
+    "Dans quel état se trouve le message ?",
+    "Où en est la livraison de ce message ?"
+  ],
+  "controls": [
+    {
+      "noncommittal": [
+        0,
+        0,
+        0
+      ],
+      "score": 0.874204892472415
+    },
+    {
+      "noncommittal": [
+        0,
+        1,
+        0
+      ],
+      "score": 0.0
+    }
+  ]
+}
