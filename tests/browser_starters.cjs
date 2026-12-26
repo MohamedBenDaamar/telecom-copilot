@@ -35,10 +35,10 @@ async function check() {
         const buttons = page.locator('.starters button');
         assert.equal(await buttons.count(), expected.length);
         await buttons.nth(index).click();
-        row.question = await page.getByLabel('Votre question').inputValue();
+        row.question = await page.getByLabel('Your question').inputValue();
         const [res] = await Promise.all([
           page.waitForResponse((r) => isStream(r.request()), { timeout: 200000 }),
-          page.getByRole('button', { name: 'Envoyer', exact: true }).click(),
+          page.getByRole('button', { name: 'Send', exact: true }).click(),
         ]);
         assert.equal(res.status(), 200);
         const turn = page.locator('[data-turn]');

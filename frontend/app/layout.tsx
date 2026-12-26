@@ -3,13 +3,13 @@ import './style.css';
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'Diagnostic SMS · TelecomCopilot',
-  description: 'Consulter les causes possibles d’un échec de livraison de SMS.',
+  title: 'SMS diagnostics · TelecomCopilot',
+  description: 'Troubleshoot SMS delivery failures with Twilio documentation.',
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

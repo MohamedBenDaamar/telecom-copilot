@@ -15,18 +15,18 @@ const assert = require('node:assert/strict');
       assert.equal(status, String(!(service === 'Qdrant' && degraded)), service);
     }
     assert.equal(await page.locator('.docs').getAttribute('href'), 'http://127.0.0.1:8000/docs');
-    await page.getByRole('button',{name:'Fiches Twilio'}).click();
+    await page.getByRole('button',{name:'Twilio errors'}).click();
     assert.equal(await page.locator('.choices button').count(), 34);
-    await page.getByRole('combobox',{name:'Catégorie des fiches'}).selectOption('compte');
+    await page.getByRole('combobox',{name:'Error category'}).selectOption('compte');
     assert.equal(await page.locator('.choices button').count(),3);
-    await page.getByRole('combobox',{name:'Catégorie des fiches'}).selectOption('');
+    await page.getByRole('combobox',{name:'Error category'}).selectOption('');
     const search = page.getByRole('searchbox');
     await search.fill('30007');
-    await page.getByText('1 FICHE SUR 34').waitFor();
+    await page.getByText('1 ERROR OF 34').waitFor();
     assert.equal(await page.locator('article a').getAttribute('href'), 'https://www.twilio.com/docs/api/errors/30007');
     await search.fill('99999');
-    await page.getByText('Aucune fiche trouvée').waitFor();
-    await page.getByText('Effacer la recherche').click();
+    await page.getByText('No matching errors').waitFor();
+    await page.getByText('Clear search').click();
     await page.locator('.choices').getByRole('button',{name:/30003/}).click();
     await page.locator('article').getByText('Unreachable destination handset').waitFor();
     for(const width of [375,1280]){

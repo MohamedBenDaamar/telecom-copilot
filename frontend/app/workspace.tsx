@@ -40,30 +40,30 @@ type Props = {
 const defaults: Options = { top_k: 5, category: '', code: '' };
 const categories = {
   destination: 'Destination',
-  filtrage: 'Filtrage',
-  expediteur: 'Expéditeur',
-  capacite: 'Capacité',
-  compte: 'Compte',
+  filtrage: 'Filtering',
+  expediteur: 'Sender',
+  capacite: 'Capacity',
+  compte: 'Account',
   message: 'Message',
 };
 
 function reasonFor(turn: Turn) {
   switch (turn.result.abstention_reason) {
     case 'outside_scope':
-      return 'Hors périmètre · Je peux vous aider à diagnostiquer la livraison de SMS.';
+      return 'I can help with SMS delivery issues.';
     case 'missing_supported_check':
     case 'missing_initial_check':
-      return 'Aucune vérification suffisamment documentée pour cette demande.';
+      return 'I couldn’t verify a troubleshooting step for this request.';
     case 'generator_abstained':
-      return 'La documentation ne permet pas de conclure. Précisez le code ou le statut affiché dans le journal de livraison.';
+      return 'I couldn’t determine the cause. Please share the error code or status from the delivery log.';
     case 'unsupported_claim':
     case 'unsupported_segment_diagnosis':
-      return 'Les sources ne confirment pas cette explication.';
+      return 'The sources do not confirm this explanation.';
     case 'incomplete_codes':
     case 'incomplete_comparison':
-      return 'Comparaison incomplète. Essayez de traiter les codes séparément.';
+      return 'The comparison is incomplete. Try asking about each code separately.';
     default:
-      return 'Preuves insuffisantes';
+      return 'Insufficient evidence';
   }
 }
 
@@ -159,8 +159,8 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
     ['API', !!health],
     ['PostgreSQL', health?.postgres],
     ['Qdrant', health?.qdrant],
-    ...(health?.index === undefined ? [] : [['Index SMS', health.index] as const]),
-    ...(health?.worker === undefined ? [] : [['Moteur local', health.worker] as const]),
+    ...(health?.index === undefined ? [] : [['SMS index', health.index] as const]),
+    ...(health?.worker === undefined ? [] : [['Local model', health.worker] as const]),
   ] as const;
   const ready = states.every(([, ok]) => ok);
   function openSession(id: string) {
@@ -230,9 +230,9 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
         {filters && (
           <div className="filters">
             <div className="flex items-center justify-between">
-              <strong>Paramètres de recherche</strong>
+              <strong>Search settings</strong>
               <button type="button" onClick={() => setSettings(defaults)}>
-                Réinitialiser
+                Reset
               </button>
             </div>
             <div className="fields">
@@ -248,12 +248,12 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                 </select>
               </label>
               <label>
-                Catégorie
+                Category
                 <select
                   value={settings.category}
                   onChange={(e) => setSettings({ ...settings, category: e.target.value })}
                 >
-                  <option value="">Toutes</option>
+                  <option value="">All</option>
                   {Object.entries(categories).map(([key, label]) => (
                     <option value={key} key={key}>
                       {label}
@@ -262,10 +262,10 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                 </select>
               </label>
               <label>
-                Code Twilio
+                Twilio code
                 <input
                   value={settings.code}
-                  placeholder="Ex. 30003"
+                  placeholder="e.g. 30003"
                   maxLength={5}
                   inputMode="numeric"
                   aria-invalid={invalid}
@@ -273,7 +273,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                 />
               </label>
             </div>
-            {invalid && <p role="alert">Saisissez cinq chiffres commençant par 3.</p>}
+            {invalid && <p role="alert">Enter five digits starting with 3.</p>}
           </div>
         )}
         <textarea
@@ -288,8 +288,8 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
             }
           }}
           maxLength={2000}
-          aria-label="Votre question"
-          placeholder="Décrivez l’incident ou indiquez un code Twilio…"
+          aria-label="Your question"
+          placeholder="Describe the issue or enter a Twilio error code…"
         />
         <div className="tools flex items-center">
           <button
@@ -300,10 +300,10 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
             onClick={() => setFilters(!filters)}
           >
             <SlidersHorizontal size={15} />
-            Filtres{(settings.code || settings.category) && ' •'}
+            Filters{(settings.code || settings.category) && ' •'}
             <ChevronDown size={14} />
           </button>
-          <span className="top truncate" title="Nombre maximal de passages recherchés">
+          <span className="top truncate" title="Maximum number of retrieved passages">
             {settings.top_k} passage{settings.top_k > 1 ? 's' : ''}
             {settings.category ? ' · ' + categories[settings.category as keyof typeof categories] : ''}
             {settings.code ? ' · ' + settings.code : ''}
@@ -311,13 +311,13 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
           {pending ? (
             <button type="button" className="stop ml-auto" onClick={stop}>
               <Square size={13} fill="currentColor" />
-              Arrêter
+              Stop
             </button>
           ) : (
             <button
               className="send ml-auto"
               type="submit"
-              aria-label="Envoyer"
+              aria-label="Send"
               disabled={!draft.trim() || busy || invalid}
             >
               <ArrowUp size={22} />
@@ -328,8 +328,8 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
       <p className="hint">
         <ShieldCheck size={14} aria-hidden="true" />
         {storageUnavailable
-          ? 'Stockage local indisponible. L’historique ne pourra pas être restauré sur cet appareil.'
-          : 'Évitez de partager des numéros de téléphone ou des données personnelles.'}
+          ? 'Local storage is unavailable. You won’t be able to restore your history on this device.'
+          : 'Avoid sharing phone numbers or personal details.'}
       </p>
     </div>
   );
@@ -342,7 +342,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
     >
       <button
         className="scrim"
-        aria-label="Fermer le volet"
+        aria-label="Close panel"
         onClick={() => {
           setDrawer(false);
           setPanel(null);
@@ -363,7 +363,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
           </span>
           <button
             className="icon ml-auto md:hidden"
-            aria-label="Fermer le menu"
+            aria-label="Close menu"
             onClick={() => setDrawer(false)}
           >
             <X size={18} />
@@ -378,28 +378,28 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
           }}
         >
           <Plus size={19} />
-          Nouvelle conversation
+          New conversation
         </button>
         <div className="recents">
           <h2>
-            Historique <span>{sessions.length}</span>
+            History <span>{sessions.length}</span>
           </h2>
           {sessions.length > 0 && (
             <label className="history-search">
               <Search size={15} />
               <input
                 type="search"
-                aria-label="Rechercher une conversation"
-                placeholder="Rechercher…"
+                aria-label="Search conversations"
+                placeholder="Search…"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>
           )}
           {sessions.length === 0 ? (
-            <p>Vos conversations apparaîtront ici.</p>
+            <p>Your conversations will appear here.</p>
           ) : !visibleSessions.length ? (
-            <p>Aucune conversation trouvée.</p>
+            <p>No conversations found.</p>
           ) : (
             visibleSessions.map((s) => (
               <button
@@ -418,7 +418,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
         <div className="resources">
           {active && (
             <button disabled={busy} onClick={rename}>
-              <Pencil size={16} /> Renommer
+              <Pencil size={16} /> Rename
             </button>
           )}
           {active && (
@@ -436,7 +436,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                 }
               }}
             >
-              <Trash2 size={17} /> Supprimer la conversation
+              <Trash2 size={17} /> Delete conversation
             </button>
           )}
           <button
@@ -446,11 +446,11 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
             }}
           >
             <BookOpenText size={18} />
-            Fiches Twilio
+            Twilio errors
           </button>
           <a className="docs" href={api + '/docs'} target="_blank" rel="noreferrer">
             <Layers size={18} />
-            Documentation API <ExternalLink className="ml-auto" size={14} />
+            API documentation <ExternalLink className="ml-auto" size={14} />
           </a>
         </div>
         <div className="services">
@@ -458,7 +458,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
             {states.map(([name, ok]) => (
               <span key={name} data-service={name} data-ready={String(ok)}>
                 {name}
-                <b>{ok === undefined ? 'Inconnu' : ok ? 'Disponible' : 'Indisponible'}</b>
+                <b>{ok === undefined ? 'Unknown' : ok ? 'Available' : 'Unavailable'}</b>
               </span>
             ))}
             <a
@@ -467,12 +467,12 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                 if (busy) e.preventDefault();
               }}
             >
-              Actualiser
+              Refresh
             </a>
           </div>
           <button aria-expanded={services} onClick={() => setServices(!services)}>
             <i className={ready ? 'ok' : ''} />
-            {ready ? (health?.worker ? 'Services en ligne' : 'API et bases en ligne') : 'Services dégradés'}
+            {ready ? (health?.worker ? 'Services online' : 'API and databases online') : 'Limited service'}
             <ChevronDown className="ml-auto" size={16} />
           </button>
         </div>
@@ -481,7 +481,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
         <header className="bar">
           <button
             className="icon"
-            aria-label="Menu des conversations"
+            aria-label="Conversation menu"
             onClick={() => {
               if (matchMedia('(max-width: 767px)').matches) {
                 setDrawer(true);
@@ -493,10 +493,10 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
           </button>
           <span className="divider" />
           <MessagesSquare size={19} className="hidden sm:block" />
-          Diagnostic SMS
+          SMS diagnostics
           <button
             className="icon theme ml-auto"
-            aria-label={dark ? 'Passer en mode clair' : 'Passer en mode sombre'}
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
             onClick={() => {
               setDark(!dark);
               try {
@@ -518,7 +518,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
         </header>
         <div className={welcome ? 'feed home' : 'feed'} ref={scroll}>
           {restoring ? (
-            <p className="m-auto text-slate-500">Chargement…</p>
+            <p className="m-auto text-slate-500">Loading…</p>
           ) : welcome ? (
             <Welcome incidents={incidents} choose={choose}>
               {composer}
@@ -534,15 +534,15 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                   </div>
                   {turn.result.status === 'abstained' && <p className="notice">{reasonFor(turn)}</p>}
                   {turn.result.status === 'partial' && (
-                    <p className="notice">Réponse partielle · {turn.result.notice}</p>
+                    <p className="notice">Partial answer · {turn.result.notice}</p>
                   )}
                   {turn.result.route?.tool === 'catalogue' && (
                     <p className="catalog-caption">
                       {turn.result.route.category
                         ? categories[turn.result.route.category as keyof typeof categories]
-                        : 'Catalogue SMS'}
+                        : 'SMS catalog'}
                       {' · '}
-                      {turn.result.citations.length} fiches du catalogue
+                      {turn.result.citations.length} {turn.result.citations.length === 1 ? 'entry' : 'entries'}
                     </p>
                   )}
                   <CitedText
@@ -568,7 +568,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Dictionnaire Twilio <ExternalLink size={14} />
+                        Twilio error dictionary <ExternalLink size={14} />
                       </a>
                     )}
                     {turn === last && route?.reason === 'filter' && (
@@ -579,7 +579,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                           choose(turn.prompt);
                         }}
                       >
-                        Retirer les filtres et reprendre
+                        Clear filters and try again
                       </button>
                     )}
                     {turn === last && route?.reason === 'budget' && (
@@ -590,7 +590,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                           choose(turn.prompt);
                         }}
                       >
-                        Ajuster le nombre de passages
+                        Adjust the passage count
                       </button>
                     )}
                     {turn === last && remaining > 0 && (
@@ -599,15 +599,15 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                         className="next-page"
                         onClick={() => {
                           setPanel(null);
-                          void send('Afficher la page suivante du catalogue.', settings);
+                          void send('Show the next page of the catalog.', settings);
                         }}
                       >
-                        Suite du catalogue · {remaining} restantes
+                        Next page · {remaining} remaining
                       </button>
                     )}
                     {['help', 'catalogue'].includes(turn.result.route?.tool ?? '') && (
                       <button onClick={() => explorer.current?.showModal()}>
-                        <BookOpenText size={16} /> Parcourir les {incidents.length} fiches
+                        <BookOpenText size={16} /> Browse all {incidents.length} errors
                       </button>
                     )}
                     <Metrics turn={turn} />
@@ -625,7 +625,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                     <div className="draft" aria-live="off">
                       <div role="status">
                         <LoaderCircle className="animate-spin" size={15} />
-                        Brouillon · vérification en cours
+                        Draft · checking sources
                       </div>
                       <p>{pending.answer}</p>
                     </div>
@@ -641,7 +641,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                         {phases[pending.phase]}
                         <Elapsed started={pending.started} />
                       </div>
-                      <p className="note">Les citations seront disponibles après vérification.</p>
+                      <p className="note">Citations will appear after verification.</p>
                     </>
                   )}
                 </section>
@@ -666,13 +666,13 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
           close={() => setPanel(null)}
         />
       )}
-      <dialog ref={explorer} aria-label="Fiches Twilio">
+      <dialog ref={explorer} aria-label="Twilio errors">
         <div className="bar">
           <Activity size={18} />
-          Fiches Twilio
+          Twilio errors
           <button
             className="icon ml-auto"
-            aria-label="Fermer les fiches"
+            aria-label="Close error catalog"
             onClick={() => explorer.current?.close()}
           >
             <X size={20} />
@@ -681,7 +681,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
         {incidents.length ? (
           <Explorer incidents={incidents} />
         ) : (
-          <p className="p-6">Fiches indisponibles. Actualisez la page.</p>
+          <p className="p-6">Error catalog unavailable. Refresh the page.</p>
         )}
       </dialog>
     </div>

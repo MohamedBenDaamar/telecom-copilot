@@ -52,14 +52,14 @@ export type Turn = {
 type Session = { id: string; title: string };
 export type Options = { top_k: number; category: string; code: string };
 export const phases = {
-  connecting: 'Connexion au service',
-  preparing: 'Préparation de la conversation',
-  reranking: 'Classement des passages',
-  retrieving: 'Recherche des passages',
-  loading: 'Préparation du modèle',
-  planning: 'Interprétation de la demande',
-  generating: 'Génération et vérification',
-  receiving: 'Réception de la réponse',
+  connecting: 'Connecting to the service',
+  preparing: 'Preparing the conversation',
+  reranking: 'Ranking passages',
+  retrieving: 'Retrieving passages',
+  loading: 'Loading the model',
+  planning: 'Interpreting your question',
+  generating: 'Writing and checking the answer',
+  receiving: 'Receiving the answer',
 };
 type Pending = {
   request?: string;
@@ -140,7 +140,7 @@ export function useChat(api: string) {
       }
     } catch {
       if (history.current === controller)
-        setMessage('Historique indisponible. Sélectionnez à nouveau cette conversation pour la recharger.');
+        setMessage('History unavailable. Select this conversation again to reload it.');
     } finally {
       clearTimeout(timeout);
       if (history.current === controller) setRestoring(false);
@@ -160,7 +160,7 @@ export function useChat(api: string) {
 
   async function forget() {
     if (!active || restoring || inFlight.current) return;
-    if (!window.confirm('Supprimer cette conversation et ses sources de l’historique ?')) return;
+    if (!window.confirm('Delete this conversation and its sources from history?')) return;
     setRestoring(true);
     const controller = new AbortController();
     inFlight.current = controller;
@@ -183,7 +183,7 @@ export function useChat(api: string) {
       await select('');
       return true;
     } catch {
-      setMessage('Suppression impossible. Vérifiez le service ou attendez la fin du traitement.');
+      setMessage('Couldn’t delete this conversation. Check the service or wait for processing to finish.');
     } finally {
       clearTimeout(timeout);
       setRestoring(false);
@@ -209,7 +209,7 @@ export function useChat(api: string) {
     let sources: Citation[] | undefined, first: number | undefined;
     let finished = false;
     const invalid = () =>
-      new StreamError('Flux incomplet. Consultez l’historique avant de renvoyer la question.');
+      new StreamError('Incomplete stream. Check your history before resending the question.');
     try {
       await fetchEventSource(api + '/api/v1/chat/stream', {
         method: 'POST',
@@ -227,14 +227,14 @@ export function useChat(api: string) {
         openWhenHidden: true,
         async onopen(response) {
           if (response.status === 409)
-            throw new StreamError('Une autre opération est en cours dans cette conversation.');
+            throw new StreamError('Another operation is in progress in this conversation.');
           if (response.status === 422)
-            throw new StreamError('Paramètres invalides. Vérifiez la question et les filtres (422).');
+            throw new StreamError('Invalid settings. Check the question and filters (422).');
           if (!response.ok)
             throw new StreamError(
-              'Service de conversation indisponible (' +
+              'Chat service unavailable (' +
                 response.status +
-                '). Vérifiez le moteur local et les services.',
+                '). Check the local model and services.',
             );
           if (!response.headers.get('content-type')?.startsWith('text/event-stream')) throw invalid();
         },
@@ -242,7 +242,7 @@ export function useChat(api: string) {
           if (controller.signal.aborted || finished || (!event && !data)) return;
           const frame = JSON.parse(data);
           if (event === 'error')
-            throw new StreamError('Le traitement a échoué. Vérifiez les services et consultez l’historique.');
+            throw new StreamError('Processing failed. Check the services and your history.');
           if (event === 'status') {
             if (
               frame.session_id !== id ||
@@ -323,12 +323,12 @@ export function useChat(api: string) {
           throw err;
         },
       });
-      if (controller.signal.aborted && !finished) setMessage('Génération arrêtée.');
+      if (controller.signal.aborted && !finished) setMessage('Generation stopped.');
     } catch (err) {
       setMessage(
         err instanceof StreamError
           ? err.message
-          : 'Connexion interrompue. Vérifiez le service et consultez l’historique avant de réessayer.',
+          : 'Connection interrupted. Check the service and your history before retrying.',
       );
     } finally {
       setPending(null);
@@ -339,7 +339,7 @@ export function useChat(api: string) {
   function rename() {
     const item = sessions.find((s) => s.id === active);
     if (!item || pending) return;
-    const title = window.prompt('Nom local de la conversation', item.title)?.trim().slice(0, 90);
+    const title = window.prompt('Local conversation name', item.title)?.trim().slice(0, 90);
     if (!title) return;
     const next = sessions.map((s) => (s.id === active ? { ...s, title } : s));
     setSessions(next);

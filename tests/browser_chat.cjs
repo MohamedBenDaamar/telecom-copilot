@@ -13,11 +13,11 @@ const report = { started: new Date().toISOString(), desktop, mobile, posts: [], 
 const save = () =>
   fs.writeFileSync(path.join(output, 'receipt.json'), JSON.stringify(report, null, 2) + '\n');
 const percent = (value) =>
-  new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
+  new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
     value * 100,
-  ) + ' %';
+  ) + '%';
 const fmt = (ms) =>
-  new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
+  new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(
     ms / 1000,
   ) + ' s';
 const url = 'http://127.0.0.1:3000/';
@@ -29,7 +29,7 @@ async function main() {
   const page = await browser.newPage({ viewport: desktop });
   report.browser = browser.version();
   const button = (name) => page.getByRole('button', { name, exact: true });
-  const question = page.getByLabel('Votre question');
+  const question = page.getByLabel('Your question');
   const shot = async (name) => {
     await page.evaluate(() => document.fonts.ready);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -57,15 +57,15 @@ async function main() {
     await shot('accueil');
     await page.setViewportSize(mobile);
     await shot('mobile');
-    await button('Menu des conversations').click();
-    await button('Nouvelle conversation').click();
+    await button('Conversation menu').click();
+    await button('New conversation').click();
     await page.setViewportSize(desktop);
-    await page.getByText('Comparer deux codes').click();
-    assert.match(await question.inputValue(), /30003 et 30007/);
+    await page.getByText('Compare two codes').click();
+    assert.match(await question.inputValue(), /30003 and 30007/);
     const response = page.waitForResponse(
       (r) => r.url().endsWith('/chat/stream') && r.request().method() === 'POST',
     );
-    await button('Envoyer').click();
+    await button('Send').click();
     // The semantic shortcut can finish planning between two browser frames.
     const id = await phase('planning');
     await page.locator('.draft').waitFor({timeout: 180000});
@@ -138,7 +138,7 @@ async function main() {
         assert((await selected.innerText()).includes(label));
     }
     await shot('sources');
-    await button('Fermer les sources').click();
+    await button('Close sources').click();
     const restore = page.waitForResponse(historyUrl(session));
     await page.reload();
     assert.deepEqual(await (await restore).json(), [row]);
@@ -148,21 +148,21 @@ async function main() {
     await page.setViewportSize(mobile);
     await turn.locator('button.citation').first().click();
     await shot('mobile-source');
-    await button('Fermer les sources').click();
-    await page.getByRole('button', { name: /Filtres/ }).click();
+    await button('Close sources').click();
+    await page.getByRole('button', { name: /Filters/ }).click();
     await page.getByLabel('Passages (top_k)').selectOption('4');
-    await page.getByLabel('Catégorie').selectOption('destination');
-    await page.getByLabel('Code Twilio').fill('999');
+    await page.getByLabel('Category').selectOption('destination');
+    await page.getByLabel('Twilio code').fill('999');
     await question.fill('Quels contrôles effectuer sur le téléphone pour le code 30003 ?');
-    assert(await button('Envoyer').isDisabled());
-    await page.getByLabel('Code Twilio').fill('30003');
+    assert(await button('Send').isDisabled());
+    await page.getByLabel('Twilio code').fill('30003');
     await shot('mobile-filtres');
-    await button('Envoyer').click();
+    await button('Send').click();
     const cancelled = await phase('generating');
     await wait(900);
     const start = Date.now();
-    await button('Arrêter').click();
-    await page.getByText('Génération arrêtée.').waitFor();
+    await button('Stop').click();
+    await page.getByText('Generation stopped.').waitFor();
     let lines = [];
     for (let i = 0; i < 100; i++) {
       lines = fs
@@ -179,8 +179,8 @@ async function main() {
     assert.deepEqual(report.posts[1].filters, { category: 'destination', code: '30003' });
     assert.equal(report.posts[1].top_k, 4);
     assert.equal(report.posts[1].session_id, session);
-    await button('Menu des conversations').click();
-    await button('Nouvelle conversation').click();
+    await button('Conversation menu').click();
+    await button('New conversation').click();
     await question.fill('Quelle météo demain à Tunis ?');
     await question.press('Enter');
     await page.locator('[data-turn]').waitFor({timeout:190000});

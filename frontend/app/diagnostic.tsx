@@ -19,23 +19,23 @@ import type { Citation, Turn } from './use-chat';
 const starters = [
   [
     GitCompareArrows,
-    'Comparer deux codes',
-    'Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ?',
+    'Compare two codes',
+    'How do errors 30003 and 30007 differ, and what should I check for each one?',
   ],
   [
     Smartphone,
-    'Téléphone injoignable',
-    'Mon SMS échoue avec le code 30003. Que vérifier sur le téléphone du destinataire ?',
+    'Unreachable phone',
+    'My SMS failed with error 30003. What should the recipient check on their phone?',
   ],
   [
     ShieldCheck,
-    'Filtrage des messages',
-    'Que signifie le code 30007 et comment vérifier si mon SMS a été filtré ?',
+    'Message filtering',
+    'What does error 30007 mean and how can I tell whether my SMS was filtered?',
   ],
   [
     MessageSquareWarning,
-    'Numéro de destination',
-    'Comment distinguer les codes 30005 et 30006 pour un numéro de destination ?',
+    'Destination number',
+    'How do errors 30005 and 30006 differ for a destination number?',
   ],
 ] as const;
 
@@ -57,7 +57,7 @@ export function Welcome({
       [
         BookOpen,
         d.title,
-        `Que signifie le code ${d.code} et quelles vérifications sont documentées ?`,
+        `What does error ${d.code} mean and what checks does the documentation recommend?`,
       ] as const,
   );
   const pages = [...available, ...more];
@@ -68,25 +68,25 @@ export function Welcome({
         <div className="hero-art" aria-hidden="true" />
         <div className="hero-copy">
           <div className="kicker">
-            <Radio size={16} /> Livraison SMS
+            <Radio size={16} /> SMS delivery
           </div>
           <h1>
-            Quel incident
+            What went
             <br />
-            <em>analyser&nbsp;?</em>
+            <em>wrong?</em>
           </h1>
         </div>
       </div>
       {children}
       {pages.length > 0 && (
         <div className="examples-label">
-          <h2>Explorer · {incidents.length} fiches</h2>
+          <h2>Explore {incidents.length} error codes</h2>
           {pages.length > 4 && (
             <button
               className="rotate-examples"
               onClick={() => setPage((page + 1) % Math.ceil(pages.length / 4))}
             >
-              <RefreshCw size={13} /> Autres exemples
+              <RefreshCw size={13} /> More examples
             </button>
           )}
         </div>
@@ -109,15 +109,15 @@ export function Welcome({
   );
 }
 
-const format = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const percent = (score: number) => format.format(100 * score) + ' %';
+const format = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const percent = (score: number) => format.format(100 * score) + '%';
 export function Elapsed({ started }: { started: number }) {
   const [now, set] = useState(started);
   useEffect(() => {
     const timer = setInterval(() => set(performance.now()), 200);
     return () => clearInterval(timer);
   }, [started]);
-  return <span className="tabular-nums">{((now - started) / 1000).toFixed(1).replace('.', ',')} s</span>;
+  return <span className="tabular-nums">{((now - started) / 1000).toFixed(1)} s</span>;
 }
 
 export function Metrics({ turn }: { turn: Turn }) {
@@ -127,17 +127,17 @@ export function Metrics({ turn }: { turn: Turn }) {
     <div className="metrics flex flex-wrap gap-x-5 gap-y-2">
       {turn.times && (
         <>
-          <span title="Premier fragment public reçu par le navigateur">
-            <Timer /> Premier jeton <b>{format.format(turn.times.first / 1000)} s</b>
+          <span title="First public response fragment received by the browser">
+            <Timer /> First token <b>{format.format(turn.times.first / 1000)} s</b>
           </span>
-          <span title="De l’envoi à la réception de done">
+          <span title="Time from sending the question to receiving the final event">
             <Clock3 /> Total <b>{format.format(turn.times.total / 1000)} s</b>
           </span>
         </>
       )}
       {scores.length > 0 && (
-        <span title="Pertinence moyenne des passages cités. Ce score ne mesure pas la justesse de la réponse.">
-          <Gauge /> {sources.some((c) => c.ranking) ? 'Pertinence BGE' : 'Score historique'}{' '}
+        <span title="Average relevance of cited passages. This score does not measure accuracy.">
+          <Gauge /> {sources.some((c) => c.ranking) ? 'BGE relevance' : 'Legacy score'}{' '}
           <b>{percent(scores.reduce((a, b) => a + b, 0) / scores.length)}</b>
         </span>
       )}
@@ -196,23 +196,23 @@ export function Evidence({
   close: () => void;
 }) {
   return (
-    <aside className="evidence" aria-label="Sources de la réponse">
+    <aside className="evidence" aria-label="Answer sources">
       <div className="bar">
         <BookOpen size={18} />
         Sources <span className="count">{sources.length}</span>
-        <button className="icon ml-auto" aria-label="Fermer les sources" onClick={close}>
+        <button className="icon ml-auto" aria-label="Close sources" onClick={close}>
           <X size={20} />
         </button>
       </div>
       {!sources.length ? (
-        <p className="empty-source">Les passages cités apparaîtront ici après vérification de la réponse.</p>
+        <p className="empty-source">Cited passages will appear here once the answer has been checked.</p>
       ) : (
         <div className="source-list">
           {sources.map((c) => (
             <section key={c.passage_id} className={selected === c ? 'selected' : ''}>
               <button className="source-head" onClick={() => show(c)} aria-expanded={selected === c}>
                 <span className="flex gap-2 items-center">
-                  <b className="citation">{c.citation_id}</b> Erreur {c.code}
+                  <b className="citation">{c.citation_id}</b> Error {c.code}
                   <span className="ml-auto">{c.score == null ? 'Fiche' : percent(c.score)}</span>
                 </span>
                 <strong>{c.title}</strong>
@@ -222,23 +222,23 @@ export function Evidence({
                 <div className="source-body">
                   <div className="flex justify-between gap-2">
                     {c.score == null ? (
-                      <span>Définition issue du catalogue · extrait original</span>
+                      <span>Catalog definition · original excerpt</span>
                     ) : (
                       <>
-                        <span>{c.ranking ? 'Cross-Encoder · BGE' : 'Score historique'}</span>
+                        <span>{c.ranking ? 'Cross-Encoder · BGE' : 'Legacy score'}</span>
                         <b>{percent(c.score)}</b>
                       </>
                     )}
                   </div>
                   {c.ranking && (
                     <details className="trace">
-                      <summary>Classement · rang {c.ranking.rank}</summary>
+                      <summary>Retrieval rank {c.ranking.rank}</summary>
                       <dl>
                         {Object.entries({
                           Dense: c.ranking.dense,
                           BM25: c.ranking.bm25,
                           RRF: c.ranking.rrf,
-                          'BGE brut': c.ranking.logit,
+                          'Raw BGE score': c.ranking.logit,
                         }).map(([name, value]) => (
                           <div key={name}>
                             <dt>{name}</dt>
@@ -251,7 +251,7 @@ export function Evidence({
                   )}
                   <blockquote lang="en">{c.content}</blockquote>
                   <a href={c.source} target="_blank" rel="noreferrer">
-                    Voir la fiche Twilio <ExternalLink size={14} />
+                    View Twilio documentation <ExternalLink size={14} />
                     <small>{c.source}</small>
                   </a>
                 </div>
@@ -260,8 +260,8 @@ export function Evidence({
           ))}
           {sources.some((c) => c.score != null) && (
             <p>
-              Le score BGE est la sigmoïde du score brut. Les anciens scores conservent leur méthode
-              d’origine. Il ne garantit pas l’exactitude de la réponse.
+              The BGE score uses the sigmoid of the raw score. Older scores retain their original
+              calculation. Relevance does not guarantee an accurate answer.
             </p>
           )}
         </div>

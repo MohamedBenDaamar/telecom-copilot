@@ -14,11 +14,11 @@ async function run() {
     await page.goto(origin, { waitUntil: 'networkidle' });
     const cases = [
       ['invalid', /422/],
-      ['network', /Connexion interrompue/],
-      ['eof', /Flux incomplet/],
-      ['error', /traitement a échoué/],
+      ['network', /Connection interrupted/],
+      ['eof', /Incomplete stream/],
+      ['error', /Processing failed/],
     ];
-    if (process.argv.includes('--worker-off')) cases.push(['offline', /indisponible \(500\)/]);
+    if (process.argv.includes('--worker-off')) cases.push(['offline', /unavailable \(500\)/]);
     for (const [name, expected] of cases) {
       let posts = 0;
       await page.route(stream, async (route) => {
@@ -36,8 +36,8 @@ async function run() {
           body: name === 'error' ? 'event: error\ndata: {"code":500}\n\n' : ': ping\n\n',
         });
       });
-      await page.getByLabel('Votre question').fill('Que signifie 30003 ?');
-      await page.getByRole('button', { name: 'Envoyer' }).click();
+      await page.getByLabel('Your question').fill('Que signifie 30003 ?');
+      await page.getByRole('button', { name: 'Send' }).click();
       await page.getByRole('alert').filter({ hasText: expected }).waitFor();
       // Exceed the library's default retry delay, including a visibility change.
       await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));

@@ -33,8 +33,8 @@ async function run() {
     });
     await page.goto('http://127.0.0.1:3000/', { waitUntil: 'networkidle' });
     const ask = async (prompt) => {
-      await page.getByLabel('Votre question').fill(prompt);
-      await page.getByRole('button', { name: 'Envoyer' }).click();
+      await page.getByLabel('Your question').fill(prompt);
+      await page.getByRole('button', { name: 'Send' }).click();
     };
     const header = page.locator('.sources-btn');
     const cited = page.locator('[data-turn]').first().locator('button.citation').first();
@@ -43,12 +43,12 @@ async function run() {
     await cited.click();
     assert.equal(await sources.count(), comparison.result.citations.length);
     await ask(posts[2].prompt);
-    await page.getByRole('button', { name: 'Arrêter' }).waitFor();
+    await page.getByRole('button', { name: 'Stop' }).waitFor();
     await header.click();
     const pendingCount = await header.locator('.count').innerText();
     const pendingSources = await sources.count();
     release();
-    await page.getByText('Preuves insuffisantes').waitFor();
+    await page.getByText('Insufficient evidence').waitFor();
     assert.equal(await header.locator('.count').innerText(), '0');
     assert.equal(await sources.count(), 0);
     assert.equal(pendingCount, '0');

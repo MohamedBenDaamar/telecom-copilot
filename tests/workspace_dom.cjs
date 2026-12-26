@@ -140,7 +140,7 @@ function snapshot() {
   if (metrics.length) {
     for (const [i, key] of ['first', 'total'].entries()) {
       metrics[i].textContent =
-        (comparison.times[key] / 1000).toLocaleString('fr-FR', {
+        (comparison.times[key] / 1000).toLocaleString('en-US', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         }) + ' s';
@@ -166,7 +166,7 @@ async function test() {
   await waitFor(() => $('.history-search input'));
   assert.equal(all('.starters button').length, 4);
   assert.equal(all('.choices button').length, 34);
-  assert.equal($('[data-service="Moteur local"]').dataset.ready, 'false');
+  assert.equal($('[data-service="Local model"]').dataset.ready, 'false');
   await click('.theme');
   assert.equal($('.shell').dataset.theme,'dark');
   await click('.theme');
@@ -190,7 +190,7 @@ async function test() {
     await click(all('.starters button')[i]);
     assert.ok($('textarea').value.includes(['30007', '30003', '30007', '30005'][i]));
   }
-  assert.equal($('textarea').value, posts[0].prompt);
+  assert.equal($('textarea').value, 'How do errors 30003 and 30007 differ, and what should I check for each one?');
   await click('.filter-toggle');
   await change($('.fields input'), '123');
   assert.ok($('.send').disabled);
@@ -239,7 +239,7 @@ async function test() {
   await waitFor(() => all('[data-turn]').length === 4);
   assert.equal(all('button.citation').length, 11);
   await click('button.citation');
-  assert.ok($('.source-body').textContent.includes('extrait original'));
+  assert.ok($('.source-body').textContent.includes('original excerpt'));
   assert.ok(!$('.shell').textContent.includes('NaN'));
   const current = requests.at(-1).session_id;
   window.confirm = () => false;

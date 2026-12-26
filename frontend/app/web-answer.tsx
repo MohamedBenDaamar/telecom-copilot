@@ -32,13 +32,13 @@ export default function WebAnswer({ api, session, turn }: { api: string; session
         body: JSON.stringify({ session_id: session, request_id: turn.request_id, question: turn.prompt }),
       });
       if (response.status === 422) {
-        setError('Recherche bloquée. Retirez les données sensibles, codes et liens de votre question.');
+        setError('Search blocked. Remove sensitive information, codes and links from your question.');
         return;
       }
       if (!response.ok) throw new Error();
       setResult(await response.json());
     } catch {
-      if (!request.signal.aborted) setError('Recherche indisponible. Vous pouvez réessayer.');
+      if (!request.signal.aborted) setError('Search unavailable. Try again.');
     } finally {
       controller.current = undefined;
       setBusy(false);
@@ -46,24 +46,24 @@ export default function WebAnswer({ api, session, turn }: { api: string; session
   }
   return (
     <aside className="web-answer" aria-label="Recherche Web" aria-live="polite">
-      <header><Globe size={16} /> Web · hors documentation Twilio</header>
-      <small>Seule cette question sera envoyée à des moteurs externes. Retirez toute donnée privée.</small>
+      <header><Globe size={16} /> Web · outside Twilio documentation</header>
+      <small>Only this question will be sent to external search engines. Remove any private information.</small>
       {busy ? (
-        <button onClick={() => controller.current?.abort()}><LoaderCircle size={15} /> Annuler la recherche</button>
+        <button onClick={() => controller.current?.abort()}><LoaderCircle size={15} /> Cancel search</button>
       ) : (
-        <button onClick={search} disabled={!session}>{result ? 'Actualiser la recherche' : 'Chercher sur le Web'}</button>
+        <button onClick={search} disabled={!session}>{result ? 'Refresh search' : 'Search the web'}</button>
       )}
       {error && <p role="alert">{error}</p>}
       {result && (
         <>
-          <p>{result.answer || 'Les extraits disponibles ne suffisent pas pour confirmer une réponse.'}</p>
+          <p>{result.answer || 'The available excerpts do not support a reliable answer.'}</p>
           {result.sources.map((source) => (
             <div key={source.url}>
               <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ExternalLink size={13} /></a>
               <small>{source.excerpt}</small>
             </div>
           ))}
-          <small>Consultation du {new Date(result.searched_at).toLocaleString('fr-FR')} · Résultat temporaire</small>
+          <small>Retrieved {new Date(result.searched_at).toLocaleString('en-US')} · Temporary result</small>
         </>
       )}
     </aside>
