@@ -225,7 +225,10 @@ def test_comparison_repairs_missing_source_then_checks_both_passages():
     assert answer.answer == "30101 is pending while 30102 is complete [C1] [C2]."
     assert [item["citation_id"] for item in answer.citations] == ["C1", "C2"]
     retry, judge, coverage = [json.loads(c.args[0]) for c in model.complete.call_args_list[1:]]
-    assert retry["previous_validation_error"]["error"] == "wrong_citation_mapping"
+    assert retry["previous_validation_error"] == {
+        "error": "wrong_citation_mapping",
+        "missing_sources": {"30102": ["C2"]},
+    }
     assert [p["code"] for p in judge["evidence"]] == ["30101", "30102"]
     assert coverage["answer"] == answer.answer
 

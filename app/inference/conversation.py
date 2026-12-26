@@ -71,8 +71,8 @@ class ConversationalModel(NativeInstruct):
             "wrong_citation_mapping",
             "ambiguous_code_mapping",
         ):
-            instruction += " Correct the source IDs. Every code in a comparison needs its own supporting passage. If necessary, write separate sentences for each subject."
-        if repair_reason:
+            instruction += " The prior sentence cited the wrong subjects. The missing_sources field lists candidate IDs by code, not verified support. Rebuild the answer with a separate sentence for each subject and select only passages that justify that sentence."
+        elif repair_reason:
             instruction += " Revise the supported draft to cover the missing subjects and any unanswered parts of the question. Return the entire corrected answer. Only passages are evidence."
         raw, first, ms = self.complete(json.dumps(data, ensure_ascii=False), 512, instruction)
         if self.last_finish_reason != "stop" or self.explicit_abstention(raw):

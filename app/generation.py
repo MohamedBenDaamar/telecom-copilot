@@ -186,6 +186,10 @@ class GroundedAnswerGenerator:
             codes = {e.code for e in cited}
             mentioned = set(ERROR_CODE.findall(line))
             if not mentioned <= codes:
+                self.feedback["missing_sources"] = {
+                    code: [e.citation_id for e in evidence if e.code == code]
+                    for code in sorted(mentioned - codes)
+                }
                 return self._abstain("wrong_citation_mapping")
             if len(codes) > 1 and mentioned != codes:
                 return self._abstain("ambiguous_code_mapping")
