@@ -37,6 +37,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy app
+      - name: Compile application and script bytecode before the test session
+        run: python -m compileall -q app scripts
       - name: Isolated tests and full application coverage
         run: python -m pytest -v -rs --cov=app --cov-report=term-missing --junitxml="$RUNNER_TEMP/tests.xml"
       - name: Check Pytest session duration
