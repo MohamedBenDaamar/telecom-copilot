@@ -1,0 +1,10 @@
+# TelecomCopilot project instructions
+
+These rules apply to every phase and every task in this repository.
+
+- Work on a branch for the task. Check existing changes first. Preserve other work, use focused descriptive commits, and review the staged diff. Keep changes local unless publication is authorized. Never commit secrets, local configuration, personal data, downloaded weights or live database files.
+- Before implementation, identify affected requirements, acceptance checks and claims in the report and defense. Keep the RAG behavior, corpus and active index frozen unless the user authorizes changes to them.
+- Whenever work affects architecture, data, sources, behavior, results, diagrams, measurements, screenshots, limitations or instructions, update **both** the report and the presentation as part of that task. This applies even when a working feature changes outside evaluation or deployment. Review the README, STATUS, planning register and demonstration guide for affected claims.
+- Update docs/report/Rapport.md and the affected docs/report/chapters, docs/defense/TelecomCopilot.pptx including speaker notes, docs/defense/Guide.md and both PDFs under output/pdf. Regenerate exports from the revised sources. Verify the text and visually inspect the resulting pages and slides. Do not call the change complete while an affected deliverable is stale. If a deliverable cannot be regenerated, identify it and the exact limitation.
+- Preserve dated evidence under docs/benchmarks and explain methods under docs/testing. Record the revision, source snapshot, commands, environment, denominators, exclusions, failures and recovery. Distinguish a live result from a simulation, a human rating from a reference comparison, and a historical result from a current one. Do not transfer scores to a different corpus or revision.
+- Before handoff, compare the report, slides, notes and PDFs against the underlying receipts. Run the relevant tests and git diff --check. Keep prior evidence accessible in Git. Mention the branch, commits, unresolved issues and any checks that were not run.
