@@ -212,7 +212,7 @@ Les essais distinguent trois situations. Les tests automatisés isolent les comp
 | Contrôles statiques | Ruff et mypy passent. Le contrôle de types et la construction Next.js passent aussi. |
 | API en conditions réelles | 18 contrôles réussis, dont les liens du catalogue et le rejet des requêtes invalides. |
 
-Sur GitHub, la suite échoue au contrôle de durée sur b77078c avec 3,470 s. Après précompilation des modules, elle passe sur 5c5d8d7 en 2,481 s avec les mêmes tests et la même couverture. Sur trois archives locales, la médiane de Pytest est de 2,71 s. En incluant la préparation et le lancement, le processus prend de 3,53 à 3,80 s. Les 18 contrôles API précèdent le changement de nom.
+GitHub mesure 3,470 s sur b77078c. Après précompilation, la même suite prend 2,481 s sur 5c5d8d7 et 3,264 s sur 2987da1. Le seuil reste incertain. Sur trois archives locales, la médiane atteint 2,71 s dans Pytest. Le processus complet prend de 3,53 à 3,80 s. Les 18 contrôles API précèdent le changement de nom.
 
 ## Incidents et reprise
 
