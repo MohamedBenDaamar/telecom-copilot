@@ -1,0 +1,12 @@
+MLX, BGE and E5 preflight passed 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, set 'HF_HUB_OFFLINE=0' as environment variable.
+GET /health HTTP 200, GET /ready HTTP 503 with worker stopped
+No rows after startup failure
+Before a40a790: 1 failed, 1 passed, 12 deselected in 3.57s
+After a40a790: 14 passed in 3.49s
+7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec 34 documents, 239 passages, sms_current -> sms_256_e15495ddb49b9df98d44
+All checks passed!
+Success: no issues found in 38 source files
+TOTAL                            1747    205  88.27%
+Required test coverage of 80.0% reached. Total coverage: 88.27%
+334 passed, 3 skipped, 1 warning in 4.56s

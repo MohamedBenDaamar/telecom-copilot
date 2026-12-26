@@ -1,0 +1,37 @@
+{
+  "backend": {
+    "id": "sha256:75e5adc53f63a479e7e2464f1d15c86543b360128488de21937255b8a9721e89",
+    "displayed": "278MB",
+    "size": 59833359,
+    "uid": 10001,
+    "state": "running"
+  },
+  "frontend": {
+    "id": "sha256:7cb2f335290414f0cb7504046b55c053c6708b6850c0469c091120592514f143",
+    "displayed": "259MB",
+    "size": 63124525,
+    "uid": 10001,
+    "state": "running"
+  },
+  "ingest": {
+    "id": "sha256:de30afb3324102912b4abc3f7e8e5a23a321c68d0572ea18f08247ea1437bace",
+    "displayed": "514MB",
+    "size": 113234978,
+    "uid": 10001,
+    "state": "exited"
+  },
+  "qdrant": {
+    "id": "sha256:7180eeca2640a24fd6d333b7deaf297ca528b87a81455770e626685d1e251cc9",
+    "displayed": "267MB",
+    "size": 65270837,
+    "uid": 10001,
+    "state": "running"
+  },
+  "postgres": {
+    "id": "sha256:a496e737c02b2df73f5c587fa7214c2877f5ac601947ea788ef8c67cef603e20",
+    "displayed": "411MB",
+    "size": 113861846,
+    "uid": 10001,
+    "state": "running"
+  }
+}

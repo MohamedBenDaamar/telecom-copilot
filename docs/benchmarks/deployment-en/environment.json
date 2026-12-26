@@ -1,0 +1,42 @@
+{
+  "profile": "macOS arm64, Docker Desktop, native MLX, caches warm, separate volumes",
+  "build_seconds": 40,
+  "up_seconds": 29,
+  "restart_with_browser_s": 5,
+  "alias": "sms_current",
+  "source": "7e5ba506dfad5efa2c76660344b91ffb16c389a3fb9d7742e1c18f3bfa9327ec",
+  "worker_stopped": {
+    "status": "degraded",
+    "postgres": true,
+    "qdrant": true,
+    "worker": false
+  },
+  "worker_running": {
+    "status": "ready",
+    "postgres": true,
+    "qdrant": true,
+    "worker": true
+  },
+  "collection": "sms_256_e15495ddb49b9df98d44",
+  "deployment": "bb49946",
+  "executable_fix": "a40a790",
+  "tests": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "3",
+    "tests": "337",
+    "time": "4.555"
+  },
+  "idle": [
+    "frontend-1 0.20% 36.64MiB / 7.653GiB",
+    "backend-1 0.24% 59.31MiB / 7.653GiB",
+    "qdrant-1 0.15% 65.14MiB / 7.653GiB",
+    "postgres-1 0.03% 27.77MiB / 7.653GiB"
+  ],
+  "activity": [
+    "frontend-1 0.14% 43.23MiB / 7.653GiB",
+    "backend-1 0.59% 60.14MiB / 7.653GiB",
+    "qdrant-1 2.55% 76.13MiB / 7.653GiB",
+    "postgres-1 0.00% 28MiB / 7.653GiB"
+  ]
+}

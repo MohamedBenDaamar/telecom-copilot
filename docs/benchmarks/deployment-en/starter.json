@@ -1,0 +1,380 @@
+[
+  {
+    "prompt": "How do errors 30003 and 30007 differ, and what should I check for each one?",
+    "status": "abstained",
+    "reason": "empty_generation",
+    "answer": "I can’t give a reliable answer based on the available evidence.",
+    "retrieved": 5,
+    "ranking": [
+      {
+        "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "dense": 0.82851565,
+        "bm25": 3.161719163736228,
+        "rrf": 0.029418126757516764,
+        "logit": 5.263937950134277,
+        "rank": 1,
+        "selected": 1
+      },
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "dense": 0.8202505,
+        "bm25": 4.129822342497761,
+        "rrf": 0.029211087420042643,
+        "logit": 2.5431313514709473,
+        "rank": 2,
+        "selected": 2
+      },
+      {
+        "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "dense": 0.87960887,
+        "bm25": 5.396094244416461,
+        "rrf": 0.03131881575727918,
+        "logit": 1.101773738861084,
+        "rank": 3,
+        "selected": null
+      },
+      {
+        "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "dense": 0.86132103,
+        "bm25": 6.069233997203159,
+        "rrf": 0.03128054740957967,
+        "logit": 1.0125186443328857,
+        "rank": 4,
+        "selected": null
+      },
+      {
+        "passage_id": "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "dense": 0.8349326,
+        "bm25": 5.2576391444372375,
+        "rrf": 0.03125,
+        "logit": 0.8827086687088013,
+        "rank": 5,
+        "selected": null
+      },
+      {
+        "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "dense": 0.8356904,
+        "bm25": 4.963679639983477,
+        "rrf": 0.03125763125763126,
+        "logit": 0.6656904816627502,
+        "rank": 6,
+        "selected": null
+      },
+      {
+        "passage_id": "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "dense": 0.82207876,
+        "bm25": 6.7161709116131725,
+        "rrf": 0.030776515151515152,
+        "logit": 0.5736356973648071,
+        "rank": 7,
+        "selected": null
+      },
+      {
+        "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "dense": 0.83575505,
+        "bm25": 4.823708252979727,
+        "rrf": 0.03128054740957967,
+        "logit": 0.3364635109901428,
+        "rank": 8,
+        "selected": null
+      },
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "dense": 0.8216955,
+        "bm25": 6.8088887777990905,
+        "rrf": 0.030621785881252923,
+        "logit": 0.3251389265060425,
+        "rank": 9,
+        "selected": 3
+      },
+      {
+        "passage_id": "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "dense": 0.7976475,
+        "bm25": 4.226825301474923,
+        "rrf": 0.02877846790890269,
+        "logit": 0.1372319608926773,
+        "rank": 10,
+        "selected": null
+      },
+      {
+        "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "dense": 0.84814876,
+        "bm25": 14.49045605524148,
+        "rrf": 0.031746031746031744,
+        "logit": 0.11861603707075119,
+        "rank": 11,
+        "selected": null
+      },
+      {
+        "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "dense": 0.8274272,
+        "bm25": 5.858431541091893,
+        "rrf": 0.03057889822595705,
+        "logit": -0.10037553310394287,
+        "rank": 12,
+        "selected": null
+      },
+      {
+        "passage_id": "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "dense": 0.81404996,
+        "bm25": 3.161719163736228,
+        "rrf": 0.028594771241830064,
+        "logit": -0.12270176410675049,
+        "rank": 13,
+        "selected": 4
+      },
+      {
+        "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "dense": 0.83161527,
+        "bm25": 2.7623319335910113,
+        "rrf": 0.029273504273504274,
+        "logit": -0.130618616938591,
+        "rank": 14,
+        "selected": null
+      },
+      {
+        "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "dense": 0.8479165,
+        "bm25": 7.383411626498389,
+        "rrf": 0.03278688524590164,
+        "logit": -0.17291763424873352,
+        "rank": 15,
+        "selected": null
+      },
+      {
+        "passage_id": "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "dense": 0.830819,
+        "bm25": 3.9717786421277372,
+        "rrf": 0.03007688828584351,
+        "logit": -0.4557228684425354,
+        "rank": 16,
+        "selected": null
+      },
+      {
+        "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "dense": 0.8135633,
+        "bm25": 4.824161255581821,
+        "rrf": 0.029411764705882353,
+        "logit": -1.029704213142395,
+        "rank": 17,
+        "selected": null
+      },
+      {
+        "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "dense": 0.8375879,
+        "bm25": 6.184091390865019,
+        "rrf": 0.031009615384615385,
+        "logit": -1.3434016704559326,
+        "rank": 18,
+        "selected": null
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "dense": 0.8249726,
+        "bm25": 20.297212407741014,
+        "rrf": 0.03177805800756621,
+        "logit": -1.6253159046173096,
+        "rank": 19,
+        "selected": 5
+      },
+      {
+        "passage_id": "d17d7da5-f8aa-570a-a647-270dd3b2862b",
+        "dense": 0.8134419,
+        "bm25": 15.64443743696699,
+        "rrf": 0.030621785881252923,
+        "logit": -1.6822559833526611,
+        "rank": 20,
+        "selected": null
+      }
+    ]
+  },
+  {
+    "prompt": "How do errors 30003 and 30007 differ, and what should I check for each one?",
+    "status": "abstained",
+    "reason": "empty_generation",
+    "answer": "I can’t give a reliable answer based on the available evidence.",
+    "retrieved": 5,
+    "ranking": [
+      {
+        "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "dense": 0.82851565,
+        "bm25": 3.161719163736228,
+        "rrf": 0.029418126757516764,
+        "logit": 5.263937950134277,
+        "rank": 1,
+        "selected": 1
+      },
+      {
+        "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "dense": 0.8202505,
+        "bm25": 4.129822342497761,
+        "rrf": 0.029211087420042643,
+        "logit": 2.5431313514709473,
+        "rank": 2,
+        "selected": 2
+      },
+      {
+        "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196",
+        "dense": 0.87960887,
+        "bm25": 5.396094244416461,
+        "rrf": 0.03131881575727918,
+        "logit": 1.101773738861084,
+        "rank": 3,
+        "selected": null
+      },
+      {
+        "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+        "dense": 0.86132103,
+        "bm25": 6.069233997203159,
+        "rrf": 0.03128054740957967,
+        "logit": 1.0125186443328857,
+        "rank": 4,
+        "selected": null
+      },
+      {
+        "passage_id": "6437d062-3a82-5f39-9252-61611c85ce9b",
+        "dense": 0.8349326,
+        "bm25": 5.2576391444372375,
+        "rrf": 0.03125,
+        "logit": 0.8827086687088013,
+        "rank": 5,
+        "selected": null
+      },
+      {
+        "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+        "dense": 0.8356904,
+        "bm25": 4.963679639983477,
+        "rrf": 0.03125763125763126,
+        "logit": 0.6656904816627502,
+        "rank": 6,
+        "selected": null
+      },
+      {
+        "passage_id": "98129f65-9061-5090-b1cf-a42ab0b429ff",
+        "dense": 0.82207876,
+        "bm25": 6.7161709116131725,
+        "rrf": 0.030776515151515152,
+        "logit": 0.5736356973648071,
+        "rank": 7,
+        "selected": null
+      },
+      {
+        "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+        "dense": 0.83575505,
+        "bm25": 4.823708252979727,
+        "rrf": 0.03128054740957967,
+        "logit": 0.3364635109901428,
+        "rank": 8,
+        "selected": null
+      },
+      {
+        "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "dense": 0.8216955,
+        "bm25": 6.8088887777990905,
+        "rrf": 0.030621785881252923,
+        "logit": 0.3251389265060425,
+        "rank": 9,
+        "selected": 3
+      },
+      {
+        "passage_id": "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+        "dense": 0.7976475,
+        "bm25": 4.226825301474923,
+        "rrf": 0.02877846790890269,
+        "logit": 0.1372319608926773,
+        "rank": 10,
+        "selected": null
+      },
+      {
+        "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+        "dense": 0.84814876,
+        "bm25": 14.49045605524148,
+        "rrf": 0.031746031746031744,
+        "logit": 0.11861603707075119,
+        "rank": 11,
+        "selected": null
+      },
+      {
+        "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e",
+        "dense": 0.8274272,
+        "bm25": 5.858431541091893,
+        "rrf": 0.03057889822595705,
+        "logit": -0.10037553310394287,
+        "rank": 12,
+        "selected": null
+      },
+      {
+        "passage_id": "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "dense": 0.81404996,
+        "bm25": 3.161719163736228,
+        "rrf": 0.028594771241830064,
+        "logit": -0.12270176410675049,
+        "rank": 13,
+        "selected": 4
+      },
+      {
+        "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+        "dense": 0.83161527,
+        "bm25": 2.7623319335910113,
+        "rrf": 0.029273504273504274,
+        "logit": -0.130618616938591,
+        "rank": 14,
+        "selected": null
+      },
+      {
+        "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+        "dense": 0.8479165,
+        "bm25": 7.383411626498389,
+        "rrf": 0.03278688524590164,
+        "logit": -0.17291763424873352,
+        "rank": 15,
+        "selected": null
+      },
+      {
+        "passage_id": "f5e5193d-97a2-58fd-acd3-e1c7e67726e9",
+        "dense": 0.830819,
+        "bm25": 3.9717786421277372,
+        "rrf": 0.03007688828584351,
+        "logit": -0.4557228684425354,
+        "rank": 16,
+        "selected": null
+      },
+      {
+        "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+        "dense": 0.8135633,
+        "bm25": 4.824161255581821,
+        "rrf": 0.029411764705882353,
+        "logit": -1.029704213142395,
+        "rank": 17,
+        "selected": null
+      },
+      {
+        "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+        "dense": 0.8375879,
+        "bm25": 6.184091390865019,
+        "rrf": 0.031009615384615385,
+        "logit": -1.3434016704559326,
+        "rank": 18,
+        "selected": null
+      },
+      {
+        "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+        "dense": 0.8249726,
+        "bm25": 20.297212407741014,
+        "rrf": 0.03177805800756621,
+        "logit": -1.6253159046173096,
+        "rank": 19,
+        "selected": 5
+      },
+      {
+        "passage_id": "d17d7da5-f8aa-570a-a647-270dd3b2862b",
+        "dense": 0.8134419,
+        "bm25": 15.64443743696699,
+        "rrf": 0.030621785881252923,
+        "logit": -1.6822559833526611,
+        "rank": 20,
+        "selected": null
+      }
+    ]
+  }
+]
