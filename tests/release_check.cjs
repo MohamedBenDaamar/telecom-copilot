@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-const [phase, dir] = process.argv.slice(2);
+const [phase, dir, scenario='starter'] = process.argv.slice(2);
+assert(['starter','SMS-13'].includes(scenario));
 assert(['first','restart','recreate','reindex'].includes(phase) && dir);
 const app = 'http://127.0.0.1:23000';
 const api = 'http://127.0.0.1:28000';
@@ -36,7 +37,12 @@ async function run() {
     await page.goto(app,{waitUntil:'networkidle'});
     const turn=page.locator('[data-turn]');
     if(first) {
-      await page.getByText('Compare two codes',{exact:true}).click();
+      if(scenario==='SMS-13'){
+        const q=require('../data/benchmark_sms_revised_en.json').find(item=>item.id===scenario);
+        await page.getByLabel('Your question').fill(q.question);
+      } else {
+        await page.getByText('Compare two codes',{exact:true}).click();
+      }
       await page.getByRole('button',{name:'Send',exact:true}).click();
       await page.locator('[data-phase="generating"]').waitFor({timeout:90000});
       await page.screenshot({path:file('progress.png')});
@@ -50,6 +56,11 @@ async function run() {
     proof.history_sha256=hash(rows);
     const [{request_id,prompt,result}]=rows;
     assert.equal(request_id,await turn.getAttribute('data-turn'));
+    if(result.status!=='answered'){
+      const {status,abstention_reason,answer,retrieved}=result;
+      fs.writeFileSync(file('unanswered.json'),JSON.stringify({prompt,status,abstention_reason,answer,retrieved},null,2)+'\n',{flag:'wx'});
+      await page.screenshot({path:file('unanswered.png')});
+    }
     assert.equal(result.status,'answered');
     const normal=s=>s.replace(/\[(C\d+)\]/g,'$1').replace(/\s+/g,' ').trim();
     assert.equal(normal(await turn.locator('.prose-answer').innerText()), normal(result.answer));

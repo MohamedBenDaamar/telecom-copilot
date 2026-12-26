@@ -1,0 +1,11 @@
+services:
+  backend:
+    ports: !override
+      - "127.0.0.1:28000:8000"
+    environment:
+      WEB_PORT: "23000"
+  frontend:
+    ports: !override
+      - "127.0.0.1:23000:3000"
+    environment:
+      API_PUBLIC_URL: http://127.0.0.1:28000
