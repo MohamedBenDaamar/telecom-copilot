@@ -67,6 +67,11 @@ class ConversationalModel(NativeInstruct):
             instruction += COMPARISON
         if self.language:
             instruction += f" Required response language (ISO code) is {self.language}. Write every sentence in this language."
+        if repair_reason and repair_reason.get("error") in (
+            "wrong_citation_mapping",
+            "ambiguous_code_mapping",
+        ):
+            instruction += " Correct the source IDs. Every code in a comparison needs its own supporting passage. If necessary, write separate sentences for each subject."
         if repair_reason:
             instruction += " Revise the supported draft to cover the missing subjects and any unanswered parts of the question. Return the entire corrected answer. Only passages are evidence."
         raw, first, ms = self.complete(json.dumps(data, ensure_ascii=False), 512, instruction)
@@ -83,26 +88,36 @@ class ConversationalModel(NativeInstruct):
         by_id = {e.citation_id: e for e in evidence}
         lines = []
         for claim in claims:
-            if not isinstance(claim, dict) or set(claim) != {"source", "phrase"}:
+            if not isinstance(claim, dict):
                 return ""
-            key, phrase = claim["source"], claim["phrase"]
-            if not isinstance(key, str) or not isinstance(phrase, str):
+            if set(claim) == {"source", "phrase"}:
+                keys = [claim["source"]]  # Original single-passage format.
+            elif set(claim) == {"sources", "phrase"}:
+                keys = claim["sources"]
+            else:
                 return ""
-            item = by_id.get(key)
-            phrase = phrase.strip()
             if (
-                item is None
-                or not phrase
-                or len(phrase) > 650
-                or re.search(r"[{}\[\]\n\r]", phrase)
-                or set(ERROR_CODE.findall(phrase)) - {item.code}
+                not isinstance(keys, list)
+                or not 1 <= len(keys) <= len(by_id)
+                or any(not isinstance(key, str) or key not in by_id for key in keys)
+                or len(set(keys)) != len(keys)
             ):
                 return ""
-            if item.code not in ERROR_CODE.findall(phrase):
-                phrase = f"{item.code} — {phrase}"
+            phrase = claim["phrase"]
+            if not isinstance(phrase, str):
+                return ""
+            phrase = phrase.strip()
+            if not phrase or len(phrase) > 650 or re.search(r"[{}\[\]\n\r]", phrase):
+                return ""
+            codes = {by_id[key].code for key in keys}
+            if len(codes) == 1 and not ERROR_CODE.search(phrase):
+                phrase = f"{by_id[keys[0]].code} — {phrase}"
+            # Preserve exactly the requested IDs. The guard checks each sentence
+            # against their codes and can request a corrected binding on retry.
+            markers = " ".join(f"[{key}]" for key in keys)
             for sentence in sentences(phrase):
                 if sentence.strip():
-                    lines.append(f"{sentence.strip().rstrip('.!?')} [{key}].")
+                    lines.append(f"{sentence.strip().rstrip('.!?')} {markers}.")
         return "\n".join(dict.fromkeys(lines))
 
     def generate(self, question, evidence):

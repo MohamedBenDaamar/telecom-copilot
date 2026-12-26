@@ -184,11 +184,12 @@ class GroundedAnswerGenerator:
                 return self._abstain("unknown_citation:" + ",".join(sorted(unknown)))
             cited = [by_id[m] for m in markers]
             codes = {e.code for e in cited}
-            if not set(ERROR_CODE.findall(line)) <= codes:
+            mentioned = set(ERROR_CODE.findall(line))
+            if not mentioned <= codes:
                 return self._abstain("wrong_citation_mapping")
-            if len(codes) > 1:
+            if len(codes) > 1 and mentioned != codes:
                 return self._abstain("ambiguous_code_mapping")
-            claim = CITATION.sub("", line).strip()
+            claim = re.sub(r"\s+([.!?])$", r"\1", CITATION.sub("", line)).strip()
             if not _normalise(claim) or _normalise(claim) == _normalise(question):
                 return self._abstain("question_echo")
             claims.append((line.strip(), claim, cited))

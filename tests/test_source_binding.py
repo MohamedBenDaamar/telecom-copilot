@@ -196,3 +196,74 @@ async def test_preserve_actions_when_planner_favours_causes():
         ]
         totals[1] += stats(cases[case["id"]], evidence)["exact"]
     assert totals == [0, 5]
+
+
+def comparison_evidence():
+    return [
+        Evidence("C1", "a", "30101", "url", "First", "Body", "A is pending."),
+        Evidence("C2", "b", "30102", "url", "Second", "Body", "B is complete."),
+        Evidence("C3", "c", "30101", "url", "First", "Body", "Inspect the logs."),
+    ]
+
+
+def test_comparison_repairs_missing_source_then_checks_both_passages():
+    model = object.__new__(ConversationalModel)
+    model.last_finish_reason = "stop"
+    phrase = "30101 is pending while 30102 is complete."
+    bad = {"source": "C1", "phrase": phrase}
+    corrected = {"sources": ["C1", "C2"], "phrase": phrase}
+    model.complete = Mock(
+        side_effect=[
+            (json.dumps([bad]), 1, 2),
+            (json.dumps([corrected]), 1, 2),
+            ("YES", 1, 2),
+            ("COMPLETE", 1, 2),
+        ]
+    )
+    answer, *_ = generate("Compare 30101 and 30102.", comparison_evidence(), model, True)
+    assert answer.status == "answered"
+    assert answer.answer == "30101 is pending while 30102 is complete [C1] [C2]."
+    assert [item["citation_id"] for item in answer.citations] == ["C1", "C2"]
+    retry, judge, coverage = [json.loads(c.args[0]) for c in model.complete.call_args_list[1:]]
+    assert retry["previous_validation_error"]["error"] == "wrong_citation_mapping"
+    assert [p["code"] for p in judge["evidence"]] == ["30101", "30102"]
+    assert coverage["answer"] == answer.answer
+
+
+@pytest.mark.parametrize(
+    "verdict,reason", [("NO", "unsupported_claim"), ("YES", "incomplete_answer")]
+)
+def test_multi_source_claim_requires_both_semantic_checks(verdict, reason):
+    from app.generation import GroundedAnswerGenerator
+
+    model = object.__new__(ConversationalModel)
+    model.last_finish_reason = "stop"
+    model.complete = Mock(side_effect=[(verdict, 1, 1), ("PARTIAL", 1, 1)])
+    text = "30101 is complete and 30102 is pending [C1] [C2]."
+    answer = GroundedAnswerGenerator(model).validate(
+        "Compare the two.", comparison_evidence(), text
+    )
+    assert answer.abstention_reason == reason and not answer.citations
+
+
+def test_two_passages_about_one_subject_keep_their_own_markers():
+    raw = json.dumps([dict(sources=["C3", "C1"], phrase="Inspect the logs while pending.")])
+    bound = ConversationalModel.bind_claims(raw, comparison_evidence())
+    assert bound == "30101 — Inspect the logs while pending [C3] [C1]."
+
+
+@pytest.mark.parametrize("sources", [[], ["C1", "C9"], ["C1", {}], ["C1", "C1"], "C1,C2", None])
+def test_invalid_source_lists_never_guess_citations(sources):
+    raw = json.dumps([dict(sources=sources, phrase="The first case is pending.")])
+    assert not ConversationalModel.bind_claims(raw, comparison_evidence())
+
+
+def test_unmentioned_code_cannot_be_used_as_extra_support():
+    from app.generation import GroundedAnswerGenerator
+
+    model = Mock()
+    answer = GroundedAnswerGenerator(model).validate(
+        "What happened?", comparison_evidence(), "30101 is pending [C1] [C2]."
+    )
+    assert answer.abstention_reason == "ambiguous_code_mapping"
+    model.supports.assert_not_called()
