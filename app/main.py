@@ -63,7 +63,7 @@ def create_app(checks: tuple[Check, Check] | None = None, timeout: float = 2.0) 
             await api.state.history.initialize()
             yield
 
-    api = FastAPI(title="TelecomCopilot", version="0.2.0", lifespan=lifespan)
+    api = FastAPI(title="twilioCopilot", version="0.2.0", lifespan=lifespan)
     register_errors(api)
 
     web_port = int(os.getenv("WEB_PORT", "3000"))

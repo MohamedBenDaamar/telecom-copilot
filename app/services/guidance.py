@@ -10,7 +10,7 @@ from app.prompts.conversation import SERVICE, VERIFY
 def service_reply(chat, route, model, *, language=DEFAULT_LANGUAGE):
     cards = catalogue()
     facts = dict(
-        name="TelecomCopilot",
+        name="twilioCopilot",
         scope="Twilio SMS delivery",
         tools=["browse catalogue", "explain codes", "compare", "diagnose from documentation"],
         records=len(cards),

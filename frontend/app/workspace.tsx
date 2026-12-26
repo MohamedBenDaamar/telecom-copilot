@@ -359,7 +359,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
             </g>
           </svg>
           <span>
-            Telecom<span>Copilot</span>
+            twilio<span>Copilot</span>
           </span>
           <button
             className="icon ml-auto md:hidden"
@@ -530,7 +530,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                   <div className="question">{turn.prompt}</div>
                   <div className="assistant">
                     <RadioTower size={18} />
-                    TelecomCopilot
+                    twilioCopilot
                   </div>
                   {turn.result.status === 'abstained' && <p className="notice">{reasonFor(turn)}</p>}
                   {turn.result.status === 'partial' && (
@@ -619,7 +619,7 @@ export default function Workspace({ api, webEnabled, health: initialHealth, inci
                   <div className="question">{pending.prompt}</div>
                   <div className="assistant">
                     <RadioTower size={18} />
-                    TelecomCopilot
+                    twilioCopilot
                   </div>
                   {pending.answer ? (
                     <div className="draft" aria-live="off">

@@ -233,7 +233,7 @@ def valid_guidance(route: Route, text: str) -> bool:
         and text == redact(text)
         and not re.search(r"(?i)https?://|\[C[0-9]+\]|\[ABSTAIN\]", text)
         and set(route.missing) <= mentioned <= allowed
-        and (route.tool != "help" or "TelecomCopilot" in text)
+        and (route.tool != "help" or "twilioCopilot" in text)
     )
 
 

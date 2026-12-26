@@ -3,7 +3,7 @@ import './style.css';
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'SMS diagnostics · TelecomCopilot',
+  title: 'SMS diagnostics · twilioCopilot',
   description: 'Troubleshoot SMS delivery failures with Twilio documentation.',
 };
 

@@ -101,7 +101,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TelecomCopilot · Références M4</title>
+<title>twilioCopilot · Références M4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#222940;
 font:15px/1.55 system-ui,sans-serif}
@@ -135,7 +135,7 @@ nav{gap:6px}button,select{font-size:13px;padding:8px}textarea{min-height:180px}}
 </style>
 </head>
 <body><main>
-<b>TelecomCopilot · M4 · @DATE@</b>
+<b>twilioCopilot · M4 · @DATE@</b>
 <h1>Réponses de référence</h1>
 <p><b>@TOTAL@ décisions · @YES@ acceptées · @CHECK@ à revoir · @NO@ rejetées</b></p>
 <p class="intro">@METHOD@ Les contrôles hors périmètre évaluent le refus de répondre.
