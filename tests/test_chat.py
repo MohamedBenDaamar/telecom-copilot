@@ -273,7 +273,7 @@ def test_disconnect_cancels_inflight_job_and_releases_slot():
     asyncio.run(scenario())
 
 
-def test_comparison_balances_codes_and_prefers_section_openings():
+def test_comparison_interleaves_codes_without_reordering_sections():
     async def search_by_code(*args, code, category):
         assert category == "destination"
         return {
@@ -292,8 +292,8 @@ def test_comparison_balances_codes_and_prefers_section_openings():
         hits = asyncio.run(retrieve(chat, None, [], None))
     payloads = [hit["payload"] for hit in hits]
     assert [p["code"] for p in payloads[:4]] == ["30005", "30003"] * 2
-    assert [p["section"] for p in payloads[:4]] == ["Description"] * 2 + ["Possible solutions"] * 2
-    assert [p["offset"] for p in payloads] == [0] * 4 + [800] * 4
+    assert [p["section"] for p in payloads[:4]] == ["Possible solutions"] * 4
+    assert [p["offset"] for p in payloads] == [800, 800, 0, 0] * 2
 
 
 def test_disconnect_while_waiting_does_not_launch_another_job():

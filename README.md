@@ -2,7 +2,7 @@
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur individuel · BI-AI-3 · **Mohamed BEN DAAMAR**
 
-**V2 · branche locale en cours de validation** — [Protocole et limites](docs/testing/V2.md) · [Plan](docs/planning/Plan-V2.md) · [Fiche d’évaluation](fiche_evaluation_ia.md). Les fiches proviennent de l’instantané Twilio. Un plan de lecture typé pilote le diagnostic. Le worker reclasse les candidats avec BGE et diffuse un brouillon provisoire avant validation. Les mesures et diapositives M3–M9 documentent les versions antérieures.
+**V2 · branche locale en cours de validation** — [Protocole et limites](docs/testing/V2.md) · [Plan](docs/planning/Plan-V2.md) · [Fiche d’évaluation](fiche_evaluation_ia.md). Les fiches proviennent de l’instantané Twilio. Un plan de lecture typé pilote le diagnostic. Le worker reclasse les candidats avec BGE. Le modèle vérifie les affirmations puis la réponse complète avant publication. Voir le [fonctionnement du diagnostic](docs/testing/Diagnostic-semantique.md). Les mesures et diapositives M3–M9 documentent les versions antérieures.
 
 [Audit des citations et du juge](docs/testing/Dialogue-audit.md) · [Seconde lecture par question](docs/benchmarks/v2-blind-assessment.json) · [Rejeu du filtre](docs/benchmarks/claims-focus.json)
 

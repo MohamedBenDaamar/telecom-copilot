@@ -4,9 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.ingest.txt .
 RUN pip install --no-cache-dir -r requirements.ingest.txt \
     && mkdir -p data/cache && chown 10001:10001 data/cache
-COPY app/__init__.py app/generation.py app/hosted.py app/
+COPY app/__init__.py app/generation.py app/
 COPY app/retrieval/ app/retrieval/
-COPY scripts/build_review_table.py scripts/hybrid_test.py scripts/ingest.py scripts/m4_grounded_eval.py scripts/m4_hosted_compare.py scripts/m4_evaluation_sheet.py scripts/m4_retrieval_compare.py scripts/ragas_eval.py scripts/search_test.py scripts/
+COPY scripts/discover_sms.py scripts/build_review_table.py scripts/hybrid_test.py scripts/ingest.py scripts/m4_grounded_eval.py scripts/m4_legacy.py scripts/m4_hosted.py scripts/legacy_ranking.py scripts/m4_hosted_compare.py scripts/m4_evaluation_sheet.py scripts/m4_retrieval_compare.py scripts/ragas_eval.py scripts/search_test.py scripts/
 COPY data/benchmark_candidates.json data/retrieval_eval.json data/sources.csv data/
 USER 10001:10001
 CMD ["python", "scripts/ingest.py"]

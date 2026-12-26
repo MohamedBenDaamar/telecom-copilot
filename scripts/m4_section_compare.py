@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.retrieval.benchmark import metrics
 from app.retrieval.corpus import DATA
-from app.retrieval.hybrid import section_rank
+from scripts.legacy_ranking import section_rank
 from scripts.m4_grounded_eval import evidence_hash
 from scripts.ragas_eval import load_traces
 

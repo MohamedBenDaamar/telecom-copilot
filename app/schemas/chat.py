@@ -7,7 +7,15 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.catalogue import catalogue, verified_passages
 from app.dialogue import Memory, Route, listing, valid_guidance, page_entries
-from app.generation import CITATION, ERROR_CODE, sentences
+from app.generation import ABSTENTION as ABSTENTION
+from app.generation import (
+    ABSTENTIONS,
+    DEFAULT_LANGUAGE,
+    CITATION,
+    ERROR_CODE,
+    abstention_text,
+    sentences,
+)
 
 
 class Filters(BaseModel):
@@ -21,7 +29,7 @@ class Filters(BaseModel):
 class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     session_id: UUID = Field(default_factory=uuid4)
-    prompt: str = Field(min_length=1, max_length=2000, examples=["Que signifie le code 30007 ?"])
+    prompt: str = Field(min_length=1, max_length=2000, examples=["What does error 30007 mean?"])
     top_k: int = Field(default=5, ge=1, le=20, strict=True)
     filters: Filters = Field(default_factory=Filters)
 
@@ -125,7 +133,7 @@ class Answer(StoredAnswer):
         elif self.notice is not None or (route and route.missing and self.status != "abstained"):
             raise ValueError("Unexpected scope notice")
         if self.status == "abstained":
-            if cited or not self.abstention_reason or self.answer != ABSTENTION:
+            if cited or not self.abstention_reason or self.answer not in ABSTENTIONS.values():
                 raise ValueError("Invalid abstention")
             return self
         if not cited or len(cited) != len(self.citations) or self.abstention_reason is not None:
@@ -177,12 +185,14 @@ class Answer(StoredAnswer):
         return self
 
 
-def tool_result(route: Route, planning_ms: float, text: str | None = None) -> Answer:
+def tool_result(
+    route: Route, planning_ms: float, text: str | None = None, *, language: str = DEFAULT_LANGUAGE
+) -> Answer:
     if not text and (route.tool not in ("catalogue", "lookup") or route.missing):
         return Answer(
             status="abstained",
             route=route,
-            answer=ABSTENTION,
+            answer=abstention_text(language),
             citations=[],
             abstention_reason="service_validation",
             retrieved=0,
@@ -224,6 +234,3 @@ def tool_result(route: Route, planning_ms: float, text: str | None = None) -> An
         generation_ms=0,
         validation_ms=0,
     )
-
-
-ABSTENTION = "Je ne peux pas répondre de façon fiable avec les preuves disponibles."

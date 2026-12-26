@@ -8,7 +8,9 @@ from itertools import combinations
 from unittest.mock import AsyncMock, patch
 
 from app.schemas.chat import ChatRequest
-from app.generation import ERROR_CODE, CHECK_REQUEST, relevant, Evidence
+from app.generation import ERROR_CODE, Evidence
+from scripts.m4_legacy import CHECK_REQUEST, relevant
+from scripts.legacy_ranking import preferred_sections
 from app.retrieval import encoder, hybrid
 from app.retrieval.index import passages
 from scripts.audit_dialogue import PROMPTS
@@ -101,7 +103,7 @@ async def run():
                 unfiltered_lexical_hits_up_to_20=len(lexical.search(q)),
                 ranked=[e.code for e in hits],
                 prompted=[e.code for e in subset],
-                sections=hybrid.preferred_sections(q),
+                sections=preferred_sections(q),
                 explicit_check=bool(CHECK_REQUEST.search(q)),
             )
         )

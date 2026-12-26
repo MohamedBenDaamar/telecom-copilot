@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.generation import GroundedAnswerGenerator, NativeInstruct
+from scripts.m4_legacy import GroundedAnswerGenerator, NativeInstruct
 from app.retrieval.corpus import DATA
 from scripts.m4_grounded_eval import answer_trace
 from scripts.m4_hosted_compare import load_frozen

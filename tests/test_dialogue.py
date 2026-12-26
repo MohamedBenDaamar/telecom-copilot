@@ -93,7 +93,9 @@ def test_paging_filters_and_limits():
     assert ask("plus", "next").route.reason == "ambiguous"
     assert ask("liste", "catalogue", category="compte").route.category == "compte"
     assert ask("30003 vs 30007", top_k=1).route.reason == "budget"
-    assert ask("30003 vs 30007", top_k=2, topic="both").route.reason == "budget"
+    assert resolve(
+        ChatRequest(prompt="30003 vs 30007", top_k=2), Plan(tool="diagnose", topic="both"), []
+    ).codes == ["30003", "30007"]
     assert ask(" / ".join(catalogue())).route.reason == "budget"
     assert ask("30003", filters={"code": "30005"}).route.reason == "filter"
     assert ask("30003", filters={"category": "compte"}).route.reason == "filter"
@@ -112,9 +114,17 @@ def test_masking_and_volumes():
     for token in ["+216 22 123 456", "SM" + "f" * 32, "password=hello", "a@ex.com", "Bearer token"]:
         assert token not in redact("test " + token)
     assert numbers("code 30003 SMS")[0] == ["30003"]
-    assert ask("j'ai envoyé 30003 SMS", "diagnose").route.reason == "quantity"
-    assert ask("volume estimé à 30003", "diagnose", quantities=["30003"]).route.reason == "quantity"
-    assert ask("500 sms et erreur 30003").route.codes == ["30003"]
+    assert (
+        ask("j'ai envoyé 30003 SMS", "diagnose", quantity_spans=["30003 SMS"]).route.reason
+        == "quantity"
+    )
+    assert (
+        ask(
+            "volume estimé à 30003", "diagnose", quantity_spans=["volume estimé à 30003"]
+        ).route.reason
+        == "quantity"
+    )
+    assert ask("500 sms et erreur 30003", quantity_spans=["500 sms"]).route.codes == ["30003"]
     with pytest.raises(ValidationError):
         ChatRequest(prompt="test", history=[])
 
@@ -132,7 +142,7 @@ def test_untrusted_planner_requires_valid_schema_and_cannot_set_codes():
     model.complete.return_value = ('{"tool":"help"}', 1, 2)
     assert plan_turn("?", [], model).tool == "clarify"
     assert model.complete.call_count == 2
-    assert plan_turn("30003 / 30007", [], model).tool == "lookup"
+    assert plan_turn("30003 / 30007", [], model).tool == "clarify"
 
 
 def test_blind_diagnostic_keeps_routing_separate_from_generation(monkeypatch):
@@ -251,12 +261,14 @@ def test_requested_action_is_required_even_after_an_unfamiliar_reformulation():
     evidence = [Evidence("C1", "id", "30003", "", "", "Description", "Handset unavailable.")]
     model = Mock()
     model.supports.return_value = True
-    result = GroundedAnswerGenerator(model, require_check=True).validate(
+    model.complete_answer.return_value = False
+    result = GroundedAnswerGenerator(model).validate(
         "Any troubleshooting tips for 30003?",
         evidence,
         "Le téléphone est injoignable pour le code 30003 [C1].",
     )
-    assert result.abstention_reason == "missing_supported_check"
+    assert result.abstention_reason == "incomplete_answer"
+    model.complete_answer.assert_called_once()
 
 
 def test_trial_requires_completed_event_and_matching_saved_citations():

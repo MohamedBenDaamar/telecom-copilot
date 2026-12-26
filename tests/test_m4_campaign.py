@@ -5,8 +5,9 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from app.generation import Evidence, GroundedAnswerGenerator, NativeInstruct
-from app.hosted import OpenAIProposer, require_openai
+from app.generation import Evidence
+from scripts.m4_legacy import GroundedAnswerGenerator, NativeInstruct
+from scripts.m4_hosted import OpenAIProposer, require_openai
 from app.retrieval.corpus import digest
 from scripts import m4_hosted_compare as comparison
 from scripts.m4_grounded_eval import answer_trace, evidence_hash

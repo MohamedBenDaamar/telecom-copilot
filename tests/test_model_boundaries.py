@@ -10,9 +10,10 @@ import httpx
 import pytest
 from pytest_socket import SocketBlockedError
 
-from app.chat_generation import ChatInstruct
-from app.generation import Evidence, NativeInstruct
-from app.hosted import OpenAIProposer
+from scripts.legacy_chat import ChatInstruct
+from app.generation import Evidence
+from scripts.m4_legacy import NativeInstruct
+from scripts.m4_hosted import OpenAIProposer
 from app.retrieval import encoder, hybrid
 
 
@@ -78,7 +79,7 @@ def test_hosted_failure_is_never_a_success(monkeypatch, event, reason):
     client.responses.create.return_value = nullcontext(stream)
     with (
         patch.dict(sys.modules, {"openai": sdk, "langdetect": Mock()}),
-        patch("app.hosted.httpx.Client"),
+        patch("scripts.m4_hosted.httpx.Client"),
     ):
         model = OpenAIProposer("mock", allow_openai=True)
         assert sdk.OpenAI.call_args.kwargs["max_retries"] == 0

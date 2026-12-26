@@ -5,8 +5,7 @@ from pathlib import Path
 
 from app.catalogue import verified_passages
 from app.generation import Evidence
-from app.retrieval.hybrid import preferred_sections
-from app.services.rag_engine import focus
+from scripts.legacy_ranking import preferred_sections
 from scripts.ragas_eval import load_reviewed_golden, load_traces
 
 
@@ -24,6 +23,36 @@ def stats(case, evidence):
         ),
         sections=sum(any(covers(e, s) for e in evidence) for s in expected),
     )
+
+
+def _historical_selection(evidence, codes, topic):
+    """Reproduce the archived claims-focus comparison outside the chat pipeline."""
+    if not evidence:
+        return evidence
+    sections = {
+        "meaning": ("Description",),
+        "both": ("Description", "Possible solutions"),
+        "check": ("Description", "Possible solutions"),
+    }.get(topic, ())
+    keep = set()
+    if not codes or not sections or (topic == "check" and len(evidence) <= 3):
+        return evidence
+    if topic == "check" and len(codes) > 1:
+        sections = ("Possible solutions",)
+    for code in codes:
+        group = [e for e in evidence if e.code == code]
+        for section in sections:
+            matches = [e for e in group if e.section == section]
+            if not matches:
+                continue
+            # Follow the section generator's exact choice for definitions and comparisons.
+            if len(codes) > 1 or topic == "meaning":
+                keep.add(min(matches, key=lambda e: e.offset).passage_id)
+            else:
+                keep.update(e.passage_id for e in matches)
+        if group and not any(e.passage_id in keep for e in group):
+            keep.add(group[0].passage_id)
+    return [e for e in evidence if e.passage_id in keep]
 
 
 def audit():
@@ -47,7 +76,7 @@ def audit():
             ("Possible solutions",): "check",
             ("Possible solutions", "Description"): "both",
         }.get(hints, "specific")
-        kept, _ = focus(original, [], trace["route"]["codes"], topic)
+        kept = _historical_selection(original, trace["route"]["codes"], topic)
         results.append(
             dict(
                 id=trace["id"],

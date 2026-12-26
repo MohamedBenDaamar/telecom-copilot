@@ -6,9 +6,10 @@ from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch
 
-from app.chat_generation import focused_evidence
+from scripts.legacy_chat import focused_evidence
 from app.schemas.chat import ChatRequest
-from app.generation import Evidence, complete_context, relevant
+from app.generation import Evidence, complete_context
+from scripts.m4_legacy import relevant
 from app.retrieval import hybrid, encoder
 from app.retrieval.corpus import digest, verify
 from app.retrieval.index import input_text, passages

@@ -10,17 +10,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.generation import (
+from app.generation import complete_context
+from scripts.m4_legacy import (
     ExtractiveGenerator,
     GroundedAnswerGenerator,
     NativeInstruct,
-    complete_context,
     relevant,
     evidence_from_hits,
 )
 from app.retrieval.corpus import CACHE, DATA, digest
 from app.retrieval.encoder import Encoder
-from app.retrieval.hybrid import BM25, CANDIDATE_LIMIT, CrossEncoder, rerank, rrf, section_rank
+from app.retrieval.hybrid import BM25, CANDIDATE_LIMIT, CrossEncoder, rerank, rrf
+from scripts.legacy_ranking import section_rank
 from app.retrieval.index import ALIAS, client, inventory, search
 
 
@@ -147,7 +148,7 @@ async def predict(
     }
     model_generator = None
     if use_transformer:
-        from app.generation import LocalTransformersGenerator
+        from scripts.m4_legacy import LocalTransformersGenerator
 
         model_generator = LocalTransformersGenerator()
     encoder = Encoder()

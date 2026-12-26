@@ -1,5 +1,9 @@
 # Audit de la génération et du classement
 
+## Sélection actuelle des passages
+
+Le moteur transmet à la génération tous les passages retenus par le classement, dans leur ordre et avec leurs identifiants de citation. La limite reste réglable avec `top_k` (cinq par défaut). Le classement réserve toujours une place aux codes demandés. Le contrôle des citations et des affirmations reste actif. Le filtre final par section est conservé uniquement dans le script de rejeu historique `scripts.audit_grounding` pour reproduire les mesures ci-dessous.
+
 ## Protocole avant modification
 
 1. Geler les références, les traces et les scores de la campagne de départ. Distinguer les mesures Ragas d’une seconde lecture par un agent distinct, sans accès aux notes ni aux références. Cette lecture ne constitue pas une relecture humaine. Aucun service payant.

@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.generation import CITATION, ERROR_CODE, NativeInstruct, sentences
-from app.hosted import OPENAI_URL, require_openai
+from scripts.m4_hosted import OPENAI_URL, require_openai
 
 URL = re.compile(r"https://www\.twilio\.com/docs/api/errors/(?P<code>[0-9]+)")
 

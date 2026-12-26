@@ -10,10 +10,14 @@
 !app/retrieval/*.py
 !scripts/
 !scripts/ingest.py
+!scripts/discover_sms.py
 !scripts/search_test.py
 !scripts/hybrid_test.py
 !scripts/build_review_table.py
 !scripts/m4_grounded_eval.py
+!scripts/m4_legacy.py
+!scripts/m4_hosted.py
+!scripts/legacy_ranking.py
 !scripts/m4_hosted_compare.py
 !scripts/m4_evaluation_sheet.py
 !scripts/m4_retrieval_compare.py

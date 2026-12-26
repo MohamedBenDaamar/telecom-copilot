@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 
 from app.schemas.chat import ChatRequest
-from app.generation import Evidence, relevant
+from app.generation import Evidence
 from scripts.chat_worker import retrieve
 
 SOURCE = Path(__file__).resolve().parents[1] / "frontend/app/diagnostic.tsx"
@@ -19,7 +19,7 @@ def starters():
     return re.findall(r"""['"]([^'"\n]+\?)['"]""", block)
 
 
-def test_starters_retrieve_section_openings_before_lower_priority_chunks():
+def test_starters_preserve_candidate_order_within_each_code():
     # Emulate late chunks outranking the opening of each section.
     async def ranked(*args, code, category):
         assert code and category is None
@@ -44,24 +44,17 @@ def test_starters_retrieve_section_openings_before_lower_priority_chunks():
 
     questions = starters()
     assert len(questions) == 4
-    description = "Description"
-    action = "Possible solutions"
-    expected = [
-        [("30003", description), ("30007", description), ("30003", action), ("30007", action)],
-        [("30003", action)],
-        [("30007", description), ("30007", action)],
-        [("30005", description), ("30006", description)],
-    ]
-    for question, wanted in zip(questions, expected, strict=True):
+    for question in questions:
         chat = ChatRequest(prompt=question)
         with patch("app.retrieval.hybrid.hybrid_search", ranked):
             hits = asyncio.run(retrieve(chat, None, [], None))[: chat.top_k]
         evidence = [Evidence.from_hit(hit, n) for n, hit in enumerate(hits, 1)]
-        assert relevant(question, evidence)
         assert len({e.passage_id for e in evidence}) == len(evidence)
-        assert [(e.code, e.section, e.offset) for e in evidence[: len(wanted)]] == [
-            (code, section, 0) for code, section in wanted
-        ]
+        assert {e.code for e in evidence} == set(re.findall(r"\b3\d{4}\b", question))
+        for code in {e.code for e in evidence}:
+            same = [e for e in evidence if e.code == code]
+            assert [e.offset for e in same] == [900, 900, 600, 600, 300][: len(same)]
+            assert same[0].section == "Possible solutions"
 
 
 @pytest.mark.parametrize(
@@ -95,4 +88,4 @@ def test_out_of_scope_prompt_keeps_filters_and_abstains():
         search.return_value = {"rrf": []}
         assert asyncio.run(retrieve(chat, None, [], None)) == []
         assert search.await_args.kwargs == {"category": None, "code": "30007"}
-        assert not relevant(chat.prompt, [])
+        search.assert_awaited_once()

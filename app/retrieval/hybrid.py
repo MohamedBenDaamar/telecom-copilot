@@ -115,59 +115,6 @@ def rrf(dense: list[dict], lexical: list[dict], *, k: int = RRF_K, limit: int = 
     return rows[:limit]
 
 
-def preferred_sections(query: str) -> tuple[str, ...]:
-    definition = re.search(
-        r"signifi|veut dire|signal[eé]|défini|diagnostic|prouve|déduire|différence|distinguer"
-        r"|qu.est.ce que|^\s*(?:code |erreur )?3\d{4}\s*\??$",
-        query,
-        re.I,
-    )
-    troubleshooting = re.search(
-        r"vérifi|contrôl|test|prépar|résou|corrig|faire|répéter|surveill|retrouv|"
-        r"comment|réessai|réessay|noter|dépann|solution|procédure",
-        query,
-        re.I,
-    )
-    sections = []
-    if troubleshooting:
-        sections.append("Possible solutions")
-    if definition:
-        sections.append("Description")
-    return tuple(sections)
-
-
-def section_rank(query: str, fused: list[dict]) -> list[dict]:
-    """Promote intent matches within RRF candidates, retaining their original scores."""
-    preferred = preferred_sections(query)
-    if not preferred:
-        return fused
-    codes = list(dict.fromkeys(re.findall(r"\b3\d{4}\b", query)))
-    if not codes:
-        # Keep the code at each rank for symptom-only queries.
-        groups: dict[str, list[dict]] = {}
-        for hit in fused:
-            groups.setdefault(hit["payload"]["code"], []).append(hit)
-        ordered = {
-            code: iter(sorted(hits, key=lambda h: h["payload"]["section"] not in preferred))
-            for code, hits in groups.items()
-        }
-        return [next(ordered[hit["payload"]["code"]]) for hit in fused]
-
-    matches = [hit for hit in fused if hit["payload"]["code"] in codes]
-    # Give each requested code one slot per intent before filling from RRF.
-    promoted = []
-    for section in preferred:
-        for code in codes:
-            for hit in matches:
-                if hit["payload"]["code"] == code and hit["payload"]["section"] == section:
-                    promoted.append(hit)
-                    break
-    selected = {h["id"] for h in promoted}
-    remaining = [h for h in matches if h["id"] not in selected]
-    remaining.sort(key=lambda h: h["payload"]["section"] not in preferred)
-    return promoted + remaining + [h for h in fused if h["payload"]["code"] not in codes]
-
-
 class CrossEncoder:
     """Lazy CPU wrapper around the required BAAI cross-encoder."""
 
@@ -226,21 +173,16 @@ async def hybrid_search(
     candidates: int = CANDIDATE_LIMIT,
     limit: int = RESULT_LIMIT,
     reranker=None,
-    section_aware=False,
 ):
     """Run dense and BM25 retrieval concurrently, then fuse and optionally rerank."""
     if not 1 <= limit <= RESULT_LIMIT or not limit <= candidates <= CANDIDATE_LIMIT:
         raise ValueError("limit must be 1..5 and candidates must be limit..20")
-    if section_aware and reranker:
-        raise ValueError("Select either section ranking or the cross-encoder")
     dense, lexical = await asyncio.gather(
         search(http, vector, name=name, category=category, code=code, limit=candidates),
         asyncio.to_thread(bm25.search, query, category=category, code=code, limit=candidates),
     )
     fused = rrf(dense, lexical, limit=candidates)
-    if section_aware:
-        final = section_rank(query, fused)[:limit]
-    elif reranker:
+    if reranker:
         final = await asyncio.to_thread(rerank, query, fused, reranker, limit=limit)
     else:
         final = fused[:limit]

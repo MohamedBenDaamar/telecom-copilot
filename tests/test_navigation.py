@@ -24,7 +24,7 @@ def test_comparison_and_checks_cannot_become_quantities(prompt):
     codes = numbers(prompt)[0]
     assert len(codes) == 2
     # Reproduce the erroneous annotation even if the fast path is disabled.
-    plan.quantities = codes
+    plan.quantity_spans = codes
     route = resolve(ChatRequest(prompt=prompt), plan, [])
     assert route.tool == "diagnose" and route.codes == codes
 
@@ -32,13 +32,18 @@ def test_comparison_and_checks_cannot_become_quantities(prompt):
 def test_all_known_numbers_survive_a_false_quantity_prediction():
     for code in catalogue():
         route = resolve(
-            ChatRequest(prompt=f"Explique {code}"), Plan(tool="lookup", quantities=[code]), []
+            ChatRequest(prompt=f"Explique {code}"), Plan(tool="lookup", quantity_spans=[code]), []
         )
         assert route.codes == [code]
         for prompt in [f"{code} SMS envoyés", f"volume estimé à {code}", f"{code} secondes"]:
-            route = resolve(ChatRequest(prompt=prompt), Plan(tool="diagnose"), [])
+            route = resolve(
+                ChatRequest(prompt=prompt), Plan(tool="diagnose", quantity_spans=[prompt]), []
+            )
             assert not route.codes and route.reason == "quantity"
-    assert numbers("Un lot de 500 SMS, puis erreur 30003 et 30007")[0] == ["30003", "30007"]
+    assert numbers("Un lot de 500 SMS, puis erreur 30003 et 30007", ["500 SMS"])[0] == [
+        "30003",
+        "30007",
+    ]
 
 
 def test_missing_optional_fields_do_not_erase_the_intent():

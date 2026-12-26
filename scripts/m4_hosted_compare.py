@@ -11,8 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.generation import Evidence, GroundedAnswerGenerator, NativeInstruct
-from app.hosted import OpenAIProposer, require_openai
+from app.generation import Evidence
+from scripts.m4_legacy import GroundedAnswerGenerator, NativeInstruct
+from scripts.m4_hosted import OpenAIProposer, require_openai
 from app.retrieval.corpus import DATA, digest
 from scripts.m4_grounded_eval import RETRY_POLICY, answer_trace, evidence_hash
 

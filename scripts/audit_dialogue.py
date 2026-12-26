@@ -3,7 +3,8 @@
 import json
 from pathlib import Path
 
-from app.generation import ERROR_CODE, Evidence, GroundedAnswerGenerator, relevant
+from app.generation import ERROR_CODE, Evidence
+from scripts.m4_legacy import GroundedAnswerGenerator, relevant
 from scripts.m4_grounded_eval import answer_trace
 
 ROOT = Path(__file__).resolve().parents[1]

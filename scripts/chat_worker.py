@@ -7,7 +7,8 @@ import sys
 import time
 from contextlib import suppress
 from uuid import UUID
-from app.services.rag_engine import retrieve, cross_encoder, rank, generate, focus
+from app.generation import DEFAULT_LANGUAGE
+from app.services.rag_engine import retrieve, cross_encoder, rank, generate
 
 from functools import lru_cache
 from app.services.streaming import PREFIX, Delta, publish
@@ -54,6 +55,7 @@ async def index_for_turn(http):
 
 async def infer(chat: WorkerRequest) -> Answer:
     from app.dialogue import numbers, redact
+    from app.inference.conversation import request_language
     from app.services.orchestrator import select_tool
 
     started = time.perf_counter()
@@ -62,6 +64,7 @@ async def infer(chat: WorkerRequest) -> Answer:
     model = instruct()
     model.emit = publish
     print("planning", flush=True)
+    language = request_language(chat.prompt)
     plan, route = select_tool(chat, model)
     planning_ms = round((time.perf_counter() - started) * 1000, 3)
     if route.tool != "diagnose":
@@ -71,8 +74,8 @@ async def infer(chat: WorkerRequest) -> Answer:
             return tool_result(route, planning_ms)
         print("generating", flush=True)
         start = time.perf_counter()
-        reply = service_reply(chat, route, model)
-        result = tool_result(route, planning_ms, reply)
+        reply = service_reply(chat, route, model, language=language)
+        result = tool_result(route, planning_ms, reply, language=language)
         result.generation_ms = (time.perf_counter() - start) * 1000
         return result
 
@@ -80,19 +83,12 @@ async def infer(chat: WorkerRequest) -> Answer:
 
     print("retrieving", flush=True)
     started = time.perf_counter()
-    explicit, question, _ = numbers(chat.prompt)
+    explicit, question, _ = numbers(chat.prompt, plan.quantity_spans)
     references = [c for c in route.codes if c not in explicit]
     if references:
-        question += "\nCodes concernés : " + ", ".join(references)
+        question += "\nRelevant codes: " + ", ".join(references)
     # A reformulation is a search hint only. The question and identifiers stay user-owned.
     query = question + ("\n" + plan.query if plan.query else "")
-    sections_by_topic = {
-        "meaning": ("Description",),
-        "cause": ("Possible causes",),
-        "check": ("Possible solutions",),
-        "both": ("Possible solutions", "Description"),
-        "specific": (),
-    }
     async with client() as http:
         name, lexical = await index_for_turn(http)
         vector = encoder().encode([query], "query")[0]
@@ -102,27 +98,23 @@ async def infer(chat: WorkerRequest) -> Answer:
             vector,
             lexical,
             name=name,
-            preferred=sections_by_topic.get(plan.topic),
             codes=route.codes,
         )
     print("reranking", flush=True)
     evidence, trace = await rank(
-        query, hits, route.codes, sections_by_topic[plan.topic], chat.top_k, cross_encoder()
+        query, hits, route.codes, chat.top_k, cross_encoder(), question=question
     )
-    evidence, trace = focus(evidence, trace, route.codes, plan.topic)
     retrieval_ms = (time.perf_counter() - started) * 1000
     eligible = bool(evidence) and set(route.codes) <= {e.code for e in evidence}
     if eligible:
         print("generating", flush=True)
-    model.topic = plan.topic
+    model.language = language
     model.history = (
         tuple(h.model_dump() for h in chat.history[-2:]) if plan.reference != "none" else ()
     )
-    result, first, generation, validation = generate(
-        question, evidence, model, plan.topic in ("both", "check"), eligible
-    )
-    model.topic = "specific"
+    result, first, generation, validation = generate(question, evidence, model, eligible)
     model.history = ()
+    model.language = DEFAULT_LANGUAGE
     return Answer(
         status=result.status,
         route=route,

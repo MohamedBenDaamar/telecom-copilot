@@ -3,12 +3,12 @@ from dataclasses import replace
 
 from unittest.mock import Mock, patch
 
-from app.generation import (
+from app.generation import complete_context
+from scripts.m4_legacy import (
     ExtractiveGenerator,
     GroundedAnswerGenerator,
     NativeInstruct,
     build_prompt,
-    complete_context,
     evidence_from_hits,
 )
 

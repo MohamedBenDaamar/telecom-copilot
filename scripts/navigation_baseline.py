@@ -5,8 +5,9 @@ import unicodedata
 from functools import lru_cache
 from math import fsum
 
-from app.dialogue import Memory, Plan, SIMPLE, numbers
-from app.retrieval.hybrid import preferred_sections
+from app.dialogue import Memory, Plan
+from scripts.legacy_ranking import SIMPLE, numbers
+from scripts.legacy_ranking import preferred_sections
 
 # Short descriptions of operations, never answers or evaluation utterances.
 DESCRIPTIONS = {

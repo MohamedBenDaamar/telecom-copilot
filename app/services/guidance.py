@@ -1,12 +1,13 @@
 """Generate service guidance without letting an ungrounded reply act as a diagnosis."""
 
 import json
+from app.generation import DEFAULT_LANGUAGE
 from app.catalogue import catalogue
 from app.dialogue import valid_guidance
 from app.prompts.conversation import SERVICE, VERIFY
 
 
-def service_reply(chat, route, model):
+def service_reply(chat, route, model, *, language=DEFAULT_LANGUAGE):
     cards = catalogue()
     facts = dict(
         name="TelecomCopilot",
@@ -16,22 +17,24 @@ def service_reply(chat, route, model):
         categories=sorted({v["category"] for v in cards.values()}),
         read_only=True,
         account_access=False,
-        route=route.model_dump(),
-        filters=chat.filters.model_dump(),
+        route=route.model_dump(exclude_none=True),
+        filters=chat.filters.model_dump(exclude_none=True),
         passage_limit=chat.top_k,
     )
-    context = dict(facts=facts, request=chat.prompt, previous=[m.reply for m in chat.history[-2:]])
+    # Guidance has no evidence. Do not supply the incident text as a source of advice.
+    previous = [m.reply for m in chat.history[-2:]]
+    context = dict(facts=facts, language=language)
     for attempt in range(2):
         text, _, _ = model.complete(
             json.dumps(context, ensure_ascii=False),
             160,
             SERVICE,
-            emit=None if attempt or route.codes else model.emit,
+            emit=None,
         )
         if (
             model.last_finish_reason != "stop"
             or not valid_guidance(route, text)
-            or text in context["previous"]
+            or text in previous
         ):
             context["retry"] = "Rephrase using only supplied service facts."
             continue

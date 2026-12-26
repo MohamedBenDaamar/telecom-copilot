@@ -1,11 +1,12 @@
-"""Focus the live model on the kind of evidence requested for each explicit code."""
+"""Focus the historical M4 model on the kind of evidence requested for each explicit code."""
 
 import re
 import time
 from dataclasses import replace
 
-from app.generation import ERROR_CODE, NativeInstruct
-from app.retrieval.hybrid import preferred_sections
+from app.generation import ERROR_CODE
+from scripts.m4_legacy import NativeInstruct
+from scripts.legacy_ranking import preferred_sections
 
 
 def focus_excerpt(item):

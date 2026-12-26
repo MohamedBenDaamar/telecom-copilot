@@ -2,8 +2,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from app.generation import Evidence, GroundedAnswerGenerator
-from app.retrieval.hybrid import section_rank
+from app.generation import Evidence
+from scripts.m4_legacy import GroundedAnswerGenerator
+from scripts.legacy_ranking import section_rank
 
 
 def test_section_ranking_keeps_fused_hits_and_balances_requested_codes():
@@ -210,12 +211,11 @@ def test_hybrid_search_exposes_original_fusion_and_section_priority(monkeypatch)
     lexical = Mock()
     lexical.search.return_value = hits
     result = asyncio.run(
-        hybrid.hybrid_search(
-            None, [], "Que signifie le code 30099 ?", lexical, limit=1, section_aware=True
-        )
+        hybrid.hybrid_search(None, [], "Que signifie le code 30099 ?", lexical, limit=1)
     )
     assert [h["id"] for h in result["rrf"]] == ["1", "2"]
-    assert result["reranked"] == [result["rrf"][1]]
+    assert result["reranked"] == [result["rrf"][0]]
+    assert section_rank("Que signifie le code 30099 ?", result["rrf"])[0] == result["rrf"][1]
 
 
 def test_short_trial_allows_only_the_explicitly_documented_diagnostic_scope():

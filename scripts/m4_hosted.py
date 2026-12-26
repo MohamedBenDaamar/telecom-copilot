@@ -5,7 +5,7 @@ import time
 
 import httpx
 
-from .generation import NativeInstruct
+from scripts.m4_legacy import NativeInstruct
 
 OPENAI_URL = "https://api.openai.com/v1"
 

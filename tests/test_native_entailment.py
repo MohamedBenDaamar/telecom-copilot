@@ -3,7 +3,8 @@
 import os
 import unittest
 
-from app.generation import Evidence, GroundedAnswerGenerator, NativeInstruct
+from app.generation import Evidence
+from scripts.m4_legacy import GroundedAnswerGenerator, NativeInstruct
 
 
 @unittest.skipUnless(os.getenv("M4_NATIVE_TEST") == "1", "requires local MLX model")

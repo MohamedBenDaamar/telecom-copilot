@@ -6,8 +6,9 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from app.chat_generation import ChatInstruct, focused_evidence
-from app.generation import Evidence, GroundedAnswerGenerator, NativeInstruct
+from scripts.legacy_chat import ChatInstruct, focused_evidence
+from app.generation import Evidence
+from scripts.m4_legacy import GroundedAnswerGenerator, NativeInstruct
 from scripts.m4_grounded_eval import answer_trace
 
 
@@ -102,6 +103,6 @@ def test_joint_claims_cannot_evade_grounding(fault, reason):
         model.complete_comparison.assert_called_once()
 
 
-def test_live_chat_inherits_both_native_judges():
+def test_historical_chat_inherits_both_native_judges():
     assert ChatInstruct.supports is NativeInstruct.supports
     assert ChatInstruct.complete_comparison is NativeInstruct.complete_comparison
