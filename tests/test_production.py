@@ -215,3 +215,40 @@ def test_portable_streaming_contract(monkeypatch):
     assert provider.last_finish_reason == "stop"
     provider.complete("question", 2)
     assert provider.last_finish_reason == "length"
+
+
+@pytest.mark.parametrize("explicit", [False, True])
+def test_native_worker_keeps_preflight_hub_cache(monkeypatch, tmp_path, explicit):
+    """The reranker can change HF_HOME between parent and worker imports."""
+    import os
+    import sys
+    from types import SimpleNamespace
+
+    from app import generation
+
+    hub = str(tmp_path / "prepared" / "hub")
+    monkeypatch.delenv("HF_HUB_CACHE", raising=False)
+    monkeypatch.delenv("HF_HOME", raising=False)
+    if explicit:
+        monkeypatch.setenv("HF_HUB_CACHE", hub)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(production.platform, "machine", lambda: "arm64")
+    fake = SimpleNamespace(
+        snapshot_download=Mock(return_value=str(tmp_path / "qwen")),
+        constants=SimpleNamespace(HF_HUB_CACHE=hub),
+    )
+    monkeypatch.setitem(sys.modules, "huggingface_hub", fake)
+    monkeypatch.setattr(production, "check_encoder", Mock())
+    monkeypatch.setattr(production, "check_file", Mock())
+    monkeypatch.setattr(production, "Encoder", MagicMock())
+    monkeypatch.setattr(generation.NativeInstruct, "__init__", lambda self: None)
+    monkeypatch.setattr(generation.NativeInstruct, "complete", Mock(return_value=("yes", 1, 2)))
+    monkeypatch.setattr(
+        production, "check_reranker", lambda prepare: os.environ.setdefault("HF_HOME", "bge")
+    )
+    launch = Mock()
+    monkeypatch.setattr(os, "execv", launch)
+    with patch.dict(os.environ):
+        production.native(False)
+        launch.assert_called_once()
+        assert os.getenv("HF_HUB_CACHE") == hub

@@ -108,13 +108,17 @@ def native(prepare, *, models_only=False):
     else:
         os.environ["HF_HUB_OFFLINE"] = "1"
     check_encoder(fetch=prepare)
-    from huggingface_hub import snapshot_download
+    from huggingface_hub import constants, snapshot_download
     from app.generation import NativeInstruct
 
     model = NativeInstruct.qwen_4b
     revision = NativeInstruct.revisions[model]
     directory = Path(snapshot_download(model, revision=revision, local_files_only=not prepare))
     check_file(directory / "model.safetensors", QWEN_SHA)
+    # The reranker may set HF_HOME for its own files. A new Python
+    # process must still resolve Qwen in the cache checked above.
+    if not prepare:
+        os.environ.setdefault("HF_HUB_CACHE", str(constants.HF_HUB_CACHE))
     check_reranker(prepare)
     if prepare:
         print("Prepared", model, revision, flush=True)
