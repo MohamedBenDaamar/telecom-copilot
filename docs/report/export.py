@@ -27,7 +27,7 @@ gray = "#425D76"
 target = root / "output/pdf" / "Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf"
 target.parent.mkdir(exist_ok=True, parents=True)
 c = Canvas(str(target), pagesize=A4)
-c.setTitle("TelecomCopilot · Diagnostic des échecs de livraison SMS")
+c.setTitle("twilioCopilot · Diagnostic des échecs de livraison SMS")
 c.setAuthor(author)
 c.setCreator(author)
 c.setSubject("Projet fédérateur individuel · BI-AI-3")
@@ -54,7 +54,7 @@ def block(text, y, size=11.5, leading=16.6, font="Body", color=navy, width=B):
 def folio(i):
     c.setFillColor(HexColor("#D2DEEB"))
     c.rect(L, 49, B, 0.7, fill=1, stroke=0)
-    label(L, 30, "TelecomCopilot", 9.5, navy, "Bold")
+    label(L, 30, "twilioCopilot", 9.5, navy, "Bold")
     label(W - L, 30, f"{i:02d}", 10, blue, "Bold", True)
     c.linkRect("", "contents", (L, 22, L + 105, 44), relative=0, thickness=0)
 
@@ -115,7 +115,7 @@ chapters = re.split(r"^# ", (root / "docs/report/Rapport.md").read_text(), flags
 c.setFillColor(HexColor(navy))
 c.rect(0, 0, W, H, fill=1, stroke=0)
 label(L, 770, "Projet fédérateur individuel     ·     BI-AI-3", 11, "#97C7FF", "Bold")
-label(L, 682, "TelecomCopilot", 50, "#FFFFFF", "Bold")
+label(L, 682, "twilioCopilot", 50, "#FFFFFF", "Bold")
 block(
     "Diagnostic des échecs de livraison SMS à partir de la documentation Twilio",
     652,
@@ -125,7 +125,9 @@ block(
     "#EAF2FF",
     466,
 )
-c.drawImage(str(root / "docs/benchmarks/m6-final/accueil.png"), L, 217, B, B * 900 / 1440)
+c.drawImage(
+    str(root / "docs/benchmarks/deployment-en/branded/brand-home.png"), L, 217, B, B * 900 / 1440
+)
 label(L, 146, author, 19, "#FFFFFF", "Bold")
 label(L, 108, "Décembre 2026", 12, "#B9D6FF")
 c.showPage()
@@ -133,11 +135,11 @@ c.bookmarkPage("contents")
 c.addOutlineEntry("Résumé et sommaire", "contents")
 label(L, 771, "Résumé", 26, navy, "Bold")
 y = block(
-    "Pour un même symptôme, un SMS non livré, le support doit distinguer un téléphone indisponible d’un message filtré. TelecomCopilot cherche les passages utiles parmi 34 fiches Twilio puis propose en français une vérification accompagnée de ses sources.",
+    "Le support consulte une sélection de 34 fiches Twilio. L’application associe les conseils à des passages vérifiables. Les comparaisons entre deux codes restent sensibles à la formulation.",
     740,
 )
 y = block(
-    "Sur 27 questions relues, le nombre de réponses passe de 13 à 17. La fidélité moyenne selon Ragas recule de 0,519 à 0,353, sous la cible de 0,85. Les captures illustrent la version antérieure.",
+    "Sur les 27 questions anglaises, le moteur fournit 26 réponses techniques, contre 22 auparavant. La fidélité automatisée atteint 0,562 pour une cible de 0,85. Le test de déploiement distingue une comparaison réussie de deux abstentions.",
     y - 12,
 )
 label(L, y - 49, "Sommaire", 19, navy, "Bold")

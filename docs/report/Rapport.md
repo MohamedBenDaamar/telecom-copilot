@@ -1,4 +1,4 @@
-**TelecomCopilot** · Projet fédérateur individuel · BI-AI-3
+**twilioCopilot** · Projet fédérateur individuel · BI-AI-3
 
 Mohamed BEN DAAMAR · Décembre 2026
 
@@ -17,7 +17,7 @@ Pour le second ticket, le contrôle de conformité aide à examiner les causes p
 
 ## Périmètre de la solution
 
-TelecomCopilot aide à consulter en français la documentation publique anglaise de Twilio sur les SMS sortants. Le système n’a accès ni au compte du client ni à ses journaux de livraison. Il n’envoie aucun message. Le technicien conserve la responsabilité du diagnostic et des actions sur le réseau.
+twilioCopilot aide le support à consulter une sélection de fiches Twilio en anglais. L’interface et les exemples sont en anglais. Le moteur vise la langue de la question et utilise l’anglais si la détection échoue. Le système n’a accès ni au compte du client ni à ses journaux de livraison. Il n’envoie aucun message. Le technicien conserve la responsabilité du diagnostic et des actions sur le réseau.
 
 J’ai cherché à déterminer dans quelles conditions le système retrouve les instructions utiles et les restitue avec une citation vérifiable. Pour y répondre, je distingue le classement des fiches, la sélection des extraits et le sens de la réponse finale.
 
@@ -39,15 +39,15 @@ L’application associe une interface web et une API asynchrone à un moteur d�
 
 ## Deux chemins distincts
 
-Lors de l’indexation, un conteneur ponctuel lit les fiches figées et publie une collection après vérification. Lors d’une consultation, FastAPI réserve une connexion au moteur natif. Celui-ci interroge la collection publiée et reconstruit le contexte dans les sections d’origine. Qwen3-4B produit ensuite des propositions en français que le système contrôle avant diffusion.
+Lors de l’indexation, un conteneur ponctuel lit les fiches figées et publie une collection après vérification. Lors d’une consultation, FastAPI réserve une connexion au moteur natif. Pour un diagnostic, le moteur interroge la collection publiée, classe les passages et demande à Qwen3-4B de formuler des affirmations sourcées. Une demande de catalogue suit un chemin distinct. Les tests isolés utilisent les ports 23000 et 28000 pour préserver les installations existantes.
 
 Ce choix exploite Metal sur Apple Silicon. Le moteur reste extérieur à Docker et doit fonctionner en même temps que les quatre services permanents. L’API distingue la vie de son propre processus de la disponibilité de toute la chaîne. Le chapitre 9 décrit l’essai de panne qui vérifie cette distinction.
 
-> Configuration de production, docker-compose.prod.yml. Implémentation, app/chat.py, scripts/chat_worker.py et scripts/production.py.
+> Configuration de production, docker-compose.prod.yml. Implémentation, app/api/routes/chat.py, scripts/chat_worker.py et scripts/production.py.
 
 # 3. Constituer et découper le corpus
 
-Le corpus comprend 34 fiches réparties entre six familles d’incidents. Le catalogue recense cinq fiches de destination, quatre de filtrage, dix liées à l’expéditeur, six à la capacité, trois au compte et six au message. Les 102 sections conservent leur URL d’origine. Les questions de développement et leurs réponses restent hors de l’index.
+Le 24 décembre 2026, la collecte a figé 34 fiches publiques du dictionnaire Twilio. Cette sélection ne couvre pas tout le dictionnaire. Le catalogue recense cinq fiches de destination, quatre de filtrage, dix liées à l’expéditeur, six à la capacité, trois au compte et six au message. Les 102 sections conservent leur URL d’origine. Le script de découverte conserve les nouvelles fiches candidates dans une collection distincte. Aucune extension du corpus ni réponse de référence ne figure dans les 239 passages évalués.
 
 ## Préserver l’identité d’un passage
 
@@ -70,13 +70,13 @@ Le découpage court représente cent points supplémentaires. Son avantage de ci
 
 # 4. Pourquoi fusionner deux classements ?
 
-La recherche dense rapproche les symptômes en français et les descriptions en anglais. BM25 exploite les mots et les codes exacts. Pour une demande sur une file saturée, le code 30001 permet ainsi de distinguer la fiche recherchée d’autres incidents de capacité.
+La recherche dense rapproche le sens de la question des descriptions en anglais. BM25 exploite les mots et les codes exacts. Pour une demande sur une file saturée, le code 30001 permet ainsi de distinguer la fiche recherchée d’autres incidents de capacité.
 
 ## Une mesure de couverture et une mesure de rang
 
 Pour chaque question, le rappel à cinq est la proportion des fiches attendues qui figurent dans les cinq premiers passages. Le MRR à cinq donne la moyenne de l’inverse du rang du premier passage pertinent. Une absence vaut zéro. Lorsqu’il faut deux codes, classer le premier en tête peut donc masquer la perte du second.
 
-Les deux recherches s’exécutent en parallèle. La fusion RRF additionne, pour chaque identifiant, les contributions 1 / (60 + rang) des listes où il apparaît. Le modèle BGE de réordonnancement évalue ensuite les vingt premiers candidats dans la variante expérimentale.
+Les deux recherches s’exécutent en parallèle. La fusion RRF additionne, pour chaque identifiant, les contributions 1 / (60 + rang) des listes où il apparaît. Le modèle BGE de réordonnancement évalue ensuite les vingt premiers candidats au maximum dans la version actuelle.
 
 | Essai M3 sur dix questions | Rappel à 5 | MRR à 5 |
 | --- | ---: | ---: |
@@ -88,190 +88,181 @@ Les deux recherches s’exécutent en parallèle. La fusion RRF additionne, pour
 
 BGE place un passage utile en tête des dix classements. En revanche, il perd 30005 pour Q03 et 30022 pour Q06. Sa durée médiane atteint 1 629 ms sur le conteneur ARM64, modèle déjà chargé. À elle seule, cette étape dépasse le repère de 800 ms.
 
-J’ai donc choisi la fusion sans BGE pour la conversation. Pour une comparaison explicite, le moteur répartit les places entre les codes et privilégie les débuts de sections utiles. M2 et M3 sont deux campagnes distinctes. Leurs résultats denses diffèrent et ne servent pas à attribuer un gain causal à un seul paramètre.
+La version actuelle utilise BGE. Pour une comparaison, elle classe les extraits par fiche puis alterne les codes et privilégie un début de section disponible. Le modèle reçoit jusqu’à cinq passages par défaut. Aucun filtre final ne supprime une section d’après son titre. Le tableau M3 décrit une expérience antérieure à cette sélection.
 
 > Expérience de recherche hybride, docs/benchmarks/m3.json. Protocole et contrôles par question, docs/testing/M3.md.
 
-# 5. Génération et qualité des réponses
+# 5. Comment une réponse obtient ses citations
 
-Qwen3-4B reçoit la question et des passages identifiés. Le modèle propose des affirmations associées à leurs sources. Les contrôles rejettent notamment les citations absentes, les codes mal associés et certaines comparaisons incomplètes. Si les preuves restent insuffisantes, le système s’abstient. Ces contrôles automatiques laissent subsister des erreurs de sens.
+Le moteur distingue la demande de catalogue, le diagnostic et la clarification. Il masque les données sensibles reconnues avant de planifier la réponse. Pour une recherche, il peut reformuler la demande en anglais. Le serveur contrôle les identifiants, les filtres et les références aux tours antérieurs.
 
-## Une revue technique sur 120 essais historiques
+## Une vérification en deux temps
 
-La campagne compare quatre modes sur les mêmes 27 demandes traitables et trois contrôles hors périmètre. Les quatre modes se sont abstenus sur les trois contrôles. Le tableau répartit les 27 autres cas pour chaque mode. Les 67 réponses produites ont fait l’objet d’une revue technique assistée par modèle, sans décision humaine.
+Qwen3-4B propose des affirmations reliées aux passages retenus. Le serveur refuse les références inconnues ou ambiguës. Le modèle examine ensuite chaque affirmation avec ses citations. Quand une affirmation échoue, le système la retire avec les citations devenues inutiles.
 
-| Mode | Complètes | Partielles | À corriger | Abstentions |
-| --- | ---: | ---: | ---: | ---: |
-| A. Dense | 5 | 8 | 3 | 11 |
-| B. Fusion RRF | 8 | 8 | 2 | 9 |
-| C. Fusion et BGE | 8 | 3 | 4 | 12 |
-| S. Priorité par section | 11 | 5 | 2 | 9 |
+Le modèle examine aussi la réponse restante dans son ensemble. Il vérifie qu’elle couvre les sujets demandés et documentés. Le serveur autorise au plus une nouvelle tentative. Faute de réponse complète, il peut s’abstenir. Le contrôle du sens peut se tromper, même lorsque le code et le lien sont valides.
 
-Les modes B et S ont répondu à 18 demandes chacun. La revue juge complètes 11 réponses de S et 8 de B. Les cas résolus diffèrent. Quatre réponses gagnées compensent quatre nouveaux refus. Ce petit jeu a déjà guidé le développement et le moteur a changé depuis ces essais. L’écart ne permet donc pas de conclure à une supériorité générale de S.
+## Les quatre cas à revoir
 
-## Ce que les contrôles ont laissé passer
+| Cas | Situation initiale | Information attendue | Résultat | Source |
+| --- | --- | --- | --- | --- |
+| SMS-04 | Refus | Numéro inconnu | Reprise | 30005 |
+| SMS-09 | Refus | Journaux et suivi | Reprise | 30006 |
+| SMS-13 | Deux codes incomplets | Signal et règles | Reprise | 30003, 30007 |
+| SMS-15 | Deux codes incomplets | Format et règles | Reprise | 30005, 30007 |
 
-Dans SMS-10, une réponse du mode C attribue le filtrage à l’opérateur alors que la source envisage également Twilio. Dans SMS-25, les quatre modes expliquent le prix et les caractères spéciaux, mais omettent que le code est obsolète. La présence d’une citation valide ne suffit donc pas pour conclure à la complétude.
+Pour SMS-04 et SMS-09, les preuves figuraient déjà dans la sélection. Pour SMS-13 et SMS-15, des instructions manquaient dans les passages retenus. Le dernier essai reproduit les quatre réponses du test ciblé et leurs sources. La comparaison de sens retrouve les points demandés par le relecteur.
 
-> Revue technique, docs/testing/M4-evaluation.md, section 1. Annotations, docs/review/M4-diagnostic.csv. Résultats, docs/benchmarks/m4-technical-review.json.
+> Contrôle des affirmations et de la réponse, app/generation.py et app/inference/conversation.py. Traces des quatre cas, docs/benchmarks/sms-en, fichiers Retest et Checkpoint.
 
-# 5.1. Où disparaît une instruction utile ?
+# 5.1. Que mesurent les 27 questions en anglais ?
 
-Une deuxième expérience isole la préparation des preuves dans la version de production. Elle compare la liste de cinq passages au contexte effectivement préparé pour Qwen. La recherche dense utilise un calcul cosinus exhaustif sur CPU à la place de Qdrant. Ce rejeu ne génère aucune nouvelle réponse.
+Chaque question démarre sans historique. Le modèle reçoit la demande et au plus cinq extraits. Les réponses attendues et les avis du relecteur restent hors de ses entrées. Les chiffres suivants décrivent des cas connus pendant le développement.
 
-| Mesure sur les 27 demandes traitables | Cinq passages | Contexte réduit |
+| Indicateur | Première série | Dernière série |
 | --- | ---: | ---: |
-| Toutes les fiches attendues présentes | 27/27 | 27/27 |
-| Occurrences intégrales des extraits | 46/51 | 36/51 |
-| Tous les extraits de la question intacts | 24/27 | 17/27 |
+| Réponses techniques | 22 sur 27 | 26 sur 27 |
+| Abstentions | 4 | 0 |
+| Réponses générales | 1 | 1 |
+| Extraits attendus retrouvés en entier | 40 sur 53 | 43 sur 53 |
+| Fidélité Ragas sur les réponses notées | 0,437 sur 21 | 0,562 sur 26 |
+| Fidélité sur les 21 mêmes questions | 0,437 | 0,494 |
 
-Les 51 occurrences correspondent à 43 extraits distincts dans 16 fiches. Plusieurs questions utilisent le même passage. Le contrôle vérifie la présence du texte intégral dans la bonne section. Il peut donc signaler une perte alors qu’une phrase plus courte suffit encore.
+## Avis du relecteur et mesure automatique
 
-## Évaluation Ragas des 27 questions relues
+Le premier fichier contient 23 avis « Correct » et quatre demandes de révision. Le relecteur a accepté la clôture après la reprise des quatre cas. Cette décision porte sur la phase. Le dossier ne contient pas 27 nouveaux verdicts individuels sur les dernières réponses. SMS-08, classé correct au départ, reçoit encore un message général sans recherche.
 
-Qwen3-4B répond à 17 demandes sur 27, contre 13 auparavant. Le juge Qwen2.5-3B évalue le contexte sur 26 puis 27 recherches, et la qualité sur les seules réponses produites.
+Ragas 0.2.15 utilise Qwen2.5-3B pour décomposer une réponse et vérifier ses affirmations face à tous les passages retenus. Sa moyenne reste sous la cible de 0,85. Le juge a atteint sa limite de sortie deux fois sur l’ancienne réponse SMS-22. Les moyennes excluent ce résultat absent. Sur SMS-05, il a transformé un conseil de vérification en diagnostic. Sur SMS-24, il a accepté des causes possibles présentées comme certaines.
 
-| Mesure | Avant | Après |
-| --- | ---: | ---: |
-| Précision du contexte | 0,335 | 0,322 |
-| Rappel du contexte | 0,879 | 0,909 |
-| Fidélité | 0,519 | 0,353 |
-| Pertinence de la réponse | 0,188 | 0,338 |
+Les deux premières campagnes françaises ont obtenu 13 puis 17 réponses et une fidélité de 0,519 puis 0,353. Les questions et les consignes ont changé depuis. Ces valeurs ne mesurent pas une progression directe vers le résultat anglais.
 
-Sur les douze questions ayant reçu une réponse dans les deux versions, la pertinence reste proche de 0,20 et la fidélité passe de 0,479 à 0,417. Sur SMS-10, le juge passe de 1 à 0 en fidélité malgré une réponse et un passage cité identiques. Le reste du contexte a changé.
+> Traces et jugements par affirmation, docs/benchmarks/sms-en/TelecomCopilot-SMS-Checkpoint.json. Historique français, docs/testing/Dialogue-audit.md.
 
-> Rejeu du sélecteur, docs/benchmarks/m4-chat-retrieval.json. Relecture, docs/review/M4-relecture-individuelle.md. Comparaison, docs/testing/Dialogue-audit.md.
+# 6. Ce que le navigateur reçoit et conserve
 
-# 6. Livrer une réponse vérifiée
+L’interface envoie la question à FastAPI. La requête peut préciser une session, une catégorie, un code et une limite de 1 à 20 passages. Le serveur vérifie les paramètres avant de démarrer le flux. Il refuse une question vide ou de plus de 2 000 caractères.
 
-Le navigateur transmet la question par POST sur /api/v1/chat/stream. L’API valide une question non vide de 2 000 caractères au plus, un identifiant de session UUID s’il est fourni, les filtres et un nombre entier de passages compris entre 1 et 20. Elle crée un identifiant par requête pour rapprocher les événements du navigateur, du moteur et de la base.
+## Une réponse contrôlée avant affichage
 
-## Publication du brouillon dans la V2
-
-| Événement SSE | Contenu visible pour le technicien |
+| Événement SSE | Ce que le navigateur reçoit lors du diagnostic mesuré |
 | --- | --- |
-| status | La recherche commence, puis le modèle se charge et prépare la réponse. |
-| token | Les fragments du modèle sont provisoires pendant la génération. |
-| sources | Les citations vérifiées deviennent disponibles. |
-| correction | Si le texte change, le client remplace le brouillon intégralement. |
-| done | Le serveur confirme l’enregistrement du tour et fournit les durées. |
+| status | L’état du calcul, de la préparation au contrôle du texte. |
+| sources | Les passages cités par la réponse finale. |
+| token | Le texte contrôlé en un seul envoi, sans brouillon public. |
+| done | L’identifiant du tour, le classement et les temps du serveur après enregistrement. |
 
-Une entrée invalide produit une réponse HTTP 422. Si le moteur est indisponible avant l’ouverture du flux, l’API renvoie une erreur 500 générique. Après l’envoi des en-têtes, l’événement error termine un flux en échec. Le navigateur évite les nouvelles tentatives automatiques pour ne pas doubler le traitement.
+Le protocole sait aussi transmettre un brouillon si un moteur en produit un. Pour le diagnostic testé, le navigateur affiche une progression avant le premier texte. Un ancien test attendait l’apparition d’un brouillon et a expiré après 180 secondes. Le contrôle complémentaire a vérifié l’ordre réel des événements, le contenu affiché et l’historique PostgreSQL.
 
-## Concurrence et annulation
+## Que se passe-t-il quand le technicien interrompt une demande ?
 
-Dans la version M5, chaque connexion possédait son propre processus de calcul. Le superviseur autorise deux calculs simultanés. Lors d’un essai avec deux demandes, la sonde de vie a répondu en 12,276 ms. Les deux diagnostics ont pris 31,238 s et 42,312 s. Ce contrôle illustre la disponibilité de la boucle asynchrone sous deux requêtes. Il ne mesure pas le débit en forte charge.
+Pendant une réponse, une seconde demande et une suppression concurrente de la même conversation renvoient HTTP 409. L’essai applicatif a vérifié l’arrêt pendant le chargement puis pendant la génération. Aucun des deux essais n’a ajouté de tour incomplet. Après le second arrêt, Python a signalé le nettoyage d’un sémaphore. Cette observation seule ne démontre pas une fuite persistante.
 
-Le bouton Arrêter ferme la connexion. Le moteur retire une requête en attente ou interrompt le processus actif puis libère sa place. PostgreSQL conserve le texte, les paramètres et les extraits des tours terminés. Une demande interrompue pendant la génération ne crée aucun tour partiel dans l’essai du chapitre 9.
+PostgreSQL conserve les tours terminés, leurs paramètres et leurs citations. Le navigateur conserve notamment des identifiants de session et les mesures locales. La suppression confirmée d’une conversation de test a laissé l’autre intacte.
 
-> Contrat et concurrence, docs/testing/M5.md et docs/benchmarks/m5_local.json. Traitement des interruptions, app/api/routes/chat.py et scripts/chat_worker.py.
+> Contrat, app/api/routes/chat.py et app/repositories/history.py. Essai applicatif isolé, docs/benchmarks/deployment-en/application.html.
 
-# 7. Vérifier une réponse dans l’interface
+# 7. Vérifier le conseil dans la fiche Twilio
 
-Le technicien peut saisir une question, choisir une suggestion ou filtrer les passages par catégorie ou par code. Le chronomètre couvre la recherche, la génération et la vérification. Depuis l’essai M8, la saisie précède les suggestions et un champ permet de rechercher une conversation par titre.
+SMS-13 demande la signification de 30003 et de 30007 ainsi que le premier contrôle à réaliser pour chaque erreur. Sur la pile de production isolée, le navigateur a reçu une réponse technique accompagnée de cinq citations distinctes.
 
-![Comparaison des deux codes dans le navigateur](../benchmarks/m8/sources.png)
-Figure 1. Comparaison de 30003 et 30007 dans Chrome lors de l’essai M8. Le volet de droite ouvre la solution citée pour 30007 et donne accès à sa source Twilio.
+![Réponse et sources dans Chromium](../benchmarks/deployment-en/branded/first.png)
+Figure 1. Comparaison SMS-13 du 26 décembre 2026. Le volet de droite permet de lire les passages.
 
-## Ce que garantit le volet Sources
+## Des citations que le technicien peut ouvrir
 
-Un clic sur une citation ouvre son extrait exact avec le titre, la section et le lien d’origine. Le score affiché divise le score de fusion par son maximum théorique de 2/61. La moyenne des quatre citations de cette comparaison atteint 90,35 %. Elle décrit leur classement et ne constitue pas une probabilité que le diagnostic soit vrai.
+Pour 30003, C1 décrit le téléphone indisponible et C4 conseille de vérifier l’alimentation et le signal. Pour 30007, C3 décrit le filtrage et C5 demande de vérifier les règles de messagerie. C2 apporte une cause possible pour 30003.
 
-Un défaut apparaissait au deuxième tour. Après une réponse appuyée par quatre extraits, le volet pouvait les laisser visibles pendant une abstention. Un test sur deux tours vérifie désormais que le volet courant reste vide dès la nouvelle demande et après le refus. Le technicien peut toujours consulter les citations historiques en les sélectionnant explicitement.
+Le test ouvre chaque citation, compare le texte à celui de Qdrant et vérifie l’adresse Twilio. Le pourcentage affiché exprime la pertinence que BGE attribue au passage. Il ne représente ni la probabilité d’une cause ni la justesse du diagnostic. La lecture de la source reste nécessaire.
 
-> Essai navigateur de production, docs/benchmarks/m8/receipt.json. Régression sur deux tours, tests/browser_sources.cjs.
+> Capture, réponse et extraits, docs/benchmarks/deployment-en/branded/first.png et first.json. Vérification dans Chromium, tests/release_check.cjs.
 
-# 7.1. De la première proposition au texte visible
+# 7.1. Une comparaison sensible à la formulation
 
-Dans l’essai de production, le technicien demande la différence entre 30003 et 30007 et le contrôle à effectuer dans chaque cas. La réponse distingue l’indisponibilité du téléphone et le filtrage. Elle cite une description et une solution pour chaque code.
+Deux phrases en anglais demandent le sens des mêmes codes et les premiers contrôles. Le bouton « Compare two codes » envoie la première. Le cas SMS-13 précise que deux envois ont échoué et demande les vérifications pour chacun.
 
-| Mesure de la comparaison | Durée | Origine du chronomètre |
+## Résultats avant le changement de nom
+
+| Parcours | Citations | Observation |
 | --- | ---: | --- |
-| Recherche | 0,702 s | Début de la recherche |
-| Premier fragment brut | 1,425 s | Début de génération |
-| Génération complète | 9,219 s | Début de génération |
-| Contrôle de la réponse | 3,114 s | Début de vérification |
-| Premier fragment visible | 15,787 s | Envoi depuis Chrome |
-| Réponse complète | 15,800 s | Envoi depuis Chrome |
+| Application isolée, bouton de comparaison | 4 | Réponse complète en 65,07 s. |
+| Production isolée, même bouton | 0 | Deux abstentions sur deux essais malgré cinq passages à chaque fois. |
+| Production isolée, SMS-13 | 5 | Premier texte à 62,11 s. Fin du tour à 62,14 s. |
 
-Le premier fragment brut fait partie de la génération. Les valeurs de la colonne centrale ne s’additionnent donc pas. La mesure du navigateur comprend aussi les échanges et le démarrage du processus. Le bref intervalle entre les deux dernières lignes montre que l’essentiel de l’attente précède le premier mot visible.
+La série de production a utilisé une collection reconstruite dans un volume distinct. Le même bouton a fonctionné sur l’installation applicative précédente. Les essais ne permettent pas d’attribuer l’écart à une seule cause. Les deux abstentions de production portent le motif interne « empty_generation ».
 
-## Ce que disent les douze essais des suggestions
+## Temps d’attente et portée du résultat
 
-Quatre formulations ont été répétées trois fois chacune. Les douze réponses contiennent 33 citations conformes à l’instantané. La médiane complète s’établit à 16,91 s. Aucun essai ne respecte 800 ms. La comparaison de production reprend l’une de ces formulations, sans ajouter une cinquième question distincte.
+Pour SMS-13, la réponse complète arrive presque en même temps que le premier texte, car la vérification précède la publication. Les 62,14 secondes décrivent ce tour précis. Elles ne constituent ni une moyenne ni une garantie de service. Le repère de 800 ms pour le premier contenu visible reste hors d’atteinte sur cet exemple.
 
-La revue technique juge partielle la suggestion consacrée à 30007. Le conseil de conformité concerne la prévention, alors que la demande vise à confirmer le filtrage d’un message donné. Une prochaine version devrait distinguer le sens du code observé de la procédure permettant de le retrouver dans des journaux. Cette procédure exige une source adaptée.
+Les 27 questions anglaises mesurent le moteur seul. Leur durée médiane de 32,68 secondes exclut le trajet complet dans le navigateur. Une comparaison directe mélangerait des demandes et des mesures différentes.
 
-Une question hors périmètre peut déclencher une recherche Web après accord de l’utilisateur. Le modèle local synthétise les extraits et l’interface sépare ces liens des fiches Twilio. Les essais ont simulé le réseau et le modèle.
+> Résultats du bouton, docs/benchmarks/deployment-en/starter.json et application.html. Mesures Chromium, first.json. Médiane du moteur, bilan Checkpoint.
 
-> Durées de production, docs/benchmarks/m8/receipt.json. Trois séries de quatre suggestions, docs/testing/M6-starters.md. Analyse de leur portée, docs/testing/M4-evaluation.md.
+# 8. Quelles vérifications le logiciel a-t-il passées ?
 
-# 8. Contrôler la qualité du logiciel
+Les essais distinguent trois situations. Les tests automatisés isolent les composants du réseau. Le navigateur peut recevoir un incident simulé. Les essais de bout en bout interrogent le véritable moteur local. Chacun répond à une question différente.
 
-Les tests isolés remplacent le stockage et les appels aux modèles par des doubles de test. Le blocage des sockets IP empêche les connexions réseau accidentelles. Les essais sous Docker et dans le navigateur complètent ce dispositif pour contrôler les échanges entre les composants réels.
+## Résultats du 26 décembre 2026
 
-## Les scénarios qui peuvent changer un diagnostic
-
-| Risque | Contrôle automatisé |
+| Vérification | Résultat et portée |
 | --- | --- |
-| Mauvais classement | Vérifier le calcul des contributions RRF et le démarrage concurrent des recherches. |
-| Source erronée | Rejeter un code associé au mauvais extrait, une citation inventée ou un texte tronqué. |
-| Tour incomplet | Interrompre le calcul et contrôler la fermeture du canal avant sauvegarde. |
-| Résultats mal attribués | Rapprocher les annotations des essais archivés et vérifier qu’aucune décision humaine ne change. |
+| Suite Python complète | 334 tests réussis, 3 ignorés, un avertissement de dépendance. |
+| Couverture du code applicatif | 88,27 % des instructions de app, pour une cible de 80 %. |
+| Durée locale sous couverture | 4,25 s. Le seuil de la CI impose moins de 3 s. |
+| Contrôles statiques | Ruff et mypy passent. Le contrôle de types et la construction Next.js passent aussi. |
+| API en conditions réelles | 18 contrôles réussis, dont les liens du catalogue et le rejet des requêtes invalides. |
 
-## Résultats de la suite locale
+La suite Python est passée de 4,56 s avant le changement de nom à 4,25 s sur f0928bc. Les 18 contrôles API précèdent ce changement. Les résultats locaux ne prouvent pas la réussite de GitHub Actions sur cette nouvelle révision.
 
-Sur deux extractions de la révision 5c5eb33, les 189 tests Python ont réussi en 2,216 s puis 1,979 s. La couverture des lignes de l’application atteint 90,12 %, au-dessus du seuil de 80 %. Trois essais facultatifs restent ignorés dans cet environnement. Ils nécessitent les bibliothèques des fournisseurs ou un vrai modèle MLX. Un avertissement de dépréciation de Starlette subsiste.
+## Incidents et reprise
 
-La durée observée concerne la session Pytest. Elle ne comprend ni la construction des images ni les essais de génération. Une forte couverture du code ne mesure pas la justesse des diagnostics en français.
+Le navigateur affiche une erreur exploitable quand le serveur refuse des paramètres ou quand le moteur est arrêté. Une coupure réseau, un flux incomplet et une erreur pendant le flux ont aussi été simulés. Chaque essai a envoyé une seule requête.
 
-## Intégration continue
+Deux hypothèses de l’ancien test navigateur ne correspondent plus à l’interface. Il attend un brouillon public et son sélecteur de catégorie trouve deux champs. Les contrôles séparés ont visé le champ visible et le texte validé. Le test historique demande encore une mise à jour.
 
-Le 25 décembre 2026, les six tâches de GitHub Actions ont réussi sur la demande de fusion n° 2 puis sur la branche principale (54d97c5). Les 189 tests réussis ont pris respectivement 2,391 s et 2,445 s, sous le seuil de 3 s. La couverture atteint 90,12 % dans les deux cas. Les essais du navigateur rejouent des échanges sans lancer Qwen.
+> Recette du logiciel, docs/benchmarks/deployment-en/application.html et checks.txt. Seuils, .github/workflows/ci.yml. Procédure et limites, docs/testing/Production-EN.md.
 
-> Configuration, .github/workflows/ci.yml et pyproject.toml. Protocole d’isolation, docs/testing/M7.md. Vérifications finales, docs/testing/M9.md.
+# 9. Reproduire le déploiement et vérifier la reprise
 
-# 9. Reproduire la démonstration
+Le déploiement associe Docker Desktop et un moteur MLX sur Mac Apple Silicon. La recette utilise deux volumes neufs, un projet Compose distinct et des poids déjà disponibles. Les cinq images exécutent leur service sous l’utilisateur 10001. Docker affiche 278 Mo pour le backend, sous la cible de 350 Mo. Les poids restent sur le Mac.
 
-L’essai de production utilise un Mac Apple M4 avec 16 Gio de mémoire unifiée et Docker Desktop. Le déploiement part d’une archive Git sans fichier privé ni cache applicatif, avec de nouveaux volumes. La préparation crée un secret PostgreSQL local et vérifie les fichiers des modèles. Certaines couches Docker et les poids Qwen étaient déjà présents sur le Mac.
+## Un contrôle de santé positif peut masquer une panne
 
-## Le poids des images et celui des modèles
+Le premier démarrage a pris environ 40 secondes pour la construction puis 29 secondes pour les services, avec les caches disponibles. Le contrôle initial des modèles a réussi. La première demande a pourtant échoué. Après le chargement de BGE, le processus de conversation cherchait Qwen dans un autre répertoire. Aucun tour n’a été enregistré.
 
-Docker affiche 278 Mo pour le backend et 258 Mo pour le frontend. Leur construction sépare les outils d’installation des fichiers d’exécution. L’indexeur ponctuel occupe 514 Mo. Les cinq services tournent avec l’UID 10001. Les deux fichiers de poids E5 et Qwen représentent 2,38 Go supplémentaires hors des images.
+Le correctif a40a790 transmet au nouveau processus le cache vérifié au démarrage. Un test reproduit l’échec avant le correctif. Les 14 tests de production passent ensuite. Lorsque le moteur est arrêté, /health répond 200 tandis que /ready répond 503.
 
-| Essai local | Réponses de l’API et du site | Quatre services sains |
-| --- | ---: | ---: |
-| Construction et volumes neufs | 85,280 s | 90,796 s |
-| Redémarrage sans réindexation | 1,736 s | 6,184 s |
+## La même conversation après chaque opération
 
-Ces durées excluent la préparation du moteur natif. Deux observations des quatre conteneurs permanents donnent environ 198 Mio au repos et 222 Mio pendant la génération. La mémoire utilisée par le moteur natif et Metal s’ajoute à celle des conteneurs. Le pic mémoire complet reste inconnu.
+| Opération | Historique PostgreSQL | 239 passages Qdrant |
+| --- | --- | --- |
+| Redémarrage des quatre services | Identique | Identiques |
+| Recréation sur les mêmes volumes | Identique | Identiques |
+| Réindexation isolée | Identique | Identiques |
+| Reconstruction depuis bb49946 | Identique | Identiques |
 
-## Reprendre après une interruption
+Chaque lecture a retrouvé la réponse SMS-13 et ses cinq citations sans envoyer de nouvelle question. Les empreintes portent sur le tour complet et sur les identifiants et contenus des passages. Elles ne comparent pas les vecteurs numériques. La pile de développement sur 13000 et 18000 a signalé son moteur indisponible. Elle est restée inchangée.
 
-Lors de la deuxième demande, l’arrêt du processus enfant a été observé 172 ms après le clic. La question météo posée dans une autre session a entraîné une abstention sans citation. Les empreintes des deux historiques et des 239 passages sont restées identiques après redémarrage, remplacement des conteneurs de stockage et seconde ingestion.
+Après le changement de nom en 4b34339, un nouvel essai SMS-13 a pris 56,70 s, avec cinq citations. Au redémarrage, les deux empreintes sont restées identiques. Le dossier branded conserve cette seconde série séparément.
 
-Lorsque le moteur natif s’arrête, /health reste à 200 tandis que /ready passe à 503 et que le dialogue renvoie une erreur 500 générique. La relance de MLX rétablit le service. La démonstration dépend donc de ce processus externe et de la communication entre le Mac et Docker.
+> Preuves dans docs/benchmarks/deployment-en, fichiers first, restart, recreate, reindex et archive au format JSON. Images Docker, images.json. Protocole, docs/testing/Production-EN.md.
 
-> Archive 1006eee, journaux et méthodes de mesure dans docs/testing/M8.md. Protocole de démarrage dans le README, section Déployer la version M8.
+# 10. Ce que le support peut conclure
 
-# 10. Conclusion et suites du projet
+Face à deux SMS non livrés, le technicien peut retrouver les vérifications documentées et ouvrir les extraits qui les motivent. Dans la comparaison SMS-13, il commence par le téléphone et le signal pour 30003. Pour 30007, il examine les règles de messagerie. Il lui reste à consulter les données de l’envoi pour établir ce qui s’est effectivement passé.
 
-TelecomCopilot permet à un technicien de passer d’un code d’erreur à un contrôle documenté. Dans la comparaison de production, l’utilisateur peut lire les deux diagnostics, examiner les quatre extraits et retrouver l’échange après redémarrage. Il peut aussi interrompre un calcul qui ne lui est plus utile.
+## Trois limites observables
 
-## Du classement à la réponse
+La présence d’une information dans le corpus ne garantit pas sa sélection. Pour SMS-08, le routeur demande une clarification sans consulter l’index. La fiche 30006 indique pourtant de ne pas renvoyer le même SMS à une ligne fixe confirmée. Pour SMS-21, les cinq passages ne couvrent pas les contrôles américains de marque et de campagne 10DLC.
 
-Le rejeu du sélecteur retrouve les codes attendus sur les 27 questions traitables. Pourtant, après réduction du contexte, seules 17 questions conservent l’intégralité de leurs extraits de référence. La copie intégrale d’un paragraphe n’est pas toujours nécessaire. En revanche, supprimer une condition ou remplacer une action par une autre peut modifier la décision du technicien.
+Une citation exacte peut aussi accompagner une conclusion trop forte. Pour SMS-24, la documentation énumère plusieurs motifs de suspension. Le chatbot les présente comme des faits sur le compte, alors qu’il ne dispose pas de ses journaux. Le juge automatique lui donne pourtant la note maximale.
 
-## Ce qui change dans la V2
+Enfin, le temps d’attente et les deux abstentions sur la suggestion de comparaison limitent la démonstration en direct. Les contrôles de reprise valident la conservation d’un cas réel, sans établir la fiabilité de toutes les formulations.
 
-Un plan structuré de Qwen distingue le catalogue, l’aide et le diagnostic. Le catalogue présente les titres de l’instantané. Pour une explication, la recherche combine les rangs dense et lexical puis BGE reclasse au plus vingt passages. La sélection réserve des places aux codes et aux sections demandés. Le technicien peut consulter le passage original et distinguer le score brut de sa transformation par une sigmoïde.
+## Traçabilité et portée
 
-Sur 72 questions contenant des codes explicites, les filtres et la fusion ont conservé les identifiants demandés dans tous les lots de candidats. Le calcul emploie E5, un cosinus en mémoire et BM25 sur 239 passages. Cet essai s’arrête avant le reclassement. Il ne mesure ni la compréhension des questions ni la qualité des réponses.
+Le dossier distingue les campagnes historiques, le test anglais du moteur et la recette dans le navigateur. Git conserve les versions antérieures. Les fichiers en attente ont été regroupés par tâche lors de leur sauvegarde. Les dates de ces commits indiquent la mise en historique et ne permettent pas de dater chaque modification initiale.
 
-## Conditions de validation
+Pour une prochaine évaluation, il faudra réserver des formulations inédites, relever les décisions humaines pour chaque nouvelle réponse et mesurer les temps sur plusieurs répétitions. L’élargissement du corpus exigera une nouvelle campagne sur la collection retenue.
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 questions relues, la couverture progresse de 48,1 % à 63,0 %. Le délai médian atteint 24,69 s. La fidélité mesurée de 0,353 reste sous la cible de 0,85.
-
-Deux lectures par des modèles distincts, sans les références ni les notes, jugent huit réponses entièrement utiles avant modification et douze après. Sur cinq classements enregistrés, un correctif ultérieur rétablit les passages de dépannage écartés. Son effet sur les réponses reste à mesurer.
-
-> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Résultats Ragas, fiche_evaluation_ia.md. Audit, docs/testing/Dialogue-audit.md.
+> Écarts documentés dans le bilan anglais SMS-08, SMS-21 et SMS-24. Registre des preuves et des révisions, docs/testing/Production-EN.md. Guide de démonstration, docs/defense/Guide.md.

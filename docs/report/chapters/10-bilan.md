@@ -1,21 +1,19 @@
-# 10. Conclusion et suites du projet
+# 10. Ce que le support peut conclure
 
-TelecomCopilot permet à un technicien de passer d’un code d’erreur à un contrôle documenté. Dans la comparaison de production, l’utilisateur peut lire les deux diagnostics, examiner les quatre extraits et retrouver l’échange après redémarrage. Il peut aussi interrompre un calcul qui ne lui est plus utile.
+Face à deux SMS non livrés, le technicien peut retrouver les vérifications documentées et ouvrir les extraits qui les motivent. Dans la comparaison SMS-13, il commence par le téléphone et le signal pour 30003. Pour 30007, il examine les règles de messagerie. Il lui reste à consulter les données de l’envoi pour établir ce qui s’est effectivement passé.
 
-## Du classement à la réponse
+## Trois limites observables
 
-Le rejeu du sélecteur retrouve les codes attendus sur les 27 questions traitables. Pourtant, après réduction du contexte, seules 17 questions conservent l’intégralité de leurs extraits de référence. La copie intégrale d’un paragraphe n’est pas toujours nécessaire. En revanche, supprimer une condition ou remplacer une action par une autre peut modifier la décision du technicien.
+La présence d’une information dans le corpus ne garantit pas sa sélection. Pour SMS-08, le routeur demande une clarification sans consulter l’index. La fiche 30006 indique pourtant de ne pas renvoyer le même SMS à une ligne fixe confirmée. Pour SMS-21, les cinq passages ne couvrent pas les contrôles américains de marque et de campagne 10DLC.
 
-## Ce qui change dans la V2
+Une citation exacte peut aussi accompagner une conclusion trop forte. Pour SMS-24, la documentation énumère plusieurs motifs de suspension. Le chatbot les présente comme des faits sur le compte, alors qu’il ne dispose pas de ses journaux. Le juge automatique lui donne pourtant la note maximale.
 
-Un plan structuré de Qwen distingue le catalogue, l’aide et le diagnostic. Le catalogue présente les titres de l’instantané. Pour une explication, la recherche combine les rangs dense et lexical puis BGE reclasse au plus vingt passages. La sélection réserve des places aux codes et aux sections demandés. Le technicien peut consulter le passage original et distinguer le score brut de sa transformation par une sigmoïde.
+Enfin, le temps d’attente et les deux abstentions sur la suggestion de comparaison limitent la démonstration en direct. Les contrôles de reprise valident la conservation d’un cas réel, sans établir la fiabilité de toutes les formulations.
 
-Sur 72 questions contenant des codes explicites, les filtres et la fusion ont conservé les identifiants demandés dans tous les lots de candidats. Le calcul emploie E5, un cosinus en mémoire et BM25 sur 239 passages. Cet essai s’arrête avant le reclassement. Il ne mesure ni la compréhension des questions ni la qualité des réponses.
+## Traçabilité et portée
 
-## Conditions de validation
+Le dossier distingue les campagnes historiques, le test anglais du moteur et la recette dans le navigateur. Git conserve les versions antérieures. Les fichiers en attente ont été regroupés par tâche lors de leur sauvegarde. Les dates de ces commits indiquent la mise en historique et ne permettent pas de dater chaque modification initiale.
 
-Dans le navigateur, la V2 a affiché le catalogue de 34 fiches par pages, expliqué le troisième code sur demande et cité quatre extraits pour comparer 30003 et 30007. Sur 30024, un essai a inversé expéditeur et destinataire malgré deux citations valides. Après correction, la réponse demande de vérifier le type d’expéditeur et son enregistrement. Sur les 27 questions relues, la couverture progresse de 48,1 % à 63,0 %. Le délai médian atteint 24,69 s. La fidélité mesurée de 0,353 reste sous la cible de 0,85.
+Pour une prochaine évaluation, il faudra réserver des formulations inédites, relever les décisions humaines pour chaque nouvelle réponse et mesurer les temps sur plusieurs répétitions. L’élargissement du corpus exigera une nouvelle campagne sur la collection retenue.
 
-Deux lectures par des modèles distincts, sans les références ni les notes, jugent huit réponses entièrement utiles avant modification et douze après. Sur cinq classements enregistrés, un correctif ultérieur rétablit les passages de dépannage écartés. Son effet sur les réponses reste à mesurer.
-
-> Essais ciblés, docs/testing/V2-live.md. Recherche, docs/benchmarks/v2-candidate-pool.json. Résultats Ragas, fiche_evaluation_ia.md. Audit, docs/testing/Dialogue-audit.md.
+> Écarts documentés dans le bilan anglais SMS-08, SMS-21 et SMS-24. Registre des preuves et des révisions, docs/testing/Production-EN.md. Guide de démonstration, docs/defense/Guide.md.
