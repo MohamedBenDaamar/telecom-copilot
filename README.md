@@ -1,22 +1,18 @@
-# TelecomCopilot
+# twilioCopilot
 
 Aide au diagnostic des échecs de livraison de SMS à partir de la documentation publique de Twilio. Projet fédérateur individuel · BI-AI-3 · **Mohamed BEN DAAMAR**
 
-**V2 · branche locale en cours de validation** — [Protocole et limites](docs/testing/V2.md) · [Plan](docs/planning/Plan-V2.md) · [Fiche d’évaluation](fiche_evaluation_ia.md). Les fiches proviennent de l’instantané Twilio. Un plan de lecture typé pilote le diagnostic. Le worker reclasse les candidats avec BGE. Le modèle vérifie les affirmations puis la réponse complète avant publication. Voir le [fonctionnement du diagnostic](docs/testing/Diagnostic-semantique.md). Les mesures et diapositives M3–M9 documentent les versions antérieures.
+**Version du 26 décembre 2026** · L’interface est en anglais. Le corpus figé comprend 34 fiches SMS Twilio et 239 passages. Le moteur ne consulte aucun compte client et n’envoie aucun SMS. Le nom historique du dépôt, les clés locales et les pièces des campagnes précédentes sont conservés pour assurer la continuité des liens et des sessions.
 
-[Audit des citations et du juge](docs/testing/Dialogue-audit.md) · [Seconde lecture par question](docs/benchmarks/v2-blind-assessment.json) · [Rejeu du filtre](docs/benchmarks/claims-focus.json)
+[Inscription](docs/Inscription.md) · [Architecture](#parcours-cible) · [Preuves de déploiement](docs/testing/Production-EN.md) · [Évaluation](fiche_evaluation_ia.md) · [Discours](output/pdf/Discours_twilioCopilot.pdf)
 
-**Essai local du dialogue contextuel** — [État, limites et commandes](docs/testing/Dialogue-contextuel.md). Après préparation des caches E5, Qwen et BGE décrite dans le protocole V2, lancer `bash scripts/try_dialogue.sh` et ouvrir [le profil isolé](http://127.0.0.1:13000) après démarrage du moteur. Utiliser Ctrl+C puis `bash scripts/try_dialogue.sh --stop` pour arrêter cet essai. La version de soutenance reste celle des essais antérieurs.
+**Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_twilioCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/twilioCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
 
-**Questions générales** — Avec `bash scripts/try_dialogue.sh --web`, une question classée hors périmètre propose une [recherche externe sur demande](docs/testing/Web.md). La recette réseau reste à faire.
-
-**Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/TelecomCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
-
-Le [rapport en français](docs/report/Rapport.md) distingue les essais historiques, le choix des passages et les observations dans le navigateur. La [revue technique](docs/testing/M4-evaluation.md) relève que les 27 demandes traitables conservent leurs codes, mais que seulement 17 conservent tous leurs extraits après réduction du contexte. Les [30 décisions individuelles](docs/review/M4-relecture-individuelle.md) donnent 27 références SMS sur six catégories. La [comparaison Ragas](docs/testing/Dialogue-audit.md) montre une hausse de couverture de 48,1 % à 63,0 % et une baisse de fidélité de 0,519 à 0,353. Le correctif suivant a été vérifié sur les classements enregistrés. [Vérification des livrables et procédure d’export](docs/testing/M9.md)
+Le [rapport en français](docs/report/Rapport.md) sépare les mesures historiques des 27 questions anglaises. Sur ces dernières, 26 réponses techniques et une clarification ont été observées. La fidélité Ragas atteint 0,562 sur 26 réponses pour une cible de 0,85. [Capture réelle de SMS-13](docs/benchmarks/deployment-en/branded/first.png) · [Limites et répétition](docs/testing/M9.md)
 
 **M8 · Déploiement local sur Mac Apple Silicon** — [Procédure de reproduction](#déployer-la-version-m8) · [Preuves](docs/testing/M8.md) · [Chapitre 9](docs/report/chapters/09-deploiement.md). La conversation nécessite le moteur MLX sur le Mac en plus de Docker.
 
-**M6 · Espace de diagnostic** — [Ouvrir TelecomCopilot](http://127.0.0.1:3000) après démarrage de Compose et du moteur natif décrit dans la section M5. [Recette navigateur](docs/testing/M6.md) · [Chapitre 7](docs/report/chapters/07-interface.md)
+**M6 · Espace de diagnostic** — [Ouvrir twilioCopilot](http://127.0.0.1:3000) après démarrage de Compose et du moteur natif décrit dans la section M5. [Recette navigateur](docs/testing/M6.md) · [Chapitre 7](docs/report/chapters/07-interface.md)
 
 **M5 · Conversation locale** — [Essais sur 239 passages](docs/testing/M5.md) et [exemples HTTP](requests.http). Le backend diffuse les réponses vérifiées et conserve les tours terminés. Le moteur Qwen fonctionne sur le Mac.
 
@@ -48,11 +44,11 @@ pwd
 uv run --isolated --python 3.12 --with-requirements requirements.prod-native.txt python -m scripts.production prepare
 ```
 
-Conserver le chemin affiché. Si la remise est déjà une archive M8, l’extraire dans un répertoire neuf puis y lancer la dernière commande. La préparation crée un mot de passe PostgreSQL aléatoire dans `.env` avec le mode 0600. Ne pas partager ce fichier. Conserver le même fichier pour retrouver les volumes lors d’une reprise. La commande vérifie les sources figées, télécharge E5 dans `data/cache/` et prépare Qwen dans le cache Hugging Face de l’utilisateur. Laisser la connexion active pour cette étape.
+Conserver le chemin affiché. Si la remise est déjà une archive M8, l’extraire dans un répertoire neuf puis y lancer la dernière commande. La préparation crée un mot de passe PostgreSQL aléatoire dans `.env` avec le mode 0600. Ne pas partager ce fichier. Conserver le même fichier pour retrouver les volumes lors d’une reprise. La commande vérifie les sources figées, télécharge E5 dans `data/cache/` et prépare BGE dans le cache du projet et Qwen dans le cache Hugging Face de l’utilisateur. Laisser la connexion active pour cette étape.
 
 ### Lancer le moteur et les services
 
-Dans le premier terminal, depuis le répertoire préparé, lancer la commande suivante et la laisser active. Attendre `Chat worker listening on 127.0.0.1:18768` après le contrôle des deux modèles. La commande suivante utilise les dépendances mises en cache à l’étape précédente.
+Dans le premier terminal, depuis le répertoire préparé, lancer la commande suivante et la laisser active. Attendre `Chat worker listening on 127.0.0.1:18768` après le contrôle des modèles. La commande suivante utilise les dépendances mises en cache à l’étape précédente.
 
 ```bash
 uv run --offline --isolated --python 3.12 --with-requirements requirements.prod-native.txt python -m scripts.production serve 2>&1 | tee data/cache/production-worker.log
@@ -68,7 +64,7 @@ curl -fsS http://127.0.0.1:8000/ready
 curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
 ```
 
-Le service ponctuel `ingest` doit terminer avec le code 0 et annoncer 34 documents et 239 passages. Les quatre services permanents doivent devenir sains. Ouvrir [TelecomCopilot](http://127.0.0.1:3000), envoyer la comparaison 30003/30007, examiner les citations et actualiser. [Swagger](http://127.0.0.1:8000/docs) décrit l’API. Si le démarrage échoue, examiner `docker compose -f docker-compose.prod.yml logs --tail 50` et le terminal MLX. Une réponse 503 avec `worker=false` indique un moteur absent ou incompatible. Après correction, relancer la commande de démarrage.
+Le service ponctuel `ingest` doit terminer avec le code 0 et annoncer 34 documents et 239 passages. Les quatre services permanents doivent devenir sains. Ouvrir [twilioCopilot](http://127.0.0.1:3000), envoyer la comparaison 30003/30007, examiner les citations et actualiser. [Swagger](http://127.0.0.1:8000/docs) décrit l’API. Si le démarrage échoue, examiner `docker compose -f docker-compose.prod.yml logs --tail 50` et le terminal MLX. Une réponse 503 avec `worker=false` indique un moteur absent ou incompatible. Après correction, relancer la commande de démarrage.
 
 ### Arrêter et reprendre
 
@@ -132,6 +128,8 @@ Le résultat imprimé sous `M3_RESULT=` est à reporter dans `docs/benchmarks/m3
 
 ## M4 · Génération et évaluation aveugle
 
+Les procédures de cette section décrivent les campagnes antérieures. Le [bilan anglais](docs/benchmarks/sms-en/TelecomCopilot-SMS-Checkpoint.json) conserve les notes antérieures et les nouvelles réponses.
+
 **Revue documentaire du 25 décembre** — [Ouvrir les 30 réponses et décisions](docs/review/Evaluer-Web.html) · [Données JSON](docs/review/M4-revue-web.json). Les références et les décisions sont intégrées au fichier HTML. Le filtre « À revoir » isole les trois formulations à corriger. La revue assistée par modèle reste distincte de la saisie humaine et des scores Ragas.
 
 Ouvrir le [formulaire de relecture](docs/review/Evaluer.html) dans un navigateur. Rédiger chaque référence à partir des passages affichés, puis choisir une décision. Télécharger la sauvegarde JSON pour reprendre ailleurs. Le jeu de référence s’exporte séparément dès que 15 cas métier au moins sont acceptés et que les six catégories sont représentées. Vérifier le fichier avant de l’intégrer au dépôt.
@@ -176,14 +174,14 @@ Le contrôle `/ready` vérifie les bases. Le service natif écoute séparément 
 
 ## M6 · Résoudre un incident dans le navigateur
 
-Un [aperçu hors ligne](output/preview/TelecomCopilot.html) présente les vues de la nouvelle interface. Il reproduit la comparaison de M6 sur des données archivées. La version contextuelle nécessite de redémarrer ensemble le moteur, le backend et le frontend depuis la même révision. La recherche dans l’historique porte sur les titres conservés dans le navigateur.
+Un [aperçu hors ligne](output/preview/TelecomCopilot.html) présente les vues historiques de M6. Il reproduit la comparaison de M6 sur des données archivées. La version contextuelle nécessite de redémarrer ensemble le moteur, le backend et le frontend depuis la même révision. La recherche dans l’historique porte sur les titres conservés dans le navigateur.
 
 Après le démarrage de M5, ouvrir [Diagnostic SMS](http://127.0.0.1:3000). L’API autorise le navigateur sur `http://127.0.0.1` et `http://localhost` avec le port `WEB_PORT` de Compose (3000 par défaut). Le panneau des services vérifie aussi la taille de l’index et la connexion au moteur toutes les trente secondes lorsque la page est visible. La sonde ne lance aucune inférence.
 
-1. Sélectionner **Comparer deux codes** pour remplir la zone de saisie. Ajuster **Filtres** si nécessaire. Le nombre de passages va de 1 à 20. Une catégorie et un code peuvent être combinés. Pour comparer plusieurs codes, laisser le filtre de code vide.
-2. Appuyer sur Entrée ou sur la flèche. Maj + Entrée insère une ligne. La recherche, le chargement et la génération suivent les événements de M5. **Arrêter** coupe la connexion et le processus de calcul associé.
+1. Sélectionner **Compare two codes** pour remplir la zone de saisie. Ajuster **Filters** si nécessaire. Le nombre de passages va de 1 à 20. Une catégorie et un code peuvent être combinés. Pour comparer plusieurs codes, laisser le filtre de code vide.
+2. Appuyer sur Entrée ou sur la flèche. Maj + Entrée insère une ligne. La recherche, le chargement et la génération suivent les événements de M5. **Stop** coupe la connexion et le processus de calcul associé.
 3. Ouvrir une citation dans la réponse. Le volet présente le passage exact, son score de recherche et le lien Twilio. Le premier jeton est mesuré à la réception du premier fragment public validé. Le temps total se termine à la réception de `done`. La moyenne porte sur les passages cités, sans recompter un marqueur répété.
-4. Actualiser la page ou sélectionner un titre de l’historique pour relire les tours de PostgreSQL. **Nouvelle conversation** démarre une autre session. Une relance peut se rapporter aux codes déjà affichés. **Supprimer la conversation** retire les tours de PostgreSQL et l’entrée locale après confirmation. Le navigateur conserve localement les UUID, le début de la première question et les chronométrages. Effacer le stockage local supprime cet accès depuis ce profil sans effacer les lignes en base. Utiliser des exemples sans données client.
+4. Actualiser la page ou sélectionner un titre de l’historique pour relire les tours de PostgreSQL. **New conversation** démarre une autre session. Une relance peut se rapporter aux codes déjà affichés. **Supprimer la conversation** retire les tours de PostgreSQL et l’entrée locale après confirmation. Le navigateur conserve localement les UUID, le début de la première question et les chronométrages. Effacer le stockage local supprime cet accès depuis ce profil sans effacer les lignes en base. Utiliser des exemples sans données client.
 
 ### Captures de la recette
 
@@ -230,22 +228,23 @@ Le [protocole de recette](docs/testing/M1.md) décrit les contrôles de panne et
 
 ```mermaid
 flowchart TD
-    A[Documentation Twilio] --> B[Découpage par section]
-    B --> C[Qdrant HNSW]
-    B --> D[BM25]
+    A[34 fiches Twilio figées] --> B[Indexation ponctuelle par section]
+    B --> C[Qdrant · 239 passages]
     E[Next.js] --> F[FastAPI]
-    F --> K[Plan de lecture et mémoire de session]
-    K --> C
-    K --> D
-    K --> L[Catalogue et aide]
+    F <--> J[PostgreSQL · historique et citations]
+    F --> K[Moteur natif · plan et contexte]
+    K --> L[Catalogue, aide ou clarification]
+    L --> F
+    K --> D[BM25 sur les passages publiés]
+    K --> M[Encodage E5]
+    M --> C
     C --> G[Fusion RRF]
     D --> G
-    G --> H[Cross-Encoder BGE · 20 candidats au maximum]
-    H --> I[Qwen avec cinq passages par défaut]
-    I -->|Brouillon SSE| E
-    I --> V[Validation des affirmations et citations]
-    V --> J[Historique PostgreSQL]
-    V -->|Confirmation ou correction| E
+    G --> H[BGE · 20 candidats au maximum]
+    H --> I[Qwen · cinq extraits par défaut]
+    I --> V[Contrôle des affirmations et de la réponse]
+    V -->|Réponse ou abstention| F
+    F -->|États SSE puis résultat final| E
 ```
 
 ## Contrôle du cadrage
@@ -254,4 +253,4 @@ Depuis la racine, exécuter `python3.12 scripts/check_scope.py`. L'option `--rel
 
 ## Méthode de travail
 
-Une branche par tâche. Définir les critères avant de coder, tester, documenter, vérifier les preuves et intégrer les résultats au rapport avant fusion. Conserver la configuration locale hors Git. Versionner les exemples de configuration, les scripts et les résultats reproductibles expurgés de toute donnée client.
+Une branche par tâche. Définir les critères avant de coder, tester, documenter, vérifier les preuves et actualiser le rapport, les diapositives, les notes, le discours, les exports et les preuves avant fusion. Conserver la configuration locale hors Git. Versionner les exemples de configuration, les scripts et les résultats reproductibles expurgés de toute donnée client.

@@ -1,8 +1,16 @@
-# Fiche d’évaluation de TelecomCopilot
+# Fiche d’évaluation de twilioCopilot
+
+## Série anglaise du 26 décembre 2026
+
+Les [27 traces](docs/benchmarks/sms-en/TelecomCopilot-SMS-Checkpoint.json) comprennent 26 réponses techniques et une clarification, contre 22 réponses techniques, quatre abstentions et une réponse générale auparavant. Les passages sélectionnés couvrent intégralement 43 extraits attendus sur 53, contre 40. La médiane de 32,68 s concerne le moteur seul.
+
+La fidélité Ragas passe de 0,437 sur 21 réponses à 0,562 sur 26. Sur les 21 questions communes, elle passe de 0,437 à 0,494. Le premier jugement SMS-22 est incomplet. Les quatre cas signalés ont été repris et comparés aux références après les 23 avis favorables initiaux. La clôture humaine ne fournit pas une nouvelle série de 27 notes individuelles. Voir le [rapport](docs/report/chapters/05-evaluation-generation.md).
+
+## Historique des campagnes françaises
 
 Mohamed BEN DAAMAR · Projet fédérateur individuel · 26 décembre 2026
 
-## Objet et protocole
+### Objet et protocole
 
 Le test porte sur l’aide au diagnostic des SMS sortants à partir de 34 fiches Twilio et de 239 passages. Le moteur reçoit seulement la question et les données de la session de test. Chaque question de référence démarre une nouvelle session. Les réponses de référence restent en dehors du moteur.
 

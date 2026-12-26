@@ -1,4 +1,10 @@
-# État de coordination
+# twilioCopilot · État de coordination
+
+## Recette du 26 décembre 2026
+
+Les [preuves](testing/Production-EN.md) distinguent la campagne anglaise, les contrôles du navigateur et la reprise après redémarrage. L’[exposé](defense/Discours.md), le [rapport](report/Rapport.md), les [diapositives](defense/twilioCopilot.pptx) et le [guide](defense/Guide.md) couvrent cette version. Le [registre](planning/Plan-TelecomCopilot.md) conserve les écarts. L’ancienne CI sur main ne valide pas automatiquement les nouvelles révisions.
+
+## Historique des phases antérieures
 
 [26 décembre · Campagne révisée et contrôle du correctif](testing/Dialogue-audit.md) · 17 réponses sur 27. Les 88 notes sont vérifiées. Fidélité 0,353 et pertinence 0,338. Le correctif 149d2d9 rétablit les solutions sur cinq classements rejoués. La génération après cette correction reste à mesurer. Les sections suivantes décrivent les révisions précédentes.
 
@@ -42,7 +48,7 @@ La [revue des 30 références](review/Evaluer-Web.html) contient les réponses f
 
 La branche locale `feat/m9-report-defense` reprend directement `25da9c6`, après `471ffa9` et `f13b8e6`. Les deux commits d’évaluation, les annotations, les reçus et les champs de relecture sont conservés. Aucune nouvelle campagne de mesure, aucun appel payant, envoi distant ou fusion.
 
-**Supports disponibles** — [Rapport de 14 pages](../output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Dix diapositives](../output/pdf/Soutenance_TelecomCopilot.pdf) · [Présentation avec notes](defense/TelecomCopilot.pptx) · [Démonstration et questions du jury](defense/Guide.md). Les supports distinguent la présence des codes sur 27 cas sur 27 de la conservation intégrale des extraits sur 17 cas. Le cas 30007 et le délai supérieur à 800 ms restent des limites explicites.
+**Supports disponibles** — [Rapport de 14 pages](../output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Dix diapositives](../output/pdf/Soutenance_twilioCopilot.pdf) · [Présentation avec notes](defense/twilioCopilot.pptx) · [Démonstration et questions du jury](defense/Guide.md). Les supports distinguent la présence des codes sur 27 cas sur 27 de la conservation intégrale des extraits sur 17 cas. Le cas 30007 et le délai supérieur à 800 ms restent des limites explicites.
 
 **Contrôles locaux** — 187 tests réussis en 0,99 s, couverture de 90,12 %, trois tests facultatifs ignorés et un avertissement. Ruff, format, mypy, catalogue et liens conformes. Les deux PDF ont été rendus et vérifiés. Une archive propre confirme les 187 réussites en 1,16 s et reproduit le texte du rapport. Les notes prévoient dix minutes d’exposé. La répétition orale reste à faire.
 

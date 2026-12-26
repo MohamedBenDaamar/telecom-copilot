@@ -1,6 +1,6 @@
-# TelecomCopilot | Plan de réalisation individuel
+# twilioCopilot | Plan de réalisation individuel
 
-**Objectif prioritaire** — Un technicien demande « Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ? ». La réponse arrive progressivement, distingue les deux diagnostics et permet d'ouvrir les deux passages justificatifs. L'interface affiche les temps mesurés et permet d'interrompre la génération.
+**Objectif prioritaire** — Un technicien demande « Quelle différence entre 30003 et 30007 et que dois-je vérifier dans chaque cas ? ». La progression est visible avant la publication du texte contrôlé, distingue les deux diagnostics et permet d'ouvrir les deux passages justificatifs. L'interface affiche les temps mesurés et permet d'interrompre la génération.
 
 Le périmètre porte sur les SMS sortants Twilio. Quatre fiches servent de point de départ. Élargir aux incidents voisins jusqu'à disposer d'au moins 20 passages distincts et utiles pour la comparaison des rangs. Compter les documents et les passages réellement indexés. Aucun accès aux comptes clients, aucun envoi de SMS.
 
@@ -40,20 +40,22 @@ Chaque ligne associe un contrôle à une preuve et à un chapitre. Remplacer le 
 | M2-02 | S2 | Comparer deux tailles sur les mêmes 10 questions. Fixer modèle, unité de découpage, chevauchement et méthode de calcul | docs/testing/M2.md | 03 | VALIDÉ |
 | M3-01 | S3 | Exécuter en parallèle Qdrant cosinus HNSW et BM25, fusion RRF k=60 par identifiant, puis BAAI/bge-reranker-base sur les 20 premiers vers 5 | docs/benchmarks/m3.json | 04 | VALIDÉ |
 | M4-01 | S3 | Conserver 15 triplets minimum relus humainement dans data/benchmark_golden.json, sans indexer les questions ni les réponses | data/benchmark_golden.json | 05 | VALIDÉ |
-| M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence de la réponse, précision et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | [Deux campagnes Ragas vérifiées, dernière fidélité 0,353 et médiane totale 24,69 s](../testing/Dialogue-audit.md) | 05 | OUVERT |
+| M4-02 | S3 | Mesurer avec Ragas fidélité, pertinence de la réponse, précision et rappel du contexte. Viser une fidélité de 0,85. Décomposer la latence et comparer au repère de 800 ms en indiquant le périmètre | [Campagnes françaises](../testing/Dialogue-audit.md) et [série anglaise, fidélité 0,562 sur 26](../../fiche_evaluation_ia.md) | 05 | OUVERT |
 | M4-03 | S3 | Générer des réponses appuyées sur les extraits et s'abstenir si la réponse manque. Comparer recherche dense seule et hybride avec puis sans réordonnancement | [Revue des 120 essais et sélection de preuves M8](../testing/M4-evaluation.md), évaluation finale en attente | 05 | OUVERT |
 | M5-01 | S4 | Python 3.11+, FastAPI async, Pydantic v2, UUID, filtres, bornes du prompt et de top_k, erreurs 422 et 500 gérées | docs/testing/M5.md | 06 | VALIDÉ |
 | M5-02 | S4 | POST /api/v1/chat/stream via sse-starlette, status → sources → token → done, annulation et absence de blocage de la boucle | docs/testing/M5.md | 06 | VALIDÉ |
 | M5-03 | S4 | SQLAlchemy 2 async et asyncpg enregistrent session, question, réponse et identifiants cités dans PostgreSQL | docs/testing/M5.md | 06 | VALIDÉ |
 | M6-01 | S5 | Next.js 14, React, Tailwind et fetch-event-source. Historique, progression, citations ouvrant nom, section, extrait exact et score normalisé | docs/testing/M6.md | 07 | VALIDÉ |
 | M6-02 | S5 | Stop via AbortController coupe aussi le traitement serveur. Afficher délai du premier jeton, temps total et score moyen | docs/testing/M6.md | 07 | VALIDÉ |
-| M7-01 | S6 | Pytest async isolé avec mocks, 422, top_k de 1 à 20, RRF et événements SSE. Tous les tests passent en moins de 3 s, couverture minimale de 80 %, aucun appel payant | docs/testing/M7.md | 08 | VALIDÉ |
-| M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | docs/testing/M7.md | 08 | VALIDÉ |
-| M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | docs/testing/M8.md | 09 | VALIDÉ |
-| M8-02 | S7 | docker compose -f docker-compose.prod.yml up --build -d depuis un état vierge, contrôles de santé, interface 3000, API 8000 et parcours complet | docs/testing/M8.md | 09 | VALIDÉ |
+| M7-01 | S6 | Pytest async isolé avec mocks, 422, top_k de 1 à 20, RRF et événements SSE. Tous les tests passent en moins de 3 s, couverture minimale de 80 %, aucun appel payant | [CI historique](../testing/M7.md) et [contrôles actuels](../testing/Production-EN.md) | 08 | OUVERT |
+| M7-02 | S6 | Ruff, format, mypy et Pytest dans GitHub Actions. Exécution réussie sur PR et main | [CI historique](../testing/M7.md) et [contrôles actuels](../testing/Production-EN.md) | 08 | OUVERT |
+| M8-01 | S7 | Images multi-étapes, UID 10001, image backend cible sous 350 Mo. Mesurer séparément les poids des modèles | docs/testing/Production-EN.md | 09 | VALIDÉ |
+| M8-02 | S7 | docker compose -f docker-compose.prod.yml up --build -d depuis un état vierge, contrôles de santé, interface 3000, API 8000 et parcours complet | docs/testing/Production-EN.md | 09 | VALIDÉ |
 | M8-03 | S7 | Deployment, Services, Ingress et HPA Kubernetes si le temps le permet | Manifests et contrôle du cluster | 09 | OPTION |
 | M9-01 | S7 | Soutenance chronométrée, deux erreurs comparées, citation, arrêt, tests en direct, CI, limites et compromis | [Support et scénario](../defense/Guide.md), répétition chronométrée attendue | 10 | OUVERT |
 | M9-02 | S7 | Vérifier que le dépôt partagé, le rapport PDF et les diapositives sont lisibles et prêts pour le portail | [Contrôles locaux des deux PDF](../testing/M9.md), accès du jury et remise à vérifier | 10 | OUVERT |
+
+Les cases M8 incluent les essais sur les ports standards de la [recette initiale](../testing/M8.md). Le contrôle du 26 décembre a utilisé 23000 et 28000 avec des volumes neufs et des caches disponibles. M7 reste à vérifier pour la révision actuelle. Le seuil local de durée est dépassé.
 
 ## Mesures et évaluation
 
