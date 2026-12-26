@@ -2,6 +2,8 @@
 
 [Texte à prononcer](Discours.md) · [Version imprimable](../../output/pdf/Discours_twilioCopilot.pdf) · [Diapositives avec notes](twilioCopilot.pptx) · [Diapositives PDF](../../output/pdf/Soutenance_twilioCopilot.pdf) · [Rapport](../report/Rapport.md)
 
+[Discours court de deux minutes](Discours-court.md) · [Fiche à imprimer sur une page](../../output/pdf/Discours_court_twilioCopilot.pdf)
+
 ## Exposé de dix minutes
 
 Les durées sont des repères de répétition. Les dix parties du discours suivent les dix diapositives. Tester le débit à voix haute et noter le temps réel. La note de fidélité sur les 26 réponses notées, la comparaison sur 21 cas communs et la décision du relecteur mesurent trois choses différentes.
