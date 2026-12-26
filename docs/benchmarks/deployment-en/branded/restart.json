@@ -1,0 +1,16 @@
+{
+  "phase": "restart",
+  "at": "2026-12-26T06:36:13.403Z",
+  "services": {
+    "status": "ready",
+    "postgres": true,
+    "qdrant": true,
+    "worker": true,
+    "index": true
+  },
+  "passages": 239,
+  "passages_sha256": "2884aa01e15168b24269c891d01126419c85ac18948d24c92667931139e64820",
+  "history_sha256": "10fa80136b32ad8ab2998f155feae350e16a459bb29ca00c84a52d1773d947e4",
+  "verified_citations": 5,
+  "chat_requests": 0
+}

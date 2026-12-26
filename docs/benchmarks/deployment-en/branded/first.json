@@ -1,0 +1,59 @@
+{
+  "phase": "first",
+  "at": "2026-12-26T06:34:00.094Z",
+  "services": {
+    "status": "ready",
+    "postgres": true,
+    "qdrant": true,
+    "worker": true,
+    "index": true
+  },
+  "passages": 239,
+  "passages_sha256": "2884aa01e15168b24269c891d01126419c85ac18948d24c92667931139e64820",
+  "history_sha256": "10fa80136b32ad8ab2998f155feae350e16a459bb29ca00c84a52d1773d947e4",
+  "question": "Two text messages failed, one with error 30003 and the other with error 30007. What does each code mean and what should I check first in each case?",
+  "answer": "Error 30003 means the destination handset is unavailable on the carrier network, usually because the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable [C1].\nA possible cause of error 30003 is a downstream carrier or mobile network issue preventing delivery to the handset, or the recipient's wireless plan not supporting short code messaging [C2].\nError 30007 means the message was filtered or blocked by Twilio or the carrier, typically due to violating Twilio's Messaging Policy, Acceptable Use Policy, or carrier rules [C3].\nFor error 30007, the first check should be whether the messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy [C5].\nFor error 30003, the first check should be that the destination device is powered on and has usable signal, and if signal is weak, the recipient should reconnect to improve connectivity [C4].",
+  "timing": {
+    "first": 56676.799999952316,
+    "total": 56700.59999990463
+  },
+  "citations": [
+    {
+      "citation_id": "C1",
+      "code": "30003",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+      "section": "Description"
+    },
+    {
+      "citation_id": "C2",
+      "code": "30003",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "content": "eive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you",
+      "section": "Possible causes"
+    },
+    {
+      "citation_id": "C3",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
+      "section": "Description"
+    },
+    {
+      "citation_id": "C5",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered",
+      "section": "Possible solutions"
+    },
+    {
+      "citation_id": "C4",
+      "code": "30003",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to",
+      "section": "Possible solutions"
+    }
+  ],
+  "verified_citations": 5,
+  "chat_requests": 1
+}

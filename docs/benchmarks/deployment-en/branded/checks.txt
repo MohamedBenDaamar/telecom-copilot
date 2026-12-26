@@ -1,0 +1,9 @@
+4b34339 + f0928bc, Python and static checks
+All checks passed!
+Success: no issues found in 38 source files
+TOTAL                            1747    205  88.27%
+Required test coverage of 80.0% reached. Total coverage: 88.27%
+334 passed, 3 skipped, 1 warning in 4.25s
+4b34339, isolated Compose and native worker
+Verified name in browser and OpenAPI
+Saved mobile view
