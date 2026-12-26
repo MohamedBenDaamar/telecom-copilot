@@ -92,8 +92,14 @@ def digest(docs):
     return hashlib.sha256(json.dumps(docs, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def verify(docs):
-    expected = [(r["code"], r["url"], r["category"]) for r in catalog()]
+def verify(docs, *, sources=None):
+    rows = catalog() if sources is None else sources
+    expected = [(r["code"], r["url"], r["category"]) for r in rows]
+    if not expected or len({code for code, _, _ in expected}) != len(expected):
+        raise ValueError("Empty or duplicate source list")
+    for code, url, _ in expected:
+        if not re.fullmatch(r"[0-9]{3,6}", code) or url != ORIGIN + code:
+            raise ValueError("Unexpected article URL")
     if [(d["code"], d["source"], d["category"]) for d in docs] != expected:
         raise ValueError("Catalog and snapshot differ")
     for d in docs:

@@ -81,12 +81,13 @@ async def inventory(http, name):
             return result
 
 
-async def ingest(http, model, docs, size):
-    verify(docs)
+async def ingest(http, model, docs, size, *, sources=None):
+    verify(docs, sources=sources)
     items = passages(docs, size)
     expected = {item["id"]: item["payload"] for item in items}
     version = digest([REVISION, "passage-v1", expected])[:20]
-    name = f"sms_{size}_{version}"
+    prefix = "sms" if sources is None else "sms_candidate"
+    name = f"{prefix}_{size}_{version}"
     base = f"/collections/{name}"
     info = await http.get(base)
     if info.status_code == 404:
