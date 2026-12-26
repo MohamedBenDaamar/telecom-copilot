@@ -1,0 +1,9 @@
+b77078c8e42b2396d1979b89dff210ce141cdd08 · https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51911001891/job/160496045078
+2026-12-26T06:45:35.1128016Z Required test coverage of 80.0% reached. Total coverage: 88.27%
+2026-12-26T06:45:35.1130612Z ================== 334 passed, 3 skipped, 1 warning in 3.47s ===================
+2026-12-26T06:45:35.3176474Z Pytest session took 3.470 s
+
+5c5d8d77bc35aaf1982d54410d348b2473bb38c3 · https://github.com/MohamedBenDaamar/telecom-copilot/actions/runs/51911233540/job/160496766113
+2026-12-26T06:47:53.3289776Z Required test coverage of 80.0% reached. Total coverage: 88.27%
+2026-12-26T06:47:53.3292248Z ================== 334 passed, 3 skipped, 1 warning in 2.48s ===================
+2026-12-26T06:47:53.5051798Z Pytest session took 2.481 s

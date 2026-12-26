@@ -58,7 +58,7 @@ Le pourcentage affiché à côté d’un extrait exprime sa pertinence pour la q
 
 ## 08 · 6:40–7:30 · Deux délais différents
 
-La suite Python a réussi 334 tests, trois ont été ignorés et la couverture atteint 88,27 %. L’exécution locale présentée ici a pris 4,25 secondes, au-dessus des trois secondes demandées.
+La suite Python a réussi 334 tests, trois ont été ignorés et la couverture atteint 88,27 %. Sur GitHub, la session a dépassé le seuil de trois secondes. Après avoir séparé la compilation des modules, la même suite a pris 2,481 secondes. Sur mon Mac, avec la préparation et le lancement, le processus complet dépasse toujours trois secondes.
 
 Pour le technicien, le délai important est celui qui précède le premier texte. Sur le tour que vous venez de voir, il a attendu environ 57 secondes. Il voyait les étapes du traitement, mais il devait attendre la vérification avant de lire la réponse.
 

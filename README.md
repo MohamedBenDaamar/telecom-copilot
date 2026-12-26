@@ -203,6 +203,8 @@ La confirmation locale initiale a donné un premier fragment après **31,67 s** 
 
 ## M7 · Qualité et intégration continue
 
+Le [bilan de la branche](docs/testing/Production-EN.md) sépare la durée de Pytest du temps de préparation. Les chiffres suivants sont historiques.
+
 Sur l’archive Git de `900d81f`, la suite isolée a réussi **173 tests en 1,71 s** avec **90,02 %** de couverture des lignes de `app/`. Le processus complet a duré 2,313 s. Trois tests facultatifs sont ignorés dans cet environnement. Les deux essais des SDK avec transport simulé ont réussi séparément. Le test d’inférence MLX reste volontairement désactivé pour M7.
 
 Utiliser Python 3.12 comme en CI et Node 22 pour le frontend. Les tests Python standard bloquent les sockets réseau. Les services Docker, les poids des modèles et les clés de fournisseurs sont inutiles pour cette suite.
@@ -214,6 +216,7 @@ python -m pip install -r requirements.dev.txt
 ruff check .
 ruff format --check .
 mypy app
+python -m compileall -q app scripts
 python -m pytest -v -rs --cov=app --cov-report=term-missing
 python scripts/check_scope.py
 python scripts/check_catalog.py

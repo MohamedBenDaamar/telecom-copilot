@@ -1,0 +1,16 @@
+5c5d8d7, three separate git archives, macOS arm64 / Python 3.12.13
+uv run --no-project --python 3.12 --with-requirements requirements.dev.txt
+Each measurement includes compileall -q app scripts then pytest -v -rs --cov=app --cov-report=term-missing --junitxml=trial.xml
+compile = first subprocess wall time (seconds), elapsed = both subprocesses (seconds), pytest = test session only (seconds).
+compile 0.147
+elapsed 3.8
+================== 334 passed, 3 skipped, 1 warning in 2.93s ===================
+Required test coverage of 80.0% reached. Total coverage: 88.27%
+compile 0.162
+elapsed 3.569
+================== 334 passed, 3 skipped, 1 warning in 2.71s ===================
+Required test coverage of 80.0% reached. Total coverage: 88.27%
+compile 0.144
+elapsed 3.529
+================== 334 passed, 3 skipped, 1 warning in 2.69s ===================
+Required test coverage of 80.0% reached. Total coverage: 88.27%

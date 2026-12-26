@@ -2,7 +2,7 @@
 
 ## Recette du 26 décembre 2026
 
-Les [preuves](testing/Production-EN.md) distinguent la campagne anglaise, les contrôles du navigateur et la reprise après redémarrage. L’[exposé](defense/Discours.md), le [rapport](report/Rapport.md), les [diapositives](defense/twilioCopilot.pptx) et le [guide](defense/Guide.md) couvrent cette version. Le [registre](planning/Plan-TelecomCopilot.md) conserve les écarts. L’ancienne CI sur main ne valide pas automatiquement les nouvelles révisions.
+Les [preuves](testing/Production-EN.md) distinguent la campagne anglaise, les contrôles du navigateur et la reprise après redémarrage. L’[exposé](defense/Discours.md), le [rapport](report/Rapport.md), les [diapositives](defense/twilioCopilot.pptx) et le [guide](defense/Guide.md) couvrent cette version. Le [registre](planning/Plan-TelecomCopilot.md) conserve les écarts. Le contrôle de durée de la suite Python a échoué en 3,470 s sur b77078c, puis réussi en 2,481 s après précompilation sur 5c5d8d7. Les validations sur demande de fusion et sur main restent distinctes.
 
 ## Historique des phases antérieures
 
