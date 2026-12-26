@@ -1,0 +1,13 @@
+{
+    "reason": "empty_generation",
+    "status": "abstained",
+    "question": "How do errors 30003 and 30007 differ, and what should I check for each one?",
+    "retrieved": 5,
+    "selection": [
+        "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+        "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+        "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+        "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+        "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd"
+    ]
+}

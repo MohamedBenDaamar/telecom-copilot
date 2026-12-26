@@ -1,0 +1,52 @@
+{
+  "phase": "first",
+  "at": "2026-12-26T11:56:33.189Z",
+  "services": {
+    "status": "ready",
+    "postgres": true,
+    "qdrant": true,
+    "worker": true,
+    "index": true
+  },
+  "passages": 239,
+  "passages_sha256": "2884aa01e15168b24269c891d01126419c85ac18948d24c92667931139e64820",
+  "history_sha256": "ccaa1b4034555aff5419888b35a50d731c8d5532a6882b1ebfdc656ca8f9343c",
+  "question": "How do errors 30003 and 30007 differ, and what should I check for each one?",
+  "answer": "Error 30003 indicates the destination handset is unavailable, typically because the device is powered off, has no service, or has weak signal, while error 30007 means the message was blocked by Twilio or the carrier due to policy violations or regulatory rules [C1] [C2].\nFor error 30003, you should check that the destination device is powered on, has a usable signal, and is within range of the network, and consider retrying the message through the REST API if the issue is transient [C3].\nFor error 30007, you should verify that your messaging content complies with Twilio's Messaging Policy and Acceptable Use Policy, and review carrier-specific rules to ensure no policy violations occurred [C2] [C5].",
+  "timing": {
+    "first": 36449.700000047684,
+    "total": 36462.200000047684
+  },
+  "citations": [
+    {
+      "citation_id": "C1",
+      "code": "30003",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+      "section": "Description"
+    },
+    {
+      "citation_id": "C2",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
+      "section": "Description"
+    },
+    {
+      "citation_id": "C3",
+      "code": "30003",
+      "source": "https://www.twilio.com/docs/api/errors/30003",
+      "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to",
+      "section": "Possible solutions"
+    },
+    {
+      "citation_id": "C5",
+      "code": "30007",
+      "source": "https://www.twilio.com/docs/api/errors/30007",
+      "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered",
+      "section": "Possible solutions"
+    }
+  ],
+  "verified_citations": 4,
+  "chat_requests": 1
+}

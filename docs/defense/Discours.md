@@ -22,7 +22,7 @@ J’ai retenu 34 fiches publiques en anglais sur les erreurs SMS. Elles couvrent
 
 Quand le technicien pose une question, le modèle multilingue E5 rapproche son sens de celui des passages. En parallèle, BM25 recherche les mots et les codes. C’est utile parce que deux messages peuvent décrire le même symptôme avec des mots différents, alors qu’un seul chiffre peut changer le sens d’un code.
 
-Je fusionne les rangs obtenus par les deux méthodes. BGE réexamine ensuite jusqu’à vingt candidats. Par défaut, le modèle Qwen reçoit cinq extraits. Il prépare des affirmations, les associe à des citations, puis vérifie si elles sont justifiées et si la réponse couvre la question. Le moteur peut faire une seconde tentative ou s’abstenir. Les corrigés du test restent en dehors de ce parcours.
+Je fusionne les rangs obtenus par les deux méthodes. BGE réexamine ensuite jusqu’à vingt candidats. Par défaut, le modèle Qwen reçoit cinq extraits. Une phrase peut comparer deux codes et citer les deux fiches. Le système contrôle les références, puis le modèle vérifie le sens de la phrase et la couverture de la question. Le moteur peut faire une seconde tentative ou s’abstenir. Les corrigés du test restent en dehors de ce parcours.
 
 ## 04 · 2:40–3:35 · Le piège du premier résultat
 
@@ -50,19 +50,17 @@ Le nombre de réponses évaluées a changé. Si je conserve les 21 questions pou
 
 ## 07 · 5:40–6:40 · Lire une citation
 
-Revenons aux deux SMS. Voici une capture du navigateur pendant le test de production. La réponse contient cinq citations. Je vais en montrer deux qui changent directement la conduite à tenir.
+Revenons aux deux SMS. Lors du premier essai, le moteur avait retrouvé les bonnes fiches, mais il refusait de publier la comparaison. Dans le rejeu, le modèle expliquait les deux codes en citant une seule fiche. J’ai donc permis à une phrase de citer plusieurs passages.
 
-Si j’ouvre C4, je retrouve le passage qui conseille de vérifier l’alimentation et le signal du téléphone. En ouvrant C5, je retrouve les règles de messagerie à contrôler pour le second envoi. Le technicien peut lire le passage et ouvrir la fiche officielle pour retrouver le contexte complet.
-
-Le pourcentage affiché à côté d’un extrait exprime sa pertinence pour la question. Il ne donne pas la probabilité que le téléphone soit éteint. Cette distinction évite de présenter une hypothèse comme un diagnostic.
+Voici la réponse obtenue avec les cinq mêmes extraits. La première phrase renvoie à C1 et C2. Je peux vérifier les gestes proposés dans C3 et C5. Le modèle reste trop affirmatif sur la raison du filtrage. La fiche indique des causes possibles. Seuls les journaux peuvent aider à préciser le cas du client.
 
 ## 08 · 6:40–7:30 · Deux délais différents
 
-La suite Python a réussi 334 tests, trois ont été ignorés et la couverture atteint 88,27 %. Sur GitHub, la session a dépassé le seuil de trois secondes. Après précompilation des modules, la même suite a pris 2,481 secondes, puis 3,264 secondes. Le respect du seuil reste irrégulier. Sur mon Mac, avec la préparation et le lancement, le processus complet dépasse toujours trois secondes.
+Avant cette correction, 334 tests Python avaient réussi avec 88,27 % de couverture. La durée a varié de part et d’autre du seuil de trois secondes. Pour la correction des citations, les 95 tests ciblés ont réussi.
 
-Pour le technicien, le délai important est celui qui précède le premier texte. Sur le tour que vous venez de voir, il a attendu environ 57 secondes. Il voyait les étapes du traitement, mais il devait attendre la vérification avant de lire la réponse.
+Côté utilisateur, le premier texte est arrivé après environ 36 secondes. La cible est de 800 millisecondes. Le technicien voit les étapes du calcul mais doit attendre le contrôle de la réponse.
 
-Deux essais avec une autre formulation ont même abouti à une abstention. Je ne peux donc pas promettre qu’une comparaison réussira à chaque fois.
+Je n’ai rejoué que la question du bouton. Les résultats sur les 27 questions concernent la version antérieure.
 
 ## 09 · 7:30–8:45 · Une panne que les sondes ne voyaient pas
 

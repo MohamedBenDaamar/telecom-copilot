@@ -4,7 +4,7 @@ Le moteur distingue la demande de catalogue, le diagnostic et la clarification. 
 
 ## Une vérification en deux temps
 
-Qwen3-4B propose des affirmations reliées aux passages retenus. Le serveur refuse les références inconnues ou ambiguës. Le modèle examine ensuite chaque affirmation avec ses citations. Quand une affirmation échoue, le système la retire avec les citations devenues inutiles.
+Qwen3-4B associe chaque phrase à un ou plusieurs passages. Une phrase qui compare deux codes doit citer des passages couvrant chacun des deux. Le serveur vérifie les identifiants. Le modèle juge ensuite si les extraits justifient ensemble toute la phrase. Une affirmation sans appui est retirée avec les références devenues inutiles.
 
 Le modèle examine aussi la réponse restante dans son ensemble. Il vérifie qu’elle couvre les sujets demandés et documentés. Le serveur autorise au plus une nouvelle tentative. Faute de réponse complète, il peut s’abstenir. Le contrôle du sens peut se tromper, même lorsque le code et le lien sont valides.
 
@@ -23,7 +23,7 @@ Pour SMS-04 et SMS-09, les preuves figuraient déjà dans la sélection. Pour SM
 
 # 5.1. Que mesurent les 27 questions en anglais ?
 
-Chaque question démarre sans historique. Le modèle reçoit la demande et au plus cinq extraits. Les réponses attendues et les avis du relecteur restent hors de ses entrées. Les chiffres suivants décrivent des cas connus pendant le développement.
+Chaque question démarre sans historique. Le modèle reçoit la demande et au plus cinq extraits. Les réponses attendues et les avis du relecteur restent hors de ses entrées. Ces chiffres précèdent la correction des citations multiples.
 
 | Indicateur | Première série | Dernière série |
 | --- | ---: | ---: |

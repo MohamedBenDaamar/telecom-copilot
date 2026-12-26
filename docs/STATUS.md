@@ -1,5 +1,9 @@
 # twilioCopilot · État de coordination
 
+## Citations multiples du 26 décembre 2026
+
+Le [contrôle ciblé](testing/Citations-multiples.md) sur 287e16c a donné une réponse en 36,46 s après un échec sur 0d7ad54. Les cinq passages sont inchangés. Le navigateur a vérifié les quatre citations. Le motif du filtrage reste formulé avec trop de certitude. Aucun nouveau score global n’est déduit de ce seul essai.
+
 ## Recette du 26 décembre 2026
 
 Les [preuves](testing/Production-EN.md) distinguent la campagne anglaise, les contrôles du navigateur et la reprise après redémarrage. L’[exposé](defense/Discours.md), le [rapport](report/Rapport.md), les [diapositives](defense/twilioCopilot.pptx) et le [guide](defense/Guide.md) couvrent cette version. Le [registre](planning/Plan-TelecomCopilot.md) conserve les écarts. Le contrôle de durée de la suite Python a échoué en 3,470 s sur b77078c, puis réussi en 2,481 s après précompilation sur 5c5d8d7. La répétition sur 2987da1 dépasse de nouveau le seuil avec 3,264 s. Les validations sur demande de fusion et sur main restent distinctes.

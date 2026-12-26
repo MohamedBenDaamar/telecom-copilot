@@ -8,7 +8,7 @@ La présence d’une information dans le corpus ne garantit pas sa sélection. P
 
 Une citation exacte peut aussi accompagner une conclusion trop forte. Pour SMS-24, la documentation énumère plusieurs motifs de suspension. Le chatbot les présente comme des faits sur le compte, alors qu’il ne dispose pas de ses journaux. Le juge automatique lui donne pourtant la note maximale.
 
-Enfin, le temps d’attente et les deux abstentions sur la suggestion de comparaison limitent la démonstration en direct. Les contrôles de reprise valident la conservation d’un cas réel, sans établir la fiabilité de toutes les formulations.
+Enfin, le bouton de comparaison a fonctionné après correction sur un essai. Le temps d’attente et la sensibilité à la formulation restent à surveiller. Les contrôles de reprise valident la conservation d’un cas réel, sans établir la fiabilité de toutes les formulations.
 
 ## Traçabilité et portée
 

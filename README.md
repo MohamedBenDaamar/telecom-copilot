@@ -8,7 +8,7 @@ Aide au diagnostic des échecs de livraison de SMS à partir de la documentation
 
 **Soutenance** — [Rapport PDF](output/pdf/Rapport_Projet_AI_BD_BI_Mohamed_Ben_Daamar.pdf) · [Diapositives PDF](output/pdf/Soutenance_twilioCopilot.pdf) · [Présentation modifiable avec notes](docs/defense/twilioCopilot.pptx) · [Guide de démonstration et questions du jury](docs/defense/Guide.md)
 
-Le [rapport en français](docs/report/Rapport.md) sépare les mesures historiques des 27 questions anglaises. Sur ces dernières, 26 réponses techniques et une clarification ont été observées. La fidélité Ragas atteint 0,562 sur 26 réponses pour une cible de 0,85. [Capture réelle de SMS-13](docs/benchmarks/deployment-en/branded/first.png) · [Limites et répétition](docs/testing/M9.md)
+Le [rapport en français](docs/report/Rapport.md) sépare les mesures historiques des 27 questions anglaises. Sur ces dernières, 26 réponses techniques et une clarification ont été observées. La fidélité Ragas atteint 0,562 sur 26 réponses pour une cible de 0,85. [Comparaison avec plusieurs citations](docs/benchmarks/multi-source/first.png) · [Limites et répétition](docs/testing/M9.md)
 
 **M8 · Déploiement local sur Mac Apple Silicon** — [Procédure de reproduction](#déployer-la-version-m8) · [Preuves](docs/testing/M8.md) · [Chapitre 9](docs/report/chapters/09-deploiement.md). La conversation nécessite le moteur MLX sur le Mac en plus de Docker.
 
@@ -25,6 +25,10 @@ Le [rapport en français](docs/report/Rapport.md) sépare les mesures historique
 - [Catalogue de 34 sources et protocole de collecte](docs/data/corpus.md)
 - [Références proposées pour relecture humaine](data/benchmark_candidates.json)
 - [Contrôles du cadrage](docs/testing/M0.md)
+
+## Citations multiples
+
+Le [contrôle du bouton de comparaison](docs/testing/Citations-multiples.md) couvre la génération et la validation sur une seule question, avec quatre citations consultables. Les mesures sur 27 cas et les contrôles GitHub précédents concernent le moteur antérieur.
 
 ## Déployer la version M8
 

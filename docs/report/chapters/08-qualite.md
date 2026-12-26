@@ -2,7 +2,7 @@
 
 Les essais distinguent trois situations. Les tests automatisés isolent les composants du réseau. Le navigateur peut recevoir un incident simulé. Les essais de bout en bout interrogent le véritable moteur local. Chacun répond à une question différente.
 
-## Résultats du 26 décembre 2026
+## Résultats avant la correction des citations
 
 | Vérification | Résultat et portée |
 | --- | --- |
