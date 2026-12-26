@@ -1,0 +1,1045 @@
+{
+  "manifest": {
+    "files": {
+      "app/__init__.py": "8b9ea0f1642bf38b8805f314f77cfaec1ae46d7e0508d4e463d7f7d7ebad7539",
+      "app/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/api/exceptions.py": "99da28169075afc8bd5b248673cf584e5b9202c5746f8c8888255e8d8ff2f440",
+      "app/api/routes/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/api/routes/chat.py": "985e6441938e0aa2eb487c2db750f972d9c210d70057d83744548471d1c4c1d2",
+      "app/api/routes/web.py": "a093852a42b4159caf5360e8b6ba67a6410851ceb55a7f0a08d7ae790d24ef9f",
+      "app/catalogue.py": "44504c6acb4d57151cf359a079d58f6d8260efa5d4b8fedc7c39a60fe797c1ad",
+      "app/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/core/config.py": "be90ed7816f26e6475b4309015633ffaaeef6c83a0c2e97c2ead239f1290c5ed",
+      "app/dialogue.py": "3e81886c9bef0ff4acc404304748ff9a24b306a404b484d8e3769e06ff32cc42",
+      "app/generation.py": "3c299db775fc0de4e0192d0293ca54efc5bed22755fac7ec0feb7c0a173f092b",
+      "app/inference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/inference/conversation.py": "a4cb2430e6ebb8c6fc9445bfd28b2444a2b1b2bca9383da2da5573fde83bd694",
+      "app/inference/portable.py": "7c73e4a1f5e4799257d078c863e3888e778ae1554c6fea56d5a00e2f0254e5d4",
+      "app/main.py": "05470a2479e76516a9de181f10d7d899e745e5a39efe75282554943fb18b5408",
+      "app/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/models/turn.py": "4a39778bbe3e75e0a6a06a2430f84a70739ea1e277643a94a23dea58ea8256e3",
+      "app/prompts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/prompts/conversation.py": "bfa020f76c9a049e8ebc1157061e2848a1535369916094c377bedd067a8a82dd",
+      "app/repositories/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/repositories/history.py": "709ffa38e9181da911a22a06fcc37494d980f93e82fcb8f63b1e93c3b3e7f356",
+      "app/retrieval/__init__.py": "f80a7b9cd37a8e24f81e10eb6b7459d4b1a854ca3d0f81f0eb71c77a2a245280",
+      "app/retrieval/benchmark.py": "79e78f3b8860267f2ad4f212964c552ecb95db00191fb402855d8a0a1956a40a",
+      "app/retrieval/corpus.py": "f9661e5ebc31bade0ada43f77a64e42d8397f8ef09f17189425d016f071eefb9",
+      "app/retrieval/discovery.py": "c3a22b7cfd61818b96173718c3af144213082ae13e45ecc0a55136cc1f155b05",
+      "app/retrieval/encoder.py": "0bd6d199d6bd3cb3ec8f6410f34f147f865a4bda7faa054cc150ff713d2f50cc",
+      "app/retrieval/hybrid.py": "466c177ca35832df24a3fc3ead5656b7fc77b1307d9bba9f287f2f1ad1dd101b",
+      "app/retrieval/index.py": "07baa4c419a234e5bee5e9f70040282da75a0580b78a96cc9f19fc5f7a9f46e9",
+      "app/schemas/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/schemas/chat.py": "e8c28c0b92048aad96d0289d31ee7edaecdf512f18d5f998dfd8023390fc93c7",
+      "app/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/services/guidance.py": "9e5497aa131285cada777b3a6ef00497d106d1db747680b46533079a67999823",
+      "app/services/memory.py": "407dcdd1f13c83b64577848487b2fb10e2b7101f0fd2663b6129d85eddb6e579",
+      "app/services/orchestrator.py": "1b18e34a40a1d2087785c052c3e996a73736bd78a37bb61bc1ee24dd39e5bbbc",
+      "app/services/rag_engine.py": "ea19b86f4ba92f2c92489574e6e09482d41c160c46e52b85666c04442e034f89",
+      "app/services/streaming.py": "8d573e40cf2f8fb23671515be7666e8c61b0341bbed3c171c79a35810394c2f6",
+      "app/services/web.py": "a30372eaf379b739be1bf2b651d49515a1a0c9dfdb9d9cf5d3650d3c322b36a0",
+      "app/storage.py": "e48bbcc5ecd152491a011f24105d66177b098574e1c5ba9a9b725acd0ecdef88",
+      "scripts/chat_worker.py": "cdf0ca36c856e6827b8f347e2c02a0df6fde6c12f87b566f1a289cddaeb11f3c"
+    },
+    "index": "e7a6ec462a8328caba1c69e3f5bbd7d77098c62a5c343e8b3bb0f80dbb15bbaf",
+    "prompts": "2758df1fd2748d24e854b0fd334bce55ba4aa255df5389d6569c93a8b5bdf7cb",
+    "generator": "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+  },
+  "language": "en",
+  "top_k": 5,
+  "history": [],
+  "results": [
+    {
+      "id": "SMS-04",
+      "question": "Twilio says the recipient’s number is unknown (error 30005). Does that mean their line has been disconnected?",
+      "turn": {
+        "status": "answered",
+        "route": {
+          "tool": "diagnose",
+          "codes": [
+            "30005"
+          ],
+          "missing": [],
+          "category": null,
+          "cursor": null,
+          "reason": null
+        },
+        "notice": null,
+        "ranking": [
+          {
+            "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+            "dense": 0.89919466,
+            "bm25": 15.223247660294632,
+            "rrf": 0.03252247488101534,
+            "logit": -2.0039641857147217,
+            "rank": 1,
+            "selected": 1
+          },
+          {
+            "passage_id": "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+            "dense": 0.89681715,
+            "bm25": 15.629055728965314,
+            "rrf": 0.03252247488101534,
+            "logit": -4.833627700805664,
+            "rank": 2,
+            "selected": 2
+          },
+          {
+            "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+            "dense": 0.88952786,
+            "bm25": 14.646254881839994,
+            "rrf": 0.03149801587301587,
+            "logit": -5.977416515350342,
+            "rank": 3,
+            "selected": 3
+          },
+          {
+            "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+            "dense": 0.8679671,
+            "bm25": 14.81598057231289,
+            "rrf": 0.03149801587301587,
+            "logit": -7.400238990783691,
+            "rank": 4,
+            "selected": 4
+          },
+          {
+            "passage_id": "b826ad68-3b73-5023-87cc-649fed6176ca",
+            "dense": 0.86636674,
+            "bm25": 13.278375525649961,
+            "rrf": 0.03076923076923077,
+            "logit": -7.566106796264648,
+            "rank": 5,
+            "selected": 5
+          },
+          {
+            "passage_id": "64b199b6-785c-5e65-beaa-b6f529d69337",
+            "dense": 0.84858584,
+            "bm25": 10.081265696985355,
+            "rrf": 0.030303030303030304,
+            "logit": -10.194554328918457,
+            "rank": 6,
+            "selected": null
+          }
+        ],
+        "planning_ms": 8955.621,
+        "answer": "Twilio says the recipient’s number is unknown (error 30005), which indicates that the destination number may no longer exist, but this does not definitively mean their line has been disconnected [C1].",
+        "citations": [
+          {
+            "citation_id": "C1",
+            "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+            "code": "30005",
+            "source": "https://www.twilio.com/docs/api/errors/30005",
+            "title": "30005: Unknown destination handset",
+            "section": "Description",
+            "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you.",
+            "score": 0.11878733584321642
+          }
+        ],
+        "abstention_reason": null,
+        "retrieved": 5,
+        "retrieval_ms": 5394.764,
+        "raw_first_token_ms": 4458.862249972299,
+        "generation_ms": 6918.386957957409,
+        "validation_ms": 4885.532957967371
+      },
+      "elapsed": 26.1620992498938,
+      "evidence": [
+        {
+          "citation_id": "C1",
+          "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Description",
+          "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you.",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C2",
+          "passage_id": "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Possible solutions",
+          "content": "umber.\nCheck the recipient's device and network conditions, such as power, signal strength, and whether the device is on its home network (not roaming).\nTest whether the recipient can receive non‑Twilio SMS and whether another Twilio number or a shorter",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C3",
+          "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Possible solutions",
+          "content": "ve non‑Twilio SMS and whether another Twilio number or a shorter one‑segment message is received.\nIf the issue persists, collect at least three recent Message SIDs that show error 30005, then open a support ticket with Twilio.",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C4",
+          "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Possible solutions",
+          "content": "Send another test message with a REST API request to confirm whether the error persists.\nVerify the destination number is in proper E.164 format with the correct country code and subscriber number.\nCheck the recipient's device and network conditions, such",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C5",
+          "passage_id": "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Possible causes",
+          "content": "The destination number is unknown and may no longer exist.\nThe device is powered off or has insufficient signal.\nThe destination number cannot receive SMS messages, such as when the number is a landline.\nAn issue at the mobile carrier is preventing",
+          "code": "30005"
+        }
+      ]
+    },
+    {
+      "id": "SMS-09",
+      "question": "I want to track recurring failures with error 30006. Where can I find this code in Twilio and in my application?",
+      "turn": {
+        "status": "answered",
+        "route": {
+          "tool": "diagnose",
+          "codes": [
+            "30006"
+          ],
+          "missing": [],
+          "category": null,
+          "cursor": null,
+          "reason": null
+        },
+        "notice": null,
+        "ranking": [
+          {
+            "passage_id": "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+            "dense": 0.8837312,
+            "bm25": 16.989060010443577,
+            "rrf": 0.03252247488101534,
+            "logit": -4.920956611633301,
+            "rank": 1,
+            "selected": 1
+          },
+          {
+            "passage_id": "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+            "dense": 0.86727166,
+            "bm25": 10.776184098425082,
+            "rrf": 0.031754032258064516,
+            "logit": -5.819236755371094,
+            "rank": 2,
+            "selected": 2
+          },
+          {
+            "passage_id": "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+            "dense": 0.8595279,
+            "bm25": 22.135043273586895,
+            "rrf": 0.032266458495966696,
+            "logit": -5.829893589019775,
+            "rank": 3,
+            "selected": 3
+          },
+          {
+            "passage_id": "3a8377e0-6268-5190-973e-59fde48e356b",
+            "dense": 0.8436296,
+            "bm25": 15.106669935543074,
+            "rrf": 0.03149801587301587,
+            "logit": -7.572342872619629,
+            "rank": 4,
+            "selected": 4
+          },
+          {
+            "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+            "dense": 0.82542145,
+            "bm25": 5.858898881131167,
+            "rrf": 0.03007688828584351,
+            "logit": -9.600177764892578,
+            "rank": 5,
+            "selected": 5
+          },
+          {
+            "passage_id": "1da49612-adb4-5b1f-a31f-01e9cb7f139f",
+            "dense": 0.8092052,
+            "bm25": 7.442380322888202,
+            "rrf": 0.030309988518943745,
+            "logit": -10.121600151062012,
+            "rank": 6,
+            "selected": null
+          },
+          {
+            "passage_id": "064a396c-ca5c-5bb8-b713-0984cbd0f871",
+            "dense": 0.82995474,
+            "bm25": 5.979860020256061,
+            "rrf": 0.030536130536130537,
+            "logit": -10.154690742492676,
+            "rank": 7,
+            "selected": null
+          }
+        ],
+        "planning_ms": 3274.873,
+        "answer": "30006 — You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests [C4].",
+        "citations": [
+          {
+            "citation_id": "C4",
+            "passage_id": "3a8377e0-6268-5190-973e-59fde48e356b",
+            "code": "30006",
+            "source": "https://www.twilio.com/docs/api/errors/30006",
+            "title": "30006: Landline or unreachable carrier",
+            "section": "Description",
+            "content": "arrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests.",
+            "score": 0.0005142211017376161
+          }
+        ],
+        "abstention_reason": null,
+        "retrieved": 5,
+        "retrieval_ms": 430.297,
+        "raw_first_token_ms": 3931.3447079621255,
+        "generation_ms": 5351.590291946195,
+        "validation_ms": 4458.441958995536
+      },
+      "elapsed": 13.516508916974999,
+      "evidence": [
+        {
+          "citation_id": "C1",
+          "passage_id": "adafa1c3-34dd-5ecd-b5e5-992c1a3f542a",
+          "title": "30006: Landline or unreachable carrier",
+          "source": "https://www.twilio.com/docs/api/errors/30006",
+          "section": "Description",
+          "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message",
+          "code": "30006"
+        },
+        {
+          "citation_id": "C2",
+          "passage_id": "48f0de71-fcc6-5208-b5f5-c8876fec0f57",
+          "title": "30006: Landline or unreachable carrier",
+          "source": "https://www.twilio.com/docs/api/errors/30006",
+          "section": "Possible solutions",
+          "content": "ns landline, do not retry the same SMS to that destination. Send to a mobile number instead.\nIf you send with a short code, add alternative senders to a Messaging Service so Twilio can fall back to a long code when the short code cannot be used to reach",
+          "code": "30006"
+        },
+        {
+          "citation_id": "C3",
+          "passage_id": "1bdc1b4e-ce5e-50e8-a534-1e35a54ca4f1",
+          "title": "30006: Landline or unreachable carrier",
+          "source": "https://www.twilio.com/docs/api/errors/30006",
+          "section": "Possible solutions",
+          "content": " back to a long code when the short code cannot be used to reach the user.\nReview the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends.",
+          "code": "30006"
+        },
+        {
+          "citation_id": "C4",
+          "passage_id": "3a8377e0-6268-5190-973e-59fde48e356b",
+          "title": "30006: Landline or unreachable carrier",
+          "source": "https://www.twilio.com/docs/api/errors/30006",
+          "section": "Description",
+          "content": "arrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests.",
+          "code": "30006"
+        },
+        {
+          "citation_id": "C5",
+          "passage_id": "9be7a33e-256c-55f9-8469-650dd5e11fb2",
+          "title": "30006: Landline or unreachable carrier",
+          "source": "https://www.twilio.com/docs/api/errors/30006",
+          "section": "Possible solutions",
+          "content": "Use Lookup Line Type Intelligence before sending. Make a GET /v2/PhoneNumbers/{PhoneNumber} request with Fields=line_type_intelligence and inspect line_type_intelligence.type.\nIf Lookup returns landline, do not retry the same SMS to that destination. Send",
+          "code": "30006"
+        }
+      ]
+    },
+    {
+      "id": "SMS-13",
+      "question": "Two text messages failed, one with error 30003 and the other with error 30007. What does each code mean and what should I check first in each case?",
+      "turn": {
+        "status": "answered",
+        "route": {
+          "tool": "diagnose",
+          "codes": [
+            "30003",
+            "30007"
+          ],
+          "missing": [],
+          "category": null,
+          "cursor": null,
+          "reason": null
+        },
+        "notice": null,
+        "ranking": [
+          {
+            "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+            "dense": 0.8378618,
+            "bm25": 6.719594793033598,
+            "rrf": 0.028991596638655463,
+            "logit": 6.529123783111572,
+            "rank": 1,
+            "selected": 1
+          },
+          {
+            "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+            "dense": 0.8546847,
+            "bm25": 5.841687329905795,
+            "rrf": 0.029437229437229435,
+            "logit": 2.8192505836486816,
+            "rank": 2,
+            "selected": 2
+          },
+          {
+            "passage_id": "68969656-3db3-5fce-9608-5e0b33e8f0bf",
+            "dense": 0.8548585,
+            "bm25": 6.253174438480538,
+            "rrf": 0.029877369007803793,
+            "logit": 2.022400140762329,
+            "rank": 3,
+            "selected": null
+          },
+          {
+            "passage_id": "0f9c2d8b-e346-5429-b230-8f6f62219c54",
+            "dense": 0.8655782,
+            "bm25": 12.656876910361971,
+            "rrf": 0.032266458495966696,
+            "logit": 1.9325640201568604,
+            "rank": 4,
+            "selected": null
+          },
+          {
+            "passage_id": "802ffc5a-cbea-5e8a-8f5f-bdb5ea2fba4b",
+            "dense": 0.8617046,
+            "bm25": 9.17180652671672,
+            "rrf": 0.031024531024531024,
+            "logit": 1.4878009557724,
+            "rank": 5,
+            "selected": null
+          },
+          {
+            "passage_id": "98129f65-9061-5090-b1cf-a42ab0b429ff",
+            "dense": 0.822616,
+            "bm25": 15.586951542823115,
+            "rrf": 0.031054405392392875,
+            "logit": 1.1924307346343994,
+            "rank": 6,
+            "selected": null
+          },
+          {
+            "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+            "dense": 0.82016957,
+            "bm25": 3.2381239141214557,
+            "rrf": 0.028991596638655463,
+            "logit": 1.1761411428451538,
+            "rank": 7,
+            "selected": 3
+          },
+          {
+            "passage_id": "3a66e558-fd8a-5036-b471-9a66d08ae6fe",
+            "dense": 0.8635431,
+            "bm25": 13.398296320897144,
+            "rrf": 0.03225806451612903,
+            "logit": 1.1546765565872192,
+            "rank": 8,
+            "selected": null
+          },
+          {
+            "passage_id": "6437d062-3a82-5f39-9252-61611c85ce9b",
+            "dense": 0.85963845,
+            "bm25": 14.06872752111407,
+            "rrf": 0.032018442622950824,
+            "logit": 1.0648012161254883,
+            "rank": 9,
+            "selected": null
+          },
+          {
+            "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+            "dense": 0.8646912,
+            "bm25": 14.903058853575203,
+            "rrf": 0.032266458495966696,
+            "logit": 1.0011714696884155,
+            "rank": 10,
+            "selected": null
+          },
+          {
+            "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+            "dense": 0.84278405,
+            "bm25": 9.586065891611392,
+            "rrf": 0.030090497737556562,
+            "logit": 1.0003923177719116,
+            "rank": 11,
+            "selected": 4
+          },
+          {
+            "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196",
+            "dense": 0.8635255,
+            "bm25": 13.902491225608635,
+            "rrf": 0.0315136476426799,
+            "logit": 0.8296933174133301,
+            "rank": 12,
+            "selected": null
+          },
+          {
+            "passage_id": "3167a863-7481-5af1-9f3c-fcfd397c345e",
+            "dense": 0.8493191,
+            "bm25": 12.653371220297085,
+            "rrf": 0.03055037313432836,
+            "logit": 0.7122875452041626,
+            "rank": 13,
+            "selected": null
+          },
+          {
+            "passage_id": "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+            "dense": 0.8057295,
+            "bm25": 9.53233113158007,
+            "rrf": 0.029211087420042643,
+            "logit": 0.5707261562347412,
+            "rank": 14,
+            "selected": null
+          },
+          {
+            "passage_id": "5d06891c-6ed4-5095-aab8-cf8b37f10a6a",
+            "dense": 0.8380589,
+            "bm25": 7.91584108965407,
+            "rrf": 0.029418126757516764,
+            "logit": 0.5583417415618896,
+            "rank": 15,
+            "selected": null
+          },
+          {
+            "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+            "dense": 0.82637274,
+            "bm25": 4.824161255581821,
+            "rrf": 0.029877369007803793,
+            "logit": 0.5472913980484009,
+            "rank": 16,
+            "selected": null
+          },
+          {
+            "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+            "dense": 0.83559847,
+            "bm25": 14.441599571565526,
+            "rrf": 0.03149801587301587,
+            "logit": 0.44337037205696106,
+            "rank": 17,
+            "selected": null
+          },
+          {
+            "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+            "dense": 0.82560706,
+            "bm25": 7.3999759918894705,
+            "rrf": 0.029857397504456328,
+            "logit": -1.1014536619186401,
+            "rank": 18,
+            "selected": null
+          },
+          {
+            "passage_id": "d17d7da5-f8aa-570a-a647-270dd3b2862b",
+            "dense": 0.81374776,
+            "bm25": 13.030531094914615,
+            "rrf": 0.02964426877470356,
+            "logit": -1.3947277069091797,
+            "rank": 19,
+            "selected": null
+          },
+          {
+            "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+            "dense": 0.8296145,
+            "bm25": 27.11400615349135,
+            "rrf": 0.032018442622950824,
+            "logit": -1.5563151836395264,
+            "rank": 20,
+            "selected": 5
+          }
+        ],
+        "planning_ms": 3173.463,
+        "answer": "Error 30003 means the destination handset is unavailable on the carrier network, usually because the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable [C1].\nA possible cause of error 30003 is a downstream carrier or mobile network issue preventing delivery to the handset, or the recipient's wireless plan not supporting short code messaging [C2].\nError 30007 means the message was filtered or blocked by Twilio or the carrier, typically due to violating Twilio's Messaging Policy, Acceptable Use Policy, or carrier rules [C3].\nFor error 30007, the first check should be whether the messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy [C5].\nFor error 30003, the first check should be that the destination device is powered on and has usable signal, and if signal is weak, the recipient should reconnect to improve connectivity [C4].",
+        "citations": [
+          {
+            "citation_id": "C1",
+            "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Description",
+            "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+            "score": 0.9985418445067289
+          },
+          {
+            "citation_id": "C2",
+            "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Possible causes",
+            "content": "eive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you",
+            "score": 0.9437072677728797
+          },
+          {
+            "citation_id": "C3",
+            "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+            "code": "30007",
+            "source": "https://www.twilio.com/docs/api/errors/30007",
+            "title": "30007: Message filtered",
+            "section": "Description",
+            "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
+            "score": 0.7642532617428817
+          },
+          {
+            "citation_id": "C5",
+            "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+            "code": "30007",
+            "source": "https://www.twilio.com/docs/api/errors/30007",
+            "title": "30007: Message filtered",
+            "section": "Possible solutions",
+            "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered",
+            "score": 0.17417603018677477
+          },
+          {
+            "citation_id": "C4",
+            "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+            "code": "30003",
+            "source": "https://www.twilio.com/docs/api/errors/30003",
+            "title": "30003: Unreachable destination handset",
+            "section": "Possible solutions",
+            "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to",
+            "score": 0.7311357059931252
+          }
+        ],
+        "abstention_reason": null,
+        "retrieved": 5,
+        "retrieval_ms": 841.689,
+        "raw_first_token_ms": 4238.626374979503,
+        "generation_ms": 14674.465082935058,
+        "validation_ms": 11187.71654192824
+      },
+      "elapsed": 29.879009291995317,
+      "evidence": [
+        {
+          "citation_id": "C1",
+          "passage_id": "cded02a5-a238-553a-ad81-3cf127f4b3a5",
+          "title": "30003: Unreachable destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30003",
+          "section": "Description",
+          "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable.",
+          "code": "30003"
+        },
+        {
+          "citation_id": "C2",
+          "passage_id": "a36f9fcf-09e3-579d-90e5-be092cb3aae5",
+          "title": "30003: Unreachable destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30003",
+          "section": "Possible causes",
+          "content": "eive SMS, such as a landline or another unsupported line type.\nA downstream carrier or mobile network issue is preventing delivery to the handset.\nIf you send from a short code, the recipient's wireless plan may not support short code messaging.\nIf you",
+          "code": "30003"
+        },
+        {
+          "citation_id": "C3",
+          "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "title": "30007: Message filtered",
+          "source": "https://www.twilio.com/docs/api/errors/30007",
+          "section": "Description",
+          "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
+          "code": "30007"
+        },
+        {
+          "citation_id": "C4",
+          "passage_id": "e8637ea8-eaf4-5f34-95f1-648dc37ce3fa",
+          "title": "30003: Unreachable destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30003",
+          "section": "Possible solutions",
+          "content": "Retry the message with another test send through the REST API. A one-time downstream issue can cause a transient delivery failure.\nConfirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to",
+          "code": "30003"
+        },
+        {
+          "citation_id": "C5",
+          "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "title": "30007: Message filtered",
+          "source": "https://www.twilio.com/docs/api/errors/30007",
+          "section": "Possible solutions",
+          "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered",
+          "code": "30007"
+        }
+      ]
+    },
+    {
+      "id": "SMS-15",
+      "question": "I’m investigating two failed SMS messages. What should I check for error 30005 and what should I check for error 30007?",
+      "turn": {
+        "status": "answered",
+        "route": {
+          "tool": "diagnose",
+          "codes": [
+            "30005",
+            "30007"
+          ],
+          "missing": [],
+          "category": null,
+          "cursor": null,
+          "reason": null
+        },
+        "notice": null,
+        "ranking": [
+          {
+            "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+            "dense": 0.8348154,
+            "bm25": 8.369874788392416,
+            "rrf": 0.030776515151515152,
+            "logit": 4.419247627258301,
+            "rank": 1,
+            "selected": 1
+          },
+          {
+            "passage_id": "6edaf332-59af-5ffa-b9ea-0dbf79abd06b",
+            "dense": 0.8694135,
+            "bm25": 10.29596050971465,
+            "rrf": 0.03200204813108039,
+            "logit": 4.296102523803711,
+            "rank": 2,
+            "selected": null
+          },
+          {
+            "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+            "dense": 0.865482,
+            "bm25": 13.047931793207518,
+            "rrf": 0.032266458495966696,
+            "logit": 3.5624146461486816,
+            "rank": 3,
+            "selected": 2
+          },
+          {
+            "passage_id": "a7a3f64d-bd1f-5b6b-a64b-7fc9e8269068",
+            "dense": 0.873049,
+            "bm25": 11.973122020833564,
+            "rrf": 0.03252247488101534,
+            "logit": 3.2518444061279297,
+            "rank": 4,
+            "selected": null
+          },
+          {
+            "passage_id": "4ff0b485-53f7-5bca-a3aa-cd641dd43d88",
+            "dense": 0.87929946,
+            "bm25": 9.248806417495526,
+            "rrf": 0.0315136476426799,
+            "logit": 3.2031633853912354,
+            "rank": 5,
+            "selected": null
+          },
+          {
+            "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+            "dense": 0.8344497,
+            "bm25": 5.216024210199709,
+            "rrf": 0.029857397504456328,
+            "logit": 2.4957659244537354,
+            "rank": 6,
+            "selected": 3
+          },
+          {
+            "passage_id": "b826ad68-3b73-5023-87cc-649fed6176ca",
+            "dense": 0.8398002,
+            "bm25": 6.958488956554926,
+            "rrf": 0.031009615384615385,
+            "logit": 2.4873671531677246,
+            "rank": 7,
+            "selected": 4
+          },
+          {
+            "passage_id": "09c974d6-30c9-5fa0-80b8-785f471df196",
+            "dense": 0.88574237,
+            "bm25": 8.485303575238609,
+            "rrf": 0.031544957774465976,
+            "logit": 1.5920312404632568,
+            "rank": 8,
+            "selected": null
+          },
+          {
+            "passage_id": "98129f65-9061-5090-b1cf-a42ab0b429ff",
+            "dense": 0.8318186,
+            "bm25": 11.745214162862396,
+            "rrf": 0.030330882352941176,
+            "logit": 1.5591713190078735,
+            "rank": 9,
+            "selected": null
+          },
+          {
+            "passage_id": "43091aca-2ef6-5fa2-8b2a-b0623edff06a",
+            "dense": 0.8323388,
+            "bm25": 4.184797212822806,
+            "rrf": 0.029211087420042643,
+            "logit": 1.2106187343597412,
+            "rank": 10,
+            "selected": null
+          },
+          {
+            "passage_id": "d8eaf60b-fa6e-5264-b438-62bf24fdee18",
+            "dense": 0.8082667,
+            "bm25": 5.051115109309846,
+            "rrf": 0.02877846790890269,
+            "logit": 1.1674120426177979,
+            "rank": 11,
+            "selected": null
+          },
+          {
+            "passage_id": "ec413ee9-9e04-5eff-b651-8820f7ffdfc7",
+            "dense": 0.8532136,
+            "bm25": 12.446382769000168,
+            "rrf": 0.03149801587301587,
+            "logit": 0.6077825427055359,
+            "rank": 12,
+            "selected": null
+          },
+          {
+            "passage_id": "ab5a3f02-53cd-5289-8342-5893752cbcea",
+            "dense": 0.8569108,
+            "bm25": 8.14428916348832,
+            "rrf": 0.030798389007344232,
+            "logit": -0.13899846374988556,
+            "rank": 13,
+            "selected": null
+          },
+          {
+            "passage_id": "64b199b6-785c-5e65-beaa-b6f529d69337",
+            "dense": 0.8377365,
+            "bm25": 4.827926743909445,
+            "rrf": 0.030536130536130537,
+            "logit": -0.33923545479774475,
+            "rank": 14,
+            "selected": null
+          },
+          {
+            "passage_id": "d17d7da5-f8aa-570a-a647-270dd3b2862b",
+            "dense": 0.8312274,
+            "bm25": 20.372688071095002,
+            "rrf": 0.030621785881252923,
+            "logit": -0.732913613319397,
+            "rank": 15,
+            "selected": null
+          },
+          {
+            "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+            "dense": 0.83911914,
+            "bm25": 25.87395233038025,
+            "rrf": 0.03177805800756621,
+            "logit": -0.7594549059867859,
+            "rank": 16,
+            "selected": 5
+          }
+        ],
+        "planning_ms": 3813.058,
+        "answer": "Error 30005 indicates that the destination number is unknown and may no longer exist, and this status is returned by Twilio from carrier partners [C1].\nFor error 30005, send a test message via REST API to confirm the issue persists, verify the destination number is in proper E.164 format with the correct country code and subscriber number, and check the recipient's device and network conditions [C2].\nError 30007 occurs when a message is filtered or blocked by Twilio or the carrier, typically due to violation of Twilio's Messaging Policy, Acceptable Use Policy, or carrier-specific rules and regulations [C3].\nFor error 30007, ensure the messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy, review How Does Message Filtering Work [C5].",
+        "citations": [
+          {
+            "citation_id": "C1",
+            "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+            "code": "30005",
+            "source": "https://www.twilio.com/docs/api/errors/30005",
+            "title": "30005: Unknown destination handset",
+            "section": "Description",
+            "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you.",
+            "score": 0.9881000249298171
+          },
+          {
+            "citation_id": "C2",
+            "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+            "code": "30005",
+            "source": "https://www.twilio.com/docs/api/errors/30005",
+            "title": "30005: Unknown destination handset",
+            "section": "Possible solutions",
+            "content": "Send another test message with a REST API request to confirm whether the error persists.\nVerify the destination number is in proper E.164 format with the correct country code and subscriber number.\nCheck the recipient's device and network conditions, such",
+            "score": 0.9724124281206342
+          },
+          {
+            "citation_id": "C3",
+            "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+            "code": "30007",
+            "source": "https://www.twilio.com/docs/api/errors/30007",
+            "title": "30007: Message filtered",
+            "section": "Description",
+            "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
+            "score": 0.9238444619811519
+          },
+          {
+            "citation_id": "C5",
+            "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+            "code": "30007",
+            "source": "https://www.twilio.com/docs/api/errors/30007",
+            "title": "30007: Message filtered",
+            "section": "Possible solutions",
+            "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered",
+            "score": 0.31876462371820813
+          }
+        ],
+        "abstention_reason": null,
+        "retrieved": 5,
+        "retrieval_ms": 718.75,
+        "raw_first_token_ms": 4420.026166946627,
+        "generation_ms": 14153.03808299359,
+        "validation_ms": 10985.576584003866
+      },
+      "elapsed": 29.672705041011795,
+      "evidence": [
+        {
+          "citation_id": "C1",
+          "passage_id": "dab36e1a-3733-59d6-9f5c-5c82d753f1bf",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Description",
+          "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you.",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C2",
+          "passage_id": "67f8ed17-35ee-5446-a90d-25069fd1092a",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Possible solutions",
+          "content": "Send another test message with a REST API request to confirm whether the error persists.\nVerify the destination number is in proper E.164 format with the correct country code and subscriber number.\nCheck the recipient's device and network conditions, such",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C3",
+          "passage_id": "b3c3ba93-ce8a-5325-a93d-6b112af4da7f",
+          "title": "30007: Message filtered",
+          "source": "https://www.twilio.com/docs/api/errors/30007",
+          "section": "Description",
+          "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations.\nExamples of messaging that",
+          "code": "30007"
+        },
+        {
+          "citation_id": "C4",
+          "passage_id": "b826ad68-3b73-5023-87cc-649fed6176ca",
+          "title": "30005: Unknown destination handset",
+          "source": "https://www.twilio.com/docs/api/errors/30005",
+          "section": "Possible causes",
+          "content": "The destination number is unknown and may no longer exist.\nThe device is powered off or has insufficient signal.\nThe destination number cannot receive SMS messages, such as when the number is a landline.\nAn issue at the mobile carrier is preventing",
+          "code": "30005"
+        },
+        {
+          "citation_id": "C5",
+          "passage_id": "2fe0f3bf-a7d6-59c3-bf26-158e893df3dd",
+          "title": "30007: Message filtered",
+          "source": "https://www.twilio.com/docs/api/errors/30007",
+          "section": "Possible solutions",
+          "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy\nReview the information in How Does Message Filtering Work? to understand what causes filtering.\nSee How do I prevent my Twilio messages from being filtered",
+          "code": "30007"
+        }
+      ]
+    }
+  ],
+  "benchmark": [
+    {
+      "id": "SMS-04",
+      "question": "Twilio says the recipient’s number is unknown (error 30005). Does that mean their line has been disconnected?",
+      "category": "destination",
+      "scope": "in_scope",
+      "answerable": true,
+      "reference": "No. The carrier doesn’t recognize the number. The line may have been disconnected, but error 30005 alone doesn’t confirm that.",
+      "expected_codes": [
+        "30005"
+      ],
+      "sources": [
+        "https://www.twilio.com/docs/api/errors/30005"
+      ],
+      "supporting_passages": [
+        {
+          "code": "30005",
+          "section": "Description",
+          "content": "This delivery error indicates that the destination number is unknown and may no longer exist. Twilio receives this status from carrier partners and returns it to you."
+        }
+      ],
+      "human_reviewed": false,
+      "reviewed_on": null,
+      "review_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "SMS-09",
+      "question": "I want to track recurring failures with error 30006. Where can I find this code in Twilio and in my application?",
+      "category": "destination",
+      "scope": "in_scope",
+      "answerable": true,
+      "reference": "In Twilio, check the Messaging logs or the ErrorCode field on the Message resource. In your application, look for 30006 in the ErrorCode field of StatusCallback requests.",
+      "expected_codes": [
+        "30006"
+      ],
+      "sources": [
+        "https://www.twilio.com/docs/api/errors/30006"
+      ],
+      "supporting_passages": [
+        {
+          "code": "30006",
+          "section": "Possible solutions",
+          "content": "Review the ErrorCode in Messaging logs and in your StatusCallback handler so you can identify recurring 30006 failures and remove incompatible destinations from future sends."
+        },
+        {
+          "code": "30006",
+          "section": "Description",
+          "content": "This delivery error means the destination number cannot receive your message. Twilio returns 30006 when the destination is a landline or when a short code cannot reach the destination carrier. You can see this error in Messaging logs, in the Message resource ErrorCode, and in StatusCallback requests."
+        }
+      ],
+      "human_reviewed": false,
+      "reviewed_on": null,
+      "review_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "SMS-13",
+      "question": "Two text messages failed, one with error 30003 and the other with error 30007. What does each code mean and what should I check first in each case?",
+      "category": "filtrage",
+      "scope": "in_scope",
+      "answerable": true,
+      "reference": "30003 — The carrier couldn’t reach the phone. First check that the phone is on and has a usable signal.\n\n30007 — Twilio or the carrier filtered the text. First check that your use case complies with Twilio’s Messaging Policy and Acceptable Use Policy.",
+      "expected_codes": [
+        "30003",
+        "30007"
+      ],
+      "sources": [
+        "https://www.twilio.com/docs/api/errors/30003",
+        "https://www.twilio.com/docs/api/errors/30007"
+      ],
+      "supporting_passages": [
+        {
+          "code": "30003",
+          "section": "Description",
+          "content": "This error means the destination handset is unavailable on the carrier network. This usually happens when the device is powered off, has no service, cannot receive SMS, or is otherwise temporarily unreachable."
+        },
+        {
+          "code": "30003",
+          "section": "Possible solutions",
+          "content": "Confirm that the destination device is powered on and has usable signal. If signal is weak, have the recipient reconnect to the network and try again."
+        },
+        {
+          "code": "30007",
+          "section": "Description",
+          "content": "Your message was filtered (blocked) by Twilio or by the carrier. This may be done by Twilio for violating Twilio's Messaging Policy or Acceptable Use Policy, or by a wireless carrier for violating carrier rules or regulations."
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy"
+        }
+      ],
+      "human_reviewed": false,
+      "reviewed_on": null,
+      "review_decision": "PENDING_HUMAN_REVIEW"
+    },
+    {
+      "id": "SMS-15",
+      "question": "I’m investigating two failed SMS messages. What should I check for error 30005 and what should I check for error 30007?",
+      "category": "filtrage",
+      "scope": "in_scope",
+      "answerable": true,
+      "reference": "30005 — Check that the destination number is in E.164 format, including the correct country code and subscriber number.\n\n30007 — Check that the message content and use case comply with Twilio’s Messaging Policy and Acceptable Use Policy.",
+      "expected_codes": [
+        "30005",
+        "30007"
+      ],
+      "sources": [
+        "https://www.twilio.com/docs/api/errors/30005",
+        "https://www.twilio.com/docs/api/errors/30007"
+      ],
+      "supporting_passages": [
+        {
+          "code": "30005",
+          "section": "Possible solutions",
+          "content": "Verify the destination number is in proper E.164 format with the correct country code and subscriber number."
+        },
+        {
+          "code": "30007",
+          "section": "Possible solutions",
+          "content": "Ensure your messaging use case complies with Twilio's Messaging Policy and Acceptable Use Policy"
+        }
+      ],
+      "human_reviewed": false,
+      "reviewed_on": null,
+      "review_decision": "PENDING_HUMAN_REVIEW"
+    }
+  ]
+}
